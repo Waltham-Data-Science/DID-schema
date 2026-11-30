@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 998,
+          "accepted_lines": 1000,
           "accepted_lines_by_kind": {
-            "Decided by": 878,
+            "Decided by": 880,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6793,6 +6793,22 @@
               "tag": "unaccounted source fails the run",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [unaccounted source fails"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2374,
+              "kind": "Decided by",
+              "tag": "v1 reads walk part_of to the organism",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [v1 reads walk part_of to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2376,
+              "kind": "Decided by",
+              "tag": "probe subject read from recordings only",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [probe subject read from"
             },
             {
               "document": "did_v2_image_model_plan.md",
