@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1059,
+          "accepted_lines": 1060,
           "accepted_lines_by_kind": {
-            "Decided by": 939,
+            "Decided by": 940,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7281,6 +7281,14 @@
               "tag": "flat document layout is the target",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [flat document layout is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2496,
+              "kind": "Decided by",
+              "tag": "a closed tracking issue means built",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [a closed tracking issue"
             },
             {
               "document": "did_v2_image_model_plan.md",

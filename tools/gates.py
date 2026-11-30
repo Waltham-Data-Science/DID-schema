@@ -392,7 +392,7 @@ STEPS = [
     # names an open issue (`Tracked in:`). Offline: issue state is the
     # committed snapshot tools/decision_issues.json (`--refresh` rewrites it).
     Step("check_decision_issues", _t("check_decision_issues.py"), "gate",
-         r"^decision lines with a build left: (\d+)", "decision lines with a build left"),
+         r"^decision lines with a pending marker: (\d+)", "decision lines with a pending marker"),
 
     Step("check_empty_ontology_nodes", _t("check_empty_ontology_nodes.py"), "gate",
          r"V_eta schema files inspected\s+: (\d+)", "schema files inspected",

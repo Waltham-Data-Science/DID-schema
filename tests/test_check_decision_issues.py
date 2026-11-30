@@ -35,10 +35,26 @@ def test_the_spatial_spelling_counts_as_pending(tmp_path):
     assert len(pend) == 1
 
 
-def test_a_line_whose_every_issue_is_closed_fails(tmp_path):
+def test_a_line_whose_every_issue_is_closed_is_built(tmp_path):
+    """[a closed tracking issue means built] (inverted 2026-11-30: it used to fail D2)."""
     _, pend = cdi.pending_lines(_doc(tmp_path, LINE + "Build pending: A. Tracked in: o/r#1, o/r#2.\n"))
-    fails = cdi.check(pend, {"issues": {"o/r#1": CLOSED, "o/r#2": CLOSED}})
-    assert len(fails) == 1 and fails[0].startswith("D2 ")
+    snap = {"issues": {"o/r#1": CLOSED, "o/r#2": CLOSED}}
+    assert cdi.check(pend, snap) == []
+    assert [p["tag"] for p in cdi.built_lines(pend, snap)] == ["x"]
+
+
+def test_a_line_with_an_open_issue_is_not_built(tmp_path):
+    """Control: one open issue means a build is still left."""
+    _, pend = cdi.pending_lines(_doc(tmp_path, LINE + "Build pending: A. Tracked in: o/r#1, o/r#2.\n"))
+    assert cdi.built_lines(pend, {"issues": {"o/r#1": CLOSED, "o/r#2": OPEN}}) == []
+
+
+def test_an_unmeasured_issue_is_never_read_as_built(tmp_path):
+    """Control: an issue missing from the snapshot is NOT MEASURED (D3), not built."""
+    _, pend = cdi.pending_lines(_doc(tmp_path, LINE + "Build pending: A. Tracked in: o/r#1, o/r#9.\n"))
+    snap = {"issues": {"o/r#1": CLOSED}}
+    assert cdi.built_lines(pend, snap) == []
+    assert cdi.check(pend, snap)[0].startswith("D3 ")
 
 
 def test_one_open_issue_is_enough(tmp_path):

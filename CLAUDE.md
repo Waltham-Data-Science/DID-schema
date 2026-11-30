@@ -54,11 +54,14 @@ person's.)*
   build is) that the building PR closes. The line is committed at once; never
   hold it in an uncommitted tree waiting for a sibling. What is left to build is
   the list of open issues that decision lines name.
-  `python3 tools/check_decision_issues.py` is the gate: a line that still says a
-  build is left (`Build pending`) must name an issue, and at least one issue it
-  names must be open in the committed snapshot `tools/decision_issues.json`
-  (`--refresh` rewrites it from GitHub, `--live` compares it with GitHub now).
-  The `Built:` lines already written stay as history.
+  `python3 tools/check_decision_issues.py` is the gate: a line with a pending
+  marker (`Build pending`) must name an issue the committed snapshot
+  `tools/decision_issues.json` knows (`--refresh` rewrites it from GitHub,
+  `--live` compares it with GitHub now). An open issue means a build is left;
+  when every issue a line names is closed, the line is built and is not edited
+  (Jess Haley, 2026-11-30, [a closed tracking issue means built]). Close an
+  issue only when its build has landed, with a comment naming the PR and
+  commit. The `Built:` lines already written stay as history.
   `tools/decision_citations.py` keeps the team list (`TEAM`, the one place it is
   kept) and reports, without counting, a line by anyone else or a line with no
   tag.
