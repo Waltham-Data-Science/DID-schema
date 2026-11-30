@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1010,
+          "accepted_lines": 1011,
           "accepted_lines_by_kind": {
-            "Decided by": 890,
+            "Decided by": 891,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6889,6 +6889,14 @@
               "tag": "patch element type no longer built",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [patch element type no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2398,
+              "kind": "Decided by",
+              "tag": "unused isspike document carried as v1",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [unused isspike document"
             },
             {
               "document": "did_v2_image_model_plan.md",
