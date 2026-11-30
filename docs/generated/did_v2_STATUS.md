@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1039 decision line(s) accepted, 2 rejected; 45 cited by a class, 994 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1040 decision line(s) accepted, 2 rejected; 45 cited by a class, 995 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1144,6 +1144,7 @@ field). If one decides a class's disposition, that class should cite it.
 - bath units corrected, not synonyms. "Decided by Jess Haley, 2026-11-30 [bath units corrected" (did_v2_go_forward_class_audit.md:2450).
 - vasotocin antagonist waits for the Dab import. "Decided by Jess Haley, 2026-11-30 [vasotocin antagonist" (did_v2_go_forward_class_audit.md:2452).
 - carbogen is one chemical. "Decided by Jess Haley, 2026-11-30 [carbogen is one" (did_v2_go_forward_class_audit.md:2454).
+- bath tests require the NCIm rows. "Decided by Jess Haley, 2026-11-30 [bath tests require the" (did_v2_go_forward_class_audit.md:2456).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

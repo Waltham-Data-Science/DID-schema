@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1039,
+          "accepted_lines": 1040,
           "accepted_lines_by_kind": {
-            "Decided by": 919,
+            "Decided by": 920,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7121,6 +7121,14 @@
               "tag": "carbogen is one chemical",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [carbogen is one"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2456,
+              "kind": "Decided by",
+              "tag": "bath tests require the NCIm rows",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath tests require the"
             },
             {
               "document": "did_v2_image_model_plan.md",
