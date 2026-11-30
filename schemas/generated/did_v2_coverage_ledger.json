@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1065,
+          "accepted_lines": 1067,
           "accepted_lines_by_kind": {
-            "Decided by": 945,
+            "Decided by": 947,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7329,6 +7329,22 @@
               "tag": "interval ends are inclusive",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [interval ends are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2508,
+              "kind": "Decided by",
+              "tag": "time combinations refused by rule",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [time combinations"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2510,
+              "kind": "Decided by",
+              "tag": "no shifted-date flag yet",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [no shifted-date flag"
             },
             {
               "document": "did_v2_image_model_plan.md",
