@@ -2835,6 +2835,25 @@
       "decides": "which registered term each of the bath's chemicals and locations is",
       "resolved_by": "registering the terms",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-181",
+      "v1_class": "element",
+      "fields": [
+        "element.type"
+      ],
+      "when": "an element of a device kind several v1 types share (patch electrode, sharp electrode, microscope) whose v1 `element.type` the device kind and the recording modes cannot rebuild: its session has no ingested epoch, or the probe-map rows naming it do not let kind plus recording mode rebuild the word (for example a bare `patch` or `sharp`); the generic stage carries the element whole as v1 instead of writing an `element type` assertion (DID-matlab +migrators_j/element.m, did2.convert.deferredElementTypes; counters elements_carried_type_not_ingested, elements_carried_type_not_rebuilt). 0 in any corpus on DID-matlab V2 Test code run 46434022080.",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "element type not rebuilt carries the element"
+      },
+      "homes": [
+        "the device kind plus the recording mode term on each recording observation of the element"
+      ],
+      "decides": "the modes the element recorded in",
+      "resolved_by": "the dataset's import, or the element's recording observations once its epochs are ingested",
+      "kind_basis": "proposed"
     }
   ]
 }

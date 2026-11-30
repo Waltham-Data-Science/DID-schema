@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1053 decision line(s) accepted, 2 rejected; 45 cited by a class, 1008 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1054 decision line(s) accepted, 2 rejected; 45 cited by a class, 1009 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1158,6 +1158,7 @@ field). If one decides a class's disposition, that class should cite it.
 - search reports the carried v1 it did not search. "Decided by Jess Haley, 2026-11-30 [search reports the" (did_v2_go_forward_class_audit.md:2478).
 - NDI's bath converter carries an unmapped chemical. "Decided by Jess Haley, 2026-11-30 [NDI's bath converter" (did_v2_go_forward_class_audit.md:2480).
 - element type not rebuilt carries the element. "Decided by Jess Haley, 2026-11-30 [element type not rebuilt" (did_v2_go_forward_class_audit.md:2482).
+- map-step boxes closed. "Decided by Jess Haley, 2026-11-30 [map-step boxes closed]: (" (did_v2_go_forward_class_audit.md:2484).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
