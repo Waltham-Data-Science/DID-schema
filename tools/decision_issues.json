@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-11-30T01:06:32Z",
+    "fetched_at": "2026-11-30T01:33:12Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -21,13 +21,6 @@
             "state": "open",
             "state_reason": null,
             "title": "Ingested archives in DID's first pass and round trip"
-        },
-        "vh-lab/did-matlab#536": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Soph corpus run: job 4 compares 15,868 of 17,184 sources; the metadata-archive line prints NaN"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",

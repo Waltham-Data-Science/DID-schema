@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1006 decision line(s) accepted, 2 rejected; 45 cited by a class, 961 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1010 decision line(s) accepted, 2 rejected; 45 cited by a class, 965 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1111,6 +1111,10 @@ field). If one decides a class's disposition, that class should cite it.
 - worm strains registered by WormBase id. "Decided by Jess Haley, 2026-11-30 [worm strains registered" (did_v2_go_forward_class_audit.md:2384).
 - sex terms from PATO. "Decided by Jess Haley, 2026-11-30 [sex terms from PATO]: (" (did_v2_go_forward_class_audit.md:2386).
 - rat strains named as RGD names them. "Decided by Jess Haley, 2026-11-30 [rat strains named as RGD" (did_v2_go_forward_class_audit.md:2388).
+- bare taxon number read as NCBITaxon. "Decided by Jess Haley, 2026-11-30 [bare taxon number read" (did_v2_go_forward_class_audit.md:2390).
+- Dab Cre lines wait for the import. "Decided by Jess Haley, 2026-11-30 [Dab Cre lines wait for" (did_v2_go_forward_class_audit.md:2392).
+- isspike no longer built. "Decided by Jess Haley, 2026-11-30 [isspike no longer" (did_v2_go_forward_class_audit.md:2394).
+- patch element type no longer built. "Decided by Jess Haley, 2026-11-30 [patch element type no" (did_v2_go_forward_class_audit.md:2396).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
