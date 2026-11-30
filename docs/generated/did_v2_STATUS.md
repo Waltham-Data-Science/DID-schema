@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 998 decision line(s) accepted, 2 rejected; 45 cited by a class, 953 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1006 decision line(s) accepted, 2 rejected; 45 cited by a class, 961 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1103,6 +1103,14 @@ field). If one decides a class's disposition, that class should cite it.
 - ingested channel list is the header. "Decided by Jess Haley, 2026-11-26 [ingested channel list is" (did_v2_go_forward_class_audit.md:2368).
 - read-speed check waits for the epoch link. "Decided by Jess Haley, 2026-11-30 [read-speed check waits" (did_v2_go_forward_class_audit.md:2370).
 - unaccounted source fails the run. "Decided by Jess Haley, 2026-11-30 [unaccounted source fails" (did_v2_go_forward_class_audit.md:2372).
+- v1 reads walk part_of to the organism. "Decided by Jess Haley, 2026-11-30 [v1 reads walk part_of to" (did_v2_go_forward_class_audit.md:2374).
+- probe subject read from recordings only. "Decided by Jess Haley, 2026-11-30 [probe subject read from" (did_v2_go_forward_class_audit.md:2376).
+- carry-170 is malformed. "Decided by Jess Haley, 2026-11-30 [carry-170 is malformed]" (did_v2_go_forward_class_audit.md:2378).
+- any instrument is a link. "Decided by Jess Haley, 2026-11-30 [any instrument is a" (did_v2_go_forward_class_audit.md:2380).
+- sample frequency is NCIT digital sampling rate. "Decided by Jess Haley, 2026-11-30 [sample frequency is NCIT" (did_v2_go_forward_class_audit.md:2382).
+- worm strains registered by WormBase id. "Decided by Jess Haley, 2026-11-30 [worm strains registered" (did_v2_go_forward_class_audit.md:2384).
+- sex terms from PATO. "Decided by Jess Haley, 2026-11-30 [sex terms from PATO]: (" (did_v2_go_forward_class_audit.md:2386).
+- rat strains named as RGD names them. "Decided by Jess Haley, 2026-11-30 [rat strains named as RGD" (did_v2_go_forward_class_audit.md:2388).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
