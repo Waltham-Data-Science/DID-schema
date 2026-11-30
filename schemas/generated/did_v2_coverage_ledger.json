@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1058,
+          "accepted_lines": 1062,
           "accepted_lines_by_kind": {
-            "Decided by": 938,
+            "Decided by": 942,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7273,6 +7273,38 @@
               "tag": "tied rig time extent has a reader",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [tied rig time extent has"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2494,
+              "kind": "Decided by",
+              "tag": "flat document layout is the target",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [flat document layout is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2496,
+              "kind": "Decided by",
+              "tag": "a closed tracking issue means built",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [a closed tracking issue"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2498,
+              "kind": "Decided by",
+              "tag": "session membership is stated, not stored",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [session membership is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2500,
+              "kind": "Decided by",
+              "tag": "time readings have no clock term",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [time readings have no"
             },
             {
               "document": "did_v2_image_model_plan.md",

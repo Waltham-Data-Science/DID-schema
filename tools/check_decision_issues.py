@@ -10,9 +10,12 @@ spatial transcriptomics plan writes it) and names the issue with
 Rules:
   D1  a decision line with a pending marker names at least one issue after
       `Tracked in:`;
-  D2  at least one issue it names is open in the committed snapshot
-      `tools/decision_issues.json`. A line whose every issue is closed still
-      says a build is left, so the record and the tracker disagree;
+  D2  (no longer a failure) a line whose every issue is closed in the committed
+      snapshot `tools/decision_issues.json` is BUILT: the issue is the record of
+      the build, and the line is not edited ([a closed tracking issue means
+      built], Jess Haley, 2026-11-30, did_v2_go_forward_class_audit.md;
+      did-schema #338's rule that a decision line does not change). Such lines
+      are counted and listed, never failed;
   D3  every issue it names is in the snapshot (otherwise NOT MEASURED, which
       fails: run `--refresh`).
 
@@ -92,10 +95,15 @@ def check(pending, snapshot):
             fails.append(f"D3 {where}: {', '.join(missing)} not in the snapshot "
                          "(NOT MEASURED; run --refresh)")
             continue
-        if not any(issues[k].get("state") == "open" for k in p["issues"]):
-            fails.append(f"D2 {where}: a build is left but every issue it names is closed "
-                         f"({', '.join(p['issues'])})")
     return fails
+
+
+def built_lines(pending, snapshot):
+    """The pending lines whose every tracked issue is closed: built, by the tracker."""
+    issues = (snapshot or {}).get("issues", {})
+    return [p for p in pending
+            if p["issues"] and all(k in issues for k in p["issues"])
+            and not any(issues[k].get("state") == "open" for k in p["issues"])]
 
 
 def refresh(pending, fetch=fetch_issue, now=None):
@@ -149,6 +157,12 @@ def main(argv=None):
         print(f"  snapshot: {len(snap.get('issues', {}))} issue(s), fetched "
               f"{snap.get('fetched_at')} (an issue closed after that is not seen)")
     fails = check(pending, snap)
+    built = built_lines(pending, snap)
+    if snap is not None:
+        print(f"  of the {len(pending)}: {len(pending) - len(built)} with an open tracking issue, "
+              f"{len(built)} built (every tracking issue closed)")
+        for p in built:
+            print(f"    BUILT {p['document']}:{p['line']} [{p['tag']}] ({', '.join(p['issues'])} closed)")
 
     if args.live and snap is not None:
         drift, unreached = [], []
@@ -170,13 +184,14 @@ def main(argv=None):
 
     for f in fails:
         print(f"  FAIL {f}")
-    print(f"decision lines with a build left: {len(pending)}; failures: {len(fails)}")
+    print(f"decision lines with a pending marker: {len(pending)} ({len(pending) - len(built)} open, "
+          f"{len(built)} built by a closed issue); failures: {len(fails)}")
     if read == 0:
         print("FAIL: no decision line read; nothing was checked")
         return 1
     if fails:
         return 1
-    print("OK: every decision line with a build left names an open issue")
+    print("OK: every decision line with a pending marker names a known issue; an open one means a build is left, all closed means built")
     return 0
 
 
