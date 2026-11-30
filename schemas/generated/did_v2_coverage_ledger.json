@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1045,
+          "accepted_lines": 1050,
           "accepted_lines_by_kind": {
-            "Decided by": 925,
+            "Decided by": 930,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7169,6 +7169,46 @@
               "tag": "entity search resolves a term through the registry",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [entity search resolves a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2468,
+              "kind": "Decided by",
+              "tag": "no stimulator manipulation on a carried row",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [no stimulator"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2470,
+              "kind": "Decided by",
+              "tag": "NDI's bath converter uses the same tables",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [NDI's bath converter"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2472,
+              "kind": "Decided by",
+              "tag": "treatment units corrected like baths",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [treatment units"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2474,
+              "kind": "Decided by",
+              "tag": "a native ChEBI bath round trips through the table",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [a native ChEBI bath"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2476,
+              "kind": "Decided by",
+              "tag": "probe map type mismatch is malformed",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [probe map type mismatch"
             },
             {
               "document": "did_v2_image_model_plan.md",
