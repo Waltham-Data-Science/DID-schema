@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-11-30T00:12:11Z",
+    "fetched_at": "2026-11-30T00:21:00Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -21,6 +21,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Ingested archives in DID's first pass and round trip"
+        },
+        "vh-lab/did-matlab#536": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Soph corpus run: job 4 compares 15,868 of 17,184 sources; the metadata-archive line prints NaN"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -98,6 +105,13 @@
             "state": "closed",
             "state_reason": "not_planned",
             "title": "NDI-compress reads a UTF-8 text entry back one byte per character"
+        },
+        "vh-lab/ndi-matlab#1303": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Read-speed check on Soph (sharded) and 20211116"
         },
         "vh-lab/ndi-matlab#1308": {
             "author": "jesshaley",
