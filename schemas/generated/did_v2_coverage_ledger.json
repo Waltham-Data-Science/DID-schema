@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1031,
+          "accepted_lines": 1039,
           "accepted_lines_by_kind": {
-            "Decided by": 911,
+            "Decided by": 919,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7057,6 +7057,70 @@
               "tag": "generic file with no format needs mapping",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [generic file with no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2440,
+              "kind": "Decided by",
+              "tag": "unmeasured variable slots measured in NDI's runs",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [unmeasured variable"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2442,
+              "kind": "Decided by",
+              "tag": "bath with an unregistered term carry row",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath with an"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2444,
+              "kind": "Decided by",
+              "tag": "spike times share one variable, the subject decides",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [spike times share one"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2446,
+              "kind": "Decided by",
+              "tag": "getsubjects is the v1 read everywhere",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [getsubjects is the v1"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2448,
+              "kind": "Decided by",
+              "tag": "bath chemicals take ChEBI",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath chemicals take"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2450,
+              "kind": "Decided by",
+              "tag": "bath units corrected, not synonyms",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath units corrected"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2452,
+              "kind": "Decided by",
+              "tag": "vasotocin antagonist waits for the Dab import",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [vasotocin antagonist"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2454,
+              "kind": "Decided by",
+              "tag": "carbogen is one chemical",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [carbogen is one"
             },
             {
               "document": "did_v2_image_model_plan.md",

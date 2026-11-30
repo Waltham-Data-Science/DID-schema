@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1031 decision line(s) accepted, 2 rejected; 45 cited by a class, 986 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1039 decision line(s) accepted, 2 rejected; 45 cited by a class, 994 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1136,6 +1136,14 @@ field). If one decides a class's disposition, that class should cite it.
 - text epoch files take their own format. "Decided by Jess Haley, 2026-11-30 [text epoch files take" (did_v2_go_forward_class_audit.md:2434).
 - migration record writes no format parameters. "Decided by Jess Haley, 2026-11-30 [migration record writes" (did_v2_go_forward_class_audit.md:2436).
 - generic file with no format needs mapping. "Decided by Jess Haley, 2026-11-30 [generic file with no" (did_v2_go_forward_class_audit.md:2438).
+- unmeasured variable slots measured in NDI's runs. "Decided by Jess Haley, 2026-11-30 [unmeasured variable" (did_v2_go_forward_class_audit.md:2440).
+- bath with an unregistered term carry row. "Decided by Jess Haley, 2026-11-30 [bath with an" (did_v2_go_forward_class_audit.md:2442).
+- spike times share one variable, the subject decides. "Decided by Jess Haley, 2026-11-30 [spike times share one" (did_v2_go_forward_class_audit.md:2444).
+- getsubjects is the v1 read everywhere. "Decided by Jess Haley, 2026-11-30 [getsubjects is the v1" (did_v2_go_forward_class_audit.md:2446).
+- bath chemicals take ChEBI. "Decided by Jess Haley, 2026-11-30 [bath chemicals take" (did_v2_go_forward_class_audit.md:2448).
+- bath units corrected, not synonyms. "Decided by Jess Haley, 2026-11-30 [bath units corrected" (did_v2_go_forward_class_audit.md:2450).
+- vasotocin antagonist waits for the Dab import. "Decided by Jess Haley, 2026-11-30 [vasotocin antagonist" (did_v2_go_forward_class_audit.md:2452).
+- carbogen is one chemical. "Decided by Jess Haley, 2026-11-30 [carbogen is one" (did_v2_go_forward_class_audit.md:2454).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
