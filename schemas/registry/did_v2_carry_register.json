@@ -2638,18 +2638,13 @@
         "depends_on subject_id",
         "element.direct"
       ],
-      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects)",
-      "kind": "needs_mapping",
+      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects); and the stimulus log of an epoch with no presentation whose stimulator's own probe-map rows name several subjects, so which animal received the stimuli is not known (DID-matlab did2.convert.resolveEpochProbemap, [stimulus log fallback names the stimulator's subject]). One v1 fault seen from two places: a v1 probe map naming a subject other than the element's own",
+      "kind": "malformed",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "probe with two subjects is Dab's"
+        "tag": "carry-170 is malformed"
       },
-      "homes": [
-        "the Dabrowska dataset map names the probe's subject"
-      ],
-      "decides": "the Dabrowska dataset map",
-      "resolved_by": "the Dabrowska dataset map row for these probes",
-      "kind_basis": "proposed"
+      "kind_basis": "decided"
     },
     {
       "id": "carry-171",
