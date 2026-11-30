@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1019,
+          "accepted_lines": 1021,
           "accepted_lines_by_kind": {
-            "Decided by": 899,
+            "Decided by": 901,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6961,6 +6961,22 @@
               "tag": "new stimulus kinds named by labels",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [new stimulus kinds named"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2416,
+              "kind": "Decided by",
+              "tag": "element type deferred to the probe-map pass",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [element type deferred to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2418,
+              "kind": "Decided by",
+              "tag": "uncarried sources fail the run",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [uncarried sources fail"
             },
             {
               "document": "did_v2_image_model_plan.md",

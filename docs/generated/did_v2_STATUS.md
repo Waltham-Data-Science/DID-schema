@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1019 decision line(s) accepted, 2 rejected; 45 cited by a class, 974 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1021 decision line(s) accepted, 2 rejected; 45 cited by a class, 976 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1124,6 +1124,8 @@ field). If one decides a class's disposition, that class should cite it.
 - rcgrating follows Hartley without enumeration. "Decided by Jess Haley, 2026-11-30 [rcgrating follows" (did_v2_go_forward_class_audit.md:2410).
 - blank stimulus stays carried. "Decided by Jess Haley, 2026-11-30 [blank stimulus stays" (did_v2_go_forward_class_audit.md:2412).
 - new stimulus kinds named by labels. "Decided by Jess Haley, 2026-11-30 [new stimulus kinds named" (did_v2_go_forward_class_audit.md:2414).
+- element type deferred to the probe-map pass. "Decided by Jess Haley, 2026-11-30 [element type deferred to" (did_v2_go_forward_class_audit.md:2416).
+- uncarried sources fail the run. "Decided by Jess Haley, 2026-11-30 [uncarried sources fail" (did_v2_go_forward_class_audit.md:2418).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
