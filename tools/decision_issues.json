@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-11-30T11:19:28Z",
+    "fetched_at": "2026-11-30T13:15:53Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -78,27 +78,6 @@
             "state_reason": null,
             "title": "Make the v2 ingest write v2 directly"
         },
-        "vh-lab/ndi-matlab#1275": {
-            "author": "jesshaley",
-            "closed_at": "2026-11-26T05:03:36Z",
-            "state": "closed",
-            "state_reason": "not_planned",
-            "title": "NDI-compress ephys header may store original_format as characters (unverified)"
-        },
-        "vh-lab/ndi-matlab#1276": {
-            "author": "jesshaley",
-            "closed_at": "2026-11-26T05:03:38Z",
-            "state": "closed",
-            "state_reason": "not_planned",
-            "title": "v1 ingest may keep only the first code of a multi-code marker event (unverified)"
-        },
-        "vh-lab/ndi-matlab#1282": {
-            "author": "jesshaley",
-            "closed_at": "2026-11-26T05:03:33Z",
-            "state": "closed",
-            "state_reason": "not_planned",
-            "title": "NDI-compress reads a UTF-8 text entry back one byte per character"
-        },
         "vh-lab/ndi-matlab#1303": {
             "author": "jesshaley",
             "closed_at": null,
@@ -106,19 +85,19 @@
             "state_reason": null,
             "title": "Read-speed check on Soph (sharded) and 20211116"
         },
-        "vh-lab/ndi-matlab#1313": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Audit batch 2, recording attribution and the 2026-11-26 Dab answers (#1309, #1308)"
-        },
         "vh-lab/ndi-matlab#1314": {
             "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
             "title": "A device named as instrument of an epoch interaction reads as an element"
+        },
+        "vh-lab/ndi-matlab#1330": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "V2: merge #1287 against the rebuilt NDI-compress p-code"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
@@ -203,13 +182,6 @@
             "state": "open",
             "state_reason": null,
             "title": "Assay label terms: new general terms, and the old ones obsolete with consider"
-        },
-        "waltham-data-science/ndi-compress-matlabp#6": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Rebuild the .p files from NDI-compress V2 f235447 (needs NDI_COMPRESS_READ_TOKEN)"
         }
     },
     "why": "The state of the GitHub issues that decision lines with a build left name in `Tracked in:`, read offline by tools/check_decision_issues.py. Written by `--refresh` (network); moved deliberately and committed. [build state lives in issues], Jess Haley, 2026-11-26."
