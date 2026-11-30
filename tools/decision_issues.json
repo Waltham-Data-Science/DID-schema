@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-11-30T16:39:07Z",
+    "fetched_at": "2026-11-30T17:28:49Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -94,9 +94,9 @@
         },
         "vh-lab/ndi-matlab#1330": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-30T16:59:48Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "V2: merge #1287 against the rebuilt NDI-compress p-code"
         },
         "vh-lab/ndi-matlab#1332": {
@@ -175,6 +175,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Build state lives in issues: convert the Build pending lines"
+        },
+        "waltham-data-science/did-schema#414": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Flat document layout: one namespace, root class `document`, one rewrite pass before the first published v2 dataset"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
