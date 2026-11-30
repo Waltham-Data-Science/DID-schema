@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1054,
+          "accepted_lines": 1058,
           "accepted_lines_by_kind": {
-            "Decided by": 934,
+            "Decided by": 938,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7241,6 +7241,38 @@
               "tag": "map-step boxes closed",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [map-step boxes closed]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2486,
+              "kind": "Decided by",
+              "tag": "no epoch is during the session",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [no epoch is during the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2488,
+              "kind": "Decided by",
+              "tag": "devices with no probetype row are counted",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [devices with no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2490,
+              "kind": "Decided by",
+              "tag": "unreachable element branches removed",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [unreachable element"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2492,
+              "kind": "Decided by",
+              "tag": "tied rig time extent has a reader",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [tied rig time extent has"
             },
             {
               "document": "did_v2_image_model_plan.md",
