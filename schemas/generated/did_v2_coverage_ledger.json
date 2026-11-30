@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1050,
+          "accepted_lines": 1052,
           "accepted_lines_by_kind": {
-            "Decided by": 930,
+            "Decided by": 932,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7209,6 +7209,22 @@
               "tag": "probe map type mismatch is malformed",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [probe map type mismatch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2478,
+              "kind": "Decided by",
+              "tag": "search reports the carried v1 it did not search",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [search reports the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2480,
+              "kind": "Decided by",
+              "tag": "NDI's bath converter carries an unmapped chemical",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [NDI's bath converter"
             },
             {
               "document": "did_v2_image_model_plan.md",
