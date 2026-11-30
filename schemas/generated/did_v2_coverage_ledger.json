@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1028,
+          "accepted_lines": 1031,
           "accepted_lines_by_kind": {
-            "Decided by": 908,
+            "Decided by": 911,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7033,6 +7033,30 @@
               "tag": "bath terms checked, unregistered baths carried",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [bath terms checked"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2434,
+              "kind": "Decided by",
+              "tag": "text epoch files take their own format",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [text epoch files take"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2436,
+              "kind": "Decided by",
+              "tag": "migration record writes no format parameters",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [migration record writes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2438,
+              "kind": "Decided by",
+              "tag": "generic file with no format needs mapping",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [generic file with no"
             },
             {
               "document": "did_v2_image_model_plan.md",
