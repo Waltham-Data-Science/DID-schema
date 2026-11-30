@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1006,
+          "accepted_lines": 1010,
           "accepted_lines_by_kind": {
-            "Decided by": 886,
+            "Decided by": 890,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6857,6 +6857,38 @@
               "tag": "rat strains named as RGD names them",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [rat strains named as RGD"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2390,
+              "kind": "Decided by",
+              "tag": "bare taxon number read as NCBITaxon",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bare taxon number read"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2392,
+              "kind": "Decided by",
+              "tag": "Dab Cre lines wait for the import",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [Dab Cre lines wait for"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2394,
+              "kind": "Decided by",
+              "tag": "isspike no longer built",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [isspike no longer"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2396,
+              "kind": "Decided by",
+              "tag": "patch element type no longer built",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [patch element type no"
             },
             {
               "document": "did_v2_image_model_plan.md",
