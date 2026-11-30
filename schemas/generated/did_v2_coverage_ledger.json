@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1068,
+          "accepted_lines": 1071,
           "accepted_lines_by_kind": {
-            "Decided by": 948,
+            "Decided by": 951,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7353,6 +7353,30 @@
               "tag": "epoch time is its start on a shared clock",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [epoch time is its start"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2514,
+              "kind": "Decided by",
+              "tag": "one time reference class",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [one time reference"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2516,
+              "kind": "Decided by",
+              "tag": "one reading per time",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [one reading per time]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2518,
+              "kind": "Decided by",
+              "tag": "what a time is measured from",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [what a time is measured"
             },
             {
               "document": "did_v2_image_model_plan.md",
