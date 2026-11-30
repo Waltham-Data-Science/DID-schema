@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1071,
+          "accepted_lines": 1072,
           "accepted_lines_by_kind": {
-            "Decided by": 951,
+            "Decided by": 952,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7377,6 +7377,14 @@
               "tag": "what a time is measured from",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [what a time is measured"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2520,
+              "kind": "Decided by",
+              "tag": "many onsets are data",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [many onsets are data]: ("
             },
             {
               "document": "did_v2_image_model_plan.md",
