@@ -2206,13 +2206,15 @@
             "node": "CHEBI:26710",
             "definition": "An inorganic chloride salt having sodium(1+) as the counterion.",
             "status": "decided",
-            "decided": "Jess Haley, 2026-10-19",
+            "decided": "Jess Haley, 2026-10-19; equivalent NCIm:C0037494: Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md",
             "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
             "obsolete": false,
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C0037494"
+            ],
             "synonyms": []
         },
         {
@@ -14870,7 +14872,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C0032825"
+            ],
             "synonyms": []
         },
         {
@@ -14884,7 +14888,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C0074722"
+            ],
             "synonyms": []
         },
         {
@@ -14898,7 +14904,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C1165377"
+            ],
             "synonyms": []
         },
         {
@@ -14912,7 +14920,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C0017725"
+            ],
             "synonyms": []
         },
         {
@@ -14926,7 +14936,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C0724622"
+            ],
             "synonyms": []
         },
         {
@@ -14940,7 +14952,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C1098706"
+            ],
             "synonyms": []
         },
         {
@@ -14954,7 +14968,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C0030095"
+            ],
             "synonyms": []
         },
         {
@@ -14968,7 +14984,9 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C0218068"
+            ],
             "synonyms": []
         },
         {
@@ -14982,12 +15000,44 @@
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:C1136571"
+            ],
             "synonyms": []
         },
         {
             "name": "carbogen",
             "node": "CHEBI:757169",
+            "definition": "5% carbon dioxide, 95% oxygen.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md; equivalent NCIm:CL1445492 and definition: Jess Haley, 2026-11-30 [carbogen keeps its NCIm node as equivalent], did_v2_go_forward_class_audit.md",
+            "first_used_in": "Dabrowska (v1 stimulus_bath mixture tables; DID-matlab resolveDeferredBaths)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [
+                "NCIm:CL1445492"
+            ],
+            "synonyms": []
+        },
+        {
+            "name": "FE201874",
+            "node": "CHEBI:234125",
+            "definition": "A synthetic nonapeptide comprising cysteinyl, phenylalanyl, isoleucyl, homoglutaminyl, asparaginyl, cysteinyl, prolyl, ornithyl, and glycinamide residues in sequence, with a disulfide bridge joining the two cysteine residues. It is a selective high affinity rat V<small><sub>1A</sub></small> vasopressin receptor agonist.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md",
+            "first_used_in": "Dabrowska (v1 stimulus_bath mixture tables; DID-matlab resolveDeferredBaths)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "oxytocin, Thr(4)-Gly(7)-",
+            "node": "NCIm:C0069860",
             "definition": "",
             "status": "decided",
             "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md",
@@ -15000,9 +15050,23 @@
             "synonyms": []
         },
         {
-            "name": "FE201874",
-            "node": "CHEBI:234125",
-            "definition": "A synthetic nonapeptide comprising cysteinyl, phenylalanyl, isoleucyl, homoglutaminyl, asparaginyl, cysteinyl, prolyl, ornithyl, and glycinamide residues in sequence, with a disulfide bridge joining the two cysteine residues. It is a selective high affinity rat V<small><sub>1A</sub></small> vasopressin receptor agonist.",
+            "name": "argipressin, dCha(4)-",
+            "node": "NCIm:C1172904",
+            "definition": "",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md",
+            "first_used_in": "Dabrowska (v1 stimulus_bath mixture tables; DID-matlab resolveDeferredBaths)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "vasopressin, 1-(1-mercaptocyclohexaneacetic acid)-2-(O-methyl-L-tyrosine)-8-L-arginine-",
+            "node": "NCIm:C0078080",
+            "definition": "",
             "status": "decided",
             "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md",
             "first_used_in": "Dabrowska (v1 stimulus_bath mixture tables; DID-matlab resolveDeferredBaths)",
