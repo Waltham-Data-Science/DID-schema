@@ -2636,9 +2636,10 @@
       "v1_class": "element",
       "fields": [
         "depends_on subject_id",
-        "element.direct"
+        "element.direct",
+        "element.type"
       ],
-      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects); and the stimulus log of an epoch with no presentation whose stimulator's own probe-map rows name several subjects, so which animal received the stimuli is not known (DID-matlab did2.convert.resolveEpochProbemap, [stimulus log fallback names the stimulator's subject]). One v1 fault seen from two places: a v1 probe map naming a subject other than the element's own",
+      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes); or name a subject other than the element's own `subject_id` ([element whose probe maps name another subject is malformed]: Dab's 2 bath stimulators); or a row's `type` differs from the element's `element.type` ([probe map type mismatch is malformed]; 0 in any corpus, VH-Lab/DID-matlab#486), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects); and the stimulus log of an epoch with no presentation whose stimulator's own probe-map rows name several subjects, so which animal received the stimuli is not known (DID-matlab did2.convert.resolveEpochProbemap, [stimulus log fallback names the stimulator's subject]). One v1 fault seen from several places: a v1 probe-map row that does not agree with its element (another subject, or another type)",
       "kind": "malformed",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
