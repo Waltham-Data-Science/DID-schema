@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 993 decision line(s) accepted, 2 rejected; 45 cited by a class, 948 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 998 decision line(s) accepted, 2 rejected; 45 cited by a class, 953 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1101,6 +1101,8 @@ field). If one decides a class's disposition, that class should cite it.
 - staleness check removed. "Decided by Jess Haley, 2026-11-26 [staleness check" (did_v2_go_forward_class_audit.md:2364).
 - unwired channel data kept as the rig's. "Decided by Jess Haley, 2026-11-26 [unwired channel data" (did_v2_go_forward_class_audit.md:2366).
 - ingested channel list is the header. "Decided by Jess Haley, 2026-11-26 [ingested channel list is" (did_v2_go_forward_class_audit.md:2368).
+- read-speed check waits for the epoch link. "Decided by Jess Haley, 2026-11-30 [read-speed check waits" (did_v2_go_forward_class_audit.md:2370).
+- unaccounted source fails the run. "Decided by Jess Haley, 2026-11-30 [unaccounted source fails" (did_v2_go_forward_class_audit.md:2372).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
@@ -1216,7 +1218,10 @@ field). If one decides a class's disposition, that class should cite it.
 - unnamed rig is malformed. "Decided by Jess Haley, 2026-11-26 [unnamed rig is" (did_v2_standing_wiring_plan.md:258).
 - no migration before the time-reading fix. "Decided by Jess Haley, 2026-11-26 [no migration before the" (did_v2_standing_wiring_plan.md:260).
 - no observes relation in v2. "Decided by Jess Haley, 2026-11-26 [no observes relation in" (did_v2_standing_wiring_plan.md:262).
-- epochs added after migration read as v1. "Decided by Jess Haley, 2026-11-26 [epochs added after" (did_v2_standing_wiring_plan.md:264).
+- deferral covers direct and wiring subject. "Decided by Jess Haley, 2026-11-30 [deferral covers direct" (did_v2_standing_wiring_plan.md:264).
+- several-entity stimulator carries its subject. "Decided by Jess Haley, 2026-11-30 [several-entity" (did_v2_standing_wiring_plan.md:266).
+- element subjects passed to the post-passes. "Decided by Jess Haley, 2026-11-30 [element subjects passed" (did_v2_standing_wiring_plan.md:268).
+- epochs added after migration read as v1. "Decided by Jess Haley, 2026-11-26 [epochs added after" (did_v2_standing_wiring_plan.md:270).
 - stimulus -- visual_grating_manipulation reconciliation. "TEAM-SIGN-OFF [stimulus -- visual_grating_manipulation" (did_v2_stimulus_model_plan.md:304).
 - onsets on the sequence, #73 audit 2 D11. "TEAM-SIGN-OFF [onsets on the sequence, #73 audit 2 D11]" (did_v2_stimulus_model_plan.md:372).
 - presentation with no subject. "Decided by Jess Haley, 2026-10-21 [presentation with no" (did_v2_stimulus_model_plan.md:396).

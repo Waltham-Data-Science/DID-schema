@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 993,
+          "accepted_lines": 998,
           "accepted_lines_by_kind": {
-            "Decided by": 873,
+            "Decided by": 878,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6779,6 +6779,22 @@
               "anchor": "Decided by Jess Haley, 2026-11-26 [ingested channel list is"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2370,
+              "kind": "Decided by",
+              "tag": "read-speed check waits for the epoch link",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [read-speed check waits"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2372,
+              "kind": "Decided by",
+              "tag": "unaccounted source fails the run",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [unaccounted source fails"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -7701,6 +7717,30 @@
             {
               "document": "did_v2_standing_wiring_plan.md",
               "line": 264,
+              "kind": "Decided by",
+              "tag": "deferral covers direct and wiring subject",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [deferral covers direct"
+            },
+            {
+              "document": "did_v2_standing_wiring_plan.md",
+              "line": 266,
+              "kind": "Decided by",
+              "tag": "several-entity stimulator carries its subject",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [several-entity"
+            },
+            {
+              "document": "did_v2_standing_wiring_plan.md",
+              "line": 268,
+              "kind": "Decided by",
+              "tag": "element subjects passed to the post-passes",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [element subjects passed"
+            },
+            {
+              "document": "did_v2_standing_wiring_plan.md",
+              "line": 270,
               "kind": "Decided by",
               "tag": "epochs added after migration read as v1",
               "date": "2026-11-26",
@@ -11548,8 +11588,8 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from underlying element, or observes the specimen)",
-      "target_flags": "mints subject (id preserved); relation type dynamic (derived_from vs observes); part_of deliberately not emitted -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the `unread_targets` block (observation + voltage, observation + current, observation + image, observation + acceleration, observation + temperature, cited at a local helper `mk` in migrators_j/element.m) is REMOVED: element.m defines no `mk` any more (its functions are element, kindAssertion, lineageRelation, elementEntityType, baseId, getField, isTruthy, depValue), and the derived `targets` read its emissions in full.",
+      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from the underlying element, or from the specimen for a non-direct element; a direct element's v1 subject gets no relation, [no observes relation in v2])",
+      "target_flags": "mints subject (id preserved); relation is derived_from or none (no observes, [no observes relation in v2], DID-matlab 6b01b18f); part_of deliberately not emitted -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the `unread_targets` block (observation + voltage, observation + current, observation + image, observation + acceleration, observation + temperature, cited at a local helper `mk` in migrators_j/element.m) is REMOVED: element.m defines no `mk` any more (its functions are element, kindAssertion, lineageRelation, elementEntityType, baseId, getField, isTruthy, depValue), and the derived `targets` read its emissions in full.",
       "decided_by_citation": {
         "document": "did_v2_recording_observation_plan.md",
         "tag": "raw recording observation",

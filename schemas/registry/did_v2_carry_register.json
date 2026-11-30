@@ -2672,7 +2672,7 @@
       "fields": [
         "depends_on subject_id"
       ],
-      "when": "a migrated stimulator whose v1 `subject_id` no stimulus presentation, bath manipulation or Stimulator manipulation names ([stimulator subject carried as needing information]), or a migrated recording probe with no recording observation, a session never ingested ([recording probe subject carried the same way]): the element converts and gets no `observes`; its v1 subject is held in the migration report's carried fields, written by NDI's second pass (`observesRetirement`). A DID-only run, with no second pass, keeps `observes` and holds nothing here.",
+      "when": "a migrated stimulator whose v1 `subject_id` no stimulus presentation, bath manipulation or Stimulator manipulation names ([stimulator subject carried as needing information]), or one whose manipulations name its subject and another entity ([several-entity stimulator carries its subject]), or a migrated recording probe with no recording observation, a session never ingested ([recording probe subject carried the same way]): the element converts, and v2 has no `observes` relation ([no observes relation in v2]); its v1 subject is held in the migration report's carried fields, written by NDI's second pass (`observesRetirement`, from `ndi.migrate.internal.v1ElementSubjects`). A DID-only run, with no second pass, writes no `observes` either; its round trip defers the v1 subject ([deferral covers direct and wiring subject]) and holds nothing here.",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_standing_wiring_plan.md",
