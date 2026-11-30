@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-11-27T03:06:04Z",
+    "fetched_at": "2026-11-30T00:12:11Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -105,13 +105,6 @@
             "state": "open",
             "state_reason": null,
             "title": "recordingAttribution: only recordings are candidates"
-        },
-        "vh-lab/ndi-matlab#1312": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "No observes relation in v2: readers read statements and the carried subject"
         },
         "vh-lab/ndi-matlab#1313": {
             "author": "jesshaley",

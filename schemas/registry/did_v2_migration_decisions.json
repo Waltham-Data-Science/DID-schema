@@ -227,8 +227,8 @@
     "element": {
       "carried": [],
       "second_pass": [],
-      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from underlying element, or observes the specimen)",
-      "flags": "mints subject (id preserved); relation type dynamic (derived_from vs observes); part_of deliberately not emitted -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the `unread_targets` block (observation + voltage, observation + current, observation + image, observation + acceleration, observation + temperature, cited at a local helper `mk` in migrators_j/element.m) is REMOVED: element.m defines no `mk` any more (its functions are element, kindAssertion, lineageRelation, elementEntityType, baseId, getField, isTruthy, depValue), and the derived `targets` read its emissions in full.",
+      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from the underlying element, or from the specimen for a non-direct element; a direct element's v1 subject gets no relation, [no observes relation in v2])",
+      "flags": "mints subject (id preserved); relation is derived_from or none (no observes, [no observes relation in v2], DID-matlab 6b01b18f); part_of deliberately not emitted -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the `unread_targets` block (observation + voltage, observation + current, observation + image, observation + acceleration, observation + temperature, cited at a local helper `mk` in migrators_j/element.m) is REMOVED: element.m defines no `mk` any more (its functions are element, kindAssertion, lineageRelation, elementEntityType, baseId, getField, isTruthy, depValue), and the derived `targets` read its emissions in full.",
       "confirmed_targets": {
         "targets": [
           "entity (subject)",
