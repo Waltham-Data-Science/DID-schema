@@ -14827,6 +14827,34 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "CSV",
+      "node": "EDAM:format_3752",
+      "definition": "Tabular data represented as comma-separated values in a text file.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [text epoch files take their own format], did_v2_go_forward_class_audit.md: the `format` of the opaque_body holding an epoch file of that extension",
+      "first_used_in": "DID-matlab +did2/+convert/resolveEpochProbemap.m formatForExtension",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "Textual format",
+      "node": "EDAM:format_2330",
+      "definition": "Textual format.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [text epoch files take their own format], did_v2_go_forward_class_audit.md: the `format` of the opaque_body holding an epoch file of that extension",
+      "first_used_in": "DID-matlab +did2/+convert/resolveEpochProbemap.m formatForExtension",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }
