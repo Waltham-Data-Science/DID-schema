@@ -1363,7 +1363,7 @@
         "document": "did_v2_method_plan.md",
         "tag": "non-grating stimuli as methods"
       },
-      "issue": "Waltham-Data-Science/did-schema#94",
+      "issue": "Waltham-Data-Science/did-schema#286",
       "home": "a stimulus method (recipe) for that kind",
       "kind_basis": "proposed"
     },

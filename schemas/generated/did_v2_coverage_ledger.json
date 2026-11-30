@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1014,
+          "accepted_lines": 1019,
           "accepted_lines_by_kind": {
-            "Decided by": 894,
+            "Decided by": 899,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6921,6 +6921,46 @@
               "tag": "Dab Cre lines carry row",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [Dab Cre lines carry"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2406,
+              "kind": "Decided by",
+              "tag": "stimulus model issue closes",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [stimulus model issue"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2408,
+              "kind": "Decided by",
+              "tag": "composite stimulus is one manipulation per component",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [composite stimulus is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2410,
+              "kind": "Decided by",
+              "tag": "rcgrating follows Hartley without enumeration",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [rcgrating follows"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2412,
+              "kind": "Decided by",
+              "tag": "blank stimulus stays carried",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [blank stimulus stays"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2414,
+              "kind": "Decided by",
+              "tag": "new stimulus kinds named by labels",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [new stimulus kinds named"
             },
             {
               "document": "did_v2_image_model_plan.md",
