@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1011,
+          "accepted_lines": 1014,
           "accepted_lines_by_kind": {
-            "Decided by": 891,
+            "Decided by": 894,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6897,6 +6897,30 @@
               "tag": "unused isspike document carried as v1",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [unused isspike document"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2400,
+              "kind": "Decided by",
+              "tag": "stimulus kinds extend to any recipe",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [stimulus kinds extend to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2402,
+              "kind": "Decided by",
+              "tag": "image and movie stimuli as one method",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [image and movie stimuli"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2404,
+              "kind": "Decided by",
+              "tag": "Dab Cre lines carry row",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [Dab Cre lines carry"
             },
             {
               "document": "did_v2_image_model_plan.md",

@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-11-30T02:02:30Z",
+    "fetched_at": "2026-11-30T03:10:21Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -106,20 +106,6 @@
             "state_reason": null,
             "title": "Read-speed check on Soph (sharded) and 20211116"
         },
-        "vh-lab/ndi-matlab#1308": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "recordingAttribution: only recordings are candidates"
-        },
-        "vh-lab/ndi-matlab#1313": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Audit batch 2, recording attribution and the 2026-11-26 Dab answers (#1309, #1308)"
-        },
         "vh-lab/ndi-matlab#1314": {
             "author": "jesshaley",
             "closed_at": null,
@@ -210,6 +196,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Bindings become required: `variable` on every statement, and a node on every term (OPEN_WORK #129, #32)"
+        },
+        "waltham-data-science/did-schema#94": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": "reopened",
+            "title": "Stimulus model: non-grating stimuli need a value model, and the unfolded presentations need a disposition (OPEN_WORK #31)"
         },
         "waltham-data-science/empty-ontology#50": {
             "author": "jesshaley",
