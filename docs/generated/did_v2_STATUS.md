@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1062 decision line(s) accepted, 2 rejected; 45 cited by a class, 1017 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1067 decision line(s) accepted, 2 rejected; 45 cited by a class, 1022 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1167,6 +1167,11 @@ field). If one decides a class's disposition, that class should cite it.
 - a closed tracking issue means built. "Decided by Jess Haley, 2026-11-30 [a closed tracking issue" (did_v2_go_forward_class_audit.md:2496).
 - session membership is stated, not stored. "Decided by Jess Haley, 2026-11-30 [session membership is" (did_v2_go_forward_class_audit.md:2498).
 - time readings have no clock term. "Decided by Jess Haley, 2026-11-30 [time readings have no" (did_v2_go_forward_class_audit.md:2500).
+- frame lives on the time. "Decided by Jess Haley, 2026-11-30 [frame lives on the" (did_v2_go_forward_class_audit.md:2502).
+- shared time for a moment in its own right. "Decided by Jess Haley, 2026-11-30 [shared time for a moment" (did_v2_go_forward_class_audit.md:2504).
+- interval ends are inclusive. "Decided by Jess Haley, 2026-11-30 [interval ends are" (did_v2_go_forward_class_audit.md:2506).
+- time combinations refused by rule. "Decided by Jess Haley, 2026-11-30 [time combinations" (did_v2_go_forward_class_audit.md:2508).
+- no shifted-date flag yet. "Decided by Jess Haley, 2026-11-30 [no shifted-date flag" (did_v2_go_forward_class_audit.md:2510).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
