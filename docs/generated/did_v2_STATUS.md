@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 986 decision line(s) accepted, 2 rejected; 45 cited by a class, 941 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1054 decision line(s) accepted, 2 rejected; 45 cited by a class, 1009 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1094,6 +1094,71 @@ field). If one decides a class's disposition, that class should cite it.
 - Dab map re-parents region parts under slices. "Decided by Jess Haley, 2026-11-26 [Dab map re-parents" (did_v2_go_forward_class_audit.md:2350).
 - instrument of an epoch interaction is a link. "Decided by Jess Haley, 2026-11-26 [instrument of an epoch" (did_v2_go_forward_class_audit.md:2352).
 - decision tests check rules, not counts. "Decided by Jess Haley, 2026-11-26 [decision tests check" (did_v2_go_forward_class_audit.md:2354).
+- stimulus log fallback names the stimulator's subject. "Decided by Jess Haley, 2026-11-26 [stimulus log fallback" (did_v2_go_forward_class_audit.md:2356).
+- event channel on several devices observes the rig. "Decided by Jess Haley, 2026-11-26 [event channel on several" (did_v2_go_forward_class_audit.md:2358).
+- digital Data Type is the header's. "Decided by Jess Haley, 2026-11-26 [digital Data Type is the" (did_v2_go_forward_class_audit.md:2360).
+- segments disagreeing on format are malformed. "Decided by Jess Haley, 2026-11-26 [segments disagreeing on" (did_v2_go_forward_class_audit.md:2362).
+- staleness check removed. "Decided by Jess Haley, 2026-11-26 [staleness check" (did_v2_go_forward_class_audit.md:2364).
+- unwired channel data kept as the rig's. "Decided by Jess Haley, 2026-11-26 [unwired channel data" (did_v2_go_forward_class_audit.md:2366).
+- ingested channel list is the header. "Decided by Jess Haley, 2026-11-26 [ingested channel list is" (did_v2_go_forward_class_audit.md:2368).
+- read-speed check waits for the epoch link. "Decided by Jess Haley, 2026-11-30 [read-speed check waits" (did_v2_go_forward_class_audit.md:2370).
+- unaccounted source fails the run. "Decided by Jess Haley, 2026-11-30 [unaccounted source fails" (did_v2_go_forward_class_audit.md:2372).
+- v1 reads walk part_of to the organism. "Decided by Jess Haley, 2026-11-30 [v1 reads walk part_of to" (did_v2_go_forward_class_audit.md:2374).
+- probe subject read from recordings only. "Decided by Jess Haley, 2026-11-30 [probe subject read from" (did_v2_go_forward_class_audit.md:2376).
+- carry-170 is malformed. "Decided by Jess Haley, 2026-11-30 [carry-170 is malformed]" (did_v2_go_forward_class_audit.md:2378).
+- any instrument is a link. "Decided by Jess Haley, 2026-11-30 [any instrument is a" (did_v2_go_forward_class_audit.md:2380).
+- sample frequency is NCIT digital sampling rate. "Decided by Jess Haley, 2026-11-30 [sample frequency is NCIT" (did_v2_go_forward_class_audit.md:2382).
+- worm strains registered by WormBase id. "Decided by Jess Haley, 2026-11-30 [worm strains registered" (did_v2_go_forward_class_audit.md:2384).
+- sex terms from PATO. "Decided by Jess Haley, 2026-11-30 [sex terms from PATO]: (" (did_v2_go_forward_class_audit.md:2386).
+- rat strains named as RGD names them. "Decided by Jess Haley, 2026-11-30 [rat strains named as RGD" (did_v2_go_forward_class_audit.md:2388).
+- bare taxon number read as NCBITaxon. "Decided by Jess Haley, 2026-11-30 [bare taxon number read" (did_v2_go_forward_class_audit.md:2390).
+- Dab Cre lines wait for the import. "Decided by Jess Haley, 2026-11-30 [Dab Cre lines wait for" (did_v2_go_forward_class_audit.md:2392).
+- isspike no longer built. "Decided by Jess Haley, 2026-11-30 [isspike no longer" (did_v2_go_forward_class_audit.md:2394).
+- patch element type no longer built. "Decided by Jess Haley, 2026-11-30 [patch element type no" (did_v2_go_forward_class_audit.md:2396).
+- unused isspike document carried as v1. "Decided by Jess Haley, 2026-11-30 [unused isspike document" (did_v2_go_forward_class_audit.md:2398).
+- stimulus kinds extend to any recipe. "Decided by Jess Haley, 2026-11-30 [stimulus kinds extend to" (did_v2_go_forward_class_audit.md:2400).
+- image and movie stimuli as one method. "Decided by Jess Haley, 2026-11-30 [image and movie stimuli" (did_v2_go_forward_class_audit.md:2402).
+- Dab Cre lines carry row. "Decided by Jess Haley, 2026-11-30 [Dab Cre lines carry" (did_v2_go_forward_class_audit.md:2404).
+- stimulus model issue closes. "Decided by Jess Haley, 2026-11-30 [stimulus model issue" (did_v2_go_forward_class_audit.md:2406).
+- composite stimulus is one manipulation per component. "Decided by Jess Haley, 2026-11-30 [composite stimulus is" (did_v2_go_forward_class_audit.md:2408).
+- rcgrating follows Hartley without enumeration. "Decided by Jess Haley, 2026-11-30 [rcgrating follows" (did_v2_go_forward_class_audit.md:2410).
+- blank stimulus stays carried. "Decided by Jess Haley, 2026-11-30 [blank stimulus stays" (did_v2_go_forward_class_audit.md:2412).
+- new stimulus kinds named by labels. "Decided by Jess Haley, 2026-11-30 [new stimulus kinds named" (did_v2_go_forward_class_audit.md:2414).
+- element type deferred to the probe-map pass. "Decided by Jess Haley, 2026-11-30 [element type deferred to" (did_v2_go_forward_class_audit.md:2416).
+- uncarried sources fail the run. "Decided by Jess Haley, 2026-11-30 [uncarried sources fail" (did_v2_go_forward_class_audit.md:2418).
+- v1 subjects leave out every organism part. "Decided by Jess Haley, 2026-11-30 [v1 subjects leave out" (did_v2_go_forward_class_audit.md:2420).
+- part_of walk with several or no organisms. "Decided by Jess Haley, 2026-11-30 [part_of walk with" (did_v2_go_forward_class_audit.md:2422).
+- attribution donors are recordings. "Decided by Jess Haley, 2026-11-30 [attribution donors are" (did_v2_go_forward_class_audit.md:2424).
+- cell type labels shape. "Decided by Jess Haley, 2026-11-30 [cell type labels shape]" (did_v2_go_forward_class_audit.md:2426).
+- every variable slot measured before required. "Decided by Jess Haley, 2026-11-30 [every variable slot" (did_v2_go_forward_class_audit.md:2428).
+- imaging intensity is the registered term. "Decided by Jess Haley, 2026-11-30 [imaging intensity is the" (did_v2_go_forward_class_audit.md:2430).
+- bath terms checked, unregistered baths carried. "Decided by Jess Haley, 2026-11-30 [bath terms checked" (did_v2_go_forward_class_audit.md:2432).
+- text epoch files take their own format. "Decided by Jess Haley, 2026-11-30 [text epoch files take" (did_v2_go_forward_class_audit.md:2434).
+- migration record writes no format parameters. "Decided by Jess Haley, 2026-11-30 [migration record writes" (did_v2_go_forward_class_audit.md:2436).
+- generic file with no format needs mapping. "Decided by Jess Haley, 2026-11-30 [generic file with no" (did_v2_go_forward_class_audit.md:2438).
+- unmeasured variable slots measured in NDI's runs. "Decided by Jess Haley, 2026-11-30 [unmeasured variable" (did_v2_go_forward_class_audit.md:2440).
+- bath with an unregistered term carry row. "Decided by Jess Haley, 2026-11-30 [bath with an" (did_v2_go_forward_class_audit.md:2442).
+- spike times share one variable, the subject decides. "Decided by Jess Haley, 2026-11-30 [spike times share one" (did_v2_go_forward_class_audit.md:2444).
+- getsubjects is the v1 read everywhere. "Decided by Jess Haley, 2026-11-30 [getsubjects is the v1" (did_v2_go_forward_class_audit.md:2446).
+- bath chemicals take ChEBI. "Decided by Jess Haley, 2026-11-30 [bath chemicals take" (did_v2_go_forward_class_audit.md:2448).
+- bath units corrected, not synonyms. "Decided by Jess Haley, 2026-11-30 [bath units corrected" (did_v2_go_forward_class_audit.md:2450).
+- vasotocin antagonist waits for the Dab import. "Decided by Jess Haley, 2026-11-30 [vasotocin antagonist" (did_v2_go_forward_class_audit.md:2452).
+- carbogen is one chemical. "Decided by Jess Haley, 2026-11-30 [carbogen is one" (did_v2_go_forward_class_audit.md:2454).
+- element rule judged on NDI's final database. "Decided by Jess Haley, 2026-11-30 [element rule judged on" (did_v2_go_forward_class_audit.md:2456).
+- a carried v1 document naming a device is a link. "Decided by Jess Haley, 2026-11-30 [a carried v1 document" (did_v2_go_forward_class_audit.md:2458).
+- bath tests require the NCIm rows. "Decided by Jess Haley, 2026-11-30 [bath tests require the" (did_v2_go_forward_class_audit.md:2460).
+- carbogen keeps its NCIm node as equivalent. "Decided by Jess Haley, 2026-11-30 [carbogen keeps its NCIm" (did_v2_go_forward_class_audit.md:2462).
+- 20211116 responses stay carried with their presentations. "Decided by Jess Haley, 2026-11-30 [20211116 responses stay" (did_v2_go_forward_class_audit.md:2464).
+- entity search resolves a term through the registry. "Decided by Jess Haley, 2026-11-30 [entity search resolves a" (did_v2_go_forward_class_audit.md:2466).
+- no stimulator manipulation on a carried row. "Decided by Jess Haley, 2026-11-30 [no stimulator" (did_v2_go_forward_class_audit.md:2468).
+- NDI's bath converter uses the same tables. "Decided by Jess Haley, 2026-11-30 [NDI's bath converter" (did_v2_go_forward_class_audit.md:2470).
+- treatment units corrected like baths. "Decided by Jess Haley, 2026-11-30 [treatment units" (did_v2_go_forward_class_audit.md:2472).
+- a native ChEBI bath round trips through the table. "Decided by Jess Haley, 2026-11-30 [a native ChEBI bath" (did_v2_go_forward_class_audit.md:2474).
+- probe map type mismatch is malformed. "Decided by Jess Haley, 2026-11-30 [probe map type mismatch" (did_v2_go_forward_class_audit.md:2476).
+- search reports the carried v1 it did not search. "Decided by Jess Haley, 2026-11-30 [search reports the" (did_v2_go_forward_class_audit.md:2478).
+- NDI's bath converter carries an unmapped chemical. "Decided by Jess Haley, 2026-11-30 [NDI's bath converter" (did_v2_go_forward_class_audit.md:2480).
+- element type not rebuilt carries the element. "Decided by Jess Haley, 2026-11-30 [element type not rebuilt" (did_v2_go_forward_class_audit.md:2482).
+- map-step boxes closed. "Decided by Jess Haley, 2026-11-30 [map-step boxes closed]: (" (did_v2_go_forward_class_audit.md:2484).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
@@ -1209,7 +1274,10 @@ field). If one decides a class's disposition, that class should cite it.
 - unnamed rig is malformed. "Decided by Jess Haley, 2026-11-26 [unnamed rig is" (did_v2_standing_wiring_plan.md:258).
 - no migration before the time-reading fix. "Decided by Jess Haley, 2026-11-26 [no migration before the" (did_v2_standing_wiring_plan.md:260).
 - no observes relation in v2. "Decided by Jess Haley, 2026-11-26 [no observes relation in" (did_v2_standing_wiring_plan.md:262).
-- epochs added after migration read as v1. "Decided by Jess Haley, 2026-11-26 [epochs added after" (did_v2_standing_wiring_plan.md:264).
+- deferral covers direct and wiring subject. "Decided by Jess Haley, 2026-11-30 [deferral covers direct" (did_v2_standing_wiring_plan.md:264).
+- several-entity stimulator carries its subject. "Decided by Jess Haley, 2026-11-30 [several-entity" (did_v2_standing_wiring_plan.md:266).
+- element subjects passed to the post-passes. "Decided by Jess Haley, 2026-11-30 [element subjects passed" (did_v2_standing_wiring_plan.md:268).
+- epochs added after migration read as v1. "Decided by Jess Haley, 2026-11-26 [epochs added after" (did_v2_standing_wiring_plan.md:270).
 - stimulus -- visual_grating_manipulation reconciliation. "TEAM-SIGN-OFF [stimulus -- visual_grating_manipulation" (did_v2_stimulus_model_plan.md:304).
 - onsets on the sequence, #73 audit 2 D11. "TEAM-SIGN-OFF [onsets on the sequence, #73 audit 2 D11]" (did_v2_stimulus_model_plan.md:372).
 - presentation with no subject. "Decided by Jess Haley, 2026-10-21 [presentation with no" (did_v2_stimulus_model_plan.md:396).

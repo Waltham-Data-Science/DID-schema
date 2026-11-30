@@ -91,10 +91,10 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     assert len(rows) == 1 and rows[0]["class"] == "directed_relation", rows
     # Jess Haley 2026-11-19 [acquisition system is a device entity]
     # (did_v2_standing_wiring_plan.md): the wiring names the rig's device entity;
-    # the `acquisition_system` parent stays admitted until DID-matlab rewires and
-    # NDI-matlab reads probe -> device -> configuration (siblings first).
-    # (`acquisition_configuration`: [acquisition configuration renamed])
-    assert rows[0]["parent_types"] == ["acquisition_configuration", "device"] and rows[0]["timed"] is True
+    # the configuration parent was admitted until DID-matlab rewired (#532,
+    # aa9f25b9) and NDI-matlab wrote the device (#1311, 05829899), siblings
+    # first; now the device is the only parent.
+    assert rows[0]["parent_types"] == ["device"] and rows[0]["timed"] is True
     assert "device" in {t["type"] for t in reg["entity_type_bindings"]}
     # [acquisition configuration renamed] (Jess Haley 2026-11-19): a move, not a copy
     assert SP.class_path("acquisition_system") is None
@@ -112,10 +112,11 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     # directly, role-named, and no longer points at `acquisition_channels`.
     cac_edges = {e["name"]: e for e in cac["depends_on"]}
     assert "acquisition_channels_id" not in cac_edges
-    # Jess Haley 2026-11-19 [a rig's clock belongs to its device]: both ends may
-    # name the device entity; `acquisition_system` stays until the siblings move.
+    # Jess Haley 2026-11-19 [a rig's clock belongs to its device]: both ends
+    # name the device entity; the configuration target was admitted until the
+    # siblings moved (DID-matlab #532, NDI-matlab #1311).
     for name in ("input_id", "output_id"):
-        assert cac_edges[name]["must_refer_to_document_class"] == "acquisition_configuration,entity"
+        assert cac_edges[name]["must_refer_to_document_class"] == "entity"
     dev = next(e for e in rig["depends_on"] if e["name"] == "device_id")
     assert dev["must_refer_to_document_class"] == "entity" and dev["mustBeNonEmpty"] is True
     assert "[acquisition system is a device entity]" in dev["documentation"]
@@ -2295,79 +2296,6 @@ def test_duplicate_field_overrides_cannot_outvote_ndi_and_cannot_go_stale():
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         assert mod.main(["--enforce"]) == 0, buf.getvalue()
-
-
-def test_no_signed_plan_document_claims_to_be_unsigned():
-    # A plan document's sign-off is APPENDED AT THE BOTTOM; the reader's summary
-    # of its state is at the TOP; nothing kept the two in agreement. Six documents
-    # ended up asserting "NO `TEAM-SIGN-OFF` LINE" while carrying that line
-    # hundreds of lines below, and the clock-alignment cluster sat unbuilt for a
-    # day because of it. The status board never saw the problem -- it reads the
-    # signature, not the prose -- so nothing existed that could have caught this.
-    #
-    # Asserted here as well as in CI so a local run catches it before a push.
-    mod = _load_tool("check_signoff_header_staleness")
-
-    paths = mod.doc_paths.all_markdown(mod.DOCS_DIR)
-    rows, read, signed = mod.scan(paths)
-    # DENOMINATORS, asserted rather than printed: a glob that matched nothing,
-    # or a corpus of plan documents that somehow carried no signatures at all,
-    # would make "0 stale" true and meaningless.
-    assert read > 0, "no docs/**/*.md files were read -- the check is vacuous"
-    assert signed > 0, (
-        "no plan document carries a TEAM-SIGN-OFF line -- either the marker "
-        "changed shape or the glob is wrong; either way this check is vacuous")
-    assert not rows, (
-        "signed plan document(s) asserting they are unsigned: "
-        f"{[(mod.os.path.basename(p), n) for p, n, _ in rows]!r}")
-
-
-def test_signature_build_claims_carry_a_build_state_note():
-    """RULE 3: a TEAM-SIGN-OFF line asserting NOT (YET) BUILT must have a note.
-
-    Rules 1 and 2 police whether a document admits it is SIGNED. Neither looks
-    at what a signature SAYS, and a signature's tail routinely carries a build
-    state that nothing keeps current. Two were found on 2026-08-15 while walking
-    PRED's target classes, both stale, both understating progress:
-
-      * `TEAM-SIGN-OFF [session]` ends "NOT YET BUILT" and names three
-        artifacts -- schema field, migrator, NDI read site. All three exist.
-      * `TEAM-SIGN-OFF [epoch extent -- row #113]` ends "NOT YET BUILT" while
-        epochMint mints the extent references and carries twelve
-        `epoch_extent_*` counters for them. (Two of that signature's three
-        steps are built; the third is a schema increment under #60. "Partly"
-        is the honest answer and the note says so -- which is the point of
-        requiring a note instead of a boolean.)
-
-    THE RULE IS DELIBERATELY NOT "IS IT ACTUALLY BUILT". No artifact in this
-    repo answers that per signature, and an inference would be worse than the
-    gap -- it is the governance-in-the-completion-chain error waiting to happen
-    again. The rule is that the CLAIM must be maintained beside the signature.
-
-    AND THE FIX IS NEVER TO EDIT THE SIGNATURE. Operating Rule 4: striking
-    "NOT YET BUILT" out of a TEAM-SIGN-OFF line would rewrite what was signed.
-    That is why the note is a separate adjacent line and why the search window
-    is asymmetric -- signatures are appended at the bottom of a document, so
-    there is usually nothing above them.
-    """
-    mod = _load_tool("check_signoff_header_staleness")
-
-    paths = mod.doc_paths.all_markdown(mod.DOCS_DIR)
-    rows, claims = mod.scan_signoff_build_claims(paths)
-
-    # DENOMINATOR, asserted rather than printed. If the regex stopped matching --
-    # someone writes "NOT CONSTRUCTED", or the marker changes shape -- this test
-    # would pass with zero rows while checking nothing. It is the silentLoss
-    # defect, and it is exactly what this file's other gate-tests exist to stop.
-    assert claims > 0, (
-        "no TEAM-SIGN-OFF line asserts NOT (YET) BUILT -- if that is genuinely "
-        "true the rule has nothing to police and this assertion should be "
-        "relaxed deliberately, not deleted quietly; if it is not true, "
-        "BUILD_CLAIM_RE has stopped matching and the check is vacuous")
-    assert not rows, (
-        "TEAM-SIGN-OFF line(s) asserting a build state with no adjacent "
-        f"{mod.BUILD_STATE} note: "
-        f"{[(mod.os.path.basename(p), n) for p, n, _ in rows]!r}")
 
 
 def test_ndi_schema_documents_are_all_read():

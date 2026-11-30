@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 986,
+          "accepted_lines": 1054,
           "accepted_lines_by_kind": {
-            "Decided by": 866,
+            "Decided by": 934,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6723,6 +6723,526 @@
               "anchor": "Decided by Jess Haley, 2026-11-26 [decision tests check"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2356,
+              "kind": "Decided by",
+              "tag": "stimulus log fallback names the stimulator's subject",
+              "date": "2026-11-26",
+              "anchor": "Decided by Jess Haley, 2026-11-26 [stimulus log fallback"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2358,
+              "kind": "Decided by",
+              "tag": "event channel on several devices observes the rig",
+              "date": "2026-11-26",
+              "anchor": "Decided by Jess Haley, 2026-11-26 [event channel on several"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2360,
+              "kind": "Decided by",
+              "tag": "digital Data Type is the header's",
+              "date": "2026-11-26",
+              "anchor": "Decided by Jess Haley, 2026-11-26 [digital Data Type is the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2362,
+              "kind": "Decided by",
+              "tag": "segments disagreeing on format are malformed",
+              "date": "2026-11-26",
+              "anchor": "Decided by Jess Haley, 2026-11-26 [segments disagreeing on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2364,
+              "kind": "Decided by",
+              "tag": "staleness check removed",
+              "date": "2026-11-26",
+              "anchor": "Decided by Jess Haley, 2026-11-26 [staleness check"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2366,
+              "kind": "Decided by",
+              "tag": "unwired channel data kept as the rig's",
+              "date": "2026-11-26",
+              "anchor": "Decided by Jess Haley, 2026-11-26 [unwired channel data"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2368,
+              "kind": "Decided by",
+              "tag": "ingested channel list is the header",
+              "date": "2026-11-26",
+              "anchor": "Decided by Jess Haley, 2026-11-26 [ingested channel list is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2370,
+              "kind": "Decided by",
+              "tag": "read-speed check waits for the epoch link",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [read-speed check waits"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2372,
+              "kind": "Decided by",
+              "tag": "unaccounted source fails the run",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [unaccounted source fails"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2374,
+              "kind": "Decided by",
+              "tag": "v1 reads walk part_of to the organism",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [v1 reads walk part_of to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2376,
+              "kind": "Decided by",
+              "tag": "probe subject read from recordings only",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [probe subject read from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2378,
+              "kind": "Decided by",
+              "tag": "carry-170 is malformed",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [carry-170 is malformed]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2380,
+              "kind": "Decided by",
+              "tag": "any instrument is a link",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [any instrument is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2382,
+              "kind": "Decided by",
+              "tag": "sample frequency is NCIT digital sampling rate",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [sample frequency is NCIT"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2384,
+              "kind": "Decided by",
+              "tag": "worm strains registered by WormBase id",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [worm strains registered"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2386,
+              "kind": "Decided by",
+              "tag": "sex terms from PATO",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [sex terms from PATO]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2388,
+              "kind": "Decided by",
+              "tag": "rat strains named as RGD names them",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [rat strains named as RGD"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2390,
+              "kind": "Decided by",
+              "tag": "bare taxon number read as NCBITaxon",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bare taxon number read"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2392,
+              "kind": "Decided by",
+              "tag": "Dab Cre lines wait for the import",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [Dab Cre lines wait for"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2394,
+              "kind": "Decided by",
+              "tag": "isspike no longer built",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [isspike no longer"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2396,
+              "kind": "Decided by",
+              "tag": "patch element type no longer built",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [patch element type no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2398,
+              "kind": "Decided by",
+              "tag": "unused isspike document carried as v1",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [unused isspike document"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2400,
+              "kind": "Decided by",
+              "tag": "stimulus kinds extend to any recipe",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [stimulus kinds extend to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2402,
+              "kind": "Decided by",
+              "tag": "image and movie stimuli as one method",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [image and movie stimuli"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2404,
+              "kind": "Decided by",
+              "tag": "Dab Cre lines carry row",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [Dab Cre lines carry"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2406,
+              "kind": "Decided by",
+              "tag": "stimulus model issue closes",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [stimulus model issue"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2408,
+              "kind": "Decided by",
+              "tag": "composite stimulus is one manipulation per component",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [composite stimulus is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2410,
+              "kind": "Decided by",
+              "tag": "rcgrating follows Hartley without enumeration",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [rcgrating follows"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2412,
+              "kind": "Decided by",
+              "tag": "blank stimulus stays carried",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [blank stimulus stays"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2414,
+              "kind": "Decided by",
+              "tag": "new stimulus kinds named by labels",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [new stimulus kinds named"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2416,
+              "kind": "Decided by",
+              "tag": "element type deferred to the probe-map pass",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [element type deferred to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2418,
+              "kind": "Decided by",
+              "tag": "uncarried sources fail the run",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [uncarried sources fail"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2420,
+              "kind": "Decided by",
+              "tag": "v1 subjects leave out every organism part",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [v1 subjects leave out"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2422,
+              "kind": "Decided by",
+              "tag": "part_of walk with several or no organisms",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [part_of walk with"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2424,
+              "kind": "Decided by",
+              "tag": "attribution donors are recordings",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [attribution donors are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2426,
+              "kind": "Decided by",
+              "tag": "cell type labels shape",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [cell type labels shape]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2428,
+              "kind": "Decided by",
+              "tag": "every variable slot measured before required",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [every variable slot"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2430,
+              "kind": "Decided by",
+              "tag": "imaging intensity is the registered term",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [imaging intensity is the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2432,
+              "kind": "Decided by",
+              "tag": "bath terms checked, unregistered baths carried",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath terms checked"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2434,
+              "kind": "Decided by",
+              "tag": "text epoch files take their own format",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [text epoch files take"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2436,
+              "kind": "Decided by",
+              "tag": "migration record writes no format parameters",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [migration record writes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2438,
+              "kind": "Decided by",
+              "tag": "generic file with no format needs mapping",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [generic file with no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2440,
+              "kind": "Decided by",
+              "tag": "unmeasured variable slots measured in NDI's runs",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [unmeasured variable"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2442,
+              "kind": "Decided by",
+              "tag": "bath with an unregistered term carry row",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath with an"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2444,
+              "kind": "Decided by",
+              "tag": "spike times share one variable, the subject decides",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [spike times share one"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2446,
+              "kind": "Decided by",
+              "tag": "getsubjects is the v1 read everywhere",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [getsubjects is the v1"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2448,
+              "kind": "Decided by",
+              "tag": "bath chemicals take ChEBI",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath chemicals take"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2450,
+              "kind": "Decided by",
+              "tag": "bath units corrected, not synonyms",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath units corrected"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2452,
+              "kind": "Decided by",
+              "tag": "vasotocin antagonist waits for the Dab import",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [vasotocin antagonist"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2454,
+              "kind": "Decided by",
+              "tag": "carbogen is one chemical",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [carbogen is one"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2456,
+              "kind": "Decided by",
+              "tag": "element rule judged on NDI's final database",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [element rule judged on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2458,
+              "kind": "Decided by",
+              "tag": "a carried v1 document naming a device is a link",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [a carried v1 document"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2460,
+              "kind": "Decided by",
+              "tag": "bath tests require the NCIm rows",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath tests require the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2462,
+              "kind": "Decided by",
+              "tag": "carbogen keeps its NCIm node as equivalent",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [carbogen keeps its NCIm"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2464,
+              "kind": "Decided by",
+              "tag": "20211116 responses stay carried with their presentations",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [20211116 responses stay"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2466,
+              "kind": "Decided by",
+              "tag": "entity search resolves a term through the registry",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [entity search resolves a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2468,
+              "kind": "Decided by",
+              "tag": "no stimulator manipulation on a carried row",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [no stimulator"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2470,
+              "kind": "Decided by",
+              "tag": "NDI's bath converter uses the same tables",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [NDI's bath converter"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2472,
+              "kind": "Decided by",
+              "tag": "treatment units corrected like baths",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [treatment units"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2474,
+              "kind": "Decided by",
+              "tag": "a native ChEBI bath round trips through the table",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [a native ChEBI bath"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2476,
+              "kind": "Decided by",
+              "tag": "probe map type mismatch is malformed",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [probe map type mismatch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2478,
+              "kind": "Decided by",
+              "tag": "search reports the carried v1 it did not search",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [search reports the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2480,
+              "kind": "Decided by",
+              "tag": "NDI's bath converter carries an unmapped chemical",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [NDI's bath converter"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2482,
+              "kind": "Decided by",
+              "tag": "element type not rebuilt carries the element",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [element type not rebuilt"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2484,
+              "kind": "Decided by",
+              "tag": "map-step boxes closed",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [map-step boxes closed]: ("
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -7645,6 +8165,30 @@
             {
               "document": "did_v2_standing_wiring_plan.md",
               "line": 264,
+              "kind": "Decided by",
+              "tag": "deferral covers direct and wiring subject",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [deferral covers direct"
+            },
+            {
+              "document": "did_v2_standing_wiring_plan.md",
+              "line": 266,
+              "kind": "Decided by",
+              "tag": "several-entity stimulator carries its subject",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [several-entity"
+            },
+            {
+              "document": "did_v2_standing_wiring_plan.md",
+              "line": 268,
+              "kind": "Decided by",
+              "tag": "element subjects passed to the post-passes",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [element subjects passed"
+            },
+            {
+              "document": "did_v2_standing_wiring_plan.md",
+              "line": 270,
               "kind": "Decided by",
               "tag": "epochs added after migration read as v1",
               "date": "2026-11-26",
@@ -11492,8 +12036,8 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from underlying element, or observes the specimen)",
-      "target_flags": "mints subject (id preserved); relation type dynamic (derived_from vs observes); part_of deliberately not emitted -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the `unread_targets` block (observation + voltage, observation + current, observation + image, observation + acceleration, observation + temperature, cited at a local helper `mk` in migrators_j/element.m) is REMOVED: element.m defines no `mk` any more (its functions are element, kindAssertion, lineageRelation, elementEntityType, baseId, getField, isTruthy, depValue), and the derived `targets` read its emissions in full.",
+      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from the underlying element, or from the specimen for a non-direct element; a direct element's v1 subject gets no relation, [no observes relation in v2])",
+      "target_flags": "mints subject (id preserved); relation is derived_from or none (no observes, [no observes relation in v2], DID-matlab 6b01b18f); part_of deliberately not emitted -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the `unread_targets` block (observation + voltage, observation + current, observation + image, observation + acceleration, observation + temperature, cited at a local helper `mk` in migrators_j/element.m) is REMOVED: element.m defines no `mk` any more (its functions are element, kindAssertion, lineageRelation, elementEntityType, baseId, getField, isTruthy, depValue), and the derived `targets` read its emissions in full.",
       "decided_by_citation": {
         "document": "did_v2_recording_observation_plan.md",
         "tag": "raw recording observation",

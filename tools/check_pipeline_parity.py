@@ -143,8 +143,9 @@ DECLARED_DIVERGENCES = {
         "subject in the run's migration report as a one-field carry "
         "(carry-172, [one-field carry in the migration report]); NDI's second "
         "pass calls it in +ndi/+migrate/local.m for each element "
-        "ndi.migrate.internal.observesRetirement retires with its subject "
-        "carried (VH-Lab/NDI-matlab#1279). It transforms no document. "
+        "ndi.migrate.internal.observesRetirement decides is carried, from "
+        "its v1 subject (VH-Lab/NDI-matlab#1279; no `observes` relation in "
+        "v2, VH-Lab/NDI-matlab#1316). It transforms no document. "
         "CONSEQUENCE: the corpus harness runs no NDI second pass, so the "
         "carry is exercised by DID-matlab's and NDI's unit tests and NDI's "
         "corpus tests (B, 20211116, Dab), not by the six-corpus gate."),
