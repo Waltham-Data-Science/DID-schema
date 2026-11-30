@@ -15008,15 +15008,17 @@
         {
             "name": "carbogen",
             "node": "CHEBI:757169",
-            "definition": "",
+            "definition": "5% carbon dioxide, 95% oxygen.",
             "status": "decided",
-            "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md",
+            "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md; equivalent NCIm:CL1445492 and definition: Jess Haley, 2026-11-30 [carbogen keeps its NCIm node as equivalent], did_v2_go_forward_class_audit.md",
             "first_used_in": "Dabrowska (v1 stimulus_bath mixture tables; DID-matlab resolveDeferredBaths)",
             "obsolete": false,
             "number_unit": false,
             "canonical_unit": false,
             "factor": false,
-            "equivalent": [],
+            "equivalent": [
+                "NCIm:CL1445492"
+            ],
             "synonyms": []
         },
         {

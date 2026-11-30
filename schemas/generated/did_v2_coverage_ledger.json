@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1040,
+          "accepted_lines": 1045,
           "accepted_lines_by_kind": {
-            "Decided by": 920,
+            "Decided by": 925,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7126,9 +7126,49 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 2456,
               "kind": "Decided by",
+              "tag": "element rule judged on NDI's final database",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [element rule judged on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2458,
+              "kind": "Decided by",
+              "tag": "a carried v1 document naming a device is a link",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [a carried v1 document"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2460,
+              "kind": "Decided by",
               "tag": "bath tests require the NCIm rows",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [bath tests require the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2462,
+              "kind": "Decided by",
+              "tag": "carbogen keeps its NCIm node as equivalent",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [carbogen keeps its NCIm"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2464,
+              "kind": "Decided by",
+              "tag": "20211116 responses stay carried with their presentations",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [20211116 responses stay"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2466,
+              "kind": "Decided by",
+              "tag": "entity search resolves a term through the registry",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [entity search resolves a"
             },
             {
               "document": "did_v2_image_model_plan.md",
