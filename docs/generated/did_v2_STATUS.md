@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1021 decision line(s) accepted, 2 rejected; 45 cited by a class, 976 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1028 decision line(s) accepted, 2 rejected; 45 cited by a class, 983 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1126,6 +1126,13 @@ field). If one decides a class's disposition, that class should cite it.
 - new stimulus kinds named by labels. "Decided by Jess Haley, 2026-11-30 [new stimulus kinds named" (did_v2_go_forward_class_audit.md:2414).
 - element type deferred to the probe-map pass. "Decided by Jess Haley, 2026-11-30 [element type deferred to" (did_v2_go_forward_class_audit.md:2416).
 - uncarried sources fail the run. "Decided by Jess Haley, 2026-11-30 [uncarried sources fail" (did_v2_go_forward_class_audit.md:2418).
+- v1 subjects leave out every organism part. "Decided by Jess Haley, 2026-11-30 [v1 subjects leave out" (did_v2_go_forward_class_audit.md:2420).
+- part_of walk with several or no organisms. "Decided by Jess Haley, 2026-11-30 [part_of walk with" (did_v2_go_forward_class_audit.md:2422).
+- attribution donors are recordings. "Decided by Jess Haley, 2026-11-30 [attribution donors are" (did_v2_go_forward_class_audit.md:2424).
+- cell type labels shape. "Decided by Jess Haley, 2026-11-30 [cell type labels shape]" (did_v2_go_forward_class_audit.md:2426).
+- every variable slot measured before required. "Decided by Jess Haley, 2026-11-30 [every variable slot" (did_v2_go_forward_class_audit.md:2428).
+- imaging intensity is the registered term. "Decided by Jess Haley, 2026-11-30 [imaging intensity is the" (did_v2_go_forward_class_audit.md:2430).
+- bath terms checked, unregistered baths carried. "Decided by Jess Haley, 2026-11-30 [bath terms checked" (did_v2_go_forward_class_audit.md:2432).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
