@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1021,
+          "accepted_lines": 1028,
           "accepted_lines_by_kind": {
-            "Decided by": 901,
+            "Decided by": 908,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -6977,6 +6977,62 @@
               "tag": "uncarried sources fail the run",
               "date": "2026-11-30",
               "anchor": "Decided by Jess Haley, 2026-11-30 [uncarried sources fail"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2420,
+              "kind": "Decided by",
+              "tag": "v1 subjects leave out every organism part",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [v1 subjects leave out"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2422,
+              "kind": "Decided by",
+              "tag": "part_of walk with several or no organisms",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [part_of walk with"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2424,
+              "kind": "Decided by",
+              "tag": "attribution donors are recordings",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [attribution donors are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2426,
+              "kind": "Decided by",
+              "tag": "cell type labels shape",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [cell type labels shape]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2428,
+              "kind": "Decided by",
+              "tag": "every variable slot measured before required",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [every variable slot"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2430,
+              "kind": "Decided by",
+              "tag": "imaging intensity is the registered term",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [imaging intensity is the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2432,
+              "kind": "Decided by",
+              "tag": "bath terms checked, unregistered baths carried",
+              "date": "2026-11-30",
+              "anchor": "Decided by Jess Haley, 2026-11-30 [bath terms checked"
             },
             {
               "document": "did_v2_image_model_plan.md",
