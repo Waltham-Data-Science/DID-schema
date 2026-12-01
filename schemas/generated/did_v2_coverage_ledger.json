@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1119,
+          "accepted_lines": 1127,
           "accepted_lines_by_kind": {
-            "Decided by": 999,
+            "Decided by": 1007,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7761,6 +7761,70 @@
               "tag": "mean+F1 is derived from mean and F1",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [mean+F1 is derived from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2616,
+              "kind": "Decided by",
+              "tag": "manifest file list is file_paths",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [manifest file list is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2618,
+              "kind": "Decided by",
+              "tag": "demo takes a number value kind",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [demo takes a number"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2620,
+              "kind": "Decided by",
+              "tag": "one meaning per name, per-class constraints",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [one meaning per name"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2622,
+              "kind": "Decided by",
+              "tag": "naming review limited to flagged names",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [naming review limited to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2624,
+              "kind": "Decided by",
+              "tag": "field meanings reviewed in batches",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [field meanings reviewed"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2626,
+              "kind": "Decided by",
+              "tag": "no nested v2; layout switch is temporary",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [no nested v2; layout"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2628,
+              "kind": "Decided by",
+              "tag": "field renames for consistency",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [field renames for"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2630,
+              "kind": "Decided by",
+              "tag": "timestamps, entity_type and text_kind",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type"
             },
             {
               "document": "did_v2_image_model_plan.md",

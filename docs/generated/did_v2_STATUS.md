@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1119 decision line(s) accepted, 2 rejected; 45 cited by a class, 1074 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1127 decision line(s) accepted, 2 rejected; 45 cited by a class, 1082 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1224,6 +1224,14 @@ field). If one decides a class's disposition, that class should cite it.
 - bandwidth accepted, not stored. "Decided by Jess Haley, 2026-12-01 [bandwidth accepted, not" (did_v2_go_forward_class_audit.md:2610).
 - old octave fwhh carried. "Decided by Jess Haley, 2026-12-01 [old octave fwhh carried]" (did_v2_go_forward_class_audit.md:2612).
 - mean+F1 is derived from mean and F1. "Decided by Jess Haley, 2026-12-01 [mean+F1 is derived from" (did_v2_go_forward_class_audit.md:2614).
+- manifest file list is file_paths. "Decided by Jess Haley, 2026-12-01 [manifest file list is" (did_v2_go_forward_class_audit.md:2616).
+- demo takes a number value kind. "Decided by Jess Haley, 2026-12-01 [demo takes a number" (did_v2_go_forward_class_audit.md:2618).
+- one meaning per name, per-class constraints. "Decided by Jess Haley, 2026-12-01 [one meaning per name" (did_v2_go_forward_class_audit.md:2620).
+- naming review limited to flagged names. "Decided by Jess Haley, 2026-12-01 [naming review limited to" (did_v2_go_forward_class_audit.md:2622).
+- field meanings reviewed in batches. "Decided by Jess Haley, 2026-12-01 [field meanings reviewed" (did_v2_go_forward_class_audit.md:2624).
+- no nested v2; layout switch is temporary. "Decided by Jess Haley, 2026-12-01 [no nested v2; layout" (did_v2_go_forward_class_audit.md:2626).
+- field renames for consistency. "Decided by Jess Haley, 2026-12-01 [field renames for" (did_v2_go_forward_class_audit.md:2628).
+- timestamps, entity_type and text_kind. "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type" (did_v2_go_forward_class_audit.md:2630).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
