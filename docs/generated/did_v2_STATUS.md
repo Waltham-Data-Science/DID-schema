@@ -46,13 +46,13 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: V_eta migrator packages read | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass`, `DID-matlab:convert` |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass` |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | `DID-matlab:convert` |
-| build: migrator files inspected | 501 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 223 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 278 |
+| build: migrator files inspected | 514 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 227 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 287 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 101460 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 51119 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 50341 |
+| build: migrator lines inspected | 105361 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 52471 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 52890 |
 | build: classes queried | 0 |
 | build: open classes MINTED as a document class | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
@@ -142,7 +142,7 @@ is a batch post-pass, `DID-matlab:migrators_j/fitcurve.m:139` is not.
 | 1 | `b.document_class = struct('class_name', '<class>', ...)` | 33 | 1 | 32 |
 | 2 | `b.document_class = classBlock('<class>', {supers})` | 0 | 0 | 0 |
 | 3 | `b.document_class.class_name = '<class>';` | 1 | 1 | 0 |
-| 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 104 | 66 | 38 |
+| 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 105 | 66 | 39 |
 | 5 | a wrapper of idiom 4: `jStatement(preBody, '<class>', ...)` | 47 | 47 | 0 |
 | - | class name is a VARIABLE -- unresolved here | 21 | 2 | 19 |
 
@@ -191,7 +191,7 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:196` | `CLASS;` |
 | `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:229` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/daqsystem.m:63` | `CLASS` |
-| `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:85` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:97` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/filenavigator.m:43` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/image.m:61` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/imageStack.m:122` | `CLASS` |
@@ -199,14 +199,14 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+roundtrip/private/demoInverse.m:24` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/methodDocParts.m:79` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96` | `v1Class` |
-| `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:201` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:207` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncgraph.m:40` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncrule.m:160` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1299` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:2130` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1467` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:2421` | `entry.class` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
-| `DID-matlab:migrators_j/treatment.m:166` | `manipulation + kind` |
+| `DID-matlab:migrators_j/treatment.m:165` | `manipulation + kind` |
 
 **THE OTHER CATEGORIES ARE REPORTED SEPARATELY AND ARE NEVER SUMMED.** A
 migrator that WRITES a block of that name (`x.<class> = ...`), one that
@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1104 decision line(s) accepted, 2 rejected; 45 cited by a class, 1059 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1112 decision line(s) accepted, 2 rejected; 45 cited by a class, 1067 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1209,6 +1209,14 @@ field). If one decides a class's disposition, that class should cite it.
 - vmspike resampling target is one interval. "Decided by Jess Haley, 2026-12-01 [vmspike resampling" (did_v2_go_forward_class_audit.md:2580).
 - spike extractor settings terms. "Decided by Jess Haley, 2026-12-01 [spike extractor settings" (did_v2_go_forward_class_audit.md:2582).
 - fixture terms F2 and F13-F16. "Decided by Jess Haley, 2026-12-01 [fixture terms F2 and" (did_v2_go_forward_class_audit.md:2584).
+- fixture terms F17-F20. "Decided by Jess Haley, 2026-12-01 [fixture terms F17-F20]: (" (did_v2_go_forward_class_audit.md:2586).
+- durationCell kept and fixed. "Decided by Jess Haley, 2026-12-01 [durationCell kept and" (did_v2_go_forward_class_audit.md:2588).
+- fixture terms F21-F26. "Decided by Jess Haley, 2026-12-01 [fixture terms F21-F26]: (" (did_v2_go_forward_class_audit.md:2590).
+- regular repeats stay on the time. "Decided by Jess Haley, 2026-12-01 [regular repeats stay on" (did_v2_go_forward_class_audit.md:2592).
+- epoch device-clock reading. "Decided by Jess Haley, 2026-12-01 [epoch device-clock" (did_v2_go_forward_class_audit.md:2594).
+- group of epochs frames a statement. "Decided by Jess Haley, 2026-12-01 [group of epochs frames a" (did_v2_go_forward_class_audit.md:2596).
+- time fields are value start and end. "Decided by Jess Haley, 2026-12-01 [time fields are value" (did_v2_go_forward_class_audit.md:2598).
+- build the time model, sync check later. "Decided by Jess Haley, 2026-12-01 [build the time model" (did_v2_go_forward_class_audit.md:2600).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

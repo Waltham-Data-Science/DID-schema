@@ -149,6 +149,30 @@ DECLARED_DIVERGENCES = {
         "CONSEQUENCE: the corpus harness runs no NDI second pass, so the "
         "carry is exercised by DID-matlab's and NDI's unit tests and NDI's "
         "corpus tests (B, 20211116, Dab), not by the six-corpus gate."),
+    "probemapSubjects": (
+        "HARNESS ONLY AS A NAMED CALL, NOT A BATCH PASS. "
+        "did2.convert.probemapSubjects indexes the batch's epochprobemap "
+        "subjectstrings per v1 element, so migrators_j.element can carry a "
+        "probe whose rows name another subject or type (carry-170); "
+        "did2.convert.v1_to_v2 resets and loads it before the first migrator "
+        "runs, on both sides (NDI reaches it through v1_to_v2 in "
+        "+ndi/+migrate/local.m). The harness (runCorpusDiscovery) also reads "
+        "its 'census' after v1_to_v2 to print the probe-map counts. It "
+        "transforms no document. CONSEQUENCE: none for coverage; the index "
+        "is corpus-exercised inside v1_to_v2 on both sides."),
+    "bathTermCorrections": (
+        "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. "
+        "did2.convert.bathTermCorrections holds the two tables a v1 bath "
+        "mixture's chemical and unit terms pass through. NDI calls it in "
+        "+ndi/+migrate/+internal/stimulusBathToBath.m and "
+        "bathUnmappedChemicals.m (carry-180), and names it in "
+        "+ndi/+migrate/local.m; the harness reaches the same tables inside "
+        "did2.convert.resolveDeferredBaths (and the per-document "
+        "migrators_j mixture helpers). It transforms no document on its own. "
+        "CONSEQUENCE: the tables are corpus-exercised through "
+        "resolveDeferredBaths; NDI's stimulusBathToBath call sites are "
+        "exercised by NDI's unit tests and e2e, not by the six-corpus gate "
+        "(as `resolveDeferredBaths` above)."),
 }
 
 

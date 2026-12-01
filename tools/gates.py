@@ -460,6 +460,16 @@ STEPS = [
          r"^  AT_RISK\s+(\d+) read", "NDI by-path reads of classes V_eta moves",
          requires=["NDI-matlab"]),
 
+    # REPORT-ONLY, the first sibling-first step of the flat-layout pass
+    # (did-schema #414; Jess Haley, 2026-11-30 [flat document layout is the
+    # target], 2026-12-01 [flat layout is part of generic migration]). It lists
+    # every top-level field name the flat namespace would hold, the names two
+    # classes declare with a different type, shape or constraint, a field named
+    # like an envelope key, and the field-name registry against the tree. The
+    # open rows are the team's to decide; arming it is a decision, not a fix.
+    Step("field_name_census", _t("field_name_census.py"), "report",
+         r"^DENOMINATOR: (\d+) class file\(s\) read", "class files read"),
+
     Step("corpus_proof_snapshot", _t("corpus_proof_snapshot.py", "--check"),
          "report", r"^  DENOMINATOR: committed snapshot carries (\d+) class",
          "class verdicts in the committed corpus proof"),
@@ -749,6 +759,12 @@ EDGES = [
          "which is an invitation to delete a field every real document carries.",
          "tools/check_duplicate_field_declarations.py",
          r"did_v2_ndi_ground_truth\.json"),
+
+    Edge("validate_v_eta", "field_name_census", "schemas/did_v2",
+         "the census reads every class file in the built tree; read before the "
+         "validator rewrites it and a field-name report describes the previous "
+         "schema set.",
+         "tools/field_name_census.py", r"SP\.class_files"),
 
     Edge("validate_v_eta", "check_constraint_refinement", "schemas/did_v2",
          "same sweep, one level deeper -- it opens the built declarations.",
