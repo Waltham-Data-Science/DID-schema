@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1074,
+          "accepted_lines": 1076,
           "accepted_lines_by_kind": {
-            "Decided by": 954,
+            "Decided by": 956,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7401,6 +7401,22 @@
               "tag": "an entity no interaction names is carried for mapping",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [an entity no interaction"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2526,
+              "kind": "Decided by",
+              "tag": "epoch date clocks fixed in the time-model pass",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [epoch date clocks fixed"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2528,
+              "kind": "Decided by",
+              "tag": "a date reading is an ISO date-time, zone only when known",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [a date reading is an ISO"
             },
             {
               "document": "did_v2_image_model_plan.md",
