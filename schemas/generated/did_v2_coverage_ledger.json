@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1092,
+          "accepted_lines": 1095,
           "accepted_lines_by_kind": {
-            "Decided by": 972,
+            "Decided by": 975,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7545,6 +7545,30 @@
               "tag": "dead durationCell removed",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [dead durationCell"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2562,
+              "kind": "Decided by",
+              "tag": "every variable binding required",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [every variable binding"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2564,
+              "kind": "Decided by",
+              "tag": "A61 minute is om:minute-Time",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [A61 minute is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2566,
+              "kind": "Decided by",
+              "tag": "McCutcheon index is wikidata Q6800815",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [McCutcheon index is"
             },
             {
               "document": "did_v2_image_model_plan.md",
