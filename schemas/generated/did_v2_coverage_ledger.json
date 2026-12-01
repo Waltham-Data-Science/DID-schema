@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1101,
+          "accepted_lines": 1102,
           "accepted_lines_by_kind": {
-            "Decided by": 981,
+            "Decided by": 982,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7617,6 +7617,14 @@
               "tag": "spike waveform window is start and end",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [spike waveform window is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2580,
+              "kind": "Decided by",
+              "tag": "vmspike resampling target is one interval",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [vmspike resampling"
             },
             {
               "document": "did_v2_image_model_plan.md",
