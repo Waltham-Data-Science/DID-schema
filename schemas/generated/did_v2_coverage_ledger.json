@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1078,
+          "accepted_lines": 1104,
           "accepted_lines_by_kind": {
-            "Decided by": 958,
+            "Decided by": 984,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7433,6 +7433,214 @@
               "tag": "the read-speed gate is local only",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [the read-speed gate is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2534,
+              "kind": "Decided by",
+              "tag": "makers after generic migration",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [makers after generic"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2536,
+              "kind": "Decided by",
+              "tag": "212 and 234 close",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [212 and 234 close]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2538,
+              "kind": "Decided by",
+              "tag": "stimulus_parameter Decision A restated for T2",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [stimulus_parameter"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2540,
+              "kind": "Decided by",
+              "tag": "composite stimuli wait for a dataset",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [composite stimuli wait"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2542,
+              "kind": "Decided by",
+              "tag": "oneepoch waits for a dataset",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2544,
+              "kind": "Decided by",
+              "tag": "flat layout is part of generic migration",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [flat layout is part of"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2546,
+              "kind": "Decided by",
+              "tag": "Babu import after Dab",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [Babu import after Dab]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2548,
+              "kind": "Decided by",
+              "tag": "generic migration is all but dataset-specific work",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [generic migration is all"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2550,
+              "kind": "Decided by",
+              "tag": "785 before the Haley import",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [785 before the Haley"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2552,
+              "kind": "Decided by",
+              "tag": "term form before dataset imports",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [term form before dataset"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2554,
+              "kind": "Decided by",
+              "tag": "v2 makers are new v2 imports",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [v2 makers are new v2"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2556,
+              "kind": "Decided by",
+              "tag": "Dab Cre subjects carried until the import",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [Dab Cre subjects carried"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2558,
+              "kind": "Decided by",
+              "tag": "fixture terms decided before arming",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [fixture terms decided"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2560,
+              "kind": "Decided by",
+              "tag": "dead durationCell removed",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [dead durationCell"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2562,
+              "kind": "Decided by",
+              "tag": "every variable binding required",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [every variable binding"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2564,
+              "kind": "Decided by",
+              "tag": "A61 minute is om:minute-Time",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [A61 minute is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2566,
+              "kind": "Decided by",
+              "tag": "McCutcheon index is wikidata Q6800815",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [McCutcheon index is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2568,
+              "kind": "Decided by",
+              "tag": "spike extractor filter is a method",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [spike extractor filter"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2570,
+              "kind": "Decided by",
+              "tag": "vmspike rm60Hz is a band-stop method",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [vmspike rm60Hz is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2572,
+              "kind": "Decided by",
+              "tag": "parked epochid is a link, not a term",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [parked epochid is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2574,
+              "kind": "Decided by",
+              "tag": "unknown v1 field carries the document",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [unknown v1 field carries"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2576,
+              "kind": "Decided by",
+              "tag": "sorting_parameters carried as v1",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [sorting_parameters"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2578,
+              "kind": "Decided by",
+              "tag": "spike waveform window is start and end",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [spike waveform window is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2580,
+              "kind": "Decided by",
+              "tag": "vmspike resampling target is one interval",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [vmspike resampling"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2582,
+              "kind": "Decided by",
+              "tag": "spike extractor settings terms",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [spike extractor settings"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2584,
+              "kind": "Decided by",
+              "tag": "fixture terms F2 and F13-F16",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [fixture terms F2 and"
             },
             {
               "document": "did_v2_image_model_plan.md",

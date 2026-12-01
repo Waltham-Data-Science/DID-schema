@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1078 decision line(s) accepted, 2 rejected; 45 cited by a class, 1033 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1104 decision line(s) accepted, 2 rejected; 45 cited by a class, 1059 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1183,6 +1183,32 @@ field). If one decides a class's disposition, that class should cite it.
 - a date reading is an ISO date-time, zone only when known. "Decided by Jess Haley, 2026-12-01 [a date reading is an ISO" (did_v2_go_forward_class_audit.md:2528).
 - quarantine body built without the term check. "Decided by Jess Haley, 2026-12-01 [quarantine body built" (did_v2_go_forward_class_audit.md:2530).
 - the read-speed gate is local only. "Decided by Jess Haley, 2026-12-01 [the read-speed gate is" (did_v2_go_forward_class_audit.md:2532).
+- makers after generic migration. "Decided by Jess Haley, 2026-12-01 [makers after generic" (did_v2_go_forward_class_audit.md:2534).
+- 212 and 234 close. "Decided by Jess Haley, 2026-12-01 [212 and 234 close]: (" (did_v2_go_forward_class_audit.md:2536).
+- stimulus_parameter Decision A restated for T2. "Decided by Jess Haley, 2026-12-01 [stimulus_parameter" (did_v2_go_forward_class_audit.md:2538).
+- composite stimuli wait for a dataset. "Decided by Jess Haley, 2026-12-01 [composite stimuli wait" (did_v2_go_forward_class_audit.md:2540).
+- oneepoch waits for a dataset. "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a" (did_v2_go_forward_class_audit.md:2542).
+- flat layout is part of generic migration. "Decided by Jess Haley, 2026-12-01 [flat layout is part of" (did_v2_go_forward_class_audit.md:2544).
+- Babu import after Dab. "Decided by Jess Haley, 2026-12-01 [Babu import after Dab]: (" (did_v2_go_forward_class_audit.md:2546).
+- generic migration is all but dataset-specific work. "Decided by Jess Haley, 2026-12-01 [generic migration is all" (did_v2_go_forward_class_audit.md:2548).
+- 785 before the Haley import. "Decided by Jess Haley, 2026-12-01 [785 before the Haley" (did_v2_go_forward_class_audit.md:2550).
+- term form before dataset imports. "Decided by Jess Haley, 2026-12-01 [term form before dataset" (did_v2_go_forward_class_audit.md:2552).
+- v2 makers are new v2 imports. "Decided by Jess Haley, 2026-12-01 [v2 makers are new v2" (did_v2_go_forward_class_audit.md:2554).
+- Dab Cre subjects carried until the import. "Decided by Jess Haley, 2026-12-01 [Dab Cre subjects carried" (did_v2_go_forward_class_audit.md:2556).
+- fixture terms decided before arming. "Decided by Jess Haley, 2026-12-01 [fixture terms decided" (did_v2_go_forward_class_audit.md:2558).
+- dead durationCell removed. "Decided by Jess Haley, 2026-12-01 [dead durationCell" (did_v2_go_forward_class_audit.md:2560).
+- every variable binding required. "Decided by Jess Haley, 2026-12-01 [every variable binding" (did_v2_go_forward_class_audit.md:2562).
+- A61 minute is om:minute-Time. "Decided by Jess Haley, 2026-12-01 [A61 minute is" (did_v2_go_forward_class_audit.md:2564).
+- McCutcheon index is wikidata Q6800815. "Decided by Jess Haley, 2026-12-01 [McCutcheon index is" (did_v2_go_forward_class_audit.md:2566).
+- spike extractor filter is a method. "Decided by Jess Haley, 2026-12-01 [spike extractor filter" (did_v2_go_forward_class_audit.md:2568).
+- vmspike rm60Hz is a band-stop method. "Decided by Jess Haley, 2026-12-01 [vmspike rm60Hz is a" (did_v2_go_forward_class_audit.md:2570).
+- parked epochid is a link, not a term. "Decided by Jess Haley, 2026-12-01 [parked epochid is a" (did_v2_go_forward_class_audit.md:2572).
+- unknown v1 field carries the document. "Decided by Jess Haley, 2026-12-01 [unknown v1 field carries" (did_v2_go_forward_class_audit.md:2574).
+- sorting_parameters carried as v1. "Decided by Jess Haley, 2026-12-01 [sorting_parameters" (did_v2_go_forward_class_audit.md:2576).
+- spike waveform window is start and end. "Decided by Jess Haley, 2026-12-01 [spike waveform window is" (did_v2_go_forward_class_audit.md:2578).
+- vmspike resampling target is one interval. "Decided by Jess Haley, 2026-12-01 [vmspike resampling" (did_v2_go_forward_class_audit.md:2580).
+- spike extractor settings terms. "Decided by Jess Haley, 2026-12-01 [spike extractor settings" (did_v2_go_forward_class_audit.md:2582).
+- fixture terms F2 and F13-F16. "Decided by Jess Haley, 2026-12-01 [fixture terms F2 and" (did_v2_go_forward_class_audit.md:2584).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

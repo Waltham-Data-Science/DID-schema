@@ -503,9 +503,10 @@ or the status board.
   (`corpusObjectEquivalence`, in the on-demand B and Dab end-to-end
   workflows): subjects, elements, probes and epoch tables, not samples, because
   the corpus zips still carry no binary files (NDI-matlab #785). Its PR reports
-  B equivalent and Dab not finishing inside the workflow's time limit. A
-  `readtimeseries` read on the Haley dataset has not been timed after
-  migration; NDI-matlab #1018 stays open for it.
+  B equivalent and Dab not finishing inside the workflow's time limit. On the
+  Haley dataset (NDI Cloud, 78,688 documents) `readtimeseries` was timed after
+  migration once #1340 landed (run 46517467903, 2026-11-30): 4 elements, samples
+  identical to v1, 0.04-0.05 s per read; NDI-matlab #1018 is closed.
 - **Migrated `element` name and reference are stored together** as
   `'<name> | <reference>'` in `local_identifier` (DID-matlab
   `+did2/+convert/elementHandle.m`; NDI `+vintage/elementLocalIdentifier.m`,
