@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1105,
+          "accepted_lines": 1107,
           "accepted_lines_by_kind": {
-            "Decided by": 985,
+            "Decided by": 987,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7649,6 +7649,22 @@
               "tag": "fixture terms F17-F20",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [fixture terms F17-F20]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2588,
+              "kind": "Decided by",
+              "tag": "durationCell kept and fixed",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [durationCell kept and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2590,
+              "kind": "Decided by",
+              "tag": "fixture terms F21-F26",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [fixture terms F21-F26]: ("
             },
             {
               "document": "did_v2_image_model_plan.md",
