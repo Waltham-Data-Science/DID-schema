@@ -2894,6 +2894,70 @@
       "issue": "VH-Lab/DID-matlab#486",
       "home": "a v2 method for the spike sorter's settings, with terms, when a dataset needs it (none yet)",
       "kind_basis": "stated"
+    },
+    {
+      "id": "carry-184",
+      "v1_class": "virus_injection",
+      "fields": [
+        "virus_injection.virus_OntologyName"
+      ],
+      "when": "the Addgene slot holds a construct name, not a number (Birren's \"AddGene:AAV9-hSyn-hM3D(Gq)-mCherry\"): it is not an Addgene id, so the generic stage carries the document whole as v1 (DID-matlab +migrators_j/virus_injection.m, VH-Lab/DID-matlab#568)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "Birren construct name carried for mapping"
+      },
+      "homes": [
+        "the Addgene plasmid's RRID (RRID:Addgene_<n>) as the virus term"
+      ],
+      "decides": "which Addgene plasmid the construct name is",
+      "resolved_by": "Birren's dataset map (RRID:Addgene_50474 for AAV9-hSyn-hM3D(Gq)-mCherry)",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-185",
+      "v1_class": "spike_extraction_parameters_modification",
+      "fields": [
+        "epochid.epochid"
+      ],
+      "when": "a settings document pass 1 deferred for its epoch (spike_extraction_parameters_modification or vmspikefilteringparameters, did2:convert:needsEpochContext) whose epoch the epoch pass cannot resolve: no epoch entity of its session holds the epoch string and the batch holds no session to mint one for (DID-matlab did2.convert.epochMint resolveDeferredMethods, counted methods_deferred_carried_unresolved; VH-Lab/DID-matlab#568)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "parked epochid is a link, not a term"
+      },
+      "homes": [
+        "the `epoch_id` edge to the epoch entity the string names"
+      ],
+      "decides": "which epoch of which session the string names",
+      "resolved_by": "the dataset's import, or a migration run whose batch holds the session",
+      "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-186",
+      "v1_class": "spike_extraction_parameters",
+      "fields": [
+        "spike_extraction_parameters.do_filter",
+        "spike_extraction_parameters.filter_type",
+        "spike_extraction_parameters.filter_low",
+        "spike_extraction_parameters.filter_high",
+        "spike_extraction_parameters.filter_order",
+        "spike_extraction_parameters.filter_ripple",
+        "spike_extraction_parameters.threshold_method",
+        "vmspikefilteringparameters.filter_algorithm",
+        "vmspikefilteringparameters.filter_algorithm_parameters",
+        "vmspikefilteringparameters.rm60Hz",
+        "base.name"
+      ],
+      "when": "a spike_extraction_parameters, spike_extraction_parameters_modification or vmspikefilteringparameters document whose settings the decided filter methods and pipeline cannot hold without loss or an invented value: a filter_type other than cheby1high or none, do_filter not 0 or 1 or 1 with none, a filter_low other than 0 (the writer does not read it and it has no term), a non-integer order, do_filter 0 beside a filter setting other than the template's, a threshold_method other than standard_deviation or absolute; for vmspike a filter_algorithm other than \"0\" or medfilt1, a filter_algorithm_parameters row other than one whole-number MedFilterWidth, an rm60Hz other than 0 or 1; or a multi-step document with no base.name, which its pipeline group needs (DID-matlab +migrators_j private/jSpikeFilterStep, jVmspikeFilterSteps, jMethodSteps; VH-Lab/DID-matlab#568)",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "partly placed is carried as v1"
+      },
+      "issue": "VH-Lab/DID-matlab#486",
+      "home": "terms for the settings the decided filter methods do not hold (filter_low, the removespikes algorithm, an unknown threshold method) and a name for a pipeline whose source states none, when a dataset needs them (no corpus holds a converted one: the writers' documents carry, carry-003 to carry-005 and carry-100)",
+      "kind_basis": "proposed"
     }
   ]
 }

@@ -15663,6 +15663,50 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "Clozapine N-oxide",
+      "node": "CHEBI:169893",
+      "definition": "",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-01 [clozapine N-oxide is CHEBI 169893], did_v2_go_forward_class_audit.md: with NCIm:C0212364 (as Birren writes it) as its equivalent, as [bath chemicals take ChEBI] does; the writer corrects the node. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-01: label \"Clozapine N-oxide\", not obsolete; ChEBI states no definition)",
+      "first_used_in": "Birren (NDI-matlab +birren/TreatmentCreator.m Chronic_48h_Dreads, NCIm:C0212364; DID-matlab fixture birrenCno)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0212364"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "median filter",
+      "node": "",
+      "definition": "A nonlinear filter that replaces each sample of a signal by the median of the samples in a window around it, removing brief excursions such as action potentials while keeping slower changes.",
+      "status": "staged",
+      "decided": "Jess Haley, 2026-12-01 [vmspike resampling target is one interval], did_v2_go_forward_class_audit.md: \"the median filter is a filter method under [filters are methods], its `MedFilterWidth` the parameter\", a step of the vmspike pipeline ([multi-step methods are pipelines]); OLS4 searched 2026-12-01 (\"median filter\", \"median filtering\", labels and synonyms: only TGMA pharyngeal sclerites match), so a new EMPTY term; to be minted in EMPTY",
+      "first_used_in": "vmspikefilteringparameters filter_algorithm medfilt1 (VH-Lab/vhlab-publishedstudies roy_et_al_2020/intracell_strf_binnedspikeratevm.m, vlt.neuro.membrane.vmnospikes medfilt1)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "median filter window width",
+      "node": "",
+      "definition": "A setting of a median filter: the number of samples in the window whose median replaces each sample (a count).",
+      "status": "staged",
+      "decided": "Jess Haley, 2026-12-01 [vmspike resampling target is one interval], did_v2_go_forward_class_audit.md: the median filter's `MedFilterWidth` is its parameter (in samples: the writer sets round(0.008/newsi)); OLS4 searched 2026-12-01 (\"filter width\", \"filter window\", \"window length\": nothing for a filter window), so a new EMPTY term; to be minted in EMPTY",
+      "first_used_in": "vmspikefilteringparameters filter_algorithm_parameters MedFilterWidth (VH-Lab/vhlab-publishedstudies roy_et_al_2020/intracell_strf_binnedspikeratevm.m)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }
