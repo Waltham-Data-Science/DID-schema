@@ -2873,6 +2873,27 @@
       "decides": "which ontology node each Dab lab Cre line is",
       "resolved_by": "the Dab v2 import",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-183",
+      "v1_class": "sorting_parameters",
+      "fields": [
+        "sorting_parameters.graphical_mode",
+        "sorting_parameters.num_pca_features",
+        "sorting_parameters.interpolation",
+        "sorting_parameters.min_clusters",
+        "sorting_parameters.max_clusters",
+        "sorting_parameters.num_start"
+      ],
+      "when": "always: no corpus holds a sorting_parameters document, and its settings' meanings come from NDI's doc lines (ndi.app.spikesorter), not its code (DID-matlab +migrators_j/sorting_parameters.m, VH-Lab/DID-matlab#568); a document whose app block names the run environment is carry-002",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "sorting_parameters carried as v1"
+      },
+      "issue": "VH-Lab/DID-matlab#486",
+      "home": "a v2 method for the spike sorter's settings, with terms, when a dataset needs it (none yet)",
+      "kind_basis": "stated"
     }
   ]
 }
