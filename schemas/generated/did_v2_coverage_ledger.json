@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1097,
+          "accepted_lines": 1100,
           "accepted_lines_by_kind": {
-            "Decided by": 977,
+            "Decided by": 980,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7585,6 +7585,30 @@
               "tag": "vmspike rm60Hz is a band-stop method",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [vmspike rm60Hz is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2572,
+              "kind": "Decided by",
+              "tag": "parked epochid is a link, not a term",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [parked epochid is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2574,
+              "kind": "Decided by",
+              "tag": "unknown v1 field carries the document",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [unknown v1 field carries"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2576,
+              "kind": "Decided by",
+              "tag": "sorting_parameters carried as v1",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [sorting_parameters"
             },
             {
               "document": "did_v2_image_model_plan.md",
