@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-11-30T21:04:53Z",
+    "fetched_at": "2026-12-01T00:45:55Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -24,9 +24,9 @@
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-30T23:00:59Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "readtimeseries on ndi.element.timeseries hangs in element-doc search, then fails opening vhsb with 'r'"
         },
         "vh-lab/ndi-matlab#1041": {
