@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1089,
+          "accepted_lines": 1092,
           "accepted_lines_by_kind": {
-            "Decided by": 969,
+            "Decided by": 972,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7521,6 +7521,30 @@
               "tag": "v2 makers are new v2 imports",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [v2 makers are new v2"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2556,
+              "kind": "Decided by",
+              "tag": "Dab Cre subjects carried until the import",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [Dab Cre subjects carried"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2558,
+              "kind": "Decided by",
+              "tag": "fixture terms decided before arming",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [fixture terms decided"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2560,
+              "kind": "Decided by",
+              "tag": "dead durationCell removed",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [dead durationCell"
             },
             {
               "document": "did_v2_image_model_plan.md",
