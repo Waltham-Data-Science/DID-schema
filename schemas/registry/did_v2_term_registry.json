@@ -15409,6 +15409,20 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "McCutcheon index",
+      "node": "wikidata:Q6800815",
+      "definition": "A measure of chemotactic efficiency: the ratio of an organism's straight-line displacement toward the attractant to the total length of the path it travelled (also called the chemotactic ratio); values range from -1 to 1 (Wikidata Q6800815 has the label \"McCutcheon index\" and no description; this is the definition of the obsolete EMPTY:0000236, whose `consider` term it is).",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-01 [McCutcheon index is wikidata Q6800815], did_v2_go_forward_class_audit.md: assay label A68, the variable of a chemotaxis assay (BAO:0010269); empty-ontology names it the `consider` term of the obsolete EMPTY:0000236",
+      "first_used_in": "no dataset yet: the Babu v1 import writes its `CI` column as the obsolete EMPTY:0000236 (NDI-matlab +setup/+conv/+babu/tableDoc_dictionary.json); a v2 import writing this term is build pending",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }
