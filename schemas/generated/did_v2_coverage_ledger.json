@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1112,
+          "accepted_lines": 1116,
           "accepted_lines_by_kind": {
-            "Decided by": 992,
+            "Decided by": 996,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7705,6 +7705,38 @@
               "tag": "build the time model, sync check later",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [build the time model"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2602,
+              "kind": "Decided by",
+              "tag": "Birren construct name carried for mapping",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [Birren construct name"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2604,
+              "kind": "Decided by",
+              "tag": "clozapine N-oxide is CHEBI 169893",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [clozapine N-oxide is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2606,
+              "kind": "Decided by",
+              "tag": "TIFF fixture uses the registered term",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [TIFF fixture uses the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2608,
+              "kind": "Decided by",
+              "tag": "multi-step methods are pipelines",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [multi-step methods are"
             },
             {
               "document": "did_v2_image_model_plan.md",
