@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1107 decision line(s) accepted, 2 rejected; 45 cited by a class, 1062 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1112 decision line(s) accepted, 2 rejected; 45 cited by a class, 1067 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1212,6 +1212,11 @@ field). If one decides a class's disposition, that class should cite it.
 - fixture terms F17-F20. "Decided by Jess Haley, 2026-12-01 [fixture terms F17-F20]: (" (did_v2_go_forward_class_audit.md:2586).
 - durationCell kept and fixed. "Decided by Jess Haley, 2026-12-01 [durationCell kept and" (did_v2_go_forward_class_audit.md:2588).
 - fixture terms F21-F26. "Decided by Jess Haley, 2026-12-01 [fixture terms F21-F26]: (" (did_v2_go_forward_class_audit.md:2590).
+- regular repeats stay on the time. "Decided by Jess Haley, 2026-12-01 [regular repeats stay on" (did_v2_go_forward_class_audit.md:2592).
+- epoch device-clock reading. "Decided by Jess Haley, 2026-12-01 [epoch device-clock" (did_v2_go_forward_class_audit.md:2594).
+- group of epochs frames a statement. "Decided by Jess Haley, 2026-12-01 [group of epochs frames a" (did_v2_go_forward_class_audit.md:2596).
+- time fields are value start and end. "Decided by Jess Haley, 2026-12-01 [time fields are value" (did_v2_go_forward_class_audit.md:2598).
+- build the time model, sync check later. "Decided by Jess Haley, 2026-12-01 [build the time model" (did_v2_go_forward_class_audit.md:2600).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

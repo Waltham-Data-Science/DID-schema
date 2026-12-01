@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1107,
+          "accepted_lines": 1112,
           "accepted_lines_by_kind": {
-            "Decided by": 987,
+            "Decided by": 992,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7665,6 +7665,46 @@
               "tag": "fixture terms F21-F26",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [fixture terms F21-F26]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2592,
+              "kind": "Decided by",
+              "tag": "regular repeats stay on the time",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [regular repeats stay on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2594,
+              "kind": "Decided by",
+              "tag": "epoch device-clock reading",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [epoch device-clock"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2596,
+              "kind": "Decided by",
+              "tag": "group of epochs frames a statement",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [group of epochs frames a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2598,
+              "kind": "Decided by",
+              "tag": "time fields are value start and end",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [time fields are value"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2600,
+              "kind": "Decided by",
+              "tag": "build the time model, sync check later",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [build the time model"
             },
             {
               "document": "did_v2_image_model_plan.md",
