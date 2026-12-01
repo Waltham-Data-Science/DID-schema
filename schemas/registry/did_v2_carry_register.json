@@ -2854,6 +2854,25 @@
       "decides": "the modes the element recorded in",
       "resolved_by": "the dataset's import, or the element's recording observations once its epochs are ingested",
       "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-182",
+      "v1_class": "openminds_subject",
+      "fields": [
+        "openminds.fields.name"
+      ],
+      "when": "a Strain with no ontology node whose name is not a registered term (Dab's lab Cre lines OTR-IRES-Cre, AVP-Cre, CRF-Cre: 115 documents in Dab): with the term check on, did2.build would refuse the name-only strain term, so the document is carried whole as v1 and nothing unregistered is written (DID-matlab +migrators_j/openminds_subject.m, VH-Lab/DID-matlab#568)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "Dab Cre subjects carried until the import"
+      },
+      "homes": [
+        "the strain term's node (an existing ontology term, else a new EMPTY term) supplied by the Dab import"
+      ],
+      "decides": "which ontology node each Dab lab Cre line is",
+      "resolved_by": "the Dab v2 import",
+      "kind_basis": "decided"
     }
   ]
 }
