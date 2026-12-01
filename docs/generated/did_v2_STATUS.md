@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1127 decision line(s) accepted, 2 rejected; 45 cited by a class, 1082 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1139 decision line(s) accepted, 2 rejected; 45 cited by a class, 1094 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1232,6 +1232,18 @@ field). If one decides a class's disposition, that class should cite it.
 - no nested v2; layout switch is temporary. "Decided by Jess Haley, 2026-12-01 [no nested v2; layout" (did_v2_go_forward_class_audit.md:2626).
 - field renames for consistency. "Decided by Jess Haley, 2026-12-01 [field renames for" (did_v2_go_forward_class_audit.md:2628).
 - timestamps, entity_type and text_kind. "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type" (did_v2_go_forward_class_audit.md:2630).
+- data_body flag is external. "Decided by Jess Haley, 2026-12-01 [data_body flag is" (did_v2_go_forward_class_audit.md:2632).
+- filter is on the statement, not the body. "Decided by Jess Haley, 2026-12-01 [filter is on the" (did_v2_go_forward_class_audit.md:2634).
+- parent_id has one meaning. "Decided by Jess Haley, 2026-12-01 [parent_id has one" (did_v2_go_forward_class_audit.md:2636).
+- duplicate-field check folds into the census. "Decided by Jess Haley, 2026-12-01 [duplicate-field check" (did_v2_go_forward_class_audit.md:2638).
+- shared-name query allowed. "Decided by Jess Haley, 2026-12-01 [shared-name query" (did_v2_go_forward_class_audit.md:2640).
+- Cloud name column from the class's name. "Decided by Jess Haley, 2026-12-01 [Cloud name column from" (did_v2_go_forward_class_audit.md:2642).
+- a relation's sessions. "Decided by Jess Haley, 2026-12-01 [a relation's sessions]" (did_v2_go_forward_class_audit.md:2644).
+- session membership is its own table. "Decided by Jess Haley, 2026-12-01 [session membership is" (did_v2_go_forward_class_audit.md:2646).
+- document_creation_timestamp. "Decided by Jess Haley, 2026-12-01" (did_v2_go_forward_class_audit.md:2648).
+- standalone method keeps term and parameters. "Decided by Jess Haley, 2026-12-01 [standalone method keeps" (did_v2_go_forward_class_audit.md:2650).
+- dimensions meaning reworded. "Decided by Jess Haley, 2026-12-01 [dimensions meaning" (did_v2_go_forward_class_audit.md:2652).
+- relatum_id kept. "Decided by Jess Haley, 2026-12-01 [relatum_id kept]" (did_v2_go_forward_class_audit.md:2654).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

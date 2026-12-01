@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1127,
+          "accepted_lines": 1139,
           "accepted_lines_by_kind": {
-            "Decided by": 1007,
+            "Decided by": 1019,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7825,6 +7825,102 @@
               "tag": "timestamps, entity_type and text_kind",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2632,
+              "kind": "Decided by",
+              "tag": "data_body flag is external",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [data_body flag is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2634,
+              "kind": "Decided by",
+              "tag": "filter is on the statement, not the body",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [filter is on the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2636,
+              "kind": "Decided by",
+              "tag": "parent_id has one meaning",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [parent_id has one"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2638,
+              "kind": "Decided by",
+              "tag": "duplicate-field check folds into the census",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [duplicate-field check"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2640,
+              "kind": "Decided by",
+              "tag": "shared-name query allowed",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [shared-name query"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2642,
+              "kind": "Decided by",
+              "tag": "Cloud name column from the class's name",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [Cloud name column from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2644,
+              "kind": "Decided by",
+              "tag": "a relation's sessions",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [a relation's sessions]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2646,
+              "kind": "Decided by",
+              "tag": "session membership is its own table",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [session membership is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2648,
+              "kind": "Decided by",
+              "tag": "document_creation_timestamp",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2650,
+              "kind": "Decided by",
+              "tag": "standalone method keeps term and parameters",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [standalone method keeps"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2652,
+              "kind": "Decided by",
+              "tag": "dimensions meaning reworded",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [dimensions meaning"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2654,
+              "kind": "Decided by",
+              "tag": "relatum_id kept",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [relatum_id kept]"
             },
             {
               "document": "did_v2_image_model_plan.md",
