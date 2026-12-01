@@ -2550,3 +2550,5 @@ Decided by Jess Haley, 2026-12-01 [generic migration is all but dataset-specific
 Decided by Jess Haley, 2026-12-01 [785 before the Haley import]: ("We can do this before the Haley v2 import on my machine") the remaining part of VH-Lab/NDI-matlab#785 (a corpus `readtimeseries` read, which needs binary files the corpus zips lack) is run on Jess Haley's machine before the Haley v2 import.
 
 Decided by Jess Haley, 2026-12-01 [term form before dataset imports]: ("Let's do this one later. Maybe before v2 import for specific datasets") the web term-proposal form (did-schema #28, empty-ontology #21) is built later, probably before the per-dataset v2 imports.
+
+Decided by Jess Haley, 2026-12-01 [v2 makers are new v2 imports]: ("Yes, v2 makers are new v2 imports", to Claude's question whether the v2 makers count as new v2 imports) the v2 makers (VH-Lab/NDI-matlab#1264, #1265, #1270) are new v2 imports, so they are outside generic migration under [generic migration is all but dataset-specific work].
