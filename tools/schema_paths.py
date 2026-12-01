@@ -74,6 +74,10 @@ REGISTRY_FILES = (
     "did_v2_openminds_crosswalk.json",
     "did_v2_class_dispositions.json",
     "did_v2_migration_decisions.json",
+    # [flat document layout is the target] (2026-11-30, did-schema #414): the
+    # field-name registry, one row per top-level field name; read by
+    # tools/field_name_census.py.
+    "did_v2_field_names.json",
 )
 # Files only tools write (schemas/generated/), by basename.
 GENERATED_FILES = (
@@ -136,6 +140,7 @@ CARRY_REGISTER = registry("did_v2_carry_register.json")
 OPENMINDS_CROSSWALK = registry("did_v2_openminds_crosswalk.json")
 CLASS_DISPOSITIONS = registry("did_v2_class_dispositions.json")
 MIGRATION_DECISIONS = registry("did_v2_migration_decisions.json")
+FIELD_NAMES = registry("did_v2_field_names.json")
 MIGRATION_TARGETS = generated("did_v2_migration_targets.json")
 COVERAGE_LEDGER_JSON = generated("did_v2_coverage_ledger.json")
 DECISIONS_JSON = generated("did_v2_decisions.json")
