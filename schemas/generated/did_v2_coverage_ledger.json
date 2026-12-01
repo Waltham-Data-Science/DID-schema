@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1116,
+          "accepted_lines": 1119,
           "accepted_lines_by_kind": {
-            "Decided by": 996,
+            "Decided by": 999,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7737,6 +7737,30 @@
               "tag": "multi-step methods are pipelines",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [multi-step methods are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2610,
+              "kind": "Decided by",
+              "tag": "bandwidth accepted, not stored",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [bandwidth accepted, not"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2612,
+              "kind": "Decided by",
+              "tag": "old octave fwhh carried",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [old octave fwhh carried]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2614,
+              "kind": "Decided by",
+              "tag": "mean+F1 is derived from mean and F1",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [mean+F1 is derived from"
             },
             {
               "document": "did_v2_image_model_plan.md",
