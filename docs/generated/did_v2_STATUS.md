@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1112 decision line(s) accepted, 2 rejected; 45 cited by a class, 1067 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1116 decision line(s) accepted, 2 rejected; 45 cited by a class, 1071 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1217,6 +1217,10 @@ field). If one decides a class's disposition, that class should cite it.
 - group of epochs frames a statement. "Decided by Jess Haley, 2026-12-01 [group of epochs frames a" (did_v2_go_forward_class_audit.md:2596).
 - time fields are value start and end. "Decided by Jess Haley, 2026-12-01 [time fields are value" (did_v2_go_forward_class_audit.md:2598).
 - build the time model, sync check later. "Decided by Jess Haley, 2026-12-01 [build the time model" (did_v2_go_forward_class_audit.md:2600).
+- Birren construct name carried for mapping. "Decided by Jess Haley, 2026-12-01 [Birren construct name" (did_v2_go_forward_class_audit.md:2602).
+- clozapine N-oxide is CHEBI 169893. "Decided by Jess Haley, 2026-12-01 [clozapine N-oxide is" (did_v2_go_forward_class_audit.md:2604).
+- TIFF fixture uses the registered term. "Decided by Jess Haley, 2026-12-01 [TIFF fixture uses the" (did_v2_go_forward_class_audit.md:2606).
+- multi-step methods are pipelines. "Decided by Jess Haley, 2026-12-01 [multi-step methods are" (did_v2_go_forward_class_audit.md:2608).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
