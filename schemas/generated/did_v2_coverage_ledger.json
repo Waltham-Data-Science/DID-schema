@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1080,
+          "accepted_lines": 1083,
           "accepted_lines_by_kind": {
-            "Decided by": 960,
+            "Decided by": 963,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7449,6 +7449,30 @@
               "tag": "212 and 234 close",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [212 and 234 close]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2538,
+              "kind": "Decided by",
+              "tag": "stimulus_parameter Decision A restated for T2",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [stimulus_parameter"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2540,
+              "kind": "Decided by",
+              "tag": "composite stimuli wait for a dataset",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [composite stimuli wait"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2542,
+              "kind": "Decided by",
+              "tag": "oneepoch waits for a dataset",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a"
             },
             {
               "document": "did_v2_image_model_plan.md",
