@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1078,
+          "accepted_lines": 1080,
           "accepted_lines_by_kind": {
-            "Decided by": 958,
+            "Decided by": 960,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7433,6 +7433,22 @@
               "tag": "the read-speed gate is local only",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [the read-speed gate is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2534,
+              "kind": "Decided by",
+              "tag": "makers after generic migration",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [makers after generic"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2536,
+              "kind": "Decided by",
+              "tag": "212 and 234 close",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [212 and 234 close]: ("
             },
             {
               "document": "did_v2_image_model_plan.md",
