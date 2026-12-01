@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1100 decision line(s) accepted, 2 rejected; 45 cited by a class, 1055 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1101 decision line(s) accepted, 2 rejected; 45 cited by a class, 1056 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1205,6 +1205,7 @@ field). If one decides a class's disposition, that class should cite it.
 - parked epochid is a link, not a term. "Decided by Jess Haley, 2026-12-01 [parked epochid is a" (did_v2_go_forward_class_audit.md:2572).
 - unknown v1 field carries the document. "Decided by Jess Haley, 2026-12-01 [unknown v1 field carries" (did_v2_go_forward_class_audit.md:2574).
 - sorting_parameters carried as v1. "Decided by Jess Haley, 2026-12-01 [sorting_parameters" (did_v2_go_forward_class_audit.md:2576).
+- spike waveform window is start and end. "Decided by Jess Haley, 2026-12-01 [spike waveform window is" (did_v2_go_forward_class_audit.md:2578).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
