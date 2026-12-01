@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1102,
+          "accepted_lines": 1103,
           "accepted_lines_by_kind": {
-            "Decided by": 982,
+            "Decided by": 983,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7625,6 +7625,14 @@
               "tag": "vmspike resampling target is one interval",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [vmspike resampling"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2582,
+              "kind": "Decided by",
+              "tag": "spike extractor settings terms",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [spike extractor settings"
             },
             {
               "document": "did_v2_image_model_plan.md",
