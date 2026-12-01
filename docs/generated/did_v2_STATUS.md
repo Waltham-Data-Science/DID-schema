@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1085 decision line(s) accepted, 2 rejected; 45 cited by a class, 1040 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1088 decision line(s) accepted, 2 rejected; 45 cited by a class, 1043 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1190,6 +1190,9 @@ field). If one decides a class's disposition, that class should cite it.
 - oneepoch waits for a dataset. "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a" (did_v2_go_forward_class_audit.md:2542).
 - flat layout is part of generic migration. "Decided by Jess Haley, 2026-12-01 [flat layout is part of" (did_v2_go_forward_class_audit.md:2544).
 - Babu import after Dab. "Decided by Jess Haley, 2026-12-01 [Babu import after Dab]: (" (did_v2_go_forward_class_audit.md:2546).
+- generic migration is all but dataset-specific work. "Decided by Jess Haley, 2026-12-01 [generic migration is all" (did_v2_go_forward_class_audit.md:2548).
+- 785 before the Haley import. "Decided by Jess Haley, 2026-12-01 [785 before the Haley" (did_v2_go_forward_class_audit.md:2550).
+- term form before dataset imports. "Decided by Jess Haley, 2026-12-01 [term form before dataset" (did_v2_go_forward_class_audit.md:2552).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

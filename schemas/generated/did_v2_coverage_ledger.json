@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1085,
+          "accepted_lines": 1088,
           "accepted_lines_by_kind": {
-            "Decided by": 965,
+            "Decided by": 968,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7489,6 +7489,30 @@
               "tag": "Babu import after Dab",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [Babu import after Dab]: ("
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2548,
+              "kind": "Decided by",
+              "tag": "generic migration is all but dataset-specific work",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [generic migration is all"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2550,
+              "kind": "Decided by",
+              "tag": "785 before the Haley import",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [785 before the Haley"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2552,
+              "kind": "Decided by",
+              "tag": "term form before dataset imports",
+              "date": "2026-12-01",
+              "anchor": "Decided by Jess Haley, 2026-12-01 [term form before dataset"
             },
             {
               "document": "did_v2_image_model_plan.md",
