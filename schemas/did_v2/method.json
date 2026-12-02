@@ -30,8 +30,8 @@
         {
             "name": "parent_id",
             "mustBeNonEmpty": false,
-            "documentation": "The named protocol this one is a variant of. LINEAGE ONLY -- it records origin, not precedence, and the variant carries a COMPLETE copy of every setting rather than a diff. Named for its role (T15: `parent_id`, the generic lineage edge).",
-            "must_refer_to_document_class": "method"
+            "documentation": "The named protocol this one is a variant of. LINEAGE ONLY -- it records origin, not precedence, and the variant carries a COMPLETE copy of every setting rather than a diff. Named for its role (T15: `parent_id`, the generic lineage edge). It may name a PIPELINE: an `entity` of type Group whose steps are `method` documents `member of` it ([a method's parent may be a pipeline] (Jess Haley, 2026-12-02, did_v2_go_forward_class_audit.md): `method.parent_id` refers to `method,entity`), as a v1 modification of a multi-step settings document is a variant of its pipeline.",
+            "must_refer_to_document_class": "method,entity"
         }
     ],
     "file": [],

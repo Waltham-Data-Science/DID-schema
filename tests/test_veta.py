@@ -1568,8 +1568,10 @@ def test_method_is_the_inline_block_plus_an_identity():
     deps = {x["name"]: x for x in d["depends_on"]}
     # `subject_id` became `entity_id` 2026-10-08 (did_v2_entity_composition_plan.md sec. 9)
     assert set(deps) == {"software_id", "entity_id", "epoch_id", "parent_id"}
-    # the self-edge is lineage, and points at its own class
-    assert deps["parent_id"]["must_refer_to_document_class"] == "method"
+    # the self-edge is lineage, and points at its own class, or at a pipeline
+    # ([a method's parent may be a pipeline], Jess Haley, 2026-12-02,
+    # did_v2_go_forward_class_audit.md: `method.parent_id` refers to `method,entity`)
+    assert deps["parent_id"]["must_refer_to_document_class"] == "method,entity"
     assert deps["parent_id"]["mustBeNonEmpty"] is False
 
 

@@ -2401,13 +2401,15 @@
       "node": "CHEBI:15377",
       "definition": "An oxygen hydride consisting of an oxygen atom that is covalently bonded to two hydrogen atoms",
       "status": "decided",
-      "decided": "Jess Haley, 2026-10-19",
+      "decided": "Jess Haley, 2026-10-19; Jess Haley, 2026-12-02 [water's NCIm node is an equivalent], did_v2_go_forward_class_audit.md: NCIm:C0043047 (Birren water) is listed here as the equivalent, not a new row",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIm:C0043047"
+      ],
       "synonyms": []
     },
     {
@@ -10702,20 +10704,6 @@
       "synonyms": []
     },
     {
-      "name": "light sheet fluorescence microscopy",
-      "node": "openminds:technique/lightSheetFluorescenceMicroscopy",
-      "definition": "Lightsheet fluorescence microscopy is a fluorescence microscopy technique that uses a thin sheet of light to excite only fluorophores within the plane of illumination.",
-      "status": "decided",
-      "decided": "adopted from openMINDS (latest) technique, Jess Haley 2026-10-26 [census terms]",
-      "first_used_in": "no dataset yet: a did-schema binding value set (binding_registry_meta.json subject_statement_bindings)",
-      "obsolete": false,
-      "number_unit": false,
-      "canonical_unit": false,
-      "factor": false,
-      "equivalent": [],
-      "synonyms": []
-    },
-    {
       "name": "magnetic resonance imaging",
       "node": "openminds:technique/magneticResonanceImaging",
       "definition": "Any medical imaging technique that uses strong magnetic fields, magnetic field gradients, and radio waves to generate images of a specimen based on the principle of nuclear magnetic resonance.",
@@ -15713,13 +15701,15 @@
       "node": "FBbi:00000369",
       "definition": "A fluorescence microscopy method where the sample is illuminated from the side in a well-defined volume around the focal plane of the detection optics.",
       "status": "decided",
-      "decided": "TEAM-SIGN-OFF [lightsheet reader questions R1-R6] (2026-10-19, OPEN_ITEMS.md) and Jess Haley, 2026-12-02 [lightsheet technique is FBbi SPIM], did_v2_go_forward_class_audit.md: the light-sheet pyramid observation's `method.term` (DID-matlab +migrators_j/lightsheet_zarr_pyramid.m LIGHTSHEET_METHOD). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-02: label \"selective plane illumination fluorescence microscopy\", not obsolete; definition as written here; synonyms light-sheet fluorescence microscopy, light-sheet microscopy, SPIM)",
+      "decided": "TEAM-SIGN-OFF [lightsheet reader questions R1-R6] (2026-10-19, OPEN_ITEMS.md) and Jess Haley, 2026-12-02 [lightsheet technique is FBbi SPIM], did_v2_go_forward_class_audit.md: the light-sheet pyramid observation's `method.term` (DID-matlab +migrators_j/lightsheet_zarr_pyramid.m LIGHTSHEET_METHOD). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-02: label \"selective plane illumination fluorescence microscopy\", not obsolete; definition as written here; synonyms light-sheet fluorescence microscopy, light-sheet microscopy, SPIM); Jess Haley, 2026-12-02 [one row for the light-sheet technique]: the openMINDS technique/lightSheetFluorescenceMicroscopy row (adopted 2026-10-26 [census terms]) is removed and listed here as the equivalent",
       "first_used_in": "light-sheet OME-Zarr pyramids (NDI-matlab lightsheetZarrPyramid; DID-matlab lightsheet_zarr_pyramid)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "openminds:technique/lightSheetFluorescenceMicroscopy"
+      ],
       "synonyms": []
     },
     {
@@ -15743,6 +15733,48 @@
       "status": "decided",
       "decided": "Jess Haley, 2026-12-02 [lightsheet level statistic is STATO statistic], did_v2_go_forward_class_audit.md: the variable of a reduced light-sheet level's body condition (DID-matlab +migrators_j/lightsheet_zarr_level.m), replacing the name-only \"summary statistic\"; its value stays NCIT:C53319 Arithmetic Mean or NCIT:C25564 Maximum. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-02: label \"statistic\", not obsolete; definition as STATO gives it)",
       "first_used_in": "light-sheet OME-Zarr reduced levels (NDI-matlab lightsheetZarrLevel reduction_function; DID-matlab lightsheet_zarr_level)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "Savitzky–Golay smoothing filter",
+      "node": "wikidata:Q1228952",
+      "definition": "A smoothing filter that replaces each sample of a signal by the value at that sample of a low-degree polynomial fitted by least squares to the samples in a window around it.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-02 [vmspike 60 Hz removal is a Savitzky-Golay step], did_v2_go_forward_class_audit.md: the vmspike pipeline's 60 Hz removal step is this filter, with parameters line frequency (60 Hz) and polynomial order (1). Evidence: https://www.wikidata.org/wiki/Q1228952 (checked 2026-12-02: label \"Savitzky–Golay smoothing filter\", description \"algorithm to smoothen data points\"); the registry definition is written here, Wikidata's is thin",
+      "first_used_in": "vmspikefilteringparameters rm60Hz (vlt.neuro.membrane.vmnospikes remove60hz, method sgolay; DID-matlab +migrators_j/private/jVmspikeFilterSteps.m)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "utility frequency",
+      "node": "wikidata:Q1361387",
+      "definition": "The frequency of the alternating current of an electricity grid (50 Hz or 60 Hz), and of the interference it adds to a recorded signal.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-02 [vmspike 60 Hz removal is a Savitzky-Golay step], did_v2_go_forward_class_audit.md: the Savitzky-Golay step's line frequency parameter (60 Hz). An existing term first (T19): OLS4 searched 2026-12-02 (\"line frequency\", \"mains frequency\", \"utility frequency\", \"power line frequency\": no frequency term; only NCIT ECG noise findings); Wikidata Q1361387 (label \"utility frequency\", description \"AC frequency used on a given area's electricity grid\"; Q184893 \"line frequency\" is the display line rate, not this)",
+      "first_used_in": "vmspikefilteringparameters rm60Hz (vlt.neuro.membrane.vmnospikes remove60hz, method sgolay; DID-matlab +migrators_j/private/jVmspikeFilterSteps.m)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "polynomial degree",
+      "node": "OBI:0200152",
+      "definition": "The polynomial degree is a feature of a polynomial function defined as the highest power of the polynomial's terms, where the terms of a polynomial are the individual summands with the coefficients omitted.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-02 [vmspike 60 Hz removal is a Savitzky-Golay step], did_v2_go_forward_class_audit.md: the Savitzky-Golay step's polynomial order parameter (1). An existing term first (T19): https://www.ebi.ac.uk/ols4 (checked 2026-12-02: OBI:0200152 label \"polynomial degree\", not obsolete; definition as written here)",
+      "first_used_in": "vmspikefilteringparameters rm60Hz (vlt.neuro.membrane.vmnospikes remove60hz, method sgolay; DID-matlab +migrators_j/private/jVmspikeFilterSteps.m)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,

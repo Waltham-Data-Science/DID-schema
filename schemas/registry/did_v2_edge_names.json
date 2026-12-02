@@ -340,6 +340,7 @@
                     "value"
                 ],
                 "method": [
+                    "entity",
                     "method"
                 ]
             },

@@ -1651,8 +1651,8 @@
                     "name": "light microscopy"
                 },
                 {
-                    "node": "openminds:technique/lightSheetFluorescenceMicroscopy",
-                    "name": "light sheet fluorescence microscopy"
+                    "node": "FBbi:00000369",
+                    "name": "selective plane illumination fluorescence microscopy"
                 },
                 {
                     "node": "openminds:technique/magneticResonanceImaging",
