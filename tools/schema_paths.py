@@ -78,6 +78,9 @@ REGISTRY_FILES = (
     # field-name registry, one row per top-level field name; read by
     # tools/field_name_census.py.
     "did_v2_field_names.json",
+    # [edge names get a registry] (2026-12-02, did-schema #414): the edge-name
+    # registry, one row per `depends_on` name; read by tools/field_name_census.py.
+    "did_v2_edge_names.json",
 )
 # Files only tools write (schemas/generated/), by basename.
 GENERATED_FILES = (

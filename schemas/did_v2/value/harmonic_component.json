@@ -34,7 +34,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Which harmonic of the stimulus frequency: 0 = DC, 1 = F1, 2 = F2.",
+                    "documentation": "Which harmonic of the stimulus frequency: 0 = DC, 1 = F1, 2 = F2. Absent on a response derived from others: a v1 'mean+F1' response (each trial mean_i*exp(i*theta) + F1_i) is not one harmonic; it names the mean and F1 responses it is computed from as input_id edges ([mean+F1 is derived from mean and F1], did_v2_go_forward_class_audit.md; carry-188 when they cannot be named).",
                     "constraints": {}
                 },
                 {

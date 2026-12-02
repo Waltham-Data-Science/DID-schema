@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1141 decision line(s) accepted, 2 rejected; 45 cited by a class, 1096 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1162 decision line(s) accepted, 2 rejected; 45 cited by a class, 1117 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1246,6 +1246,27 @@ field). If one decides a class's disposition, that class should cite it.
 - relatum_id kept. "Decided by Jess Haley, 2026-12-01 [relatum_id kept]" (did_v2_go_forward_class_audit.md:2654).
 - lightsheet pipeline version is version number. "Decided by Jess Haley, 2026-12-02 [lightsheet pipeline" (did_v2_go_forward_class_audit.md:2656).
 - lightsheet technique is FBbi SPIM. "Decided by Jess Haley, 2026-12-02 [lightsheet technique is" (did_v2_go_forward_class_audit.md:2658).
+- date-time written at source precision. "Decided by Jess Haley, 2026-12-02 [date-time written at" (did_v2_go_forward_class_audit.md:2660).
+- an interaction has a time. "Decided by Jess Haley, 2026-12-02 [an interaction has a" (did_v2_go_forward_class_audit.md:2662).
+- an epoch keeps a time per clock. "Decided by Jess Haley, 2026-12-02 [an epoch keeps a time" (did_v2_go_forward_class_audit.md:2664).
+- clock alignment maps two times. "Decided by Jess Haley, 2026-12-02 [clock alignment maps two" (did_v2_go_forward_class_audit.md:2666).
+- Babu treatment times wait for the Babu import. "Decided by Jess Haley, 2026-12-02 [Babu treatment times" (did_v2_go_forward_class_audit.md:2668).
+- an interaction has one time. "Decided by Jess Haley, 2026-12-02 [an interaction has one" (did_v2_go_forward_class_audit.md:2670).
+- times are linked from the time, not the epoch. "Decided by Jess Haley, 2026-12-02 [times are linked from" (did_v2_go_forward_class_audit.md:2672).
+- migration reports folded ids. "Decided by Jess Haley, 2026-12-02 [migration reports folded" (did_v2_go_forward_class_audit.md:2674).
+- dev_global_time unit is measured. "Decided by Jess Haley, 2026-12-02 [dev_global_time unit is" (did_v2_go_forward_class_audit.md:2676).
+- session- and interaction-relative times have no v1 clock. "Decided by Jess Haley, 2026-12-02 [session- and" (did_v2_go_forward_class_audit.md:2678).
+- the pipeline carries the v1 id. "Decided by Jess Haley, 2026-12-02 [the pipeline carries the" (did_v2_go_forward_class_audit.md:2680).
+- vmspike steps in the writer's order. "Decided by Jess Haley, 2026-12-02 [vmspike steps in the" (did_v2_go_forward_class_audit.md:2682).
+- band-stop step states its stop band. "Decided by Jess Haley, 2026-12-02 [band-stop step states" (did_v2_go_forward_class_audit.md:2684).
+- resampling step states its smoothing window. "Decided by Jess Haley, 2026-12-02 [resampling step states" (did_v2_go_forward_class_audit.md:2686).
+- an unnamed pipeline is named from its v1 class. "Decided by Jess Haley, 2026-12-02 [an unnamed pipeline is" (did_v2_go_forward_class_audit.md:2688).
+- carry-185 and carry-186 need mapping. "Decided by Jess Haley, 2026-12-02 [carry-185 and carry-186" (did_v2_go_forward_class_audit.md:2690).
+- fixture diluent and odorant terms registered. "Decided by Jess Haley, 2026-12-02 [fixture diluent and" (did_v2_go_forward_class_audit.md:2692).
+- edge names get a registry. "Decided by Jess Haley, 2026-12-02 [edge names get a" (did_v2_go_forward_class_audit.md:2694).
+- base.id read through the switch window. "Decided by Jess Haley, 2026-12-02 [base.id read through the" (did_v2_go_forward_class_audit.md:2696).
+- queries rewritten to flat paths by hand. "Decided by Jess Haley, 2026-12-02 [queries rewritten to" (did_v2_go_forward_class_audit.md:2698).
+- layout key is flat or absent. "Decided by Jess Haley, 2026-12-02 [layout key is flat or" (did_v2_go_forward_class_audit.md:2700).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

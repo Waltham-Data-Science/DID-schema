@@ -71,7 +71,8 @@ def _base_tree():
 def _census(root):
     classes, n = FNC.load_classes(root)
     reg, _ = FNC.load_registry(root)
-    return FNC.census(classes, reg), n
+    ereg, _ = FNC.load_registry(root, FNC.EDGE_REGISTRY_NAME)
+    return FNC.census(classes, reg, ereg), n
 
 
 def test_a_clean_shared_name_is_not_a_collision(tmp_path):
@@ -302,3 +303,180 @@ def test_recorded_targets_are_not_built_into_the_class_files():
     new_names = targets - set(rows)
     assert new_names, "no recorded target names were read"
     assert sorted(new_names & set(c["decls"])) == []
+
+
+# --------------------------------------------------------------------------
+# the edge registry (Decided by Jess Haley, 2026-12-02 [edge names get a
+# registry], did_v2_go_forward_class_audit.md): report-only
+# --------------------------------------------------------------------------
+
+def _edge(name, target):
+    return {"name": name, "mustBeNonEmpty": False, "documentation": "x",
+            "must_refer_to_document_class": target}
+
+
+def _edge_tree():
+    t = _base_tree()
+    t["base.json"]["depends_on"] = [_edge("session_id", "entity")]
+    t["method.json"]["depends_on"] = [_edge("parent_id", "method"),
+                                      _edge("entity_id", "entity")]
+    t["statement.json"]["depends_on"] = [_edge("entity_id", "entity"),
+                                         _edge("value_id", "value")]
+    return t
+
+
+def _write_edge_registry(root, rows):
+    p = os.path.join(root, "schemas", "registry", FNC.EDGE_REGISTRY_NAME)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as fh:
+        json.dump({"names": rows}, fh)
+
+
+def _row(targets, status="Proposed (not decided)", meaning="m"):
+    return {"classes": sorted(targets), "must_refer_to": targets,
+            "meaning": meaning, "status": status}
+
+
+def test_the_edge_registry_is_checked_against_the_tree(tmp_path):
+    root = _tree(tmp_path, _edge_tree())
+    _write_edge_registry(root, {
+        "session_id": _row({"base": ["entity"]}),
+        # a target the tree does not declare
+        "parent_id": _row({"method": ["entity"]}),
+        # a class the tree does not declare it on
+        "entity_id": _row({"method": ["entity"], "statement": ["entity"],
+                           "observation": ["entity"]}, meaning=""),
+        "gone_id": _row({"base": ["base"]}),
+    })
+    c, _ = _census(root)
+    e = c["edge_registry"]
+    assert c["edge_names"] == 4 and c["edge_declarations"] == 5
+    assert e["rows"] == 4
+    assert e["missing"] == ["value_id"]
+    assert e["stale"] == ["gone_id"]
+    assert [(m["name"], m["what"]) for m in e["mismatched"]] == [
+        ("entity_id", "classes"), ("entity_id", "targets on observation"),
+        ("parent_id", "targets on method")]
+    assert e["no_meaning"] == ["entity_id"]
+
+
+def test_a_multi_target_edge_is_compared_as_a_set(tmp_path):
+    t = _edge_tree()
+    t["method.json"]["depends_on"] = [_edge("parent_id", "value, entity,method")]
+    root = _tree(tmp_path, t)
+    _write_edge_registry(root, {
+        "session_id": _row({"base": ["entity"]}),
+        "parent_id": _row({"method": ["entity", "method", "value"]}),
+        "entity_id": _row({"statement": ["entity"]}),
+        "value_id": _row({"statement": ["value"]}),
+    })
+    c, _ = _census(root)
+    assert c["edge_decls"]["parent_id"] == {"method": ["entity", "method", "value"]}
+    assert c["edge_registry"]["mismatched"] == []
+
+
+def test_an_edge_named_like_a_field_is_reported_by_the_edge_registry(tmp_path):
+    t = _edge_tree()
+    t["method.json"]["depends_on"].append(_edge("notes", "base"))
+    root = _tree(tmp_path, t)
+    _write_edge_registry(root, {})
+    c, _ = _census(root)
+    assert c["edge_registry"]["field_names"] == ["notes"]
+    assert c["edge_registry"]["missing"] == ["entity_id", "notes", "parent_id",
+                                             "session_id", "value_id"]
+
+
+def test_an_edge_row_decided_without_a_resolving_cited_line_is_reported():
+    edecls = {"parent_id": {"method": ["method"]}, "relatum_id": {"r": ["entity"]},
+              "x_id": {"m": ["base"]}}
+    part = "Decided in part (see `decided`); the rest Proposed (not decided)"
+    rows = {
+        "parent_id": {**_row({"method": ["method"]}, status=part),
+                      "decided": {"meaning": {"tag": "t1", "what": "x"}},
+                      "decision": ["Decided by Jess Haley, 2026-12-01 [t1] (doc)"]},
+        "relatum_id": {**_row({"r": ["entity"]}, status=part),
+                       "decided": {"colour": {"tag": "t2", "what": "x"}},
+                       "decision": []},
+        # decided aspects claimed under a Proposed status
+        "x_id": {**_row({"m": ["base"]}), "decided": {"name": {"tag": "t1", "what": "x"}},
+                 "decision": ["Decided by Jess Haley, 2026-12-01 [t1] (doc)"]},
+    }
+    e = FNC.edge_registry_check(edecls, set(), {"names": rows},
+                                resolve=lambda doc, tag: {"resolved": tag == "t1"})
+    assert e["decided_rows"] == ["parent_id", "relatum_id", "x_id"]
+    assert e["uncited"] == [("relatum_id", "colour")]
+    assert e["unknown_aspects"] == [("relatum_id", "colour")]
+    assert e["status_mismatch"] == ["x_id"]
+    assert (e["decided_tags"], e["tags_resolved"], e["tags_unresolved"]) == (2, 1, ["t2"])
+
+
+def test_a_missing_edge_registry_is_not_read_never_clean(tmp_path):
+    root = _tree(tmp_path, _edge_tree())
+    out = subprocess.run([sys.executable, TOOL, "--root", root],
+                         capture_output=True, text=True, check=False)
+    assert out.returncode == 0
+    assert out.stdout.splitlines()[0].startswith("DENOMINATOR: 8 class file(s) read")
+    assert "edge-name registry: NOT READ" in out.stdout
+    assert "EDGE REGISTRY: NOT READ" in out.stdout
+    assert "4 tree edge name(s), none compared" in out.stdout
+
+
+def _independent_edge_walk():
+    edges = {}
+    files = glob.glob(os.path.join(REPO, "schemas", "did_v2", "**", "*.json"), recursive=True)
+    for p in files:
+        with open(p) as fh:
+            j = json.load(fh)
+        for e in j.get("depends_on") or []:
+            t = sorted(x.strip() for x in e["must_refer_to_document_class"].split(","))
+            edges.setdefault(e["name"], {})[j["document_class"]["class_name"]] = t
+    return edges
+
+
+def _live_edge_rows():
+    with open(os.path.join(REPO, "schemas", "registry", FNC.EDGE_REGISTRY_NAME)) as fh:
+        return json.load(fh)["names"]
+
+
+def test_the_live_edge_registry_has_one_row_per_tree_edge_with_its_targets():
+    edges = _independent_edge_walk()
+    assert len(edges) > 0
+    rows = _live_edge_rows()
+    assert sorted(rows) == sorted(edges)
+    for n, row in rows.items():
+        assert row["classes"] == sorted(edges[n]), n
+        assert row["must_refer_to"] == edges[n], n
+        assert row["meaning"].strip(), n
+    c, _ = _census(REPO)
+    e = c["edge_registry"]
+    assert e is not None, "schemas/registry/did_v2_edge_names.json was not read"
+    assert c["edge_names"] == len(edges)
+    assert (e["missing"], e["stale"], e["mismatched"]) == ([], [], [])
+
+
+def test_only_the_edge_rows_a_decision_names_are_decided():
+    """Operating rule 4: [parent_id has one meaning] and [relatum_id kept] are the
+    only decisions naming an edge row; every other row stays Proposed."""
+    rows = _live_edge_rows()
+    decided = sorted(n for n, r in rows.items() if r["status"] != "Proposed (not decided)")
+    assert decided == ["parent_id", "relatum_id"]
+    assert {a: x["tag"] for a, x in rows["parent_id"]["decided"].items()} == {
+        "name": "parent_id has one meaning", "meaning": "parent_id has one meaning"}
+    assert {a: x["tag"] for a, x in rows["relatum_id"]["decided"].items()} == {
+        "name": "relatum_id kept"}
+    for n in decided:
+        assert all("Decided by" in line for line in rows[n]["decision"]), n
+    e = FNC.edge_registry_check(_independent_edge_walk(), set(), {"names": rows})
+    assert e["tags_resolved"] == e["decided_tags"] == 2, e["tags_unresolved"]
+    assert (e["uncited"], e["unknown_aspects"], e["status_mismatch"]) == ([], [], [])
+
+
+def test_the_live_run_reports_the_edge_registry_after_its_denominator():
+    out = subprocess.run([sys.executable, TOOL], capture_output=True, text=True,
+                         check=False, cwd=REPO)
+    assert out.returncode == 0
+    lines = out.stdout.splitlines()
+    n = len(_independent_edge_walk())
+    assert f"edge names {n} (" in lines[1]
+    assert any(line.startswith(f"EDGE REGISTRY: {n} row(s) against {n} tree edge name(s)")
+               for line in lines)
