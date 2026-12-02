@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1162 decision line(s) accepted, 2 rejected; 45 cited by a class, 1117 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1193 decision line(s) accepted, 2 rejected; 45 cited by a class, 1148 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1267,6 +1267,37 @@ field). If one decides a class's disposition, that class should cite it.
 - base.id read through the switch window. "Decided by Jess Haley, 2026-12-02 [base.id read through the" (did_v2_go_forward_class_audit.md:2696).
 - queries rewritten to flat paths by hand. "Decided by Jess Haley, 2026-12-02 [queries rewritten to" (did_v2_go_forward_class_audit.md:2698).
 - layout key is flat or absent. "Decided by Jess Haley, 2026-12-02 [layout key is flat or" (did_v2_go_forward_class_audit.md:2700).
+- lightsheet level statistic is STATO statistic. "Decided by Jess Haley, 2026-12-02 [lightsheet level" (did_v2_go_forward_class_audit.md:2702).
+- old time classes retire as the new value lands. "Decided by Jess Haley, 2026-12-02 [old time classes retire" (did_v2_go_forward_class_audit.md:2704).
+- each time writer writes the new shape. "Decided by Jess Haley, 2026-12-02 [each time writer writes" (did_v2_go_forward_class_audit.md:2706).
+- one row for the light-sheet technique. "Decided by Jess Haley, 2026-12-02 [one row for the" (did_v2_go_forward_class_audit.md:2708).
+- vmspike never resamples. "Decided by Jess Haley, 2026-12-02 [vmspike never resamples]" (did_v2_go_forward_class_audit.md:2710).
+- vmspike 60 Hz removal is a Savitzky-Golay step. "Decided by Jess Haley, 2026-12-02 [vmspike 60 Hz removal is" (did_v2_go_forward_class_audit.md:2712).
+- water's NCIm node is an equivalent. "Decided by Jess Haley, 2026-12-02 [water's NCIm node is an" (did_v2_go_forward_class_audit.md:2714).
+- a method's parent may be a pipeline. "Decided by Jess Haley, 2026-12-02 [a method's parent may be" (did_v2_go_forward_class_audit.md:2716).
+- the pipeline records what v1 NDI ran. "Decided by Jess Haley, 2026-12-02 [the pipeline records" (did_v2_go_forward_class_audit.md:2718).
+- bandwidth accepted within 1e-12. "Decided by Jess Haley, 2026-12-02 [bandwidth accepted" (did_v2_go_forward_class_audit.md:2720).
+- mean+F1 stays a stored calculation. "Decided by Jess Haley, 2026-12-02 [mean+F1 stays a stored" (did_v2_go_forward_class_audit.md:2722).
+- carry-187 not modelled, carry-188 malformed. "Decided by Jess Haley, 2026-12-02 [carry-187 not modelled" (did_v2_go_forward_class_audit.md:2724).
+- a tuning curve from mean+F1 names its calculation. "Decided by Jess Haley, 2026-12-02 [a tuning curve from" (did_v2_go_forward_class_audit.md:2726).
+- kept epoch-file documents cite carry rows. "Decided by Jess Haley, 2026-12-02 [kept epoch-file" (did_v2_go_forward_class_audit.md:2728).
+- a time states its relation to its origin. "Decided by Jess Haley, 2026-12-02 [a time states its" (did_v2_go_forward_class_audit.md:2730).
+- origin relation terms. "Decided by Jess Haley, 2026-12-02 [origin relation terms]" (did_v2_go_forward_class_audit.md:2732).
+- a filter step's presence is the do_filter record. "Decided by Jess Haley, 2026-12-02 [a filter step's presence" (did_v2_go_forward_class_audit.md:2734).
+- one type per value slot path. "Decided by Jess Haley, 2026-12-02 [one type per value slot" (did_v2_go_forward_class_audit.md:2736).
+- a quantity cell is named for its kind. "Decided by Jess Haley, 2026-12-02 [a quantity cell is named" (did_v2_go_forward_class_audit.md:2738).
+- a kind's slot is named for its unit or its quantity. "Decided by Jess Haley, 2026-12-02 [a kind's slot is named" (did_v2_go_forward_class_audit.md:2740).
+- origin relations are RO and BFO terms. "Decided by Jess Haley, 2026-12-02 [origin relations are RO" (did_v2_go_forward_class_audit.md:2742).
+- a query may join v1 and v2 documents. "Decided by Jess Haley, 2026-12-02 [a query may join v1 and" (did_v2_go_forward_class_audit.md:2744).
+- search counts by layout built in NDI search. "Decided by Jess Haley, 2026-12-02 [search counts by layout" (did_v2_go_forward_class_audit.md:2746).
+- a one-class query names its class. "Decided by Jess Haley, 2026-12-02 [a one-class query names" (did_v2_go_forward_class_audit.md:2748).
+- the session index is updated incrementally. "Decided by Jess Haley, 2026-12-02 [the session index is" (did_v2_go_forward_class_audit.md:2750).
+- a timed relation falls back to all its ends' sessions. "Decided by Jess Haley, 2026-12-02 [a timed relation falls" (did_v2_go_forward_class_audit.md:2752).
+- a supporting document belongs to the sessions that use it. "Decided by Jess Haley, 2026-12-02 [a supporting document" (did_v2_go_forward_class_audit.md:2754).
+- a date reading keeps its clock owner. "Decided by Jess Haley, 2026-12-02 [a date reading keeps its" (did_v2_go_forward_class_audit.md:2756).
+- shared times have content-derived ids. "Decided by Jess Haley, 2026-12-02 [shared times have" (did_v2_go_forward_class_audit.md:2758).
+- a directed relation has one time. "Decided by Jess Haley, 2026-12-02 [a directed relation has" (did_v2_go_forward_class_audit.md:2760).
+- inline times declare repeat and clock tolerance. "Decided by Jess Haley, 2026-12-02 [inline times declare" (did_v2_go_forward_class_audit.md:2762).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
