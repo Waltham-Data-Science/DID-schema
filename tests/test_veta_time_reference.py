@@ -229,14 +229,18 @@ def test_the_time_edges_and_rules():
     assert edges["clock_owner_id"]["must_refer_to_document_class"] == "entity"
     assert [r["name"] for r in root["rules"]] == [
         "absolute_reading_no_origin", "relative_reading_owner", "reading_one_epoch_frame",
-        "reading_end_not_before_start", "origin_acyclic"]
+        "reading_end_not_before_start", "origin_acyclic", "origin_relation_with_frame_or_origin"]
 
 
 def test_every_time_states_its_relation_to_its_origin():
     """[a time states its relation to its origin], [origin relations are RO and
-    BFO terms] (Jess Haley, 2026-12-02): a required, closed `origin_relation`
-    on the shared time and on the inline time, the same three terms on both,
-    each registered. DENOMINATOR: 2 carriers x 3 terms."""
+    BFO terms] (Jess Haley, 2026-12-02): a closed `origin_relation` on the
+    shared time and on the inline time, the same three terms on both, each
+    registered. AMENDED by [a bare date-time has no frame and no origin
+    relation] (2026-12-02): not required by the field; the rule
+    origin_relation_with_frame_or_origin requires it on a time with a frame or
+    an origin and refuses it on one with neither, on both carriers.
+    DENOMINATOR: 2 carriers x 3 terms."""
     want = [("RO:0002092", "happens during"), ("BFO:0000062", "preceded by"),
             ("BFO:0000063", "precedes")]
     with open(os.path.join(os.path.dirname(VETA), "registry", "did_v2_term_registry.json")) as fh:
@@ -246,7 +250,7 @@ def test_every_time_states_its_relation_to_its_origin():
     n = 0
     for f in carriers:
         assert f["type"] == "ontology_term"
-        assert f["mustBeNonEmpty"] is True
+        assert f["mustBeNonEmpty"] is False
         b = f["constraints"]["binding"]
         assert b["strength"] == "required" and b["root"] == "time_origin_relation"
         assert [(v["node"], v["name"]) for v in b["values"]] == want
@@ -254,6 +258,9 @@ def test_every_time_states_its_relation_to_its_origin():
             assert v in registered, v
             n += 1
     assert n == 6
+    for cls in ("time_reference", "interaction"):
+        rules = [r["name"] for r in BUILT[cls][1]["rules"]]
+        assert "origin_relation_with_frame_or_origin" in rules, cls
 
 
 def test_inline_and_shared_times_declare_the_same_leaves():

@@ -399,7 +399,7 @@
             "type": "ontology_term",
             "meaning": "How a time stands to its origin (or frame): a registered term whose definition fixes what any number on the time counts from.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status until the lines reach did_v2_go_forward_class_audit.md: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) make it required on every time, closed to RO:0002092, BFO:0000062 and BFO:0000063."
+            "note": "Recorded elsewhere, not this row's status: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) close it to RO:0002092, BFO:0000062 and BFO:0000063; [a bare date-time has no frame and no origin relation] (2026-12-02) makes it required only on a time with a frame or an origin (rule origin_relation_with_frame_or_origin)."
         },
         "parameters": {
             "type": "structure",
