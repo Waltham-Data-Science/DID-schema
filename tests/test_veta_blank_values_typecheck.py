@@ -178,7 +178,6 @@ def _structure_blank_is_rebuilt(ftype, blank):
 # Each entry is (class_name, dotted field path, declared type).
 # ---------------------------------------------------------------------------
 KNOWN_DIVERGENT = {
-    ("absolute_time_reference", "value.duration", "time"),
     ("chemical", "value.concentration", "concentration"),   # #73 item 59: was value.amount
     ("concentration", "value", "concentration"),
     ("current", "value", "current"),
@@ -200,9 +199,6 @@ KNOWN_DIVERGENT = {
     ("mass", "value", "mass"),
     # the three pyraview rows left with the class (deleted 2026-10-30, [one
     # folder, final classes only])
-    ("relative_time_reference", "value.duration", "time"),
-    ("relative_time_reference", "value.end", "time"),   # CHANGE 6 (2026-10-02): the same time cell as start/duration
-    ("relative_time_reference", "value.start", "time"),
     # ("sampled_body", "sample_time.dt"/".t0") REMOVED 2026-08-15: the body-side
     # `sample_time` retired into `axes` (signed sec.2, step 5), so these two rows
     # name fields that no longer exist. Deleted in the same commit that retired

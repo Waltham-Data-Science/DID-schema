@@ -224,7 +224,10 @@ def test_subject_is_bare_identity():
     # field: notes], did_v2_go_forward_class_audit.md)
     assert fields == {"type", "name", "local_identifier", "notes",
                       "global_identifier"}, fields
-    assert [d["name"] for d in RECORDS["entity"][1]["depends_on"]] == ["time_reference_id"]
+    # [times are linked from the time, not the epoch] (Jess Haley, 2026-12-02):
+    # the entity's time_reference_id edge is dropped; a time names its entity
+    # by `frame_id` (T1: entities hold identity)
+    assert [d["name"] for d in RECORDS["entity"][1]["depends_on"]] == []
 
 
 def test_subject_statement_restored_and_owns_variable():
@@ -617,11 +620,17 @@ def test_conditions_and_method_parameters_are_one_entry():
 def test_session_bounded_reference():
     """INVERTED 2026-09-25 (#65 increment 3b, jess: schema first). This checked the
     class's shape; the class is now DELETED, and its bounded window lives on
-    `relative_time_reference` (relative_to -> the session, start + duration)."""
+    `relative_time_reference` (relative_to -> the session, start + duration).
+    2026-12-02 ([old time classes retire as the new value lands]):
+    relative_time_reference is retired too, and a time during the session is a
+    `time_reference` framed by the session ([frame lives on the time])."""
     for gone in ("session_bounded_reference", "session_relative_reference",
-                 "epoch_bounded_reference"):
-        assert gone not in RECORDS, f"{gone} came back; increment 3b deleted it"
-    assert "time_reference" in _chain("relative_time_reference")
+                 "epoch_bounded_reference", "relative_time_reference",
+                 "absolute_time_reference"):
+        assert gone not in RECORDS, f"{gone} came back"
+    tr = RECORDS["time_reference"][1]
+    assert tr["document_class"].get("abstract") is False
+    assert "frame_id" in [d["name"] for d in tr["depends_on"]]
 
 
 def test_directed_relation_optional_time_reference():
@@ -2796,8 +2805,11 @@ DID_CLOCKTYPE_NODES = {
 # says clock_alignment_configuration.clock "must use the same four" as the time
 # model -- so both are listed and the test compares them to each other, not each
 # to a separate expectation.
+# 2026-12-02 ([old time classes retire as the new value lands], Jess Haley):
+# relative_time_reference left with its `value.clock`, and a time carries no
+# clock term ([time readings have no clock term]); the four terms stay
+# registered and clock_alignment_configuration.clock is the one carrier left.
 _CLOCKTYPE_FIELDS = [
-    ("relative_time_reference", ("value", "clock")),
     ("clock_alignment_configuration", ("clock",)),
 ]
 
@@ -2901,10 +2913,11 @@ def test_clock_fields_are_ontology_terms_bound_to_the_same_four():
         # maxLength was a char-cell constraint and has no meaning on a NodeRef
         assert "maxLength" not in fld["constraints"], where
         seen.append(b)
-    assert len(seen) == len(_CLOCKTYPE_FIELDS) == 2
-    assert seen[0] == seen[1], (
-        "the two did_clocktype carriers have diverged; gate 1 of the "
+    assert len(seen) == len(_CLOCKTYPE_FIELDS) == 1
+    assert all(b == seen[0] for b in seen), (
+        "the did_clocktype carriers have diverged; gate 1 of the "
         "clock-alignment sign-off requires the SAME four")
+    assert "relative_time_reference" not in RECORDS
 
 
 def test_clocktype_nodes_are_the_registered_terms():
@@ -2935,8 +2948,8 @@ def test_clocktype_nodes_are_the_registered_terms():
         assert [(v["node"], v["name"]) for v in b["values"]] == [
             DID_CLOCKTYPE_NODES[t] for t in DID_CLOCKTYPE_TERMS], cls
         checked += len(b["values"])
-    assert checked == 8, (
-        f"expected 8 nodes (4 terms x 2 carriers); inspected {checked}")
+    assert checked == 4, (
+        f"expected 4 nodes (4 terms x 1 carrier since 2026-12-02); inspected {checked}")
 
 
 def test_retiring_epoch_clock_fields_untouched_by_67():

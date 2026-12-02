@@ -64,7 +64,7 @@
   "zarr"
  ],
  "denominator": {
-  "classes_in_the_built_set": 22,
+  "classes_in_the_built_set": 21,
   "classes_that_are_v1_sources": 26,
   "classes_vouched_only_by_the_cited_plan": [
    "acquisition_epoch",
@@ -73,6 +73,7 @@
    "dataset",
    "intensity_observation",
    "label_calculation",
+   "relative_time_reference",
    "software",
    "speedtuning_calc",
    "strain",
@@ -991,10 +992,11 @@
    "after_built": [
     "clock_alignment_policy",
     "calculation",
-    "item",
+    "item"
+   ],
+   "after_not_built": [
     "relative_time_reference"
    ],
-   "after_not_built": [],
    "before": [
     "syncgraph"
    ],
@@ -1019,7 +1021,6 @@
      "named_in_cited_plan"
     ],
     "relative_time_reference": [
-     "built",
      "named_in_cited_plan"
     ],
     "syncgraph": [
@@ -1028,7 +1029,9 @@
     ]
    },
    "note": "Built schema-side 2026-09-25; DID-matlab's depends_on must gain a position before a repeated name can be stored.",
-   "plan_only_classes": [],
+   "plan_only_classes": [
+    "relative_time_reference"
+   ],
    "tenet": "T15"
   },
   {

@@ -14,8 +14,8 @@ else is **Proposed (not decided)**, whatever any prose says.
 
 | | count |
 |---|---|
-| target classes | 94 |
-| settled (persist) | 94 |
+| target classes | 92 |
+| settled (persist) | 92 |
 | `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 0 |
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |

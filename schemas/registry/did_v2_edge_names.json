@@ -60,6 +60,22 @@
             "meaning": "The clock alignment policy an alignment belongs to.",
             "status": "Proposed (not decided)"
         },
+        "clock_owner_id": {
+            "classes": [
+                "interaction",
+                "time_reference"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "entity"
+                ],
+                "time_reference": [
+                    "entity"
+                ]
+            },
+            "meaning": "Whose clock counted a relative reading, a device ([time readings have no clock term]); on an interaction, its inline time's.",
+            "status": "Proposed (not decided)"
+        },
         "coordinate_system_id": {
             "classes": [
                 "position",
@@ -164,6 +180,22 @@
             "meaning": "The formulation a dose gave.",
             "status": "Proposed (not decided)"
         },
+        "frame_id": {
+            "classes": [
+                "interaction",
+                "time_reference"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "entity"
+                ],
+                "time_reference": [
+                    "entity"
+                ]
+            },
+            "meaning": "What a time belongs to: an epoch, the session or dataset, or a group entity of epochs (a time with no reading only); on an interaction, the frame of its inline time ([frame lives on the time]).",
+            "status": "Proposed (not decided)"
+        },
         "ingredient_id": {
             "classes": [
                 "dose",
@@ -195,7 +227,7 @@
                     "statement"
                 ],
                 "clock_alignment": [
-                    "relative_time_reference"
+                    "time_reference"
                 ],
                 "clock_alignment_configuration": [
                     "entity"
@@ -203,7 +235,7 @@
             },
             "meaning": "What goes in: a calculation's sources, or the timeline (or rig) a clock alignment or its rule maps from.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02) names a clock alignment's timelines by `input_id` and `output_id`, each a `time_reference`."
+            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02) names a clock alignment's timelines by `input_id` and `output_id`, each a `time_reference`. Built in did-schema #306 step 2 (with [old time classes retire as the new value lands])."
         },
         "instrument_id": {
             "classes": [
@@ -294,6 +326,22 @@
             "meaning": "The operating system (a software entity) the producing run executed on.",
             "status": "Proposed (not decided)"
         },
+        "origin_id": {
+            "classes": [
+                "interaction",
+                "time_reference"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "base"
+                ],
+                "time_reference": [
+                    "base"
+                ]
+            },
+            "meaning": "What a relative reading counts from: an epoch, a device, the session or dataset, an interaction or another time ([what a time is measured from]); on an interaction, its inline time's.",
+            "status": "Proposed (not decided)"
+        },
         "output_id": {
             "classes": [
                 "clock_alignment",
@@ -301,7 +349,7 @@
             ],
             "must_refer_to": {
                 "clock_alignment": [
-                    "relative_time_reference"
+                    "time_reference"
                 ],
                 "clock_alignment_configuration": [
                     "entity"
@@ -309,7 +357,7 @@
             },
             "meaning": "What comes out: the timeline (or rig) a clock alignment or its rule maps onto.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02); see `input_id`."
+            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02); see `input_id`. Built in did-schema #306 step 2 (with [old time classes retire as the new value lands])."
         },
         "owner_id": {
             "classes": [
@@ -387,19 +435,16 @@
         },
         "referent_id": {
             "classes": [
-                "coordinate_system",
-                "relative_time_reference"
+                "coordinate_system"
             ],
             "must_refer_to": {
                 "coordinate_system": [
                     "base"
-                ],
-                "relative_time_reference": [
-                    "base"
                 ]
             },
-            "meaning": "The document a reference is relative to: what a time is measured against, or what a coordinate system's reference point is on.",
-            "status": "Proposed (not decided)"
+            "meaning": "The document a coordinate system's reference point is on.",
+            "status": "Proposed (not decided)",
+            "note": "relative_time_reference.referent_id left with its class (Jess Haley 2026-12-02 [old time classes retire as the new value lands]); a time names what it counts from by `origin_id`."
         },
         "relatum_id": {
             "classes": [
@@ -479,14 +524,10 @@
         "time_reference_id": {
             "classes": [
                 "directed_relation",
-                "entity",
                 "interaction"
             ],
             "must_refer_to": {
                 "directed_relation": [
-                    "time_reference"
-                ],
-                "entity": [
                     "time_reference"
                 ],
                 "interaction": [
@@ -495,7 +536,7 @@
             },
             "meaning": "A time reference saying when a thing existed or happened.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [an interaction has one time] (2026-12-02) makes `interaction.time_reference_id` exactly one time; [times are linked from the time, not the epoch] (2026-12-02) drops the epoch entity's edge. Not built (siblings first)."
+            "note": "Recorded elsewhere, not this row's status: [an interaction has one time] (2026-12-02) makes `interaction.time_reference_id` exactly one time; [times are linked from the time, not the epoch] (2026-12-02) drops the entity's edge. Both built in did-schema #306 step 2."
         },
         "value_id": {
             "classes": [

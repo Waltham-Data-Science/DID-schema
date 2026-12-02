@@ -50,12 +50,12 @@ VETA = os.path.join(REPO_ROOT, "schemas", "did_v2")
 # of every epistemic error recorded in CLAUDE.md.
 GOVERNED = {
     # Renamed by T15 (2026-09-25): the family repeats one name, `time_reference_id`.
-    ("interaction", "time_reference_id"),
     ("directed_relation", "time_reference_id"),
-    # `epoch` merged into `entity` 2026-10-08 (signed,
-    # did_v2_entity_composition_plan.md): the family moved with it, so every
-    # entity -- an epoch, a session, a worm -- gets the same rule for its extent.
-    ("entity", "time_reference_id"),
+    # LEFT 2026-12-02 (Jess Haley, did_v2_go_forward_class_audit.md):
+    # interaction.time_reference_id is one time and its referent_unique_by is
+    # dropped ([an interaction has one time]); entity.time_reference_id is
+    # dropped ([times are linked from the time, not the epoch]). Neither
+    # decision covers directed_relation, so its family keeps the rule.
 }
 # Clock AND referent: [device clocks on one epoch] (Jess Haley, 2026-10-26,
 # did_v2_go_forward_class_audit.md); DID-matlab reads the list since d2c9c1e4.
@@ -147,7 +147,7 @@ def test_the_documentation_says_the_index_means_nothing_on_its_own():
     # DENOMINATOR, asserted rather than printed: a loop over a collection that
     # could be empty passes having checked nothing.
     print(f'DENOMINATOR: {len(GOVERNED)} governed families, {checked} documentation strings checked')
-    assert checked == len(GOVERNED) == 3
+    assert checked == len(GOVERNED) == 1   # 3 -> 1 on 2026-12-02 (GOVERNED's note)
 
 
 def test_no_start_anchor_or_end_anchor_edge_was_built():
@@ -225,11 +225,16 @@ def test_the_rule_is_checkable_on_exactly_one_class_today_and_says_so():
     # anticipated. `epoch_bounded_reference` is deleted, so the handle's copy of
     # `value.clock` went with it, and the two session leaves that held the
     # documents are deleted too.
-    assert with_clock == ["relative_time_reference"], (
+    # 1 -> 0 on 2026-12-02, [old time classes retire as the new value lands]
+    # (Jess Haley): relative_time_reference is retired and a time carries no
+    # clock term ([time readings have no clock term]). The rule left on
+    # directed_relation has nothing to compare; whether it stays is not decided.
+    assert with_clock == [], (
         f"the set of classes the rule can compare has changed: {with_clock}. "
         "Update it deliberately.")
     for legacy in ("session_relative_reference", "session_bounded_reference",
-                   "epoch_bounded_reference"):
+                   "epoch_bounded_reference", "relative_time_reference",
+                   "absolute_time_reference"):
         assert legacy not in entries, f"{legacy} came back; increment 3b deleted it"
 
 
@@ -240,7 +245,7 @@ def test_the_rule_is_documented_as_clock_and_referent():
     governed family states the amendment AND declares the list, and none still
     says the key waits for them."""
     fams = _families()
-    assert len(GOVERNED) == 3 and GOVERNED <= set(fams)
+    assert len(GOVERNED) == 1 and GOVERNED <= set(fams)
     for key in sorted(GOVERNED):
         doc = fams[key]["documentation"]
         assert "[device clocks on one epoch]" in doc and "referent_id" in doc, key

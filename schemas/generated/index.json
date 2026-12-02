@@ -82,16 +82,6 @@
             "disposition": "persist"
         },
         {
-            "class_name": "absolute_time_reference",
-            "family": "time_reference",
-            "class_version": "3.1.0",
-            "superclasses": [
-                "time_reference"
-            ],
-            "path": "schemas/did_v2/time_reference/absolute_time_reference.json",
-            "disposition": "persist"
-        },
-        {
             "class_name": "acceleration",
             "family": "value",
             "class_version": "1.0.0",
@@ -741,16 +731,6 @@
                 "base"
             ],
             "path": "schemas/did_v2/relation/relation.json",
-            "disposition": "persist"
-        },
-        {
-            "class_name": "relative_time_reference",
-            "family": "time_reference",
-            "class_version": "2.2.0",
-            "superclasses": [
-                "time_reference"
-            ],
-            "path": "schemas/did_v2/time_reference/relative_time_reference.json",
             "disposition": "persist"
         },
         {

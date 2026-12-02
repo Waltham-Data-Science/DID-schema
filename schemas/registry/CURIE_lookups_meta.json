@@ -155,7 +155,7 @@
             "uri_base": "http://www.w3.org/2006/time#",
             "uri_style": "fragment",
             "approximate": false,
-            "documentation": "W3C Time Ontology in OWL. Expansion rule: 'time:intervalDuring' -> 'http://www.w3.org/2006/time#intervalDuring'. Used by relative_time_reference.value.relation for Allen's thirteen interval relations. A W3C Recommendation, so terms are stable and nothing needs minting.",
+            "documentation": "W3C Time Ontology in OWL. Expansion rule: 'time:intervalDuring' -> 'http://www.w3.org/2006/time#intervalDuring'. Used by the retired relative_time_reference.value.relation (2026-12-02, [old time classes retire as the new value lands]) for Allen's thirteen interval relations; kept for reading v1 relations. A W3C Recommendation, so terms are stable and nothing needs minting.",
             "spelling": "time",
             "spelling_source": "W3C OWL-Time",
             "synonyms": []

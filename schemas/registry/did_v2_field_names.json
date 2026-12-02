@@ -523,7 +523,7 @@
             "meaning": "How much or what: the role field, typed by the document's value kind (the `value` mixin in `superclasses`), whose kinds name the slots inside it ([flat document layout is the target]).",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
             "role": true,
-            "open": "Proposed (not decided): the `value` of `absolute_time_reference` and `relative_time_reference` is declared by classes that are not value kinds; the time classes are rewritten by the time-model pass (#306). (`demo.value` is decided: [demo takes a number value kind].)",
+            "open": "Proposed (not decided): `time_reference.value` (the time, `start` and `end` cells: [time fields are value start and end]) is declared by a class that is not a value kind; it replaced the `value` of the retired `absolute_time_reference` and `relative_time_reference` on 2026-12-02 ([old time classes retire as the new value lands], #306). (`demo.value` is decided: [demo takes a number value kind].)",
             "decided": {
                 "name": {
                     "tag": "naming review limited to flagged names",
