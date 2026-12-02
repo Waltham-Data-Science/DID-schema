@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1180,
+          "accepted_lines": 1193,
           "accepted_lines_by_kind": {
-            "Decided by": 1060,
+            "Decided by": 1073,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8249,6 +8249,110 @@
               "tag": "one type per value slot path",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [one type per value slot"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2738,
+              "kind": "Decided by",
+              "tag": "a quantity cell is named for its kind",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a quantity cell is named"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2740,
+              "kind": "Decided by",
+              "tag": "a kind's slot is named for its unit or its quantity",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a kind's slot is named"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2742,
+              "kind": "Decided by",
+              "tag": "origin relations are RO and BFO terms",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [origin relations are RO"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2744,
+              "kind": "Decided by",
+              "tag": "a query may join v1 and v2 documents",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a query may join v1 and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2746,
+              "kind": "Decided by",
+              "tag": "search counts by layout built in NDI search",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [search counts by layout"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2748,
+              "kind": "Decided by",
+              "tag": "a one-class query names its class",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a one-class query names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2750,
+              "kind": "Decided by",
+              "tag": "the session index is updated incrementally",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [the session index is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2752,
+              "kind": "Decided by",
+              "tag": "a timed relation falls back to all its ends' sessions",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a timed relation falls"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2754,
+              "kind": "Decided by",
+              "tag": "a supporting document belongs to the sessions that use it",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a supporting document"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2756,
+              "kind": "Decided by",
+              "tag": "a date reading keeps its clock owner",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a date reading keeps its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2758,
+              "kind": "Decided by",
+              "tag": "shared times have content-derived ids",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [shared times have"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2760,
+              "kind": "Decided by",
+              "tag": "a directed relation has one time",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a directed relation has"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2762,
+              "kind": "Decided by",
+              "tag": "inline times declare repeat and clock tolerance",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [inline times declare"
             },
             {
               "document": "did_v2_image_model_plan.md",
