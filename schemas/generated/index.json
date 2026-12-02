@@ -876,7 +876,7 @@
         {
             "class_name": "time_reference",
             "family": "time_reference",
-            "class_version": "4.0.0",
+            "class_version": "5.0.0",
             "superclasses": [
                 "base"
             ],
