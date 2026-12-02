@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1199,
+          "accepted_lines": 1202,
           "accepted_lines_by_kind": {
-            "Decided by": 1079,
+            "Decided by": 1082,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8401,6 +8401,30 @@
               "tag": "an acquisition time on a device clock is an epoch-style time",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [an acquisition time on a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2776,
+              "kind": "Decided by",
+              "tag": "a body or value passes its sessions to what it names",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a body or value passes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2778,
+              "kind": "Decided by",
+              "tag": "a pipeline named by method_id is a supporting document",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a pipeline named by"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2780,
+              "kind": "Decided by",
+              "tag": "a body owned by a value follows the value",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a body owned by a value"
             },
             {
               "document": "did_v2_image_model_plan.md",
