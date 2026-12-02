@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-01T20:06:26Z",
+    "fetched_at": "2026-12-02T15:17:44Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -106,6 +106,13 @@
             "state_reason": "completed",
             "title": "V2: entity search resolves a term through the term registry (node, equivalents, synonyms)"
         },
+        "vh-lab/ndi-matlab#1352": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Dab: 26 documents carried as v1 cite no carry-register row"
+        },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
             "closed_at": "2026-12-01T14:06:48Z",
@@ -185,23 +192,23 @@
         },
         "waltham-data-science/did-schema#435": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-02T09:21:36Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "oridir: v1 vector.bandwidth left NDI's template (13c349ab6); keep it in V_eta?"
         },
         "waltham-data-science/did-schema#436": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-02T09:21:39Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "oridir fwhh has two meanings by writer version (octaves vs degrees)"
         },
         "waltham-data-science/did-schema#437": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-02T09:21:42Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "stimulus_response_scalar response_type 'mean+F1' has no term"
         },
         "waltham-data-science/did-schema#89": {
