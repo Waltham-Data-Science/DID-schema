@@ -2875,6 +2875,93 @@
       "kind_basis": "decided"
     },
     {
+      "id": "carry-183",
+      "v1_class": "sorting_parameters",
+      "fields": [
+        "sorting_parameters.graphical_mode",
+        "sorting_parameters.num_pca_features",
+        "sorting_parameters.interpolation",
+        "sorting_parameters.min_clusters",
+        "sorting_parameters.max_clusters",
+        "sorting_parameters.num_start"
+      ],
+      "when": "always: no corpus holds a sorting_parameters document, and its settings' meanings come from NDI's doc lines (ndi.app.spikesorter), not its code (DID-matlab +migrators_j/sorting_parameters.m, VH-Lab/DID-matlab#568); a document whose app block names the run environment is carry-002",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "sorting_parameters carried as v1"
+      },
+      "issue": "VH-Lab/DID-matlab#486",
+      "home": "a v2 method for the spike sorter's settings, with terms, when a dataset needs it (none yet)",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-184",
+      "v1_class": "virus_injection",
+      "fields": [
+        "virus_injection.virus_OntologyName"
+      ],
+      "when": "the Addgene slot holds a construct name, not a number (Birren's \"AddGene:AAV9-hSyn-hM3D(Gq)-mCherry\"): it is not an Addgene id, so the generic stage carries the document whole as v1 (DID-matlab +migrators_j/virus_injection.m, VH-Lab/DID-matlab#568)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "Birren construct name carried for mapping"
+      },
+      "homes": [
+        "the Addgene plasmid's RRID (RRID:Addgene_<n>) as the virus term"
+      ],
+      "decides": "which Addgene plasmid the construct name is",
+      "resolved_by": "Birren's dataset map (RRID:Addgene_50474 for AAV9-hSyn-hM3D(Gq)-mCherry)",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-185",
+      "v1_class": "spike_extraction_parameters_modification",
+      "fields": [
+        "epochid.epochid"
+      ],
+      "when": "a settings document pass 1 deferred for its epoch (spike_extraction_parameters_modification or vmspikefilteringparameters, did2:convert:needsEpochContext) whose epoch the epoch pass cannot resolve: no epoch entity of its session holds the epoch string and the batch holds no session to mint one for (DID-matlab did2.convert.epochMint resolveDeferredMethods, counted methods_deferred_carried_unresolved; VH-Lab/DID-matlab#568)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "carry-185 and carry-186 need mapping"
+      },
+      "homes": [
+        "the `epoch_id` edge to the epoch entity the string names"
+      ],
+      "decides": "which epoch of which session the string names",
+      "resolved_by": "the dataset's import, or a migration run whose batch holds the session",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-186",
+      "v1_class": "spike_extraction_parameters",
+      "fields": [
+        "spike_extraction_parameters.do_filter",
+        "spike_extraction_parameters.filter_type",
+        "spike_extraction_parameters.filter_low",
+        "spike_extraction_parameters.filter_high",
+        "spike_extraction_parameters.filter_order",
+        "spike_extraction_parameters.filter_ripple",
+        "spike_extraction_parameters.threshold_method",
+        "vmspikefilteringparameters.filter_algorithm",
+        "vmspikefilteringparameters.filter_algorithm_parameters",
+        "vmspikefilteringparameters.rm60Hz"
+      ],
+      "when": "a spike_extraction_parameters, spike_extraction_parameters_modification or vmspikefilteringparameters document whose settings the decided filter methods and pipeline cannot hold without loss or an invented value: a filter_type other than cheby1high or none, a do_filter other than 0 or 1 (a do_filter contradicting filter_type is carry-189), a filter_low other than 0 (the writer does not read it and it has no term), a non-integer order, no filter step (filter_type none) beside a filter setting other than the template's, a threshold_method other than standard_deviation or absolute; for vmspike a filter_algorithm other than \"0\" or medfilt1, a filter_algorithm_parameters row other than one whole-number MedFilterWidth, an rm60Hz other than 0 or 1 (DID-matlab +migrators_j private/jSpikeFilterStep, jVmspikeFilterSteps, jMethodSteps; VH-Lab/DID-matlab#568)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "carry-185 and carry-186 need mapping"
+      },
+      "homes": [
+        "a filter method or detection setting with a term for the setting (filter_low, the removespikes algorithm, another threshold method, another filter type)"
+      ],
+      "decides": "what the setting means for the dataset's run and which term it is",
+      "resolved_by": "the dataset's import (no corpus holds a converted one: the writers' documents carry, carry-003 to carry-005 and carry-100)",
+      "kind_basis": "stated"
+    },
+    {
       "id": "carry-187",
       "v1_class": "orientation_direction_tuning",
       "fields": [
@@ -2907,6 +2994,21 @@
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
         "tag": "carry-187 not modelled, carry-188 malformed"
+      },
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-189",
+      "v1_class": "spike_extraction_parameters",
+      "fields": [
+        "spike_extraction_parameters.do_filter",
+        "spike_extraction_parameters.filter_type"
+      ],
+      "when": "a spike_extraction_parameters or spike_extraction_parameters_modification document whose do_filter contradicts its filter_type: do_filter 0 with a filter type (cheby1high), or do_filter 1 with filter_type none or no filter_type. v1 makefilterstruct (NDI-matlab +ndi/+app/spikeextractor.m) ignores do_filter and runs the filter filter_type names, so the two say different things about the run; the migrated pipeline's filter step (present or absent) is the only do_filter record and cannot hold both (DID-matlab +migrators_j private/jSpikeFilterStep; VH-Lab/DID-matlab#568). Where they agree the document converts and do_filter is not stored.",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "a filter step's presence is the do_filter record"
       },
       "kind_basis": "stated"
     },

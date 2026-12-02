@@ -208,7 +208,10 @@ def test_the_decided_closed_value_lists():
     # the registry already held (R2): brightfield and fluorescence microscopy, video tracking
     tq = nodes("Technique")
     assert len(tq) == 227 and len(set(tq)) == 227
-    assert sum(n.startswith("openminds:technique/") for n in tq) == 224
+    # and light-sheet fluorescence microscopy, now FBbi:00000369 with the openMINDS id
+    # its equivalent (Jess Haley 2026-12-02 [one row for the light-sheet technique])
+    assert sum(n.startswith("openminds:technique/") for n in tq) == 223
+    assert "FBbi:00000369" in tq
     assert {"NCIT:C19827", "NCIT:C16856", "EMPTY:0000301"} <= set(tq)
     assert nodes("Scientific Data Type") == [
         "openminds:semanticDataType/derivedData", "openminds:semanticDataType/experimentalData",
