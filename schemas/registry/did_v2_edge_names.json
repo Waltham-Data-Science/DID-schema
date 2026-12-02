@@ -1,0 +1,517 @@
+{
+    "_comment": [
+        "The edge-name registry (did-schema #414; Decided by Jess Haley, 2026-12-02 [edge names get a registry], did_v2_go_forward_class_audit.md: 'edge names get a small registry like the field-name registry (recording `parent_id`'s single meaning and `relatum_id`), and the census checks edges as it checks fields').",
+        "One row per distinct edge name in `depends_on` under schemas/did_v2/: `classes`, the classes declaring it; `must_refer_to`, per declaring class, the target class(es) its `must_refer_to_document_class` names; and its one `meaning` across classes (T15: a name's meaning stays within one sense across classes).",
+        "A row is Proposed (not decided) unless a decision names it. A row a decision names says `Decided in part (see `decided`); the rest Proposed (not decided)`: `decided` lists each aspect a decision settled (`name`, `meaning`, `targets`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). The meanings were drafted from the class documentation and are not confirmed by a status. `note` points at a decision recorded elsewhere that touches the edge; it does not change the row's status.",
+        "Read by tools/field_name_census.py (report-only, section EDGE REGISTRY): a tree edge with no row, a row naming no tree edge, a row whose classes or targets are not the tree's, an edge name equal to a field name, and a decided aspect whose tag does not resolve are reported, not failed."
+    ],
+    "names": {
+        "acquisition_system_id": {
+            "classes": [
+                "interaction"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "acquisition_configuration"
+                ]
+            },
+            "meaning": "The acquisition system (a rig's acquisition configuration) an interaction was recorded on or delivered through.",
+            "status": "Proposed (not decided)"
+        },
+        "child_id": {
+            "classes": [
+                "directed_relation"
+            ],
+            "must_refer_to": {
+                "directed_relation": [
+                    "entity",
+                    "statement",
+                    "value"
+                ]
+            },
+            "meaning": "The lower end of a directed relation's parent-to-child link: the finer, subordinate or derived side.",
+            "status": "Proposed (not decided)"
+        },
+        "clock_alignment_configuration_id": {
+            "classes": [
+                "clock_alignment",
+                "clock_alignment_policy"
+            ],
+            "must_refer_to": {
+                "clock_alignment": [
+                    "clock_alignment_configuration"
+                ],
+                "clock_alignment_policy": [
+                    "clock_alignment_configuration"
+                ]
+            },
+            "meaning": "A clock alignment rule: the rule that produced an alignment, or a rule a policy applies.",
+            "status": "Proposed (not decided)"
+        },
+        "clock_alignment_policy_id": {
+            "classes": [
+                "clock_alignment"
+            ],
+            "must_refer_to": {
+                "clock_alignment": [
+                    "clock_alignment_policy"
+                ]
+            },
+            "meaning": "The clock alignment policy an alignment belongs to.",
+            "status": "Proposed (not decided)"
+        },
+        "coordinate_system_id": {
+            "classes": [
+                "position",
+                "statement"
+            ],
+            "must_refer_to": {
+                "position": [
+                    "coordinate_system"
+                ],
+                "statement": [
+                    "coordinate_system"
+                ]
+            },
+            "meaning": "The coordinate system a document's coordinates are in.",
+            "status": "Proposed (not decided)"
+        },
+        "device_id": {
+            "classes": [
+                "acquisition_configuration"
+            ],
+            "must_refer_to": {
+                "acquisition_configuration": [
+                    "entity"
+                ]
+            },
+            "meaning": "The device entity (the rig itself) whose files an acquisition configuration reads.",
+            "status": "Proposed (not decided)"
+        },
+        "entity_id": {
+            "classes": [
+                "method",
+                "statement"
+            ],
+            "must_refer_to": {
+                "method": [
+                    "entity"
+                ],
+                "statement": [
+                    "entity"
+                ]
+            },
+            "meaning": "The entity a document is about or scoped to: the entity a statement describes, or the one entity a method's settings apply to.",
+            "status": "Proposed (not decided)"
+        },
+        "epoch_file_pattern_id": {
+            "classes": [
+                "acquisition_configuration",
+                "ingestion_manifest"
+            ],
+            "must_refer_to": {
+                "acquisition_configuration": [
+                    "epoch_file_pattern"
+                ],
+                "ingestion_manifest": [
+                    "epoch_file_pattern"
+                ]
+            },
+            "meaning": "The epoch file pattern (the rule that decides which files form one epoch) a document uses or was produced by.",
+            "status": "Proposed (not decided)"
+        },
+        "epoch_id": {
+            "classes": [
+                "directed_relation",
+                "ingestion_manifest",
+                "method"
+            ],
+            "must_refer_to": {
+                "directed_relation": [
+                    "entity"
+                ],
+                "ingestion_manifest": [
+                    "entity"
+                ],
+                "method": [
+                    "entity"
+                ]
+            },
+            "meaning": "The recording epoch (an entity of type recording epoch) a document is scoped to or was made for.",
+            "status": "Proposed (not decided)"
+        },
+        "epoch_parameter_reader_id": {
+            "classes": [
+                "acquisition_configuration"
+            ],
+            "must_refer_to": {
+                "acquisition_configuration": [
+                    "epoch_parameter_reader"
+                ]
+            },
+            "meaning": "A reader of an epoch's parameter files that an acquisition configuration uses.",
+            "status": "Proposed (not decided)"
+        },
+        "formulation_id": {
+            "classes": [
+                "dose"
+            ],
+            "must_refer_to": {
+                "dose": [
+                    "formulation"
+                ]
+            },
+            "meaning": "The formulation a dose gave.",
+            "status": "Proposed (not decided)"
+        },
+        "ingredient_id": {
+            "classes": [
+                "dose",
+                "formulation"
+            ],
+            "must_refer_to": {
+                "dose": [
+                    "chemical",
+                    "entity",
+                    "formulation"
+                ],
+                "formulation": [
+                    "chemical",
+                    "entity",
+                    "formulation"
+                ]
+            },
+            "meaning": "An ingredient, in the order of `value.ingredients`: what went into a formulation, or an ingredient of the dose's formulation whose own amount the dose states.",
+            "status": "Proposed (not decided)"
+        },
+        "input_id": {
+            "classes": [
+                "calculation",
+                "clock_alignment",
+                "clock_alignment_configuration"
+            ],
+            "must_refer_to": {
+                "calculation": [
+                    "statement"
+                ],
+                "clock_alignment": [
+                    "relative_time_reference"
+                ],
+                "clock_alignment_configuration": [
+                    "entity"
+                ]
+            },
+            "meaning": "What goes in: a calculation's sources, or the timeline (or rig) a clock alignment or its rule maps from.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02) names a clock alignment's timelines by `input_id` and `output_id`, each a `time_reference`."
+        },
+        "instrument_id": {
+            "classes": [
+                "interaction"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "entity"
+                ]
+            },
+            "meaning": "The device entity that sensed or acted on the subject of an interaction (the agent role; `entity_id` is the patient).",
+            "status": "Proposed (not decided)"
+        },
+        "interaction_id": {
+            "classes": [
+                "purpose"
+            ],
+            "must_refer_to": {
+                "purpose": [
+                    "interaction"
+                ]
+            },
+            "meaning": "An interaction a purpose applies to.",
+            "status": "Proposed (not decided)"
+        },
+        "interpreter_id": {
+            "classes": [
+                "interaction"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "entity"
+                ]
+            },
+            "meaning": "The interpreter (a software entity) the producing run executed on.",
+            "status": "Proposed (not decided)"
+        },
+        "item_id": {
+            "classes": [
+                "item"
+            ],
+            "must_refer_to": {
+                "item": [
+                    "base"
+                ]
+            },
+            "meaning": "A distinct document an item's value names, in order: value k names entry k (0-based).",
+            "status": "Proposed (not decided)"
+        },
+        "key_id": {
+            "classes": [
+                "data"
+            ],
+            "must_refer_to": {
+                "data": [
+                    "value"
+                ]
+            },
+            "meaning": "A value document a covariate takes its positions from, chosen by the covariate's `key` (its 0-based position among these entries).",
+            "status": "Proposed (not decided)"
+        },
+        "method_id": {
+            "classes": [
+                "interaction",
+                "sampled_body"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "method"
+                ],
+                "sampled_body": [
+                    "method"
+                ]
+            },
+            "meaning": "A named, shared method document that a document's run or data used.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [filter is on the statement, not the body] (2026-12-01) removes `sampled_body.method_id`; not built (siblings first)."
+        },
+        "operating_system_id": {
+            "classes": [
+                "interaction"
+            ],
+            "must_refer_to": {
+                "interaction": [
+                    "entity"
+                ]
+            },
+            "meaning": "The operating system (a software entity) the producing run executed on.",
+            "status": "Proposed (not decided)"
+        },
+        "output_id": {
+            "classes": [
+                "clock_alignment",
+                "clock_alignment_configuration"
+            ],
+            "must_refer_to": {
+                "clock_alignment": [
+                    "relative_time_reference"
+                ],
+                "clock_alignment_configuration": [
+                    "entity"
+                ]
+            },
+            "meaning": "What comes out: the timeline (or rig) a clock alignment or its rule maps onto.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02); see `input_id`."
+        },
+        "owner_id": {
+            "classes": [
+                "data_body"
+            ],
+            "must_refer_to": {
+                "data_body": [
+                    "migration",
+                    "statement",
+                    "value"
+                ]
+            },
+            "meaning": "The document whose value a data body holds, in whole or in part.",
+            "status": "Proposed (not decided)"
+        },
+        "parent_id": {
+            "classes": [
+                "directed_relation",
+                "method"
+            ],
+            "must_refer_to": {
+                "directed_relation": [
+                    "acquisition_configuration",
+                    "entity",
+                    "statement",
+                    "value"
+                ],
+                "method": [
+                    "method"
+                ]
+            },
+            "meaning": "The document this one sits below: the upper end of a parent-to-child link; the class says the kind (the relation's term, or on a method the protocol it was varied from).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "parent_id has one meaning",
+                    "what": "`parent_id` is kept on directed_relation and method"
+                },
+                "meaning": {
+                    "tag": "parent_id has one meaning",
+                    "what": "one meaning: the document this one sits below (the upper end of a parent-to-child link; the class says the kind: the relation's term, or on a method the protocol it was varied from), as T15 already states"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [parent_id has one meaning] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "product_id": {
+            "classes": [
+                "chemical",
+                "formulation"
+            ],
+            "must_refer_to": {
+                "chemical": [
+                    "entity"
+                ],
+                "formulation": [
+                    "entity"
+                ]
+            },
+            "meaning": "The bought product or lot (an entity) a chemical or formulation came from.",
+            "status": "Proposed (not decided)"
+        },
+        "reader_id": {
+            "classes": [
+                "acquisition_configuration"
+            ],
+            "must_refer_to": {
+                "acquisition_configuration": [
+                    "acquisition_reader"
+                ]
+            },
+            "meaning": "The acquisition reader an acquisition configuration acquires through.",
+            "status": "Proposed (not decided)"
+        },
+        "referent_id": {
+            "classes": [
+                "coordinate_system",
+                "relative_time_reference"
+            ],
+            "must_refer_to": {
+                "coordinate_system": [
+                    "base"
+                ],
+                "relative_time_reference": [
+                    "base"
+                ]
+            },
+            "meaning": "The document a reference is relative to: what a time is measured against, or what a coordinate system's reference point is on.",
+            "status": "Proposed (not decided)"
+        },
+        "relatum_id": {
+            "classes": [
+                "undirected_relation"
+            ],
+            "must_refer_to": {
+                "undirected_relation": [
+                    "entity",
+                    "statement",
+                    "value"
+                ]
+            },
+            "meaning": "One of an undirected relation's two ends (its relata); their order is meaningless.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "relatum_id kept",
+                    "what": "the undirected relation's `relatum_id` edge keeps its name"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [relatum_id kept] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "session_id": {
+            "classes": [
+                "base"
+            ],
+            "must_refer_to": {
+                "base": [
+                    "entity"
+                ]
+            },
+            "meaning": "The session or dataset entity a document is stored with (storage scope, never membership).",
+            "status": "Proposed (not decided)"
+        },
+        "software_id": {
+            "classes": [
+                "acquisition_configuration",
+                "acquisition_reader",
+                "clock_alignment_configuration",
+                "clock_alignment_policy",
+                "epoch_file_pattern",
+                "epoch_parameter_reader",
+                "interaction",
+                "method"
+            ],
+            "must_refer_to": {
+                "acquisition_configuration": [
+                    "entity"
+                ],
+                "acquisition_reader": [
+                    "entity"
+                ],
+                "clock_alignment_configuration": [
+                    "entity"
+                ],
+                "clock_alignment_policy": [
+                    "entity"
+                ],
+                "epoch_file_pattern": [
+                    "entity"
+                ],
+                "epoch_parameter_reader": [
+                    "entity"
+                ],
+                "interaction": [
+                    "entity"
+                ],
+                "method": [
+                    "entity"
+                ]
+            },
+            "meaning": "The software entity that implements or runs a document (a reader, a rule, a method's program) or, on an interaction, the program that produced it.",
+            "status": "Proposed (not decided)"
+        },
+        "time_reference_id": {
+            "classes": [
+                "directed_relation",
+                "entity",
+                "interaction"
+            ],
+            "must_refer_to": {
+                "directed_relation": [
+                    "time_reference"
+                ],
+                "entity": [
+                    "time_reference"
+                ],
+                "interaction": [
+                    "time_reference"
+                ]
+            },
+            "meaning": "A time reference saying when a thing existed or happened.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [an interaction has one time] (2026-12-02) makes `interaction.time_reference_id` exactly one time; [times are linked from the time, not the epoch] (2026-12-02) drops the epoch entity's edge. Not built (siblings first)."
+        },
+        "value_id": {
+            "classes": [
+                "relation",
+                "statement"
+            ],
+            "must_refer_to": {
+                "relation": [
+                    "value"
+                ],
+                "statement": [
+                    "value"
+                ]
+            },
+            "meaning": "The standalone value document holding a document's value or data, shared by every document that points at it.",
+            "status": "Proposed (not decided)"
+        }
+    }
+}
