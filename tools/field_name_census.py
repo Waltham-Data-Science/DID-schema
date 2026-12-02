@@ -48,7 +48,15 @@ WHAT IT REPORTS (denominators first, unconditionally -- operating rule 5)
     `depends_on` and classes in `document_class`, but one word for two things
     is the T13 naming review's question either way);
   * the REGISTRY against the tree: a tree name with no row, a row naming no
-    tree name, a row whose type is not the tree's, and the rows still open.
+    tree name, a row whose type is not the tree's, and the rows still open;
+  * the registry's RECORDED TARGETS (did-schema #414, step 2): each row's
+    decided `target_name` (a rename the class files do not hold yet: renames
+    land siblings first, CLAUDE.md section 3) and `text_kind` (the decided
+    closed marker of a text field with a known syntax, [timestamps,
+    entity_type and text_kind]); a target two rows share; a target that is
+    already another row's name; a `text_kind` outside the decided closed set;
+    a target or text kind with no decided aspect behind it; and each decided
+    aspect's tag, resolved against its document (`decision_citations.resolve`).
 
 It decides nothing. Which of two meanings keeps a name is the team's (operating
 rule 4); a row's `status` says whether it is decided. Collisions never fail the
@@ -86,6 +94,19 @@ ROLE_FIELD = "value"
 VALUE_ROOT = "value"
 
 TYPE, SHAPE, CONSTRAINT = "TYPE", "SHAPE", "CONSTRAINT"
+
+# The decided closed set of `text_kind` markers (Decided by Jess Haley,
+# 2026-12-01 [timestamps, entity_type and text_kind],
+# did_v2_go_forward_class_audit.md).
+TEXT_KINDS = ("file_path", "file_pattern", "code_class", "curie", "hash")
+
+# The document every registry row's `decided` tags are read from.
+DECISION_DOCUMENT = "did_v2_go_forward_class_audit.md"
+
+# The aspects of a row a decision can settle (the registry's `decided` keys).
+ASPECTS = ("name", "meaning", "text_kind", "constraints", "type")
+
+PROPOSED = "Proposed (not decided)"
 
 
 class CensusError(Exception):
@@ -349,9 +370,59 @@ def registry_check(decls, registry):
             mismatched.append({"name": n, "registry": row.get("type"), "tree": tree})
     statuses = collections.Counter(str(r.get("status")) for r in rows.values())
     open_rows = sorted(n for n, r in rows.items() if r.get("open"))
-    return {"rows": len(rows), "missing": missing, "stale": stale,
-            "mismatched": mismatched, "statuses": dict(statuses), "open": open_rows,
-            "open_text": {n: rows[n]["open"] for n in open_rows}}
+    out = {"rows": len(rows), "missing": missing, "stale": stale,
+           "mismatched": mismatched, "statuses": dict(statuses), "open": open_rows,
+           "open_text": {n: rows[n]["open"] for n in open_rows}}
+    out.update(target_check(rows))
+    return out
+
+
+def target_check(rows, resolve=None):
+    """The recorded targets and decided aspects of the registry rows. Report-only:
+    nothing here renames a field; the class files keep today's names."""
+    targets = {n: r["target_name"] for n, r in sorted(rows.items()) if r.get("target_name")}
+    text_kinds = {n: r["text_kind"] for n, r in sorted(rows.items()) if r.get("text_kind")}
+    by_target = collections.defaultdict(list)
+    for n, t in targets.items():
+        by_target[t].append(n)
+    shared_targets = {t: ns for t, ns in sorted(by_target.items()) if len(ns) > 1}
+    target_is_row = sorted((n, t) for n, t in targets.items() if t in rows and t != n)
+    unknown_text_kinds = sorted(n for n, k in text_kinds.items() if k not in TEXT_KINDS)
+    decided = {n: r.get("decided") or {} for n, r in sorted(rows.items()) if r.get("decided")}
+    undecided_target = sorted(n for n in targets if "name" not in decided.get(n, {}))
+    undecided_text_kind = sorted(n for n in text_kinds if "text_kind" not in decided.get(n, {}))
+    unknown_aspects = sorted((n, a) for n, asp in decided.items() for a in asp if a not in ASPECTS)
+    # every decided aspect's tag must be cited in the row's `decision` and
+    # resolve to an accepted decision line in DECISION_DOCUMENT
+    tags = sorted({(asp.get("tag") or "") for d in decided.values() for asp in d.values()})
+    uncited = sorted((n, a) for n, asp in decided.items() for a, x in asp.items()
+                     if f"[{x.get('tag')}]" not in " ".join(rows[n].get("decision") or []))
+    status_mismatch = sorted(n for n, r in rows.items()
+                             if bool(r.get("decided")) == (r.get("status") == PROPOSED))
+    if resolve is None:
+        try:
+            import decision_citations as DC
+            resolve = DC.resolve
+        except Exception as exc:  # noqa: BLE001 -- reported, never a clean result
+            resolve, why = None, f"decision_citations not importable ({exc})"
+    resolved = None
+    unresolved = []
+    if resolve is not None:
+        resolved = 0
+        for t in tags:
+            if t and resolve(DECISION_DOCUMENT, t).get("resolved"):
+                resolved += 1
+            else:
+                unresolved.append(t)
+        why = None
+    return {"targets": targets, "text_kinds": text_kinds,
+            "shared_targets": shared_targets, "target_is_row": target_is_row,
+            "unknown_text_kinds": unknown_text_kinds,
+            "decided_rows": sorted(decided), "undecided_target": undecided_target,
+            "undecided_text_kind": undecided_text_kind, "unknown_aspects": unknown_aspects,
+            "uncited": uncited, "status_mismatch": status_mismatch,
+            "decided_tags": len(tags), "tags_resolved": resolved,
+            "tags_unresolved": unresolved, "tags_why": why}
 
 
 # --------------------------------------------------------------------------
@@ -425,6 +496,34 @@ def report(c, files_read, reg_why, show_classes=False, out=print):
         out(f"  rows with an open question: {len(r['open'])}")
         for n in r["open"]:
             out(f"    {n}: {r['open_text'][n]}")
+        out("")
+        out(f"REGISTRY TARGETS (recorded, not built: the class files keep today's names) "
+            f"over {r['rows']} row(s)")
+        out(f"  rows a decision names: {len(r['decided_rows'])}; decided tags "
+            f"{r['decided_tags']}, resolved in {DECISION_DOCUMENT}: "
+            + (f"{r['tags_resolved']} of {r['decided_tags']}" if r["tags_resolved"] is not None
+               else f"NOT CHECKED ({r['tags_why']})")
+            + (f" (unresolved: {', '.join(r['tags_unresolved'])})" if r["tags_unresolved"] else ""))
+        out(f"  target names: {len(r['targets'])}")
+        for n, t in r["targets"].items():
+            out(f"    {n:<20} -> {t}")
+        out(f"  text kinds: {len(r['text_kinds'])} (closed set: {', '.join(TEXT_KINDS)})")
+        for n, k in r["text_kinds"].items():
+            out(f"    {n:<20} {k}" + (f"  (target {r['targets'][n]})" if n in r["targets"] else ""))
+        out(f"  a target two or more rows share: {len(r['shared_targets'])}"
+            + ("".join(f"\n    {t}: {', '.join(ns)}" for t, ns in r["shared_targets"].items())))
+        out(f"  a target that is another row's name: {len(r['target_is_row'])}"
+            + ("".join(f"\n    {n} -> {t}" for n, t in r["target_is_row"])))
+        out(f"  text kinds outside the closed set: {len(r['unknown_text_kinds'])}"
+            + (f" ({', '.join(r['unknown_text_kinds'])})" if r["unknown_text_kinds"] else ""))
+        out(f"  targets with no decided name: {len(r['undecided_target'])}"
+            + (f" ({', '.join(r['undecided_target'])})" if r["undecided_target"] else "")
+            + f"; text kinds with no decided text_kind: {len(r['undecided_text_kind'])}"
+            + (f" ({', '.join(r['undecided_text_kind'])})" if r["undecided_text_kind"] else ""))
+        out(f"  decided aspects not cited in `decision`: {len(r['uncited'])}; "
+            f"unknown aspects: {len(r['unknown_aspects'])}; "
+            f"status disagreeing with `decided`: {len(r['status_mismatch'])}"
+            + (f" ({', '.join(r['status_mismatch'])})" if r["status_mismatch"] else ""))
     if show_classes:
         out("")
         out(f"FLATTENED FIELD LIST PER CLASS ({c['classes']} classes; a statement adds "

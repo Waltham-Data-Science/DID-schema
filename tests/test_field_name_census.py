@@ -233,3 +233,72 @@ def test_the_live_run_prints_its_denominator_first(flag):
     files, _, _ = _independent_walk()
     assert first.startswith(f"DENOMINATOR: {files} class file(s) read")
     assert "FLATTENED FIELD LIST PER CLASS" in out.stdout
+
+
+# --------------------------------------------------------------------------
+# recorded targets (did-schema #414 step 2): report-only
+# --------------------------------------------------------------------------
+
+def _decided(aspects):
+    return {"status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {a: {"tag": t, "what": "x"} for a, t in aspects.items()},
+            "decision": [f"Decided by Jess Haley, 2026-12-01 [{t}] (doc)"
+                         for t in sorted(set(aspects.values()))]}
+
+
+def _never_resolves(document, tag):
+    return {"resolved": False}
+
+
+def test_targets_and_text_kinds_are_reported_with_what_they_rest_on():
+    rows = {
+        "a": {"type": "char", "target_name": "ab", "text_kind": "file_pattern",
+              **_decided({"name": "t1", "text_kind": "t2"})},
+        "b": {"type": "char", "target_name": "ab", **_decided({"name": "t1"})},
+        "c": {"type": "char", "target_name": "d", "text_kind": "regex",
+              "status": "Proposed (not decided)"},
+        "d": {"type": "char", "status": "Proposed (not decided)"},
+    }
+    r = FNC.target_check(rows, resolve=lambda doc, tag: {"resolved": tag == "t1"})
+    assert r["targets"] == {"a": "ab", "b": "ab", "c": "d"}
+    assert r["shared_targets"] == {"ab": ["a", "b"]}
+    assert r["target_is_row"] == [("c", "d")]
+    assert r["unknown_text_kinds"] == ["c"]
+    # a target or text kind no decision stands behind is reported (rule 4)
+    assert r["undecided_target"] == ["c"]
+    assert r["undecided_text_kind"] == ["c"]
+    assert (r["decided_tags"], r["tags_resolved"], r["tags_unresolved"]) == (2, 1, ["t2"])
+
+
+def test_a_decided_aspect_not_cited_or_a_status_that_disagrees_is_reported():
+    rows = {"a": {"type": "char", **_decided({"name": "t1"})},
+            "b": {"type": "char", "status": "Proposed (not decided)",
+                  "decided": {"colour": {"tag": "t1", "what": "x"}}}}
+    rows["a"]["decision"] = []
+    r = FNC.target_check(rows, resolve=_never_resolves)
+    assert r["uncited"] == [("a", "name"), ("b", "colour")]
+    assert r["unknown_aspects"] == [("b", "colour")]
+    assert r["status_mismatch"] == ["b"]
+    assert r["tags_resolved"] == 0
+
+
+def test_the_live_registry_records_targets_only_where_a_resolving_decision_names_them():
+    with open(os.path.join(REPO, "schemas", "registry", FNC.REGISTRY_NAME)) as fh:
+        rows = json.load(fh)["names"]
+    r = FNC.target_check(rows)
+    assert r["decided_tags"] > 0
+    assert r["tags_resolved"] == r["decided_tags"], r["tags_unresolved"]
+    assert (r["undecided_target"], r["undecided_text_kind"], r["unknown_text_kinds"],
+            r["uncited"], r["unknown_aspects"], r["status_mismatch"]) == ([],) * 6
+
+
+def test_recorded_targets_are_not_built_into_the_class_files():
+    """Step 2 records target names only: the renames land siblings first, so no
+    class file may declare a target name a row records for another name."""
+    with open(os.path.join(REPO, "schemas", "registry", FNC.REGISTRY_NAME)) as fh:
+        rows = json.load(fh)["names"]
+    c, _ = _census(REPO)
+    targets = {t for n, r in rows.items() for t in [r.get("target_name")] if t}
+    new_names = targets - set(rows)
+    assert new_names, "no recorded target names were read"
+    assert sorted(new_names & set(c["decls"])) == []

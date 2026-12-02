@@ -2,8 +2,9 @@
     "_comment": [
         "The field-name registry of the flat document layout (did-schema #414; Decided by Jess Haley, 2026-11-30 [flat document layout is the target], did_v2_go_forward_class_audit.md: 'each field name meaning one thing everywhere (a field-name registry and gate)').",
         "One row per top-level field name: its one `type` and its one `meaning`. `value` is the role field, typed per value kind. The envelope keys `document_class`, `depends_on` and `files` are not fields and have no row; a field may not take one of their names.",
-        "EVERY ROW IS Proposed (not decided). The rows were seeded on 2026-12-01 from the class files' types and documentation; no row is a team decision until a team member decides it, and a decided row cites its `Decided by` line in `decision`. `open` names the question a row still has.",
-        "Read by tools/field_name_census.py (report-only): a tree name with no row, a row naming no tree name, and a row whose type is not the tree's are reported, not failed."
+        "A row is Proposed (not decided) unless a decision names it. A row a decision names says `Decided in part (see `decided`); the rest Proposed (not decided)`: `decided` lists each aspect a decision settled (`name`, `meaning`, `text_kind`, `constraints`, `type`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). No meaning is confirmed by a status: the meanings are confirmed or rewritten by the team about ten at a time ([field meanings reviewed in batches]); a meaning is decided only where `decided.meaning` says so.",
+        "`target_name` is the decided name a field is renamed to; `text_kind` is the decided closed marker of a text field with a known syntax (file_path, file_pattern, code_class, curie, hash; [timestamps, entity_type and text_kind]). Both are RECORDED, NOT BUILT: the class files keep today's names until DID-matlab and NDI-matlab read the new ones (siblings first, CLAUDE.md section 3), so a row stays keyed by the name the tree holds.",
+        "Read by tools/field_name_census.py (report-only): a tree name with no row, a row naming no tree name, a row whose type is not the tree's, the recorded targets and text kinds, and a decided aspect whose tag does not resolve are reported, not failed."
     ],
     "names": {
         "axes": {
@@ -39,7 +40,17 @@
         "content_hash": {
             "type": "char",
             "meaning": "A hash of a body's payload bytes as stored.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "text_kind": "hash",
+            "decided": {
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "cost": {
             "type": "double",
@@ -54,17 +65,50 @@
         "creation_timestamp": {
             "type": "timestamp",
             "meaning": "When the document was created, UTC, ISO 8601.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "document_creation_timestamp",
+            "decided": {
+                "name": {
+                    "tag": "document_creation_timestamp",
+                    "what": "renamed `document_creation_timestamp`, so that in a flat document it does not read as when the entity was made (this later line renames what [timestamps, entity_type and text_kind] kept)"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "data_body": {
             "type": "boolean",
-            "meaning": "True: the value's bytes are in data_body documents that point at it.",
-            "status": "Proposed (not decided)"
+            "meaning": "True: the value's bytes are stored outside the document, in data bodies.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "external",
+            "decided": {
+                "name": {
+                    "tag": "data_body flag is external",
+                    "what": "the value's boolean `data_body` is renamed `external`; the flag stays, because without it a value with nothing inline cannot be told from one whose bodies are lost (this later line renames what [naming review limited to flagged names] kept)"
+                },
+                "meaning": {
+                    "tag": "data_body flag is external",
+                    "what": "true: the value's bytes are stored outside the document, in data bodies"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [data_body flag is external] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "data_type": {
             "type": "char",
             "meaning": "The element type of a value's bytes when they are a plain array.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "constraints": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "`data_type` stays a closed list"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "datum_order": {
             "type": "char",
@@ -73,8 +117,17 @@
         },
         "dimensions": {
             "type": "structure",
-            "meaning": "The axes of a value's stored array, in array order.",
-            "status": "Proposed (not decided)"
+            "meaning": "The shape of a value's stored array: one entry per dimension, in array order.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "dimensions meaning reworded",
+                    "what": "the meaning no longer says 'axes' (`axes` is a coordinate system's; `dimensions` is a stored array's shape); the wording below is Claude's, Proposed (not decided)"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [dimensions meaning reworded] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "distributive": {
             "type": "boolean",
@@ -84,43 +137,156 @@
         "epoch_map_format": {
             "type": "char",
             "meaning": "How to parse an epoch's probe-map file.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "probe_map_format",
+            "text_kind": "code_class",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "epoch_map_format -> probe_map_format"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "epoch_map_pattern": {
             "type": "string",
             "meaning": "Which of an epoch's files is the probe-map file.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "probe_map_patterns",
+            "text_kind": "file_pattern",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "epoch_map_pattern -> probe_map_patterns"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "file_created": {
             "type": "timestamp",
             "meaning": "When a body's payload file was created, if the source recorded it.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "file_creation_timestamp",
+            "decided": {
+                "name": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "file_created -> file_creation_timestamp"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "file_modified": {
             "type": "timestamp",
             "meaning": "When a body's payload file was last modified, if the source recorded it.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "file_modification_timestamp",
+            "decided": {
+                "name": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "file_modified -> file_modification_timestamp"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "file_pattern": {
             "type": "string",
             "meaning": "Which files make up one epoch, as declared patterns.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "file_patterns",
+            "text_kind": "file_pattern",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "file_pattern -> file_patterns"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "file_regex": {
             "type": "char",
             "meaning": "The pattern matching the epoch file a parameter reader parses.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "file_patterns",
+            "text_kind": "file_pattern",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "epoch_parameter_reader.file_regex -> file_patterns (a one-entry list)"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "filename": {
             "type": "char",
             "meaning": "A body's payload's original file name, if any.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "file_name",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "filename -> file_name"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "files": {
             "type": "string",
-            "meaning": "The file references an ingestion manifest ingested for one epoch.",
-            "status": "Proposed (not decided)",
-            "open": "Proposed (not decided): `files` is a key of the document envelope (`files.file_list`, kept top-level by [flat document layout is the target]), so `ingestion_manifest.files` cannot keep its name in the flat layout; it needs a new name (for example `file_references`) before the pass."
+            "meaning": "The files' original paths at ingestion, as an ordered list (one epoch's files; the v1 leading `epochid://<epoch_id>` entry is dropped).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "file_paths",
+            "text_kind": "file_path",
+            "decided": {
+                "name": {
+                    "tag": "manifest file list is file_paths",
+                    "what": "ingestion_manifest stores its file list as `file_paths`"
+                },
+                "meaning": {
+                    "tag": "manifest file list is file_paths",
+                    "what": "an ordered list of the files' original paths at ingestion; the v1 leading `epochid://<epoch_id>` entry is dropped (it repeats `epoch_id`); the build refuses, rather than drops, a non-path entry"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "fill_value": {
             "type": "char",
@@ -135,7 +301,23 @@
         "global_identifier": {
             "type": "string",
             "meaning": "Identifiers an entity is known by outside the dataset, each a registered CURIE.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "global_identifiers",
+            "text_kind": "curie",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "global_identifier -> global_identifiers"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "hash_algorithm": {
             "type": "char",
@@ -155,7 +337,16 @@
         "method": {
             "type": "structure",
             "meaning": "How the document's content was produced: `term` the technique and `parameters` the settings (the {term, parameters} block, T16).",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "naming review limited to flagged names",
+                    "what": "field names equal to class names stay"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "mock": {
             "type": "boolean",
@@ -165,34 +356,88 @@
         "name": {
             "type": "char",
             "meaning": "A display name for people; need not be unique.",
-            "status": "Proposed (not decided)",
-            "open": "Proposed (not decided): one meaning, but required on `acquisition_configuration` and optional on `demo`, `entity` and `method`. Whether a per-class required-ness under one name is allowed (the constraint-merge rule covers only classes that meet in one document) is open."
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "constraints": {
+                    "tag": "one meaning per name, per-class constraints",
+                    "what": "one meaning and one type across classes; each class sets its own required-ness and constraints"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "notes": {
             "type": "char",
             "meaning": "Optional free text: v2's one free-text field, a last resort after every place a term can go.",
-            "status": "Proposed (not decided)",
-            "open": "Proposed (not decided): one meaning, but `maxLength` 4096 on `purpose`, `relation` and `statement` and no limit on `data_body` and `entity`. One limit for the name everywhere, or per class, is open."
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "constraints": {
+                    "tag": "one meaning per name, per-class constraints",
+                    "what": "one meaning and one type across classes; each class sets its own required-ness and constraints"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "order": {
             "type": "integer",
             "meaning": "An optional ordinal for an ordered relation.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "`order` kept"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "parameters": {
             "type": "structure",
             "meaning": "A method document's settings: the same list as an inline `method.parameters`.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "standalone method keeps term and parameters",
+                    "what": "a standalone method document keeps `term` and `parameters`, identical to the inline method block (T16)"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "purpose": {
             "type": "ontology_term",
             "meaning": "The 'why' of the interactions a purpose document is for, as a term.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "naming review limited to flagged names",
+                    "what": "field names equal to class names stay"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "reader_string": {
             "type": "char",
             "meaning": "An acquisition reader's reader or file-type string.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "format",
+            "open": "Proposed (not decided): the target `format` is already the row of a body's container format (a file-format term). Whether that row's one meaning covers an acquisition reader's file format, and the shared row's wording, is for the meaning review ([field meanings reviewed in batches]). The type becomes `ontology_term` with the rename.",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "acquisition_reader.reader_string -> format, a file-format term (EDAM where it exists, else a new EMPTY term; code maps the term to NDR's reader string, siblings first)"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "redundant": {
             "type": "boolean",
@@ -207,8 +452,21 @@
         "relation": {
             "type": "ontology_term",
             "meaning": "The relation a relation document states, as a term.",
-            "status": "Proposed (not decided)",
-            "open": "Proposed (not decided): one meaning (a relation term), but each class binds it to its own value set (directed, undirected, clock alignment rows) and it is optional on `clock_alignment` only. Per-class value sets under one name, and the required-ness, are open."
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "naming review limited to flagged names",
+                    "what": "field names equal to class names stay"
+                },
+                "constraints": {
+                    "tag": "one meaning per name, per-class constraints",
+                    "what": "one meaning and one type across classes; each class sets its own required-ness and constraints"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "roles": {
             "type": "ontology_term",
@@ -228,19 +486,53 @@
         "term": {
             "type": "ontology_term",
             "meaning": "A method document's technique or stimulus kind, as a term.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "naming review limited to flagged names",
+                    "what": "field names equal to class names stay; a standalone method document keeps `term` ([standalone method keeps term and parameters])"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "type": {
             "type": "ontology_term",
             "meaning": "What kind of entity an entity is (organism, culture, tissue, device, session, dataset, group, ...).",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "target_name": "entity_type",
+            "decided": {
+                "name": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "entity.type -> entity_type (NDI and DID code first)"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "value": {
             "type": "per value kind",
-            "role": true,
             "meaning": "How much or what: the role field, typed by the document's value kind (the `value` mixin in `superclasses`), whose kinds name the slots inside it ([flat document layout is the target]).",
-            "status": "Proposed (not decided)",
-            "open": "Proposed (not decided): `value` is the role field typed by the document's value kind, but `demo.value` (a double) and the `value` of `absolute_time_reference` and `relative_time_reference` are declared by classes that are not value kinds. The time classes are rewritten by the time-model pass (#306); `demo.value` needs its own decision (a value kind, or a rename)."
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "role": true,
+            "open": "Proposed (not decided): the `value` of `absolute_time_reference` and `relative_time_reference` is declared by classes that are not value kinds; the time classes are rewritten by the time-model pass (#306). (`demo.value` is decided: [demo takes a number value kind].)",
+            "decided": {
+                "name": {
+                    "tag": "naming review limited to flagged names",
+                    "what": "field names equal to class names stay"
+                },
+                "type": {
+                    "tag": "demo takes a number value kind",
+                    "what": "`demo.value` stays `value`, and `demo` takes a number value kind so `value` means one thing on every class"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [demo takes a number value kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "variable": {
             "type": "ontology_term",
