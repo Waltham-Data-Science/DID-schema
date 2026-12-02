@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-01T00:45:55Z",
+    "fetched_at": "2026-12-01T20:06:26Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -52,9 +52,9 @@
         },
         "vh-lab/ndi-matlab#1266": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T08:07:13Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Reading a migrated session must be as fast as v1"
         },
         "vh-lab/ndi-matlab#1267": {
@@ -80,16 +80,16 @@
         },
         "vh-lab/ndi-matlab#1303": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
+            "closed_at": "2026-12-01T06:56:45Z",
+            "state": "closed",
             "state_reason": null,
             "title": "Read-speed check on Soph (sharded) and 20211116"
         },
         "vh-lab/ndi-matlab#1314": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T06:57:03Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "A device named as instrument of an epoch interaction reads as an element"
         },
         "vh-lab/ndi-matlab#1330": {
@@ -101,23 +101,23 @@
         },
         "vh-lab/ndi-matlab#1332": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T02:15:57Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "V2: entity search resolves a term through the term registry (node, equivalents, synonyms)"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T14:06:48Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Homes for the carries recorded 2026-10-28 (carry-112, carry-114, carry-116, carry-117, carry-118)"
         },
         "waltham-data-science/did-schema#234": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T14:06:45Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Homes for the retire classes now carried as v1 (carry-136..146)"
         },
         "waltham-data-science/did-schema#286": {
@@ -171,9 +171,9 @@
         },
         "waltham-data-science/did-schema#386": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T08:07:16Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Build state lives in issues: convert the Build pending lines"
         },
         "waltham-data-science/did-schema#414": {
@@ -182,6 +182,27 @@
             "state": "open",
             "state_reason": null,
             "title": "Flat document layout: one namespace, root class `document`, one rewrite pass before the first published v2 dataset"
+        },
+        "waltham-data-science/did-schema#435": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "oridir: v1 vector.bandwidth left NDI's template (13c349ab6); keep it in V_eta?"
+        },
+        "waltham-data-science/did-schema#436": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "oridir fwhh has two meanings by writer version (octaves vs degrees)"
+        },
+        "waltham-data-science/did-schema#437": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "stimulus_response_scalar response_type 'mean+F1' has no term"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
@@ -192,9 +213,9 @@
         },
         "waltham-data-science/empty-ontology#50": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T08:07:21Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Assay label terms: new general terms, and the old ones obsolete with consider"
         }
     },
