@@ -1652,7 +1652,13 @@ def test_numbered_edge_families_declare_cardinality():
             assert dep["max_count"] >= max(dep["min_count"], 1)
     # the spine and the purpose edge are the two that must be PRESENT
     required = {(c, d["name"]) for c, d in fams if d["min_count"] >= 1}
-    assert ("interaction", "time_reference_id") in required
+    # An interaction's time: the edge's min_count 1, or, once a time may be
+    # inline (#306 step 2), the rule interaction_has_time that replaces it
+    # (Decided by Jess Haley, 2026-12-02 [an interaction has a time]). One of
+    # the two must hold.
+    interaction_rules = {r["name"] for r in RECORDS["interaction"][1].get("rules", [])}
+    assert (("interaction", "time_reference_id") in required
+            or "interaction_has_time" in interaction_rules)
     assert ("purpose", "interaction_id") in required
     # (syncgraph, whose syncrule_id_# NDI lets be empty, was deleted 2026-10-30
     # with the retire classes nothing passes through.)

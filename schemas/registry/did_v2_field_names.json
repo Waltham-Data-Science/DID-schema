@@ -498,6 +498,11 @@
                 "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "time_reference": {
+            "type": "structure",
+            "meaning": "An interaction's own moment, an inline time: its `value` holds `start` and `end` as a shared `time_reference` does; never beside a `time_reference_id` (did-schema #306).",
+            "status": "Proposed (not decided)"
+        },
         "type": {
             "type": "ontology_term",
             "meaning": "What kind of entity an entity is (organism, culture, tissue, device, session, dataset, group, ...).",

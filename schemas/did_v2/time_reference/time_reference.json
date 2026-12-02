@@ -15,7 +15,9 @@
             "mustBeNonEmpty": false,
             "documentation": "What the time belongs to ([frame lives on the time]): an epoch, the session or the dataset, or a standing group entity of epochs, the last only for a time with no reading ([group of epochs frames a statement]; rule reading_one_epoch_frame). An epoch's times are found by this edge ([times are linked from the time, not the epoch], Jess Haley 2026-12-02). With no `origin_id` a relative reading counts from its frame ([what a time is measured from]).",
             "must_refer_to_document_class": "entity",
-            "multiple": true
+            "multiple": true,
+            "min_count": 0,
+            "ordered": false
         },
         {
             "name": "origin_id",
