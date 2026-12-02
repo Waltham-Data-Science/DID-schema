@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1139,
+          "accepted_lines": 1141,
           "accepted_lines_by_kind": {
-            "Decided by": 1019,
+            "Decided by": 1021,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7921,6 +7921,22 @@
               "tag": "relatum_id kept",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [relatum_id kept]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2656,
+              "kind": "Decided by",
+              "tag": "lightsheet pipeline version is version number",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [lightsheet pipeline"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2658,
+              "kind": "Decided by",
+              "tag": "lightsheet technique is FBbi SPIM",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [lightsheet technique is"
             },
             {
               "document": "did_v2_image_model_plan.md",
