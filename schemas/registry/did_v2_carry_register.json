@@ -2909,6 +2909,47 @@
         "tag": "carry-187 not modelled, carry-188 malformed"
       },
       "kind_basis": "stated"
+    },
+    {
+      "id": "carry-190",
+      "v1_class": "epochfiles_ingested",
+      "fields": [
+        "epochfiles_ingested.epochprobemap",
+        "epochfiles_ingested.epoch_id",
+        "depends_on filenavigator_id"
+      ],
+      "when": "an epochfiles_ingested that the epoch probe-map pass does not rename to `ingestion_manifest`, so it is kept whole: its epoch string names no epoch of its session (refused_no_epoch, rename_skipped_no_epoch), it has no filenavigator_id (rename_skipped_no_filenavigator), a probe-map row has no home (no subject string, a subject string naming no subject, an imaging or unresolved modality, an unwirable row, a probe whose rows disagree, interleaved channel types: rename_skipped_rows_without_home), or the manifest fails validation (rename_quarantined). The manifest holds no serialized probe map, so the rows are kept in the v1 document (DID-matlab did2.convert.resolveEpochProbemap; VH-Lab/NDI-matlab#1352)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "kept epoch-file documents cite carry rows"
+      },
+      "homes": [
+        "an `ingestion_manifest` with its `epoch_id` and file-pattern edges, each probe-map row a recording observation, wiring relation or manipulation of its subject"
+      ],
+      "decides": "which epoch the epoch string names, which file navigator holds the epoch's files, and what each row without a home records, and of which subject",
+      "resolved_by": "the dataset's import map",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-191",
+      "v1_class": "daqreader_mfdaq_epochdata_ingested",
+      "fields": [
+        "files",
+        "daqreader_epochdata_ingested.epochtable"
+      ],
+      "when": "an ingested archive (a daqreader_*_epochdata_ingested) that the epoch probe-map pass does not retire, so it is kept whole: a file it holds is carried by no surviving per-epoch data body, or it holds no file (archive_docs_kept_unowned_files), a clock its epoch table states with times is on no emitted time reference (archive_kept_clock_not_carried), or a surviving document names it (archive_kept_referenced) (DID-matlab did2.convert.resolveEpochProbemap; VH-Lab/NDI-matlab#1352)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "kept epoch-file documents cite carry rows"
+      },
+      "homes": [
+        "each file a data body (sampled_body or opaque_body) owned by a surviving statement of its epoch, and each clock a time reference of the epoch"
+      ],
+      "decides": "which statement of the epoch owns each file the archive holds, and which time reference holds each clock it states",
+      "resolved_by": "the dataset's import map",
+      "kind_basis": "stated"
     }
   ]
 }
