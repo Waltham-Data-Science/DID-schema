@@ -20,7 +20,8 @@ sibling-first step of #414: it changes no class, no document and no reader.
 WHAT IT READS
 -------------
 Every class file under `schemas/did_v2/` (any family folder), and the authored
-field-name registry `schemas/registry/did_v2_field_names.json`. Nothing else.
+field-name and edge-name registries `schemas/registry/did_v2_field_names.json`
+and `schemas/registry/did_v2_edge_names.json`. Nothing else.
 A file that does not parse is an instrument failure (exit 2), never a smaller
 universe.
 
@@ -56,7 +57,14 @@ WHAT IT REPORTS (denominators first, unconditionally -- operating rule 5)
     entity_type and text_kind]); a target two rows share; a target that is
     already another row's name; a `text_kind` outside the decided closed set;
     a target or text kind with no decided aspect behind it; and each decided
-    aspect's tag, resolved against its document (`decision_citations.resolve`).
+    aspect's tag, resolved against its document (`decision_citations.resolve`);
+  * the EDGE REGISTRY (Decided by Jess Haley, 2026-12-02 [edge names get a
+    registry], did_v2_go_forward_class_audit.md): every `depends_on` name, the
+    classes declaring it and its targets, checked against the authored
+    edge-name registry `schemas/registry/did_v2_edge_names.json` as fields are
+    against theirs -- a tree edge with no row, a row naming no tree edge, a row
+    whose classes or targets (`must_refer_to_document_class`) are not the
+    tree's, an edge name equal to a field name, and each decided aspect's tag.
 
 It decides nothing. Which of two meanings keeps a name is the team's (operating
 rule 4); a row's `status` says whether it is decided. Collisions never fail the
@@ -80,6 +88,7 @@ sys.path.insert(0, HERE)
 import schema_paths as SP  # noqa: E402
 
 REGISTRY_NAME = "did_v2_field_names.json"
+EDGE_REGISTRY_NAME = "did_v2_edge_names.json"
 
 # The document envelope: kept top-level in the flat layout, beside the fields
 # ([flat document layout is the target]: "`id` and `creation_timestamp` are
@@ -105,6 +114,9 @@ DECISION_DOCUMENT = "did_v2_go_forward_class_audit.md"
 
 # The aspects of a row a decision can settle (the registry's `decided` keys).
 ASPECTS = ("name", "meaning", "text_kind", "constraints", "type")
+
+# The aspects of an edge-name row a decision can settle.
+EDGE_ASPECTS = ("name", "meaning", "targets")
 
 PROPOSED = "Proposed (not decided)"
 
@@ -139,10 +151,10 @@ def load_classes(root=None):
     return classes, len(files)
 
 
-def load_registry(root=None):
+def load_registry(root=None, name=REGISTRY_NAME):
     """(registry dict or None, why-not). A missing registry is NOT READ, a third
     state; an unreadable one is an instrument failure."""
-    p = SP.registry(REGISTRY_NAME, root)
+    p = SP.registry(name, root)
     if not os.path.exists(p):
         return None, f"not present: {SP.rel(p, root)}"
     try:
@@ -182,6 +194,25 @@ def fields_of(classes, cn):
 
 def edges_of(classes, cn):
     return [e.get("name") for e in classes[cn]["json"].get("depends_on") or [] if e.get("name")]
+
+
+def edge_targets(e):
+    """The target classes an edge declaration names, sorted
+    (`must_refer_to_document_class` is one name or a comma-separated list)."""
+    t = e.get("must_refer_to_document_class") or ""
+    if isinstance(t, list):
+        return sorted(str(x).strip() for x in t if str(x).strip())
+    return sorted(x.strip() for x in str(t).split(",") if x.strip())
+
+
+def edge_decls(classes):
+    """{edge name: {declaring class: [target class]}} over the whole tree."""
+    out = collections.defaultdict(dict)
+    for cn in sorted(classes):
+        for e in classes[cn]["json"].get("depends_on") or []:
+            if e.get("name"):
+                out[e["name"]][cn] = edge_targets(e)
+    return dict(out)
 
 
 def is_abstract(classes, cn):
@@ -259,7 +290,7 @@ def slot_leaves(sh, prefix):
 # the census
 # --------------------------------------------------------------------------
 
-def census(classes, registry=None):
+def census(classes, registry=None, edge_registry=None):
     decls = collections.defaultdict(list)     # name -> [declaration]
     for cn in sorted(classes):
         for f in fields_of(classes, cn):
@@ -339,6 +370,9 @@ def census(classes, registry=None):
         flattened[cn] = names
 
     reg = registry_check(decls, registry) if registry is not None else None
+    edecls = edge_decls(classes)
+    ereg = (edge_registry_check(edecls, set(decls), edge_registry)
+            if edge_registry is not None else None)
 
     return {
         "classes": len(classes), "declarations": sum(len(v) for v in decls.values()),
@@ -352,6 +386,8 @@ def census(classes, registry=None):
         "shared_slots": shared_slots, "slot_type_conflicts": slot_type_conflicts,
         "directions": dirs, "overlaps": overlaps,
         "edge_names": len(edge_names), "edge_field_names": edge_field,
+        "edge_declarations": sum(len(v) for v in edecls.values()),
+        "edge_decls": edecls, "edge_registry": ereg,
         "class_field_names": class_field,
         "flattened": flattened, "registry": reg,
     }
@@ -375,6 +411,65 @@ def registry_check(decls, registry):
            "open_text": {n: rows[n]["open"] for n in open_rows}}
     out.update(target_check(rows))
     return out
+
+
+def _resolver(resolve):
+    """(resolve function or None, why-not)."""
+    if resolve is not None:
+        return resolve, None
+    try:
+        import decision_citations as DC
+        return DC.resolve, None
+    except Exception as exc:  # noqa: BLE001 -- reported, never a clean result
+        return None, f"decision_citations not importable ({exc})"
+
+
+def edge_registry_check(edecls, field_names, registry, resolve=None):
+    """The edge-name registry against the tree's `depends_on` names. Report-only:
+    nothing here renames or retargets an edge."""
+    rows = registry.get("names") or {}
+    missing = sorted(n for n in edecls if n not in rows)
+    stale = sorted(n for n in rows if n not in edecls)
+    mismatched = []
+    for n, row in sorted(rows.items()):
+        if n not in edecls:
+            continue
+        tree = edecls[n]
+        reg_classes = sorted(row.get("classes") or [])
+        reg_targets = {c: sorted(t) for c, t in (row.get("must_refer_to") or {}).items()}
+        if reg_classes != sorted(tree):
+            mismatched.append({"name": n, "what": "classes",
+                               "registry": reg_classes, "tree": sorted(tree)})
+        for c in sorted(set(tree) | set(reg_targets)):
+            if reg_targets.get(c) != tree.get(c):
+                mismatched.append({"name": n, "what": f"targets on {c}",
+                                   "registry": reg_targets.get(c), "tree": tree.get(c)})
+    statuses = collections.Counter(str(r.get("status")) for r in rows.values())
+    no_meaning = sorted(n for n, r in rows.items() if not str(r.get("meaning") or "").strip())
+    decided = {n: r.get("decided") or {} for n, r in sorted(rows.items()) if r.get("decided")}
+    unknown_aspects = sorted((n, a) for n, asp in decided.items() for a in asp
+                             if a not in EDGE_ASPECTS)
+    uncited = sorted((n, a) for n, asp in decided.items() for a, x in asp.items()
+                     if f"[{x.get('tag')}]" not in " ".join(rows[n].get("decision") or []))
+    status_mismatch = sorted(n for n, r in rows.items()
+                             if bool(r.get("decided")) == (r.get("status") == PROPOSED))
+    tags = sorted({(asp.get("tag") or "") for d in decided.values() for asp in d.values()})
+    resolve, why = _resolver(resolve)
+    resolved, unresolved = None, []
+    if resolve is not None:
+        resolved = 0
+        for t in tags:
+            if t and resolve(DECISION_DOCUMENT, t).get("resolved"):
+                resolved += 1
+            else:
+                unresolved.append(t)
+    return {"rows": len(rows), "missing": missing, "stale": stale,
+            "mismatched": mismatched, "statuses": dict(statuses),
+            "field_names": sorted(set(edecls) & set(field_names)),
+            "no_meaning": no_meaning, "decided_rows": sorted(decided),
+            "unknown_aspects": unknown_aspects, "uncited": uncited,
+            "status_mismatch": status_mismatch, "decided_tags": len(tags),
+            "tags_resolved": resolved, "tags_unresolved": unresolved, "tags_why": why}
 
 
 def target_check(rows, resolve=None):
@@ -429,17 +524,23 @@ def target_check(rows, resolve=None):
 # the report
 # --------------------------------------------------------------------------
 
-def report(c, files_read, reg_why, show_classes=False, out=print):
+def report(c, files_read, reg_why, show_classes=False, out=print, edge_reg_why=None):
     out(f"DENOMINATOR: {files_read} class file(s) read from schemas/did_v2, "
         f"{c['classes']} classes, {c['declarations']} top-level field declarations, "
         f"{c['names']} distinct field names")
     out(f"  value kinds {len(c['kinds'])}; classes taking a kind {len(c['directions'])}; "
-        f"edge names {c['edge_names']}")
+        f"edge names {c['edge_names']} ({c['edge_declarations']} `depends_on` declarations)")
     if c["registry"] is None:
         out(f"  field-name registry: NOT READ ({reg_why}); registry rows not measured")
     else:
         out(f"  field-name registry: {c['registry']['rows']} row(s) read "
             f"(schemas/registry/{REGISTRY_NAME})")
+    if c.get("edge_registry") is None:
+        out(f"  edge-name registry: NOT READ ({edge_reg_why or 'not passed'}); "
+            f"edge rows not measured")
+    else:
+        out(f"  edge-name registry: {c['edge_registry']['rows']} row(s) read "
+            f"(schemas/registry/{EDGE_REGISTRY_NAME})")
     out("")
     out(f"NAMES DECLARED BY MORE THAN ONE CLASS: {len(c['multi_class_names'])} of {c['names']} "
         f"(`{ROLE_FIELD}` among them, compared per kind)")
@@ -524,6 +625,37 @@ def report(c, files_read, reg_why, show_classes=False, out=print):
             f"unknown aspects: {len(r['unknown_aspects'])}; "
             f"status disagreeing with `decided`: {len(r['status_mismatch'])}"
             + (f" ({', '.join(r['status_mismatch'])})" if r["status_mismatch"] else ""))
+    out("")
+    if c.get("edge_registry") is None:
+        out(f"EDGE REGISTRY: NOT READ ({edge_reg_why or 'not passed'}); "
+            f"{c['edge_names']} tree edge name(s), none compared")
+    else:
+        e = c["edge_registry"]
+        out(f"EDGE REGISTRY: {e['rows']} row(s) against {c['edge_names']} tree edge name(s) "
+            f"({c['edge_declarations']} declarations, {c['classes']} classes)")
+        out(f"  tree edge names with no row: {len(e['missing'])}"
+            + (f" ({', '.join(e['missing'])})" if e["missing"] else ""))
+        out(f"  rows naming no tree edge: {len(e['stale'])}"
+            + (f" ({', '.join(e['stale'])})" if e["stale"] else ""))
+        out(f"  target mismatches (classes or must_refer_to not the tree's): "
+            f"{len(e['mismatched'])}")
+        for m in e["mismatched"]:
+            out(f"    {m['name']} {m['what']}: registry {m['registry']}, tree {m['tree']}")
+        out(f"  edge names equal to a field name: {len(e['field_names'])} of {c['edge_names']}"
+            + (f" ({', '.join(e['field_names'])})" if e["field_names"] else ""))
+        out(f"  rows with no meaning: {len(e['no_meaning'])}"
+            + (f" ({', '.join(e['no_meaning'])})" if e["no_meaning"] else ""))
+        out("  row status: " + ", ".join(f"{k} {v}" for k, v in sorted(e["statuses"].items())))
+        out(f"  rows a decision names: {len(e['decided_rows'])}"
+            + (f" ({', '.join(e['decided_rows'])})" if e["decided_rows"] else "")
+            + f"; decided tags {e['decided_tags']}, resolved in {DECISION_DOCUMENT}: "
+            + (f"{e['tags_resolved']} of {e['decided_tags']}" if e["tags_resolved"] is not None
+               else f"NOT CHECKED ({e['tags_why']})")
+            + (f" (unresolved: {', '.join(e['tags_unresolved'])})" if e["tags_unresolved"] else ""))
+        out(f"  decided aspects not cited in `decision`: {len(e['uncited'])}; "
+            f"unknown aspects: {len(e['unknown_aspects'])}; "
+            f"status disagreeing with `decided`: {len(e['status_mismatch'])}"
+            + (f" ({', '.join(e['status_mismatch'])})" if e["status_mismatch"] else ""))
     if show_classes:
         out("")
         out(f"FLATTENED FIELD LIST PER CLASS ({c['classes']} classes; a statement adds "
@@ -553,14 +685,15 @@ def main(argv=None):
     try:
         classes, files_read = load_classes(a.root)
         registry, why = load_registry(a.root)
+        edge_registry, edge_why = load_registry(a.root, EDGE_REGISTRY_NAME)
     except CensusError as exc:
         print(f"CENSUS NOT TAKEN: {exc}")
         return 2
     if not classes:
         print(f"CENSUS NOT TAKEN: 0 class files read from {SP.classes_dir(a.root)}")
         return 2
-    c = census(classes, registry)
-    report(c, files_read, why, show_classes=a.classes)
+    c = census(classes, registry, edge_registry)
+    report(c, files_read, why, show_classes=a.classes, edge_reg_why=edge_why)
     if a.json:
         with open(a.json, "w") as fh:
             json.dump(to_json(c), fh, indent=2, sort_keys=True)
