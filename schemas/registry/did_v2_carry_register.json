@@ -2968,17 +2968,20 @@
         "orientation_direction_tuning.vector.fwhh"
       ],
       "when": "an orientation_direction_tuning document (or an oridirtuning_calc, which IS-A orientation_direction_tuning) whose `vector.fwhh` has neither `vector.half_low` nor `vector.half_high` beside it: the octave value NDIcalc-vis-matlab d015cbc wrote (vis.oridir.index.compute_bandwidth, log2(high/low)), which cannot be read as degrees because the writer stored no endpoint (DID-matlab +migrators_j/private/jTuningCurve.m halfHeightValues). 0 oridir documents carry `fwhh` in 20211116, B, Dab, JH or Soph (Waltham-Data-Science/did-schema#436); PRED not measured.",
-      "kind": "needs_mapping",
+      "kind": "not_modelled",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "old octave fwhh carried"
+        "tag": "carry-187 not modelled, carry-188 malformed"
       },
-      "homes": [
-        "none in v2 today: an orientation/direction octave bandwidth is not stored ([bandwidth accepted, not stored]), and full_width_half_height is in degrees"
-      ],
-      "decides": "whether a dataset's d015cbc-era oridir documents are recomputed with the current writer (which gives the half points and the degree width) or kept as v1",
-      "resolved_by": "the dataset's import",
-      "kind_basis": "proposed"
+      "do_not": {
+        "line": "do not give the oridir calculation an octave `fwhh` or a `bandwidth`: an orientation/direction octave bandwidth is not stored ([bandwidth accepted, not stored]) and `full_width_half_height` is in degrees, so a d015cbc-era octave `vector.fwhh` with no half points stays carried as v1 ([old octave fwhh carried], [carry-187 not modelled, carry-188 malformed])",
+        "class": "orientation_direction_tuning_calculation",
+        "fields": [
+          "fwhh",
+          "bandwidth"
+        ]
+      },
+      "kind_basis": "stated"
     },
     {
       "id": "carry-188",
@@ -2987,17 +2990,12 @@
         "stimulus_response_scalar.response_type"
       ],
       "when": "a response of response_type 'mean+F1' (NDI-matlab e3fe3025c tuning_response.m compute_stimulus_response_scalar) for which the batch does not hold exactly one 'mean' response and one 'F1' response with its element_id, stimulator_id, stimulus_presentation_id, stimulus_control_id and element_epochid (the F1 one on its parameters document), so the responses it is derived from cannot be named (DID-matlab +migrators_j/stimulus_response_scalar.m, did2.convert.tuningBatchIndex 'meanPlusF1Sources'). 0 'mean+F1' responses in 20211116 or Soph (Waltham-Data-Science/did-schema#437); PRED not measured.",
-      "kind": "needs_mapping",
+      "kind": "malformed",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "mean+F1 is derived from mean and F1"
+        "tag": "carry-187 not modelled, carry-188 malformed"
       },
-      "homes": [
-        "input_id edges naming the mean and F1 responses it was computed from"
-      ],
-      "decides": "which mean and F1 responses of the dataset the 'mean+F1' response was computed from",
-      "resolved_by": "the dataset's import",
-      "kind_basis": "proposed"
+      "kind_basis": "stated"
     }
   ]
 }
