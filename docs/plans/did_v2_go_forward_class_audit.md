@@ -2690,3 +2690,11 @@ Decided by Jess Haley, 2026-12-02 [an unnamed pipeline is named from its v1 clas
 Decided by Jess Haley, 2026-12-02 [carry-185 and carry-186 need mapping]: "3. A": carry-185 (a parked epochid that cannot be resolved) and carry-186 (filter settings the decided methods cannot hold) are of kind `needs_mapping`. Build pending: DID-matlab. Tracked in: VH-Lab/DID-matlab#486.
 
 Decided by Jess Haley, 2026-12-02 [fixture diluent and odorant terms registered]: "4. A": Birren's diluent water (NCIm:C0043047) and Babu's isoamylol (CHEBI:15837) are registered, as the fixtures model real writers. Build pending: DID-matlab. Tracked in: VH-Lab/DID-matlab#486.
+
+Decided by Jess Haley, 2026-12-02 [edge names get a registry]: "5. A": edge names get a small registry like the field-name registry (recording `parent_id`'s single meaning and `relatum_id`), and the census checks edges as it checks fields. Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.
+
+Decided by Jess Haley, 2026-12-02 [base.id read through the switch window]: "1. A": during the switch window, a `base.id` lookup in DID-matlab (`get`, queries) also reads a flat document's `id`, read-only; it is removed with the switch. Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.
+
+Decided by Jess Haley, 2026-12-02 [queries rewritten to flat paths by hand]: "2. Ok", after asking "You sure?" and Claude's answer (an old `method.term` query would silently match interactions once flat, and OR-ing both forms is wrong too): no automatic rewrite and no OR of nested and flat paths; every query in DID-matlab and NDI-matlab code is rewritten by hand to its flat path (with `isa` where needed), found by a census of nested-path queries, in steps 4 and 7, siblings first. Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.
+
+Decided by Jess Haley, 2026-12-02 [layout key is flat or absent]: "3. Ok": the temporary schema key accepts only `"layout": "flat"`; a missing key means nested, and `"nested"` is not accepted. Documents carry no layout (their did_v1 / did_v2 stamp implies it). Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.
