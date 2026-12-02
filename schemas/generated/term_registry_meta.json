@@ -15798,20 +15798,6 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
-        },
-        {
-            "name": "do filter",
-            "node": "",
-            "definition": "A setting of a spike-extraction run, kept as the source wrote it: the source's flag for whether to filter the signal before detecting spikes (v1 NDI ran the filter its filter type names whatever the flag said).",
-            "status": "staged",
-            "decided": "Jess Haley, 2026-12-02 [the pipeline records what v1 NDI ran], did_v2_go_forward_class_audit.md: \"v1 makefilterstruct ignores do_filter. A spike-extraction pipeline has a filter step whenever filter_type names a filter, whatever do_filter says, and do_filter is kept as written\"; kept as a parameter of the settings method, the name NDI-matlab #1348 reads. OLS4 searched 2026-12-02 (\"do filter\", \"apply filter\", \"filtering flag\": nothing for a filter on/off setting), so a new EMPTY term; to be minted in EMPTY",
-            "first_used_in": "spike_extraction_parameters do_filter (NDI-matlab +ndi/+app/spikeextractor.m; DID-matlab +migrators_j/private/jSpikeFilterStep.m)",
-            "obsolete": false,
-            "number_unit": false,
-            "canonical_unit": false,
-            "factor": false,
-            "equivalent": [],
-            "synonyms": []
         }
     ]
 }

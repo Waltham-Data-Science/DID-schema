@@ -2948,7 +2948,7 @@
         "vmspikefilteringparameters.filter_algorithm_parameters",
         "vmspikefilteringparameters.rm60Hz"
       ],
-      "when": "a spike_extraction_parameters, spike_extraction_parameters_modification or vmspikefilteringparameters document whose settings the decided filter methods and pipeline cannot hold without loss or an invented value: a filter_type other than cheby1high or none, a do_filter that is not a number (do_filter is kept as written and the filter step follows filter_type alone: [the pipeline records what v1 NDI ran], Jess Haley, 2026-12-02), a filter_low other than 0 (the writer does not read it and it has no term), a non-integer order, filter_type none beside a filter setting other than the template's, a threshold_method other than standard_deviation or absolute; for vmspike a filter_algorithm other than \"0\" or medfilt1, a filter_algorithm_parameters row other than one whole-number MedFilterWidth, an rm60Hz other than 0 or 1 (DID-matlab +migrators_j private/jSpikeFilterStep, jVmspikeFilterSteps, jMethodSteps; VH-Lab/DID-matlab#568)",
+      "when": "a spike_extraction_parameters, spike_extraction_parameters_modification or vmspikefilteringparameters document whose settings the decided filter methods and pipeline cannot hold without loss or an invented value: a filter_type other than cheby1high or none, a do_filter other than 0 or 1 (a do_filter contradicting filter_type is carry-189), a filter_low other than 0 (the writer does not read it and it has no term), a non-integer order, no filter step (filter_type none) beside a filter setting other than the template's, a threshold_method other than standard_deviation or absolute; for vmspike a filter_algorithm other than \"0\" or medfilt1, a filter_algorithm_parameters row other than one whole-number MedFilterWidth, an rm60Hz other than 0 or 1 (DID-matlab +migrators_j private/jSpikeFilterStep, jVmspikeFilterSteps, jMethodSteps; VH-Lab/DID-matlab#568)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -2994,6 +2994,21 @@
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
         "tag": "carry-187 not modelled, carry-188 malformed"
+      },
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-189",
+      "v1_class": "spike_extraction_parameters",
+      "fields": [
+        "spike_extraction_parameters.do_filter",
+        "spike_extraction_parameters.filter_type"
+      ],
+      "when": "a spike_extraction_parameters or spike_extraction_parameters_modification document whose do_filter contradicts its filter_type: do_filter 0 with a filter type (cheby1high), or do_filter 1 with filter_type none or no filter_type. v1 makefilterstruct (NDI-matlab +ndi/+app/spikeextractor.m) ignores do_filter and runs the filter filter_type names, so the two say different things about the run; the migrated pipeline's filter step (present or absent) is the only do_filter record and cannot hold both (DID-matlab +migrators_j private/jSpikeFilterStep; VH-Lab/DID-matlab#568). Where they agree the document converts and do_filter is not stored.",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "a filter step's presence is the do_filter record"
       },
       "kind_basis": "stated"
     }
