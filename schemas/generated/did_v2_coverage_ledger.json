@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1158,
+          "accepted_lines": 1162,
           "accepted_lines_by_kind": {
-            "Decided by": 1038,
+            "Decided by": 1042,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8073,6 +8073,38 @@
               "tag": "fixture diluent and odorant terms registered",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [fixture diluent and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2694,
+              "kind": "Decided by",
+              "tag": "edge names get a registry",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [edge names get a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2696,
+              "kind": "Decided by",
+              "tag": "base.id read through the switch window",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [base.id read through the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2698,
+              "kind": "Decided by",
+              "tag": "queries rewritten to flat paths by hand",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [queries rewritten to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2700,
+              "kind": "Decided by",
+              "tag": "layout key is flat or absent",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [layout key is flat or"
             },
             {
               "document": "did_v2_image_model_plan.md",
