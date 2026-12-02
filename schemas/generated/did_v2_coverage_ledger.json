@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1176,
+          "accepted_lines": 1180,
           "accepted_lines_by_kind": {
-            "Decided by": 1056,
+            "Decided by": 1060,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8217,6 +8217,38 @@
               "tag": "kept epoch-file documents cite carry rows",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [kept epoch-file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2730,
+              "kind": "Decided by",
+              "tag": "a time states its relation to its origin",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a time states its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2732,
+              "kind": "Decided by",
+              "tag": "origin relation terms",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [origin relation terms]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2734,
+              "kind": "Decided by",
+              "tag": "a filter step's presence is the do_filter record",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a filter step's presence"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2736,
+              "kind": "Decided by",
+              "tag": "one type per value slot path",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [one type per value slot"
             },
             {
               "document": "did_v2_image_model_plan.md",
