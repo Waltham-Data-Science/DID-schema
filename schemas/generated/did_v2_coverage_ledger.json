@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1141,
+          "accepted_lines": 1158,
           "accepted_lines_by_kind": {
-            "Decided by": 1021,
+            "Decided by": 1038,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -7937,6 +7937,142 @@
               "tag": "lightsheet technique is FBbi SPIM",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [lightsheet technique is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2660,
+              "kind": "Decided by",
+              "tag": "date-time written at source precision",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [date-time written at"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2662,
+              "kind": "Decided by",
+              "tag": "an interaction has a time",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [an interaction has a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2664,
+              "kind": "Decided by",
+              "tag": "an epoch keeps a time per clock",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [an epoch keeps a time"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2666,
+              "kind": "Decided by",
+              "tag": "clock alignment maps two times",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [clock alignment maps two"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2668,
+              "kind": "Decided by",
+              "tag": "Babu treatment times wait for the Babu import",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [Babu treatment times"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2670,
+              "kind": "Decided by",
+              "tag": "an interaction has one time",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [an interaction has one"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2672,
+              "kind": "Decided by",
+              "tag": "times are linked from the time, not the epoch",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [times are linked from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2674,
+              "kind": "Decided by",
+              "tag": "migration reports folded ids",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [migration reports folded"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2676,
+              "kind": "Decided by",
+              "tag": "dev_global_time unit is measured",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [dev_global_time unit is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2678,
+              "kind": "Decided by",
+              "tag": "session- and interaction-relative times have no v1 clock",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [session- and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2680,
+              "kind": "Decided by",
+              "tag": "the pipeline carries the v1 id",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [the pipeline carries the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2682,
+              "kind": "Decided by",
+              "tag": "vmspike steps in the writer's order",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [vmspike steps in the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2684,
+              "kind": "Decided by",
+              "tag": "band-stop step states its stop band",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [band-stop step states"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2686,
+              "kind": "Decided by",
+              "tag": "resampling step states its smoothing window",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [resampling step states"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2688,
+              "kind": "Decided by",
+              "tag": "an unnamed pipeline is named from its v1 class",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [an unnamed pipeline is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2690,
+              "kind": "Decided by",
+              "tag": "carry-185 and carry-186 need mapping",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [carry-185 and carry-186"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2692,
+              "kind": "Decided by",
+              "tag": "fixture diluent and odorant terms registered",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [fixture diluent and"
             },
             {
               "document": "did_v2_image_model_plan.md",
