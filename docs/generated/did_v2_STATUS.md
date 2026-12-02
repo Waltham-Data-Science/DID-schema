@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1193 decision line(s) accepted, 2 rejected; 45 cited by a class, 1148 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1202 decision line(s) accepted, 2 rejected; 45 cited by a class, 1157 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1298,6 +1298,15 @@ field). If one decides a class's disposition, that class should cite it.
 - shared times have content-derived ids. "Decided by Jess Haley, 2026-12-02 [shared times have" (did_v2_go_forward_class_audit.md:2758).
 - a directed relation has one time. "Decided by Jess Haley, 2026-12-02 [a directed relation has" (did_v2_go_forward_class_audit.md:2760).
 - inline times declare repeat and clock tolerance. "Decided by Jess Haley, 2026-12-02 [inline times declare" (did_v2_go_forward_class_audit.md:2762).
+- durations and text offsets carried as v1 until their import. "Decided by Jess Haley, 2026-12-02 [durations and text" (did_v2_go_forward_class_audit.md:2764).
+- a wiring names its epoch group through its time. "Decided by Jess Haley, 2026-12-02 [a wiring names its epoch" (did_v2_go_forward_class_audit.md:2766).
+- one epoch group per distinct epoch set. "Decided by Jess Haley, 2026-12-02 [one epoch group per" (did_v2_go_forward_class_audit.md:2768).
+- repeat is a schema field and a build option. "Decided by Jess Haley, 2026-12-02 [repeat is a schema field" (did_v2_go_forward_class_audit.md:2770).
+- a datenum is written to microseconds. "Decided by Jess Haley, 2026-12-02 [a datenum is written to" (did_v2_go_forward_class_audit.md:2772).
+- an acquisition time on a device clock is an epoch-style time. "Decided by Jess Haley, 2026-12-02 [an acquisition time on a" (did_v2_go_forward_class_audit.md:2774).
+- a body or value passes its sessions to what it names. "Decided by Jess Haley, 2026-12-02 [a body or value passes" (did_v2_go_forward_class_audit.md:2776).
+- a pipeline named by method_id is a supporting document. "Decided by Jess Haley, 2026-12-02 [a pipeline named by" (did_v2_go_forward_class_audit.md:2778).
+- a body owned by a value follows the value. "Decided by Jess Haley, 2026-12-02 [a body owned by a value" (did_v2_go_forward_class_audit.md:2780).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

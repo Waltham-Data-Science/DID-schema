@@ -1651,8 +1651,8 @@
                     "name": "light microscopy"
                 },
                 {
-                    "node": "openminds:technique/lightSheetFluorescenceMicroscopy",
-                    "name": "light sheet fluorescence microscopy"
+                    "node": "FBbi:00000369",
+                    "name": "selective plane illumination fluorescence microscopy"
                 },
                 {
                     "node": "openminds:technique/magneticResonanceImaging",
@@ -2260,8 +2260,8 @@
                 "name": "member of"
             },
             "class": "directed_relation",
-            "child_role": "the member",
-            "parent_role": "the group (an entity of type group, T20), or a pipeline (a software entity whose programs are its ordered members, [pipeline steps use member of])",
+            "child_role": "the member, or a step of a method pipeline (a `method`, [multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md))",
+            "parent_role": "the group (an entity of type group, T20), or a pipeline (a software entity whose programs are its ordered members, [pipeline steps use member of]), or a method pipeline (a Group whose steps are `method` documents, ordered from 0, [multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md))",
             "child_types": [
                 "organism",
                 "cell culture",
@@ -2270,7 +2270,8 @@
                 "Group",
                 "device",
                 "material entity",
-                "software"
+                "software",
+                "method"
             ],
             "parent_types": [
                 "Group",
@@ -2893,7 +2894,7 @@
         {
             "type": "Group",
             "node": "NCIT:C43359",
-            "description": "an entity whose members are entities, by `member_of`: a cohort, an ensemble",
+            "description": "an entity whose members are entities, by `member_of`: a cohort, an ensemble; or a method pipeline, whose ordered members are `method` documents ([multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md))",
             "requires": [
                 "name"
             ]

@@ -44,8 +44,8 @@
         {
             "name": "method_id",
             "mustBeNonEmpty": false,
-            "documentation": "OPTIONAL: a named, shared `method` document this run used -- a protocol, a spike sorter's settings, a stimulus given as a recipe. The statement may ALSO carry an inline `method` whose `parameters` add settings only this run had: no variable in both, and the inline `term` empty (rule `method_shared_and_own`; Jess Haley 2026-10-22 [method shared plus own], replacing \"never both\", team 2026-08-09). A changed SHARED setting still makes a variant `method` document with `parent_id`. (`method_parameters_id` -> `method_parameters` until 2026-10-21.)",
-            "must_refer_to_document_class": "method"
+            "documentation": "OPTIONAL: a named, shared `method` document this run used -- a protocol, a spike sorter's settings, a stimulus given as a recipe. The statement may ALSO carry an inline `method` whose `parameters` add settings only this run had: no variable in both, and the inline `term` empty (rule `method_shared_and_own`; Jess Haley 2026-10-22 [method shared plus own], replacing \"never both\", team 2026-08-09). A changed SHARED setting still makes a variant `method` document with `parent_id`. (`method_parameters_id` -> `method_parameters` until 2026-10-21.) A run of more than one step names its PIPELINE instead: an `entity` of type Group whose steps are `method` documents `member of` it, ordered from 0 on the relation, as a software pipeline's programs are; the shared settings are then every step's ([multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md): \"an interaction's `method_id` may name the pipeline\"). DID-matlab did2.build.checkPipelineMembers and checkMethodSharedAndOwn check that shape.",
+            "must_refer_to_document_class": "method,entity"
         },
         {
             "name": "acquisition_system_id",

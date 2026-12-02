@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-02T15:17:44Z",
+    "fetched_at": "2026-12-02T18:31:41Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -21,6 +21,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Ingested archives in DID's first pass and round trip"
+        },
+        "vh-lab/did-matlab#567": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Migrated epoch date clocks (exp_global_time) store days in a seconds field"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
