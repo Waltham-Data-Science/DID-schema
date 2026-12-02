@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1162,
+          "accepted_lines": 1163,
           "accepted_lines_by_kind": {
-            "Decided by": 1042,
+            "Decided by": 1043,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8105,6 +8105,14 @@
               "tag": "layout key is flat or absent",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [layout key is flat or"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2702,
+              "kind": "Decided by",
+              "tag": "lightsheet level statistic is STATO statistic",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [lightsheet level"
             },
             {
               "document": "did_v2_image_model_plan.md",
