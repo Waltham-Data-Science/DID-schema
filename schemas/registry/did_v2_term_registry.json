@@ -15707,6 +15707,20 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "selective plane illumination fluorescence microscopy",
+      "node": "FBbi:00000369",
+      "definition": "A fluorescence microscopy method where the sample is illuminated from the side in a well-defined volume around the focal plane of the detection optics.",
+      "status": "decided",
+      "decided": "TEAM-SIGN-OFF [lightsheet reader questions R1-R6] (2026-10-19, OPEN_ITEMS.md) and Jess Haley, 2026-12-02 [lightsheet technique is FBbi SPIM], did_v2_go_forward_class_audit.md: the light-sheet pyramid observation's `method.term` (DID-matlab +migrators_j/lightsheet_zarr_pyramid.m LIGHTSHEET_METHOD). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-02: label \"selective plane illumination fluorescence microscopy\", not obsolete; definition as written here; synonyms light-sheet fluorescence microscopy, light-sheet microscopy, SPIM)",
+      "first_used_in": "light-sheet OME-Zarr pyramids (NDI-matlab lightsheetZarrPyramid; DID-matlab lightsheet_zarr_pyramid)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }
