@@ -534,9 +534,9 @@
                     "time_reference"
                 ]
             },
-            "meaning": "A time reference saying when a thing existed or happened.",
+            "meaning": "The one time saying when a thing happened: an interaction's shared time, or an event relation's.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [an interaction has one time] (2026-12-02) makes `interaction.time_reference_id` exactly one time; [times are linked from the time, not the epoch] (2026-12-02) drops the entity's edge. Both built in did-schema #306 step 2."
+            "note": "Recorded elsewhere, not this row's status: [an interaction has one time] and [a directed relation has one time] (2026-12-02) make both edges exactly one time with no `referent_unique_by`; [times are linked from the time, not the epoch] (2026-12-02) drops the entity's edge. Built in did-schema #306 step 2."
         },
         "value_id": {
             "classes": [

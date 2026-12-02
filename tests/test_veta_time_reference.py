@@ -256,6 +256,49 @@ def test_every_time_states_its_relation_to_its_origin():
     assert n == 6
 
 
+def test_inline_and_shared_times_declare_the_same_leaves():
+    """[inline times declare repeat and clock tolerance] (Jess Haley,
+    2026-12-02: "I thought we bound inline to match data type leafs?"): the
+    inline time declares what the shared time declares, leaf for leaf.
+    [repeat on a time]: `repeat {count, period, gap}`, count at least 1,
+    period and gap time value cells. DENOMINATOR: 4 fields on each carrier."""
+    _t, root = BUILT["time_reference"]
+    inline = _field(BUILT["interaction"][1], "time_reference")
+    names = ["origin_relation", "value", "repeat", "clock_tolerance"]
+    assert [f["name"] for f in root["fields"]] == names
+    assert _subnames(inline) == names
+    for n in names:
+        a, b = dict(_field(root, n)), dict(_sub(inline, n))
+        a.pop("documentation")
+        b.pop("documentation")
+        if n == "repeat" or n == "value":
+            for f in (a, b):
+                f["fields"] = [{k: v for k, v in x.items() if k != "documentation"} for x in f["fields"]]
+        if n == "clock_tolerance":
+            # the inline cell takes the struct blank the validator accepts; the
+            # shared one keeps its known 0.0 blank (KNOWN_DIVERGENT)
+            a.pop("blank_value")
+            b.pop("blank_value")
+        assert a == b or n == "value", n
+    rpt = _field(root, "repeat")
+    assert _subnames(rpt) == ["count", "period", "gap"]
+    assert _sub(rpt, "count")["type"] == "integer"
+    assert _sub(rpt, "count")["constraints"]["minimum"] == 1
+    assert _sub(rpt, "period")["type"] == _sub(rpt, "gap")["type"] == "time"
+
+
+def test_a_date_reading_may_keep_its_clock_owner():
+    """[a date reading keeps its clock owner] (Jess Haley, 2026-12-02): no rule
+    refuses `clock_owner_id` beside a `datetime`; the edge says so."""
+    _t, root = BUILT["time_reference"]
+    owner = next(e for e in root["depends_on"] if e["name"] == "clock_owner_id")
+    assert owner["mustBeNonEmpty"] is False
+    assert "[a date reading keeps its clock owner]" in owner["documentation"]
+    assert "absolute_reading_no_origin" in [r["name"] for r in root["rules"]]
+    assert "clock_owner" not in " ".join(
+        r["statement"] for r in root["rules"] if r["name"] == "absolute_reading_no_origin")
+
+
 def test_change_4_clock_tolerance_stays_on_the_one_time_class():
     """CHANGE 4 survives the collapse: `clock_tolerance` carries v1's `approx_`
     ([time readings have no clock term]: "`clock_tolerance` stays")."""
@@ -273,7 +316,7 @@ def test_an_interaction_has_one_time_shared_or_inline():
     assert "referent_unique_by" not in tr and "min_count" not in tr
     assert tr["must_refer_to_document_class"] == "time_reference"
     inline = _field(d, "time_reference")
-    assert _subnames(inline) == ["origin_relation", "value"]
+    assert _subnames(inline) == ["origin_relation", "value", "repeat", "clock_tolerance"]
     assert _subnames(_sub(inline, "value")) == ["start", "end"]
     for e in ("frame_id", "origin_id", "clock_owner_id"):
         assert e in edges, e

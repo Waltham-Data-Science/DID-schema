@@ -441,7 +441,12 @@
             "has_source_unit": true,
             "source_unit_values": null,
             "named_by": [
-                "time_reference.clock_tolerance"
+                "interaction.time_reference.clock_tolerance",
+                "interaction.time_reference.repeat.gap",
+                "interaction.time_reference.repeat.period",
+                "time_reference.clock_tolerance",
+                "time_reference.repeat.gap",
+                "time_reference.repeat.period"
             ]
         },
         {

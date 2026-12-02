@@ -48,15 +48,28 @@ VETA = os.path.join(REPO_ROOT, "schemas", "did_v2")
 # time_reference" would let a family drop out of the rule the day a target class
 # is renamed -- an absence turning into a reassuring silence, which is the shape
 # of every epistemic error recorded in CLAUDE.md.
-GOVERNED = {
-    # Renamed by T15 (2026-09-25): the family repeats one name, `time_reference_id`.
-    ("directed_relation", "time_reference_id"),
-    # LEFT 2026-12-02 (Jess Haley, did_v2_go_forward_class_audit.md):
-    # interaction.time_reference_id is one time and its referent_unique_by is
-    # dropped ([an interaction has one time]); entity.time_reference_id is
-    # dropped ([times are linked from the time, not the epoch]). Neither
-    # decision covers directed_relation, so its family keeps the rule.
+GOVERNED = set()
+# EMPTY since 2026-12-02 (Jess Haley, did_v2_go_forward_class_audit.md):
+# interaction.time_reference_id and directed_relation.time_reference_id are
+# each ONE time with no referent_unique_by ([an interaction has one time],
+# [a directed relation has one time]); entity.time_reference_id is dropped
+# ([times are linked from the time, not the epoch]). The three edges the rule
+# governed are named here so their new shape is checked edge by edge.
+FORMER = {
+    ("interaction", "time_reference_id"): "single",
+    ("directed_relation", "time_reference_id"): "single",
+    ("entity", "time_reference_id"): "dropped",
 }
+
+
+def _edge(cls, name):
+    for e in _index():
+        if e["class_name"] == cls:
+            for dep in _load(e).get("depends_on") or []:
+                if dep["name"] == name:
+                    return dep
+            return None
+    raise AssertionError(f"{cls} is not in index.json")
 # Clock AND referent: [device clocks on one epoch] (Jess Haley, 2026-10-26,
 # did_v2_go_forward_class_audit.md); DID-matlab reads the list since d2c9c1e4.
 UNIQUE_BY = ["value.clock", "referent_id"]
@@ -109,15 +122,18 @@ def test_the_meta_schema_can_express_the_rule_at_all():
 
 
 def test_every_time_reference_family_declares_the_rule():
-    fams = _families()
-    print(f'DENOMINATOR: {len(fams)} numbered edge families in the built set')
-    for key in sorted(GOVERNED):
-        assert key in fams, (
-            "{}.{} does not exist -- the uniqueness rule has no home. If the "
-            "family was renamed, move the rule; do not drop it.".format(*key))
-        dep = fams[key]
-        assert dep.get("referent_unique_by") == UNIQUE_BY, (
-            "{}.{} must declare referent_unique_by={!r}; got {!r}".format(key[0], key[1], UNIQUE_BY, dep.get("referent_unique_by")))
+    """INVERTED 2026-12-02: no time_reference_id family is left. Each former
+    family is checked for its decided shape. DENOMINATOR: 3 edges, each looked up."""
+    assert len(FORMER) == 3
+    for (cls, name), shape in sorted(FORMER.items()):
+        dep = _edge(cls, name)
+        if shape == "dropped":
+            assert dep is None, f"{cls}.{name} came back"
+            continue
+        assert dep is not None, f"{cls}.{name} is gone; it is one time"
+        assert dep.get("multiple") is False, (cls, dep.get("multiple"))
+        assert "referent_unique_by" not in dep and "min_count" not in dep, (cls, sorted(dep))
+        assert dep["must_refer_to_document_class"] == "time_reference", cls
 
 
 def test_no_other_family_silently_acquires_the_rule():
@@ -133,21 +149,18 @@ def test_no_other_family_silently_acquires_the_rule():
 
 
 def test_the_documentation_says_the_index_means_nothing_on_its_own():
-    fams = _families()
+    """The single time edges still record that split-anchored intervals have
+    NO instance, so the next reader does not re-derive start/end anchors.
+    DENOMINATOR: the 2 single edges, both read."""
     checked = 0
-    for key in sorted(GOVERNED):
-        doc = fams[key].get("documentation", "")
-        assert "value.clock" in doc, (
-            "{}.{}: the human-readable half must name the discriminator".format(*key))
-        assert "start_anchor" in doc, (
-            "{}.{}: the documentation must record that split-anchored "
-            "intervals have NO instance, or the next reader re-derives the "
-            "edges the row forbids".format(*key))
+    for (cls, name), shape in sorted(FORMER.items()):
+        if shape != "single":
+            continue
+        doc = _edge(cls, name).get("documentation", "")
+        assert "start_anchor" in doc, f"{cls}.{name}: the split-anchor note is gone"
+        assert "one time" in doc.lower(), f"{cls}.{name}: the documentation must say it is one time"
         checked += 1
-    # DENOMINATOR, asserted rather than printed: a loop over a collection that
-    # could be empty passes having checked nothing.
-    print(f'DENOMINATOR: {len(GOVERNED)} governed families, {checked} documentation strings checked')
-    assert checked == len(GOVERNED) == 1   # 3 -> 1 on 2026-12-02 (GOVERNED's note)
+    assert checked == 2
 
 
 def test_no_start_anchor_or_end_anchor_edge_was_built():
@@ -239,15 +252,14 @@ def test_the_rule_is_checkable_on_exactly_one_class_today_and_says_so():
 
 
 def test_the_rule_is_documented_as_clock_and_referent():
-    """Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md [device clocks on
-    one epoch]: one document's time references are unique by clock AND referent.
-    DID-matlab's readers take the composite key since d2c9c1e4 (#284), so every
-    governed family states the amendment AND declares the list, and none still
-    says the key waits for them."""
+    """[device clocks on one epoch] (2026-10-26) keyed the rule by clock AND
+    referent. Since 2026-12-02 no edge declares it, and the two single time
+    edges cite the decisions that dropped it. DENOMINATOR: every family in the
+    built set, then the 2 single edges."""
     fams = _families()
-    assert len(GOVERNED) == 1 and GOVERNED <= set(fams)
-    for key in sorted(GOVERNED):
-        doc = fams[key]["documentation"]
-        assert "[device clocks on one epoch]" in doc and "referent_id" in doc, key
-        assert fams[key].get("referent_unique_by") == ["value.clock", "referent_id"], key
-        assert "Build pending: DID-matlab" not in doc, key
+    print(f'DENOMINATOR: {len(fams)} repeated edges in the built set')
+    assert not [k for k, v in fams.items() if "referent_unique_by" in v]
+    tags = {"interaction": "[an interaction has one time]",
+            "directed_relation": "[a directed relation has one time]"}
+    for cls, tag in tags.items():
+        assert tag in _edge(cls, "time_reference_id")["documentation"], cls

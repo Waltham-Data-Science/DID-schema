@@ -98,8 +98,9 @@ _CLOCK_AND_REFERENT = ["value.clock", "referent_id"]
 # Jess Haley 2026-12-02: [an interaction has one time] makes
 # interaction.time_reference_id single and drops its referent_unique_by, and
 # [times are linked from the time, not the epoch] drops entity.time_reference_id;
-# directed_relation's family is not decided by either and stays.
-REFERENT_UNIQUE = {("directed_relation", "time_reference_id"): _CLOCK_AND_REFERENT}
+# [a directed relation has one time] (Jess Haley, 2026-12-02) drops the last
+# one, directed_relation's: no family carries the rule now.
+REFERENT_UNIQUE = {}
 
 
 def load(p):

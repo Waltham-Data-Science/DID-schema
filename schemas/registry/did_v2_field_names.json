@@ -474,6 +474,12 @@
                 "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "repeat": {
+            "type": "structure",
+            "meaning": "A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [repeat on a time] (2026-11-09) and [regular repeats stay on the time] (2026-12-01) decide the shape; [inline times declare repeat and clock tolerance] (2026-12-02) puts it on the inline time too."
+        },
         "roles": {
             "type": "ontology_term",
             "meaning": "A child's contributor roles in a contribution relation.",
