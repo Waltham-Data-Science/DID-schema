@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1193,
+          "accepted_lines": 1199,
           "accepted_lines_by_kind": {
-            "Decided by": 1073,
+            "Decided by": 1079,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8353,6 +8353,54 @@
               "tag": "inline times declare repeat and clock tolerance",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [inline times declare"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2764,
+              "kind": "Decided by",
+              "tag": "durations and text offsets carried as v1 until their import",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [durations and text"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2766,
+              "kind": "Decided by",
+              "tag": "a wiring names its epoch group through its time",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a wiring names its epoch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2768,
+              "kind": "Decided by",
+              "tag": "one epoch group per distinct epoch set",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [one epoch group per"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2770,
+              "kind": "Decided by",
+              "tag": "repeat is a schema field and a build option",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [repeat is a schema field"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2772,
+              "kind": "Decided by",
+              "tag": "a datenum is written to microseconds",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a datenum is written to"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2774,
+              "kind": "Decided by",
+              "tag": "an acquisition time on a device clock is an epoch-style time",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [an acquisition time on a"
             },
             {
               "document": "did_v2_image_model_plan.md",
