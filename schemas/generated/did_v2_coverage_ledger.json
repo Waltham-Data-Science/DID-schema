@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1163,
+          "accepted_lines": 1176,
           "accepted_lines_by_kind": {
-            "Decided by": 1043,
+            "Decided by": 1056,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8113,6 +8113,110 @@
               "tag": "lightsheet level statistic is STATO statistic",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [lightsheet level"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2704,
+              "kind": "Decided by",
+              "tag": "old time classes retire as the new value lands",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [old time classes retire"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2706,
+              "kind": "Decided by",
+              "tag": "each time writer writes the new shape",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [each time writer writes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2708,
+              "kind": "Decided by",
+              "tag": "one row for the light-sheet technique",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [one row for the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2710,
+              "kind": "Decided by",
+              "tag": "vmspike never resamples",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [vmspike never resamples]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2712,
+              "kind": "Decided by",
+              "tag": "vmspike 60 Hz removal is a Savitzky-Golay step",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [vmspike 60 Hz removal is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2714,
+              "kind": "Decided by",
+              "tag": "water's NCIm node is an equivalent",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [water's NCIm node is an"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2716,
+              "kind": "Decided by",
+              "tag": "a method's parent may be a pipeline",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a method's parent may be"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2718,
+              "kind": "Decided by",
+              "tag": "the pipeline records what v1 NDI ran",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [the pipeline records"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2720,
+              "kind": "Decided by",
+              "tag": "bandwidth accepted within 1e-12",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [bandwidth accepted"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2722,
+              "kind": "Decided by",
+              "tag": "mean+F1 stays a stored calculation",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [mean+F1 stays a stored"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2724,
+              "kind": "Decided by",
+              "tag": "carry-187 not modelled, carry-188 malformed",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [carry-187 not modelled"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2726,
+              "kind": "Decided by",
+              "tag": "a tuning curve from mean+F1 names its calculation",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a tuning curve from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2728,
+              "kind": "Decided by",
+              "tag": "kept epoch-file documents cite carry rows",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [kept epoch-file"
             },
             {
               "document": "did_v2_image_model_plan.md",
