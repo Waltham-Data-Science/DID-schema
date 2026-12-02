@@ -395,6 +395,12 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "origin_relation": {
+            "type": "ontology_term",
+            "meaning": "How a time stands to its origin (or frame): a registered term whose definition fixes what any number on the time counts from.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status until the lines reach did_v2_go_forward_class_audit.md: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) make it required on every time, closed to RO:0002092, BFO:0000062 and BFO:0000063."
+        },
         "parameters": {
             "type": "structure",
             "meaning": "A method document's settings: the same list as an inline `method.parameters`.",

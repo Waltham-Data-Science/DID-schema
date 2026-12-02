@@ -232,6 +232,30 @@ def test_the_time_edges_and_rules():
         "reading_end_not_before_start", "origin_acyclic"]
 
 
+def test_every_time_states_its_relation_to_its_origin():
+    """[a time states its relation to its origin], [origin relations are RO and
+    BFO terms] (Jess Haley, 2026-12-02): a required, closed `origin_relation`
+    on the shared time and on the inline time, the same three terms on both,
+    each registered. DENOMINATOR: 2 carriers x 3 terms."""
+    want = [("RO:0002092", "happens during"), ("BFO:0000062", "preceded by"),
+            ("BFO:0000063", "precedes")]
+    with open(os.path.join(os.path.dirname(VETA), "registry", "did_v2_term_registry.json")) as fh:
+        registered = {(t["node"], t["name"]) for t in json.load(fh)["terms"]}
+    carriers = [_field(BUILT["time_reference"][1], "origin_relation"),
+                _sub(_field(BUILT["interaction"][1], "time_reference"), "origin_relation")]
+    n = 0
+    for f in carriers:
+        assert f["type"] == "ontology_term"
+        assert f["mustBeNonEmpty"] is True
+        b = f["constraints"]["binding"]
+        assert b["strength"] == "required" and b["root"] == "time_origin_relation"
+        assert [(v["node"], v["name"]) for v in b["values"]] == want
+        for v in want:
+            assert v in registered, v
+            n += 1
+    assert n == 6
+
+
 def test_change_4_clock_tolerance_stays_on_the_one_time_class():
     """CHANGE 4 survives the collapse: `clock_tolerance` carries v1's `approx_`
     ([time readings have no clock term]: "`clock_tolerance` stays")."""
@@ -249,7 +273,7 @@ def test_an_interaction_has_one_time_shared_or_inline():
     assert "referent_unique_by" not in tr and "min_count" not in tr
     assert tr["must_refer_to_document_class"] == "time_reference"
     inline = _field(d, "time_reference")
-    assert _subnames(inline) == ["value"]
+    assert _subnames(inline) == ["origin_relation", "value"]
     assert _subnames(_sub(inline, "value")) == ["start", "end"]
     for e in ("frame_id", "origin_id", "clock_owner_id"):
         assert e in edges, e
