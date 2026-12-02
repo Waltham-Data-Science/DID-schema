@@ -2950,6 +2950,65 @@
       "decides": "which statement of the epoch owns each file the archive holds, and which time reference holds each clock it states",
       "resolved_by": "the dataset's import map",
       "kind_basis": "stated"
+    },
+    {
+      "id": "carry-192",
+      "v1_class": "treatment_drug",
+      "fields": [
+        "treatment_drug.administration_onset_time",
+        "treatment_drug.administration_offset_time",
+        "treatment_drug.administration_duration"
+      ],
+      "when": "on the time model's schema: an onset or offset that is not an ISO 8601 date or date-time (as Babu's date-less clock time), an offset not of the onset's kind, or a stated duration ([durations and text offsets carried as v1 until their import]; [Babu treatment times wait for the Babu import]) (DID-matlab +migrators_j/treatment_drug.m, private/jAbsoluteReference.m, private/jTreatmentAnchor.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "durations and text offsets carried as v1 until their import"
+      },
+      "homes": [
+        "the manipulation's time, with its origin_relation and frame, once the dataset's import states the origin"
+      ],
+      "decides": "what the time counts from (its origin), which the v1 text does not state",
+      "resolved_by": "each dataset's import (not yet written)",
+      "kind_basis": "decided"
+    },
+    {
+      "id": "carry-193",
+      "v1_class": "treatment",
+      "fields": [
+        "treatment.administration_onset_time"
+      ],
+      "when": "on the time model's schema: an onset (administration_onset_time, or a virus date spelling jTreatmentAnchor reads) that is not an ISO 8601 date or date-time ([durations and text offsets carried as v1 until their import]) (DID-matlab +migrators_j/treatment.m, private/jTreatmentAnchor.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "durations and text offsets carried as v1 until their import"
+      },
+      "homes": [
+        "the manipulation's time, with its origin_relation and frame, once the dataset's import states the origin"
+      ],
+      "decides": "what the time counts from (its origin), which the v1 text does not state",
+      "resolved_by": "each dataset's import (not yet written)",
+      "kind_basis": "decided"
+    },
+    {
+      "id": "carry-194",
+      "v1_class": "virus_injection",
+      "fields": [
+        "virus_injection.virus_AdministrationDate"
+      ],
+      "when": "on the time model's schema: a virus_AdministrationDate that is not an ISO 8601 date or date-time ([durations and text offsets carried as v1 until their import]) (DID-matlab +migrators_j/virus_injection.m, private/jTreatmentAnchor.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "durations and text offsets carried as v1 until their import"
+      },
+      "homes": [
+        "the manipulation's time, with its origin_relation and frame, once the dataset's import states the origin"
+      ],
+      "decides": "what the time counts from (its origin), which the v1 text does not state",
+      "resolved_by": "each dataset's import (not yet written)",
+      "kind_basis": "decided"
     }
   ]
 }
