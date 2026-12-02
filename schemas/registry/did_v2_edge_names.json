@@ -25,6 +25,7 @@
             "must_refer_to": {
                 "directed_relation": [
                     "entity",
+                    "method",
                     "statement",
                     "value"
                 ]
@@ -272,6 +273,7 @@
             ],
             "must_refer_to": {
                 "interaction": [
+                    "entity",
                     "method"
                 ],
                 "sampled_body": [
@@ -338,6 +340,7 @@
                     "value"
                 ],
                 "method": [
+                    "entity",
                     "method"
                 ]
             },

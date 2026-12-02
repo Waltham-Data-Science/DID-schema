@@ -379,10 +379,12 @@ def test_entity_genus():
             "protocol"} <= set(names)
     assert "web_resource" not in names and "web resource" not in names
     assert t["mustBeNonEmpty"] is True
-    # directed_relation endpoints: entities, statements and standalone values (#73)
+    # directed_relation endpoints: entities, statements and standalone values (#73),
+    # and, as a child, a method: a step of a method pipeline (Jess Haley
+    # 2026-12-01 [multi-step methods are pipelines])
     dr = {d["name"]: d for d in RECORDS["directed_relation"][1]["depends_on"]}
     assert dr["child_id"]["must_refer_to_document_class"].split(",") == [
-        "entity", "statement", "value"], dr["child_id"]
+        "entity", "statement", "value", "method"], dr["child_id"]
     # ... and, as a parent only, the acquisition system a probe is wired to
     # (Jess Haley 2026-11-01 [probe wiring is a relation], `connected to`)
     assert dr["parent_id"]["must_refer_to_document_class"].split(",") == [
@@ -1566,8 +1568,10 @@ def test_method_is_the_inline_block_plus_an_identity():
     deps = {x["name"]: x for x in d["depends_on"]}
     # `subject_id` became `entity_id` 2026-10-08 (did_v2_entity_composition_plan.md sec. 9)
     assert set(deps) == {"software_id", "entity_id", "epoch_id", "parent_id"}
-    # the self-edge is lineage, and points at its own class
-    assert deps["parent_id"]["must_refer_to_document_class"] == "method"
+    # the self-edge is lineage, and points at its own class, or at a pipeline
+    # ([a method's parent may be a pipeline], Jess Haley, 2026-12-02,
+    # did_v2_go_forward_class_audit.md: `method.parent_id` refers to `method,entity`)
+    assert deps["parent_id"]["must_refer_to_document_class"] == "method,entity"
     assert deps["parent_id"]["mustBeNonEmpty"] is False
 
 
@@ -1584,7 +1588,11 @@ def test_settings_edge_is_on_the_interaction_branch_only():
     dep = next(x for x in RECORDS["interaction"][1]["depends_on"]
                if x["name"] == "method_id")
     assert dep["mustBeNonEmpty"] is False
-    assert dep["must_refer_to_document_class"] == "method"
+    # a method, or a method pipeline: a Group entity whose steps are methods
+    # (Jess Haley 2026-12-01 [multi-step methods are pipelines]: "an
+    # interaction's `method_id` may name the pipeline")
+    assert dep["must_refer_to_document_class"] == "method,entity"
+    assert "[multi-step methods are pipelines]" in dep["documentation"]
     # "never both" was replaced 2026-10-22 (Jess Haley [method shared plus own]):
     # an inline block beside method_id adds settings only this run had
     assert "method_shared_and_own" in dep["documentation"]
@@ -3509,7 +3517,10 @@ def test_member_of_registry_row_is_timed_and_ordered_as_the_signoff_requires():
     # software joins the members (a software pipeline, T20)
     # entity types by their label ([vocabulary nodes] L2)
     phys = ["organism", "cell culture", "tissue", "cell", "Group", "device", "material entity",
-            "software"]
+            "software",
+            # a step of a method pipeline (Jess Haley 2026-12-01 [multi-step
+            # methods are pipelines])
+            "method"]
     # parent: a group, or a software pipeline (Jess Haley 2026-11-12 [pipeline
     # steps use member of], amending [member_of endpoints])
     assert row["child_types"] == phys and row["parent_types"] == ["Group", "software"], (
