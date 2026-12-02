@@ -15724,6 +15724,20 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "isoamylol",
+            "node": "CHEBI:15837",
+            "definition": "An primary alcohol that is butan-1-ol in which a hydrogen at position 3 has been replaced by a methyl group.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-02 [fixture diluent and odorant terms registered], did_v2_go_forward_class_audit.md: Babu's odorant, written in a treatment mixture table. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-02: label \"isoamylol\", not obsolete; definition as ChEBI gives it)",
+            "first_used_in": "Babu (NDI-matlab +babu treatment mixture tables; DID-matlab fixture testATreatmentNonMolarUnitIsUnchanged)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }

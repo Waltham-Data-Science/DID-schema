@@ -2924,14 +2924,14 @@
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "parked epochid is a link, not a term"
+        "tag": "carry-185 and carry-186 need mapping"
       },
       "homes": [
         "the `epoch_id` edge to the epoch entity the string names"
       ],
       "decides": "which epoch of which session the string names",
       "resolved_by": "the dataset's import, or a migration run whose batch holds the session",
-      "kind_basis": "proposed"
+      "kind_basis": "stated"
     },
     {
       "id": "carry-186",
@@ -2946,18 +2946,20 @@
         "spike_extraction_parameters.threshold_method",
         "vmspikefilteringparameters.filter_algorithm",
         "vmspikefilteringparameters.filter_algorithm_parameters",
-        "vmspikefilteringparameters.rm60Hz",
-        "base.name"
+        "vmspikefilteringparameters.rm60Hz"
       ],
-      "when": "a spike_extraction_parameters, spike_extraction_parameters_modification or vmspikefilteringparameters document whose settings the decided filter methods and pipeline cannot hold without loss or an invented value: a filter_type other than cheby1high or none, do_filter not 0 or 1 or 1 with none, a filter_low other than 0 (the writer does not read it and it has no term), a non-integer order, do_filter 0 beside a filter setting other than the template's, a threshold_method other than standard_deviation or absolute; for vmspike a filter_algorithm other than \"0\" or medfilt1, a filter_algorithm_parameters row other than one whole-number MedFilterWidth, an rm60Hz other than 0 or 1; or a multi-step document with no base.name, which its pipeline group needs (DID-matlab +migrators_j private/jSpikeFilterStep, jVmspikeFilterSteps, jMethodSteps; VH-Lab/DID-matlab#568)",
-      "kind": "awaiting_home",
+      "when": "a spike_extraction_parameters, spike_extraction_parameters_modification or vmspikefilteringparameters document whose settings the decided filter methods and pipeline cannot hold without loss or an invented value: a filter_type other than cheby1high or none, do_filter not 0 or 1 or 1 with none, a filter_low other than 0 (the writer does not read it and it has no term), a non-integer order, do_filter 0 beside a filter setting other than the template's, a threshold_method other than standard_deviation or absolute; for vmspike a filter_algorithm other than \"0\" or medfilt1, a filter_algorithm_parameters row other than one whole-number MedFilterWidth, an rm60Hz other than 0 or 1 (DID-matlab +migrators_j private/jSpikeFilterStep, jVmspikeFilterSteps, jMethodSteps; VH-Lab/DID-matlab#568)",
+      "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "partly placed is carried as v1"
+        "tag": "carry-185 and carry-186 need mapping"
       },
-      "issue": "VH-Lab/DID-matlab#486",
-      "home": "terms for the settings the decided filter methods do not hold (filter_low, the removespikes algorithm, an unknown threshold method) and a name for a pipeline whose source states none, when a dataset needs them (no corpus holds a converted one: the writers' documents carry, carry-003 to carry-005 and carry-100)",
-      "kind_basis": "proposed"
+      "homes": [
+        "a filter method or detection setting with a term for the setting (filter_low, the removespikes algorithm, another threshold method, another filter type)"
+      ],
+      "decides": "what the setting means for the dataset's run and which term it is",
+      "resolved_by": "the dataset's import (no corpus holds a converted one: the writers' documents carry, carry-003 to carry-005 and carry-100)",
+      "kind_basis": "stated"
     }
   ]
 }
