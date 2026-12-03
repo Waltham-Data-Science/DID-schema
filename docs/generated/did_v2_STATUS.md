@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1238 decision line(s) accepted, 2 rejected; 45 cited by a class, 1193 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1241 decision line(s) accepted, 2 rejected; 45 cited by a class, 1196 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1343,6 +1343,9 @@ field). If one decides a class's disposition, that class should cite it.
 - fit coefficients share general terms. "Decided by Jess Haley, 2026-12-03 [fit coefficients share" (did_v2_go_forward_class_audit.md:2848).
 - a fit with an equation names every symbol. "Decided by Jess Haley, 2026-12-03 [a fit with an equation" (did_v2_go_forward_class_audit.md:2850).
 - fit symbol terms batch 1. "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch" (did_v2_go_forward_class_audit.md:2852).
+- EMPTY amplitude made obsolete. "Decided by Jess Haley, 2026-12-03 [EMPTY amplitude made" (did_v2_go_forward_class_audit.md:2854).
+- binding check armed after a corpus count. "Decided by Jess Haley, 2026-12-03 [binding check armed" (did_v2_go_forward_class_audit.md:2856).
+- no kind value alias. "Decided by Jess Haley, 2026-12-03 [no kind value alias]" (did_v2_go_forward_class_audit.md:2858).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

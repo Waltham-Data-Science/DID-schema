@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1238,
+          "accepted_lines": 1241,
           "accepted_lines_by_kind": {
-            "Decided by": 1118,
+            "Decided by": 1121,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8713,6 +8713,30 @@
               "tag": "fit symbol terms batch 1",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2854,
+              "kind": "Decided by",
+              "tag": "EMPTY amplitude made obsolete",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [EMPTY amplitude made"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2856,
+              "kind": "Decided by",
+              "tag": "binding check armed after a corpus count",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [binding check armed"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2858,
+              "kind": "Decided by",
+              "tag": "no kind value alias",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [no kind value alias]"
             },
             {
               "document": "did_v2_image_model_plan.md",
