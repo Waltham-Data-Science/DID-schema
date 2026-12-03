@@ -3111,6 +3111,26 @@
       "decides": "what the time counts from (its origin), which the v1 text does not state",
       "resolved_by": "each dataset's import (not yet written)",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-195",
+      "v1_class": "*",
+      "fields": [
+        "<tuning class>.properties.response_type",
+        "contrastsensitivity_calc.response_type"
+      ],
+      "when": "a tuning curve (orientation_direction_tuning, contrast_tuning, spatial_frequency_tuning, temporal_frequency_tuning, speed_tuning and their NDIcalc-vis _calc forms) or a contrastsensitivity_calc of response_type 'mean+F1' whose source the batch does not show as a 'mean+F1' response: for a tuning curve, the response its stimulus_tuningcurve_id names; for a contrast sensitivity, its stimulus_response_scalar_id. The calculation the document would name as its source ([a tuning curve from mean+F1 names its calculation], [contrast sensitivity from mean+F1 names its calculation]) is not known, so it is not guessed (DID-matlab +migrators_j/private/jCalculation.m meanPlusF1Source, did2.convert.tuningBatchIndex 'curveResponse'). 0 'mean+F1' responses in 20211116 or Soph (Waltham-Data-Science/did-schema#437); PRED not measured.",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "a mean+F1 curve with no source in the batch needs mapping"
+      },
+      "homes": [
+        "an input_id edge to the mean+F1 calculation the curve is built from"
+      ],
+      "decides": "which mean+F1 response the curve or contrast sensitivity was computed from",
+      "resolved_by": "the dataset's import, or a migration run whose batch holds the tuning curve and its mean+F1 response",
+      "kind_basis": "decided"
     }
   ]
 }
