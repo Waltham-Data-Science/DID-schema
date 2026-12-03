@@ -583,7 +583,10 @@
                     "fields": [
                         {
                             "name": "start",
-                            "type": "structure",
+                            "type": [
+                                "time",
+                                "datetime"
+                            ],
                             "blank_value": {},
                             "default_value": {},
                             "mustBeNonEmpty": false,
@@ -591,53 +594,15 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The first instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]).",
-                            "constraints": {},
-                            "fields": [
-                                {
-                                    "name": "seconds",
-                                    "type": "double",
-                                    "blank_value": 0.0,
-                                    "default_value": 0.0,
-                                    "mustBeNonEmpty": false,
-                                    "mustBeScalar": true,
-                                    "mustNotHaveNaN": false,
-                                    "queryable": true,
-                                    "ontology": null,
-                                    "documentation": "A relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]).",
-                                    "constraints": {}
-                                },
-                                {
-                                    "name": "datetime",
-                                    "type": "char",
-                                    "blank_value": "",
-                                    "default_value": "",
-                                    "mustBeNonEmpty": false,
-                                    "mustBeScalar": true,
-                                    "mustNotHaveNaN": false,
-                                    "queryable": true,
-                                    "ontology": null,
-                                    "documentation": "A date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin).",
-                                    "constraints": {}
-                                },
-                                {
-                                    "name": "zone",
-                                    "type": "char",
-                                    "blank_value": "",
-                                    "default_value": "",
-                                    "mustBeNonEmpty": false,
-                                    "mustBeScalar": true,
-                                    "mustNotHaveNaN": false,
-                                    "queryable": true,
-                                    "ontology": null,
-                                    "documentation": "Optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
-                                    "constraints": {}
-                                }
-                            ]
+                            "documentation": "The first instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]). Typed as a choice of value leaves, as the shared time's ends are (Decided by Jess Haley, 2026-12-03 [a time's start and end are time or datetime cells], [a field may be typed as one of two value leaves]; T5 [inline times declare repeat and clock tolerance]: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]). `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
+                            "constraints": {}
                         },
                         {
                             "name": "end",
-                            "type": "structure",
+                            "type": [
+                                "time",
+                                "datetime"
+                            ],
                             "blank_value": {},
                             "default_value": {},
                             "mustBeNonEmpty": false,
@@ -645,49 +610,8 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The last instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]).",
-                            "constraints": {},
-                            "fields": [
-                                {
-                                    "name": "seconds",
-                                    "type": "double",
-                                    "blank_value": 0.0,
-                                    "default_value": 0.0,
-                                    "mustBeNonEmpty": false,
-                                    "mustBeScalar": true,
-                                    "mustNotHaveNaN": false,
-                                    "queryable": true,
-                                    "ontology": null,
-                                    "documentation": "A relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]).",
-                                    "constraints": {}
-                                },
-                                {
-                                    "name": "datetime",
-                                    "type": "char",
-                                    "blank_value": "",
-                                    "default_value": "",
-                                    "mustBeNonEmpty": false,
-                                    "mustBeScalar": true,
-                                    "mustNotHaveNaN": false,
-                                    "queryable": true,
-                                    "ontology": null,
-                                    "documentation": "A date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin).",
-                                    "constraints": {}
-                                },
-                                {
-                                    "name": "zone",
-                                    "type": "char",
-                                    "blank_value": "",
-                                    "default_value": "",
-                                    "mustBeNonEmpty": false,
-                                    "mustBeScalar": true,
-                                    "mustNotHaveNaN": false,
-                                    "queryable": true,
-                                    "ontology": null,
-                                    "documentation": "Optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
-                                    "constraints": {}
-                                }
-                            ]
+                            "documentation": "The last instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]). Typed as a choice of value leaves, as the shared time's ends are (Decided by Jess Haley, 2026-12-03 [a time's start and end are time or datetime cells], [a field may be typed as one of two value leaves]; T5 [inline times declare repeat and clock tolerance]: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]). `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
+                            "constraints": {}
                         }
                     ]
                 },
