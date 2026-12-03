@@ -76,7 +76,7 @@
         "data_body": {
             "disposition": "persist"
         },
-        "date": {
+        "datetime": {
             "disposition": "persist"
         },
         "demo": {

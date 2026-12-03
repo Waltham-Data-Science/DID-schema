@@ -3902,7 +3902,7 @@ def test_leaves_exist_only_when_needed():
     for gone2, value in (("position_observation", "position"),
                          ("temperature_manipulation", "temperature"),
                          ("voltage_observation", "voltage"), ("term_assertion", "term"),
-                         ("date_assertion", "date")):
+                         ("date_assertion", "datetime")):  # [the date leaf becomes datetime]
         assert gone2 not in RECORDS and value in RECORDS
     with open(os.path.join(REPO_ROOT, "docs", "did_v2_tenets.md")) as fh:
         tenets = fh.read()

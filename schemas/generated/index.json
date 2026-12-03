@@ -332,13 +332,13 @@
             "disposition": "persist"
         },
         {
-            "class_name": "date",
+            "class_name": "datetime",
             "family": "value",
             "class_version": "1.0.0",
             "superclasses": [
                 "value"
             ],
-            "path": "schemas/did_v2/value/date.json",
+            "path": "schemas/did_v2/value/datetime.json",
             "disposition": "persist"
         },
         {

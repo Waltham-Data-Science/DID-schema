@@ -133,10 +133,10 @@
             "named_by": []
         },
         {
-            "class_name": "date",
+            "class_name": "datetime",
             "canonicals": [
-                "instant",
-                "precision"
+                "datetime",
+                "zone"
             ],
             "has_source_unit": false,
             "source_unit_values": null,

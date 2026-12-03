@@ -95,7 +95,7 @@ def test_every_tolerance_is_a_non_negative_minus_plus_pair():
 def test_the_amendment_reaches_counts_scores_dates_and_the_dose_ratio():
     _files, places = _places()
     have = {p for p, t in places if t is not None}
-    for p in ("count.value", "score.value", "date.value",
+    for p in ("count.value", "score.value", "datetime.value",
               "dose.value.amount_per_body_mass",
               "dose.value.count"):
         assert p in have, p
