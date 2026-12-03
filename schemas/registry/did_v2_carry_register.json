@@ -3131,6 +3131,26 @@
       "decides": "which mean+F1 response the curve or contrast sensitivity was computed from",
       "resolved_by": "the dataset's import, or a migration run whose batch holds the tuning curve and its mean+F1 response",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-196",
+      "v1_class": "stimulus_presentation",
+      "fields": [
+        "epochid.epochid",
+        "the presentation's clock and t0_t1 on that epoch"
+      ],
+      "when": "on the time model's schema: the presentation's epoch holds no time on the clock the presentation states (e.g. dev_global_time, not migrated until its unit is measured, [dev_global_time unit is measured]), so it cannot name the epoch's time on that clock ([a presentation with no epoch time on its clock is carried]; as [a bath on an epoch names the epoch's time on its clock] carries a bath under carry-157) (NDI-matlab +migrate/+internal/epochAnchorFold.m, ndi.migrate.local)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "a presentation with no epoch time on its clock is carried"
+      },
+      "homes": [
+        "the presentation manipulation, naming the epoch's time on its clock once that clock's times are migrated"
+      ],
+      "decides": "the epoch time the presentation is on, once its clock's times exist",
+      "resolved_by": "the measurement of that clock's unit, or the dataset's import",
+      "kind_basis": "decided"
     }
   ]
 }
