@@ -235,6 +235,8 @@ def _scan():
             stats["fields"] += 1
             here = path + [f.get("name", "<unnamed>")]
             ftype = f.get("type")
+            if isinstance(ftype, list):
+                ftype = "structure"   # a choice of value leaves reads as a composite
             blank = f.get("blank_value")
             stats["by_type"][ftype] = stats["by_type"].get(ftype, 0) + 1
             if not _accepts(ftype, blank):

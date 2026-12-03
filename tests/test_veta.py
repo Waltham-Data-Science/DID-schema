@@ -2047,7 +2047,7 @@ def test_named_composite_cells_declare_their_layout():
     # which is named COMPOSITE cells whose layout would otherwise be opaque.
     # `number_or_text` (2026-11-19, [source numeric is number or text], DID-matlab
     # ded029f4 #510) is a scalar number or one row of text: no internals either.
-    named = set(META["$defs"]["field_definition"]["properties"]["type"]["enum"]) - {
+    named = set(META["$defs"]["field_definition"]["properties"]["type"]["anyOf"][0]["enum"]) - {
         "did_uid", "char", "string", "integer", "double", "matrix", "timestamp",
         "date", "boolean", "structure", "number_or_text"}
     # A nested quantity that names its value class declares its layout THERE
@@ -2062,7 +2062,9 @@ def test_named_composite_cells_declare_their_layout():
     def walk(cls, fields, prefix):
         for f in fields or []:
             path = f"{prefix}.{f['name']}"
-            if f["type"] in named and not f.get("fields") and f["type"] not in cells:
+            # a choice of value leaves (a list type) is judged by R19
+            if isinstance(f["type"], str) and f["type"] in named and not f.get("fields") \
+                    and f["type"] not in cells:
                 missing.append(f"{cls}:{path} (type {f['type']})")
             walk(cls, f.get("fields"), path)
 
@@ -3624,7 +3626,7 @@ def test_logical_is_a_boolean_valued_statement_leaf():
     assert "value_inline_or_body" in {r["name"] for r in RECORDS["value"][1]["rules"]}
     # And the class name is NOT a field type: `boolean` is the field type, and it
     # is a validator primitive, so `logical` must stay out of the meta enum.
-    assert "logical" not in META["$defs"]["field_definition"]["properties"]["type"]["enum"]
+    assert "logical" not in META["$defs"]["field_definition"]["properties"]["type"]["anyOf"][0]["enum"]
 
 
 

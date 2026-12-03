@@ -203,19 +203,30 @@ def test_time_reference_is_the_one_concrete_time_class():
 def test_the_value_is_start_and_end_each_seconds_or_datetime_with_a_zone():
     """[time fields are value start and end]; no duration is stored ([interval
     ends are inclusive]); no clock term ([time readings have no clock term]).
-    DENOMINATOR: 2 cells, both inspected, each pinned non-empty first."""
+    AMENDED by [a time's start and end are time or datetime cells] and [a
+    field may be typed as one of two value leaves] (Jess Haley, 2026-12-03):
+    each end is typed ["time", "datetime"] and declares no fields of its own;
+    the `seconds` slot is the time leaf's, `datetime` and `zone` the datetime
+    leaf's. DENOMINATOR: 2 cells, both inspected."""
     _t, root = BUILT["time_reference"]
     value = _field(root, "value")
     assert _subnames(value) == ["start", "end"], _subnames(value)
+    leaves = {}
+    for leaf in ("time", "datetime"):
+        _t2, d = BUILT[leaf]
+        leaves[leaf] = _field(d, "value")
+    assert _sub(leaves["time"], "seconds")["type"] == "double"
+    assert _sub(leaves["datetime"], "datetime")["type"] == "char"
+    assert "zone" in _subnames(leaves["datetime"])
     for cell in ("start", "end"):
         c = _sub(value, cell)
-        assert _subnames(c), cell
-        assert _subnames(c) == ["seconds", "datetime", "zone"], (cell, _subnames(c))
-        assert _sub(c, "seconds")["type"] == "double"
-        assert _sub(c, "datetime")["type"] == "char"
-        # [date-time written at source precision]: never padded, so no pattern
-        assert "pattern" not in _sub(c, "datetime")["constraints"]
-        assert _sub(c, "zone")["type"] == "char"
+        assert c["type"] == ["time", "datetime"], (cell, c["type"])
+        assert not c.get("fields"), cell
+        assert "`seconds` is" in c["documentation"] and "`datetime` is" in c["documentation"], \
+            (cell, "the time's meaning of its slots stays on the field")
+    # [date-time written at source precision]: never padded, so no pattern
+    assert "pattern" not in _sub(leaves["datetime"], "datetime")["constraints"]
+    assert _sub(leaves["datetime"], "zone")["type"] == "char"
     assert value["mustBeNonEmpty"] is False   # a time with no numbers is "during" its frame
 
 

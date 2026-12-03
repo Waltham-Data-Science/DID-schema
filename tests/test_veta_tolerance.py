@@ -55,7 +55,14 @@ def _places():
             tol = next((x for x in fields if x["name"] == "tolerance"), None)
             out.append((f"{cls}.{path}".rstrip("."), tol))
         for x in fields:
-            sub = x.get("fields") or cells.get(x.get("type"))
+            t = x.get("type")
+            if isinstance(t, list):
+                # a choice of value leaves: each leaf's cell, under the field
+                for leaf in t:
+                    if cells.get(leaf):
+                        walk(cells[leaf], cls, path + x["name"] + "." + leaf + ".")
+                continue
+            sub = x.get("fields") or cells.get(t)
             if sub:
                 walk(sub, cls, path + x["name"] + ".")
 
