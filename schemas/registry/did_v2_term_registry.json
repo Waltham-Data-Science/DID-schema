@@ -15483,6 +15483,20 @@
       "synonyms": []
     },
     {
+      "name": "resampling target sample interval",
+      "node": "",
+      "definition": "A setting of a method: the sample interval (the time between successive samples, in seconds) to which a signal is resampled before it is processed.",
+      "status": "staged",
+      "decided": "Jess Haley, 2026-12-01 [vmspike resampling target is one interval], did_v2_go_forward_class_audit.md: vmspikefilteringparameters new_sampling_rate, which its only writer (VH-Lab/vhlab-publishedstudies roy_et_al_2020/intracell_strf_binnedspikeratevm.m) fills with the target sample interval; a time, canonical seconds, one number; to be minted in EMPTY",
+      "first_used_in": "DID-matlab fixtures (vmspikefilteringparameters.new_sampling_rate)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
       "name": "Priebe speed tuning function",
       "node": "",
       "definition": "A model of a neuron's response to a moving grating as a function of the grating's spatial and temporal frequency (Priebe, Lisberger and Movshon 2006): a peak response times a Gaussian in log spatial frequency and a skewed Gaussian in log temporal frequency, whose preferred temporal frequency changes with spatial frequency through a speed tuning exponent, 0 when spatial and temporal frequency tuning are independent and 1 when the response is tuned for speed.",
