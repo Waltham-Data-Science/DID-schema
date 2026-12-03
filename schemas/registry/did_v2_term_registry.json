@@ -15287,6 +15287,20 @@
       "synonyms": []
     },
     {
+      "name": "Signal Amplitude",
+      "node": "NCIT:C112416",
+      "definition": "A measurement of the height of the signal such as a magnetic pulse.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-03 [signal amplitude is the general amplitude], did_v2_go_forward_class_audit.md: the variable of [assay labels batch 5] A55 (replacing NCIT:C70831, which is defined for an oscillation) and the parent of EMPTY:0000422. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/ncit/terms?obo_id=NCIT:C112416",
+      "first_used_in": "no dataset yet: the Dabrowska (Dab) import (VH-Lab/NDI-matlab#1041; build pending)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
       "name": "Phase",
       "node": "NCIT:C25257",
       "definition": "A distinguishable part, a stage in a series of events or in a process of development, e.g. any of the varying aspects or stages in course of a disease; a fraction of a cycle.",
