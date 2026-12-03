@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-03T03:25:09Z",
+    "fetched_at": "2026-12-03T05:33:30Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -115,9 +115,9 @@
         },
         "vh-lab/ndi-matlab#1352": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T05:32:45Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Dab: 26 documents carried as v1 cite no carry-register row"
         },
         "waltham-data-science/did-schema#212": {
@@ -234,9 +234,9 @@
         },
         "waltham-data-science/empty-ontology#53": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T03:55:27Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Mint the staged EMPTY terms for spike extraction and fixture classes"
         }
     },
