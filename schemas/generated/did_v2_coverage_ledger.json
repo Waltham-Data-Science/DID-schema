@@ -680,9 +680,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1202,
+          "accepted_lines": 1207,
           "accepted_lines_by_kind": {
-            "Decided by": 1082,
+            "Decided by": 1087,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8397,6 +8397,46 @@
               "tag": "a body owned by a value follows the value",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [a body owned by a value"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2782,
+              "kind": "Decided by",
+              "tag": "an epoch-only statement names the epoch's during time",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [an epoch-only statement"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2784,
+              "kind": "Decided by",
+              "tag": "a bare date-time has no frame and no origin relation",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a bare date-time has no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2786,
+              "kind": "Decided by",
+              "tag": "an acquisition time with no named device has no clock owner",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [an acquisition time with"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2788,
+              "kind": "Decided by",
+              "tag": "a bath on an epoch names the epoch's time on its clock",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [a bath on an epoch names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2790,
+              "kind": "Decided by",
+              "tag": "Birren's construct map is tracked with the dataset maps",
+              "date": "2026-12-02",
+              "anchor": "Decided by Jess Haley, 2026-12-02 [Birren's construct map"
             },
             {
               "document": "did_v2_image_model_plan.md",
