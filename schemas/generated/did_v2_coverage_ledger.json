@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1226,
+          "accepted_lines": 1227,
           "accepted_lines_by_kind": {
-            "Decided by": 1106,
+            "Decided by": 1107,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8617,6 +8617,14 @@
               "tag": "a presentation with no epoch time on its clock is carried",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [a presentation with no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2830,
+              "kind": "Decided by",
+              "tag": "A61's unit is tracked with the Dab import",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [A61's unit is tracked"
             },
             {
               "document": "did_v2_image_model_plan.md",
