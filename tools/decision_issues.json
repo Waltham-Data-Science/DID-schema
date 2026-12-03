@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-03T06:24:20Z",
+    "fetched_at": "2026-12-03T17:14:54Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -10,9 +10,9 @@
         },
         "vh-lab/did-matlab#486": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T16:43:53Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Keep the term check on during migration; readers of obsoleted assay terms"
         },
         "vh-lab/did-matlab#487": {
@@ -157,9 +157,9 @@
         },
         "waltham-data-science/did-schema#344": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T15:13:37Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Registry rows still to add: assay labels, compressor settings, hartley columns"
         },
         "waltham-data-science/did-schema#345": {
@@ -178,9 +178,9 @@
         },
         "waltham-data-science/did-schema#350": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T15:32:42Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Acquisition system as a device entity: wiring, clocks, epoch ids (walkthrough Q1-Q8)"
         },
         "waltham-data-science/did-schema#386": {
@@ -217,6 +217,27 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "stimulus_response_scalar response_type 'mean+F1' has no term"
+        },
+        "waltham-data-science/did-schema#474": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Fit symbols get term nodes and a symbol field"
+        },
+        "waltham-data-science/did-schema#477": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Priebe speed fit coefficients get symbols and terms"
+        },
+        "waltham-data-science/did-schema#478": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Free-text model fits (fitcurve, vmspikefit) get terms"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
