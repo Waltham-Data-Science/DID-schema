@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1202 decision line(s) accepted, 2 rejected; 45 cited by a class, 1157 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1207 decision line(s) accepted, 2 rejected; 45 cited by a class, 1162 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1307,6 +1307,11 @@ field). If one decides a class's disposition, that class should cite it.
 - a body or value passes its sessions to what it names. "Decided by Jess Haley, 2026-12-02 [a body or value passes" (did_v2_go_forward_class_audit.md:2776).
 - a pipeline named by method_id is a supporting document. "Decided by Jess Haley, 2026-12-02 [a pipeline named by" (did_v2_go_forward_class_audit.md:2778).
 - a body owned by a value follows the value. "Decided by Jess Haley, 2026-12-02 [a body owned by a value" (did_v2_go_forward_class_audit.md:2780).
+- an epoch-only statement names the epoch's during time. "Decided by Jess Haley, 2026-12-02 [an epoch-only statement" (did_v2_go_forward_class_audit.md:2782).
+- a bare date-time has no frame and no origin relation. "Decided by Jess Haley, 2026-12-02 [a bare date-time has no" (did_v2_go_forward_class_audit.md:2784).
+- an acquisition time with no named device has no clock owner. "Decided by Jess Haley, 2026-12-02 [an acquisition time with" (did_v2_go_forward_class_audit.md:2786).
+- a bath on an epoch names the epoch's time on its clock. "Decided by Jess Haley, 2026-12-02 [a bath on an epoch names" (did_v2_go_forward_class_audit.md:2788).
+- Birren's construct map is tracked with the dataset maps. "Decided by Jess Haley, 2026-12-02 [Birren's construct map" (did_v2_go_forward_class_audit.md:2790).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
