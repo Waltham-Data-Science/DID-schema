@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1229 decision line(s) accepted, 2 rejected; 45 cited by a class, 1184 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1232 decision line(s) accepted, 2 rejected; 45 cited by a class, 1187 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1334,6 +1334,9 @@ field). If one decides a class's disposition, that class should cite it.
 - A61's unit is tracked with the Dab import. "Decided by Jess Haley, 2026-12-03 [A61's unit is tracked" (did_v2_go_forward_class_audit.md:2830).
 - the unseen-epoch writer is tracked with the ingest. "Decided by Jess Haley, 2026-12-03 [the unseen-epoch writer" (did_v2_go_forward_class_audit.md:2832).
 - a one-epoch wiring keeps its epoch's time. "Decided by Jess Haley, 2026-12-03 [a one-epoch wiring keeps" (did_v2_go_forward_class_audit.md:2834).
+- the one-kind-cell rule. "Decided by Jess Haley, 2026-12-03 [the one-kind-cell rule]" (did_v2_go_forward_class_audit.md:2836).
+- class-prefixed reads through the switch window. "Decided by Jess Haley, 2026-12-03 [class-prefixed reads" (did_v2_go_forward_class_audit.md:2838).
+- flat accessor names. "Decided by Jess Haley, 2026-12-03 [flat accessor names]" (did_v2_go_forward_class_audit.md:2840).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

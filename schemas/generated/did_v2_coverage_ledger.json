@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1229,
+          "accepted_lines": 1232,
           "accepted_lines_by_kind": {
-            "Decided by": 1109,
+            "Decided by": 1112,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8641,6 +8641,30 @@
               "tag": "a one-epoch wiring keeps its epoch's time",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [a one-epoch wiring keeps"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2836,
+              "kind": "Decided by",
+              "tag": "the one-kind-cell rule",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the one-kind-cell rule]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2838,
+              "kind": "Decided by",
+              "tag": "class-prefixed reads through the switch window",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [class-prefixed reads"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2840,
+              "kind": "Decided by",
+              "tag": "flat accessor names",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [flat accessor names]"
             },
             {
               "document": "did_v2_image_model_plan.md",
