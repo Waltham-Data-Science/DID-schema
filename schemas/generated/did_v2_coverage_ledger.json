@@ -680,9 +680,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1226,
+          "accepted_lines": 1250,
           "accepted_lines_by_kind": {
-            "Decided by": 1106,
+            "Decided by": 1130,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8589,6 +8589,198 @@
               "tag": "a presentation with no epoch time on its clock is carried",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [a presentation with no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2830,
+              "kind": "Decided by",
+              "tag": "A61's unit is tracked with the Dab import",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [A61's unit is tracked"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2832,
+              "kind": "Decided by",
+              "tag": "the unseen-epoch writer is tracked with the ingest",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the unseen-epoch writer"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2834,
+              "kind": "Decided by",
+              "tag": "a one-epoch wiring keeps its epoch's time",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a one-epoch wiring keeps"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2836,
+              "kind": "Decided by",
+              "tag": "the one-kind-cell rule",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the one-kind-cell rule]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2838,
+              "kind": "Decided by",
+              "tag": "class-prefixed reads through the switch window",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [class-prefixed reads"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2840,
+              "kind": "Decided by",
+              "tag": "flat accessor names",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [flat accessor names]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2842,
+              "kind": "Decided by",
+              "tag": "fit symbols need term nodes",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbols need term"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2844,
+              "kind": "Decided by",
+              "tag": "Rm and k are scale factors",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [Rm and k are scale"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2846,
+              "kind": "Decided by",
+              "tag": "fit symbol scope",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol scope]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2848,
+              "kind": "Decided by",
+              "tag": "fit coefficients share general terms",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit coefficients share"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2850,
+              "kind": "Decided by",
+              "tag": "a fit with an equation names every symbol",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a fit with an equation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2852,
+              "kind": "Decided by",
+              "tag": "fit symbol terms batch 1",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2854,
+              "kind": "Decided by",
+              "tag": "EMPTY amplitude made obsolete",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [EMPTY amplitude made"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2856,
+              "kind": "Decided by",
+              "tag": "binding check armed after a corpus count",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [binding check armed"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2858,
+              "kind": "Decided by",
+              "tag": "no kind value alias",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [no kind value alias]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2860,
+              "kind": "Decided by",
+              "tag": "fit terms name their meaning",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit terms name their"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2862,
+              "kind": "Decided by",
+              "tag": "difference of Gaussians named added and subtracted",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [difference of Gaussians"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2864,
+              "kind": "Decided by",
+              "tag": "fit symbol terms batch 2",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2866,
+              "kind": "Decided by",
+              "tag": "fit symbol terms list 1",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 1]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2868,
+              "kind": "Decided by",
+              "tag": "response properties not under parameter",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [response properties not"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2870,
+              "kind": "Decided by",
+              "tag": "fit symbol terms list 2",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 2]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2872,
+              "kind": "Decided by",
+              "tag": "signal amplitude is the general amplitude",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [signal amplitude is the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2874,
+              "kind": "Decided by",
+              "tag": "binding check reaches nested fields",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [binding check reaches"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2876,
+              "kind": "Decided by",
+              "tag": "response properties under measurement",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [response properties"
             },
             {
               "document": "did_v2_image_model_plan.md",

@@ -383,7 +383,7 @@
                     "documentation": "The condition's name (arm direction, OD600, trial type); registry-keyed for its value_set (D9).",
                     "constraints": {
                         "binding": {
-                            "strength": "preferred",
+                            "strength": "required",
                             "node_form": "curie"
                         }
                     },
