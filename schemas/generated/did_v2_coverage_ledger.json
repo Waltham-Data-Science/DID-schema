@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1248,
+          "accepted_lines": 1250,
           "accepted_lines_by_kind": {
-            "Decided by": 1128,
+            "Decided by": 1130,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8793,6 +8793,22 @@
               "tag": "signal amplitude is the general amplitude",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [signal amplitude is the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2874,
+              "kind": "Decided by",
+              "tag": "binding check reaches nested fields",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [binding check reaches"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2876,
+              "kind": "Decided by",
+              "tag": "response properties under measurement",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [response properties"
             },
             {
               "document": "did_v2_image_model_plan.md",
