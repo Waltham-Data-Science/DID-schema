@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1227,
+          "accepted_lines": 1228,
           "accepted_lines_by_kind": {
-            "Decided by": 1107,
+            "Decided by": 1108,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8625,6 +8625,14 @@
               "tag": "A61's unit is tracked with the Dab import",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [A61's unit is tracked"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2832,
+              "kind": "Decided by",
+              "tag": "the unseen-epoch writer is tracked with the ingest",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the unseen-epoch writer"
             },
             {
               "document": "did_v2_image_model_plan.md",
