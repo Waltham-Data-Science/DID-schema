@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1216,
+          "accepted_lines": 1223,
           "accepted_lines_by_kind": {
-            "Decided by": 1096,
+            "Decided by": 1103,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8537,6 +8537,62 @@
               "tag": "standard-deviation threshold definition drops dimensionless",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [standard-deviation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2810,
+              "kind": "Decided by",
+              "tag": "the session index rebuilds past 1% of an add",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the session index"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2812,
+              "kind": "Decided by",
+              "tag": "a batch remove rebuilds past 1% or 200 documents",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a batch remove rebuilds"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2814,
+              "kind": "Decided by",
+              "tag": "a time's start and end are time or datetime cells",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a time's start and end"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2816,
+              "kind": "Decided by",
+              "tag": "the date leaf becomes datetime",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the date leaf becomes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2818,
+              "kind": "Decided by",
+              "tag": "a session's extent is framed by the session",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a session's extent is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2820,
+              "kind": "Decided by",
+              "tag": "a preparation day is a preparation manipulation",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a preparation day is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2822,
+              "kind": "Decided by",
+              "tag": "a duration becomes an end rounded outward",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a duration becomes an"
             },
             {
               "document": "did_v2_image_model_plan.md",
