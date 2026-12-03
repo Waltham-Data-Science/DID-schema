@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "angular_velocity",
             "type": "angular_velocity",
             "blank_value": [],
             "default_value": [

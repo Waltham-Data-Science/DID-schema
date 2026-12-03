@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "temperature",
             "type": "temperature",
             "blank_value": [],
             "default_value": [

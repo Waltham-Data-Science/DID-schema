@@ -155,7 +155,8 @@ def _through_reference(field):
     if built is None:
         return field
     cell = next((x for x in built[1].get("fields", [])
-                 if x["name"] == "value" and x.get("type") == field["type"]), None)
+                 if x["name"] in (field["type"], "value") and x.get("type") == field["type"]),
+                None)   # a kind's cell is named for its kind (2026-12-02)
     assert cell is not None and cell.get("fields"), (
         "{!r} names {!r}, which declares no `value` cell".format(field["name"], field["type"]))
     return dict(field, fields=cell["fields"])
@@ -550,7 +551,7 @@ def test_change_7_every_time_value_can_state_an_asymmetric_tolerance():
     assert n == 6
     dims = 0
     for name, (_tier, d) in BUILT.items():
-        f = next((x for x in d.get("fields", []) if x["name"] == "value"), None)
+        f = next((x for x in d.get("fields", []) if x["name"] == name), None)
         if f is None or f.get("type") != name or "source_unit" not in _subnames(f) \
                 or name == "score":   # scale-relative, not dimensioned (count too)
             continue

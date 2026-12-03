@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "volume",
             "type": "volume",
             "blank_value": [],
             "default_value": [

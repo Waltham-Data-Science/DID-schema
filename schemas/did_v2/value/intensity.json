@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "intensity",
             "type": "intensity",
             "blank_value": [],
             "default_value": [
