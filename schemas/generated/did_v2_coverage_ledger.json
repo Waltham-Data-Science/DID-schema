@@ -680,9 +680,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1207,
+          "accepted_lines": 1226,
           "accepted_lines_by_kind": {
-            "Decided by": 1087,
+            "Decided by": 1106,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8437,6 +8437,158 @@
               "tag": "Birren's construct map is tracked with the dataset maps",
               "date": "2026-12-02",
               "anchor": "Decided by Jess Haley, 2026-12-02 [Birren's construct map"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2792,
+              "kind": "Decided by",
+              "tag": "lightsheet channel names are identifiers",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [lightsheet channel names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2794,
+              "kind": "Decided by",
+              "tag": "an epoch's main clock is its seconds clock",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [an epoch's main clock is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2796,
+              "kind": "Decided by",
+              "tag": "every epoch clock time names its system's device",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [every epoch clock time"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2798,
+              "kind": "Decided by",
+              "tag": "the session index has a batch remove",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the session index has a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2800,
+              "kind": "Decided by",
+              "tag": "vmspike keeps its input sample interval",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [vmspike keeps its input"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2802,
+              "kind": "Decided by",
+              "tag": "contrast sensitivity from mean+F1 names its calculation",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [contrast sensitivity"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2804,
+              "kind": "Decided by",
+              "tag": "a mean+F1 curve names its calculation directly",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a mean+F1 curve names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2806,
+              "kind": "Decided by",
+              "tag": "a mean+F1 curve with no source in the batch needs mapping",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a mean+F1 curve with no"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2808,
+              "kind": "Decided by",
+              "tag": "standard-deviation threshold definition drops dimensionless",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [standard-deviation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2810,
+              "kind": "Decided by",
+              "tag": "the session index rebuilds past 1% of an add",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the session index"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2812,
+              "kind": "Decided by",
+              "tag": "a batch remove rebuilds past 1% or 200 documents",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a batch remove rebuilds"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2814,
+              "kind": "Decided by",
+              "tag": "a time's start and end are time or datetime cells",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a time's start and end"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2816,
+              "kind": "Decided by",
+              "tag": "the date leaf becomes datetime",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [the date leaf becomes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2818,
+              "kind": "Decided by",
+              "tag": "a session's extent is framed by the session",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a session's extent is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2820,
+              "kind": "Decided by",
+              "tag": "a preparation day is a preparation manipulation",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a preparation day is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2822,
+              "kind": "Decided by",
+              "tag": "a duration becomes an end rounded outward",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a duration becomes an"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2824,
+              "kind": "Decided by",
+              "tag": "a field may be typed as one of two value leaves",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a field may be typed as"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2826,
+              "kind": "Decided by",
+              "tag": "external is declared on value, not in the kind cell",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [external is declared on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2828,
+              "kind": "Decided by",
+              "tag": "a presentation with no epoch time on its clock is carried",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a presentation with no"
             },
             {
               "document": "did_v2_image_model_plan.md",

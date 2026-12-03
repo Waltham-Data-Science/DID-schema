@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1207 decision line(s) accepted, 2 rejected; 45 cited by a class, 1162 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1226 decision line(s) accepted, 2 rejected; 45 cited by a class, 1181 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1312,6 +1312,25 @@ field). If one decides a class's disposition, that class should cite it.
 - an acquisition time with no named device has no clock owner. "Decided by Jess Haley, 2026-12-02 [an acquisition time with" (did_v2_go_forward_class_audit.md:2786).
 - a bath on an epoch names the epoch's time on its clock. "Decided by Jess Haley, 2026-12-02 [a bath on an epoch names" (did_v2_go_forward_class_audit.md:2788).
 - Birren's construct map is tracked with the dataset maps. "Decided by Jess Haley, 2026-12-02 [Birren's construct map" (did_v2_go_forward_class_audit.md:2790).
+- lightsheet channel names are identifiers. "Decided by Jess Haley, 2026-12-03 [lightsheet channel names" (did_v2_go_forward_class_audit.md:2792).
+- an epoch's main clock is its seconds clock. "Decided by Jess Haley, 2026-12-03 [an epoch's main clock is" (did_v2_go_forward_class_audit.md:2794).
+- every epoch clock time names its system's device. "Decided by Jess Haley, 2026-12-03 [every epoch clock time" (did_v2_go_forward_class_audit.md:2796).
+- the session index has a batch remove. "Decided by Jess Haley, 2026-12-03 [the session index has a" (did_v2_go_forward_class_audit.md:2798).
+- vmspike keeps its input sample interval. "Decided by Jess Haley, 2026-12-03 [vmspike keeps its input" (did_v2_go_forward_class_audit.md:2800).
+- contrast sensitivity from mean+F1 names its calculation. "Decided by Jess Haley, 2026-12-03 [contrast sensitivity" (did_v2_go_forward_class_audit.md:2802).
+- a mean+F1 curve names its calculation directly. "Decided by Jess Haley, 2026-12-03 [a mean+F1 curve names" (did_v2_go_forward_class_audit.md:2804).
+- a mean+F1 curve with no source in the batch needs mapping. "Decided by Jess Haley, 2026-12-03 [a mean+F1 curve with no" (did_v2_go_forward_class_audit.md:2806).
+- standard-deviation threshold definition drops dimensionless. "Decided by Jess Haley, 2026-12-03 [standard-deviation" (did_v2_go_forward_class_audit.md:2808).
+- the session index rebuilds past 1% of an add. "Decided by Jess Haley, 2026-12-03 [the session index" (did_v2_go_forward_class_audit.md:2810).
+- a batch remove rebuilds past 1% or 200 documents. "Decided by Jess Haley, 2026-12-03 [a batch remove rebuilds" (did_v2_go_forward_class_audit.md:2812).
+- a time's start and end are time or datetime cells. "Decided by Jess Haley, 2026-12-03 [a time's start and end" (did_v2_go_forward_class_audit.md:2814).
+- the date leaf becomes datetime. "Decided by Jess Haley, 2026-12-03 [the date leaf becomes" (did_v2_go_forward_class_audit.md:2816).
+- a session's extent is framed by the session. "Decided by Jess Haley, 2026-12-03 [a session's extent is" (did_v2_go_forward_class_audit.md:2818).
+- a preparation day is a preparation manipulation. "Decided by Jess Haley, 2026-12-03 [a preparation day is a" (did_v2_go_forward_class_audit.md:2820).
+- a duration becomes an end rounded outward. "Decided by Jess Haley, 2026-12-03 [a duration becomes an" (did_v2_go_forward_class_audit.md:2822).
+- a field may be typed as one of two value leaves. "Decided by Jess Haley, 2026-12-03 [a field may be typed as" (did_v2_go_forward_class_audit.md:2824).
+- external is declared on value, not in the kind cell. "Decided by Jess Haley, 2026-12-03 [external is declared on" (did_v2_go_forward_class_audit.md:2826).
+- a presentation with no epoch time on its clock is carried. "Decided by Jess Haley, 2026-12-03 [a presentation with no" (did_v2_go_forward_class_audit.md:2828).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
