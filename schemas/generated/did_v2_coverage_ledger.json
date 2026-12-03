@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1244,
+          "accepted_lines": 1246,
           "accepted_lines_by_kind": {
-            "Decided by": 1124,
+            "Decided by": 1126,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8761,6 +8761,22 @@
               "tag": "fit symbol terms batch 2",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2866,
+              "kind": "Decided by",
+              "tag": "fit symbol terms list 1",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 1]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2868,
+              "kind": "Decided by",
+              "tag": "response properties not under parameter",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [response properties not"
             },
             {
               "document": "did_v2_image_model_plan.md",
