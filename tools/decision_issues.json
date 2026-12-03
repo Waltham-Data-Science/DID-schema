@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-03T17:14:54Z",
+    "fetched_at": "2026-12-03T18:13:35Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -241,9 +241,9 @@
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T17:37:24Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Bindings become required: `variable` on every statement, and a node on every term (OPEN_WORK #129, #32)"
         },
         "waltham-data-science/empty-ontology#50": {
@@ -259,6 +259,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Mint the staged EMPTY terms for spike extraction and fixture classes"
+        },
+        "waltham-data-science/empty-ontology#55": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Obsolete EMPTY:0000162 amplitude in favour of NCIT:C70831"
         }
     },
     "why": "The state of the GitHub issues that decision lines with a build left name in `Tracked in:`, read offline by tools/check_decision_issues.py. Written by `--refresh` (network); moved deliberately and committed. [build state lives in issues], Jess Haley, 2026-11-26."
