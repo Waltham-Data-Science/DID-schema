@@ -15457,9 +15457,9 @@
     {
       "name": "standard-deviation threshold",
       "node": "EMPTY:0000459",
-      "definition": "A detection threshold given as a multiple of the standard deviation of the signal it is applied to (dimensionless).",
+      "definition": "A detection threshold given as a multiple of the standard deviation of the signal it is applied to.",
       "status": "decided",
-      "decided": "Jess Haley, 2026-12-01 [spike extractor settings terms], did_v2_go_forward_class_audit.md: F6, spike_extraction_parameters threshold_parameter when threshold_method is standard_deviation; minted in empty-ontology #54",
+      "decided": "Jess Haley, 2026-12-01 [spike extractor settings terms], did_v2_go_forward_class_audit.md: F6, spike_extraction_parameters threshold_parameter when threshold_method is standard_deviation; minted in empty-ontology #54; definition: Jess Haley, 2026-12-03 [standard-deviation threshold definition drops dimensionless]",
       "first_used_in": "DID-matlab fixtures (spike_extraction_parameters threshold_method standard_deviation, NDI ndi.app.spikeextractor)",
       "obsolete": false,
       "number_unit": false,
