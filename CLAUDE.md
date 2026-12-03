@@ -383,8 +383,9 @@ retired name means deleting it there.
   registered terms (`did_v2_term_registry_plan.md`, "Closed value sets").
 - A binding's `strength` is authoritative on the field. The registry's
   `strength` column is derived by `tools/regen_binding_strengths.py`.
-- Variable bindings are `preferred`. Making them `required` is OPEN_WORK #129
-  and waits for a corpus measurement.
+- Every bound `variable` field, and a dimension's `term`, is `required`
+  (`did_v2_go_forward_class_audit.md` [every variable binding required]).
+  DID-matlab rejects on it only with `BindingConformance` armed.
 
 ---
 
@@ -488,7 +489,6 @@ or the status board.
   `+did2/+schema/cache.m` reads it with `envFlag('DID_ENFORCE_BINDING_CONFORMANCE')`,
   so it is on only when set. `RequiredDependencies`, `NonVacuousFields` and
   `TermRegistry` are armed by default (`~envFlagIsOff(...)`).
-- **Variable bindings are `preferred`, not `required`** (OPEN_WORK #129).
 - **The value rule (`value_inline_or_body`) is decided, not signed**
   (`did_v2_data_body_model_plan.md`, AMENDMENT 5).
 - **NDI `+daq/reader.m` reads `document_properties.epochid.epochid`** for

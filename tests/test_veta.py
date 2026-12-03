@@ -2624,19 +2624,33 @@ def _pivot_field(d, dotted):
     return hit
 
 
-def test_the_three_pivot_fields_are_bound_at_preferred():
+# The strength each pivot binding is at. `statement.variable` moved to
+# `required` under Jess Haley's decision of 2026-12-01 (did_v2_go_forward_class_audit.md
+# [every variable binding required]), after every bound variable slot was
+# measured on the corpora; `method.term` and `purpose` are not variables and
+# stay `preferred`.
+_PIVOT_STRENGTH = {
+    ("statement", "variable"): "required",
+    ("interaction", "method.term"): "preferred",
+    ("purpose", "purpose"): "preferred",
+}
+
+
+def test_the_three_pivot_fields_are_bound_at_their_decided_strength():
     """`term.value` resolves keyed_by `variable`, so the key deciding what every
     term value may be must itself be governed. All three carried
     `constraints = {}` until this landed."""
+    assert set(_PIVOT_STRENGTH) == set(_PIVOT_BINDINGS)
     for cls, fname in _PIVOT_BINDINGS:
         _tier, d = RECORDS[cls]
         hit = _pivot_field(d, fname)
         assert hit, f"{cls} declares no field {fname!r}"
         b = (hit.get("constraints") or {}).get("binding")
         assert b, f"{cls}.{fname} carries no binding"
-        assert b["strength"] == "preferred", (
-            f"{cls}.{fname} is {b['strength']!r}. `required` is the INTENDED end "
-            "state but must not be set until a corpus has measured how many real "
+        want = _PIVOT_STRENGTH[(cls, fname)]
+        assert b["strength"] == want, (
+            f"{cls}.{fname} is {b['strength']!r}, not {want!r}. A move to "
+            "`required` is set only after a corpus has measured how many real "
             "documents would fail it -- flipping blind on a 0-quarantine gate is "
             "what produced 2,484 corpus-B quarantines.")
 
@@ -2680,7 +2694,7 @@ def test_the_pivot_bindings_name_no_admissible_set_yet():
         assert b["node_form"] == "curie", (cls, fname, b)
 
 
-def test_the_pivot_bindings_stay_preferred_because_the_registry_itself_would_fail():
+def test_statement_variable_is_required_and_every_registry_row_has_a_node():
     """WHY `required` is not affordable, stated as evidence rather than caution.
 
     Until 2026-09-22 EVERY row in `subject_statement_bindings` carried
@@ -2717,6 +2731,12 @@ def test_the_pivot_bindings_stay_preferred_because_the_registry_itself_would_fai
     # now pins the two facts side by side instead of failing: every row has a
     # node, AND the strength is still `preferred`. Whoever changes either one
     # changes this test and says why.
+    # CHANGED 2026-12-03: the strength is now `required`, by Jess Haley's
+    # decision of 2026-12-01 (did_v2_go_forward_class_audit.md [every variable
+    # binding required]), on the corpus measurement this test asked for (every
+    # bound variable slot that holds entries reads 0 empty-node and 0
+    # unregistered on all six corpora). The other fact still holds: every
+    # registry row keeps its node, so `required` does not reject the file.
     without_node = [r["variable"].get("name") for r in rows
                     if not r["variable"].get("node")]
     assert without_node == [], (
@@ -2724,10 +2744,10 @@ def test_the_pivot_bindings_stay_preferred_because_the_registry_itself_would_fai
     stmt = _load(SP.class_path("statement"))
     var = next(f for f in stmt["fields"] if f["name"] == "variable")
     binding = var["constraints"]["binding"]
-    assert binding.get("strength") == "preferred", (
-        "statement.variable's strength moved from `preferred`: the premise above is "
-        "gone (every row has a node), but the move to `required` is a team decision "
-        "measured on a corpus. Record it here.")
+    assert binding.get("strength") == "required", (
+        "statement.variable's strength is not `required`, the strength Jess Haley "
+        "decided on 2026-12-01 [every variable binding required]. A change is a "
+        "team decision measured on a corpus. Record it here.")
 
 
 def test_field_and_registry_strengths_agree():
@@ -4193,7 +4213,9 @@ def test_a6_dimension_entry_is_term_n_chunk():
     assert list(sub) == ["term", "n", "chunk"]
     assert dims["mustBeScalar"] is False and dims["blank_value"] == []
     assert sub["term"]["type"] == "ontology_term" and sub["term"]["mustBeNonEmpty"] is True
-    assert sub["term"]["constraints"]["binding"] == {"strength": "preferred",
+    # `required` with the variables: data_body plan [covariate details] (5.4 "B"),
+    # built with did_v2_go_forward_class_audit.md [every variable binding required].
+    assert sub["term"]["constraints"]["binding"] == {"strength": "required",
                                                      "node_form": "curie"}
     assert sub["n"]["type"] == "integer" and sub["n"]["mustBeNonEmpty"] is True
     assert "NOT unique" in sub["term"]["documentation"]
