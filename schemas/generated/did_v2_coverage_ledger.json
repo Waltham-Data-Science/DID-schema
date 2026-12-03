@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1225,
+          "accepted_lines": 1226,
           "accepted_lines_by_kind": {
-            "Decided by": 1105,
+            "Decided by": 1106,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8609,6 +8609,14 @@
               "tag": "external is declared on value, not in the kind cell",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [external is declared on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2828,
+              "kind": "Decided by",
+              "tag": "a presentation with no epoch time on its clock is carried",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a presentation with no"
             },
             {
               "document": "did_v2_image_model_plan.md",
