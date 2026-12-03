@@ -15758,6 +15758,22 @@
             "synonyms": []
         },
         {
+            "name": "sampling period",
+            "node": "wikidata:Q137925352",
+            "definition": "The time between successive samples of a sampled signal (the reciprocal of its sampling rate); as a method parameter, the sample interval of the signal the method reads.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-03 [vmspike keeps its input sample interval], did_v2_go_forward_class_audit.md: vmspikefilteringparameters new_sampling_rate, which its only writer (VH-Lab/vhlab-publishedstudies roy_et_al_2020/intracell_strf_binnedspikeratevm.m) sets to the recording's own interval (newsi = t_raw(2)-t_raw(1)), is kept as the input sample interval, not a resampling target. An existing term first (T19): the registry held no interval term (NCIT:C142234 Digital Sampling Rate is a rate); OLS4 searched 2026-12-03 (\"sampling interval\", \"sample interval\", \"sampling period\", \"sample period\", \"inter-sample interval\", \"time between samples\": the only interval term is nmrCV NMR:1400023 \"dwell time\", \"A digital sampling interval\", named for NMR acquisition); Wikidata Q137925352 (label \"sampling period\", alias \"sampling interval\", subclass of time interval Q186081, IEV 351-47-16, symbol T_s); the registry definition is written here, Wikidata gives none",
+            "first_used_in": "vmspikefilteringparameters new_sampling_rate (DID-matlab +migrators_j/vmspikefilteringparameters.m)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": [
+                "sampling interval"
+            ]
+        },
+        {
             "name": "polynomial degree",
             "node": "OBI:0200152",
             "definition": "The polynomial degree is a feature of a polynomial function defined as the highest power of the polynomial's terms, where the terms of a polynomial are the individual summands with the coefficients omitted.",
