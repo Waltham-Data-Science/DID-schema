@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1224 decision line(s) accepted, 2 rejected; 45 cited by a class, 1179 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1225 decision line(s) accepted, 2 rejected; 45 cited by a class, 1180 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1329,6 +1329,7 @@ field). If one decides a class's disposition, that class should cite it.
 - a preparation day is a preparation manipulation. "Decided by Jess Haley, 2026-12-03 [a preparation day is a" (did_v2_go_forward_class_audit.md:2820).
 - a duration becomes an end rounded outward. "Decided by Jess Haley, 2026-12-03 [a duration becomes an" (did_v2_go_forward_class_audit.md:2822).
 - a field may be typed as one of two value leaves. "Decided by Jess Haley, 2026-12-03 [a field may be typed as" (did_v2_go_forward_class_audit.md:2824).
+- external is declared on value, not in the kind cell. "Decided by Jess Haley, 2026-12-03 [external is declared on" (did_v2_go_forward_class_audit.md:2826).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
