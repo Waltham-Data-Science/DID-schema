@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1228,
+          "accepted_lines": 1229,
           "accepted_lines_by_kind": {
-            "Decided by": 1108,
+            "Decided by": 1109,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8633,6 +8633,14 @@
               "tag": "the unseen-epoch writer is tracked with the ingest",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [the unseen-epoch writer"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2834,
+              "kind": "Decided by",
+              "tag": "a one-epoch wiring keeps its epoch's time",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a one-epoch wiring keeps"
             },
             {
               "document": "did_v2_image_model_plan.md",
