@@ -16079,6 +16079,34 @@
       "synonyms": []
     },
     {
+      "name": "Directory name",
+      "node": "EDAM:data_1049",
+      "definition": "The name of a directory.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-04 [stimulus parameter terms batch 1], did_v2_go_forward_class_audit.md: a stimulus recipe parameter under [stimulus parameters by a closed mapping]. Evidence: https://www.ebi.ac.uk/ols4/api/search?q=data_1049&ontology=edam",
+      "first_used_in": "no dataset yet: NDI-matlab's stimulus recipes (Waltham-Data-Science/did-schema#89; build pending)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "Number of Frames",
+      "node": "NCIT:C69267",
+      "definition": "The total number of frames in a multiframe image.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-04 [stimulus parameter terms batch 1], did_v2_go_forward_class_audit.md: a stimulus recipe parameter under [stimulus parameters by a closed mapping]. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/ncit/terms?obo_id=NCIT:C69267",
+      "first_used_in": "no dataset yet: NDI-matlab's stimulus recipes (Waltham-Data-Science/did-schema#89; build pending)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
       "name": "happens during",
       "node": "RO:0002092",
       "definition": "X happens_during Y iff: (start(Y) before_or_simultaneous_with start(X)) AND (end(X) before_or_simultaneous_with end(Y))",
