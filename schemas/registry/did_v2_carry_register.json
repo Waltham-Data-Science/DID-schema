@@ -3151,6 +3151,25 @@
       "decides": "the epoch time the presentation is on, once its clock's times exist",
       "resolved_by": "the measurement of that clock's unit, or the dataset's import",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-197",
+      "v1_class": "ontologyImage",
+      "fields": [
+        "the ontology node that is not an anatomical area, and the image's observation it qualifies"
+      ],
+      "when": "a v1 ontologyImage whose ontology node is not an anatomical area: its meaning is undecided ([non-area image node, revisited]: wait to see the real values), and the placeholder condition with the bare label variable 'ontology node' cannot be written once every variable binding is required ([every variable binding required]); the document is carried whole as v1 and counted ([non-area image node carried], DID-matlab +did2/+convert/+migrators_j/ontology_image.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "non-area image node carried"
+      },
+      "homes": [
+        "a condition or qualifier on the image's observation, once the real values are seen and their meaning is decided"
+      ],
+      "decides": "what a non-area ontology node on an image means, and the term its variable takes",
+      "resolved_by": "a dataset that holds such images, and the team's decision on their values",
+      "kind_basis": "decided"
     }
   ]
 }

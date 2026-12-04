@@ -680,9 +680,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1250,
+          "accepted_lines": 1254,
           "accepted_lines_by_kind": {
-            "Decided by": 1130,
+            "Decided by": 1134,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8781,6 +8781,38 @@
               "tag": "response properties under measurement",
               "date": "2026-12-03",
               "anchor": "Decided by Jess Haley, 2026-12-03 [response properties"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2878,
+              "kind": "Decided by",
+              "tag": "nested check lands before arming",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [nested check lands"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2880,
+              "kind": "Decided by",
+              "tag": "non-area image node carried",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [non-area image node"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2882,
+              "kind": "Decided by",
+              "tag": "corpus runs fail on an invalid document",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [corpus runs fail on an"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2884,
+              "kind": "Decided by",
+              "tag": "fit symbols unique across the fit",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [fit symbols unique"
             },
             {
               "document": "did_v2_image_model_plan.md",

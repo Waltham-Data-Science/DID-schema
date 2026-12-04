@@ -150,6 +150,19 @@
                             ]
                         },
                         {
+                            "name": "symbol",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [a fit with an equation names every symbol] S2, [fit symbol terms batch 1] U5). <- v1 `fit_independent_variable_names`.",
+                            "constraints": {}
+                        },
+                        {
                             "name": "unit",
                             "type": "ontology_term",
                             "blank_value": {
@@ -264,6 +277,19 @@
                             ]
                         },
                         {
+                            "name": "symbol",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [a fit with an equation names every symbol] S2, [fit symbol terms batch 1] U5). <- v1 `fit_dependent_variable_names`.",
+                            "constraints": {}
+                        },
+                        {
                             "name": "unit",
                             "type": "ontology_term",
                             "blank_value": {
@@ -376,6 +402,19 @@
                                     "constraints": {}
                                 }
                             ]
+                        },
+                        {
+                            "name": "symbol",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every coefficient carries one, unique within the fit (S1: a rule, not declared on this class yet; siblings first). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_parameter_names`.",
+                            "constraints": {}
                         },
                         {
                             "name": "numeric",
@@ -568,6 +607,19 @@
                                     "constraints": {}
                                 }
                             ]
+                        },
+                        {
+                            "name": "symbol",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The constrained coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every constrained coefficient carries one, unique within the fit (S1: a rule, not declared on this class yet; siblings first). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_constraints`.",
+                            "constraints": {}
                         },
                         {
                             "name": "numeric",

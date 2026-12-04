@@ -16068,6 +16068,20 @@
             "synonyms": []
         },
         {
+            "name": "material combination",
+            "node": "OBI:0000652",
+            "definition": "is a material processing with the objective to combine two or more material entities as input into a single material entity as output.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-04, the Haley v2 import (VH-Lab/NDI-matlab +ndi/+setup/+conv/+haley/import_V2_decisions.md, M1; under did_v2_go_forward_class_audit.md [a preparation day is a preparation manipulation]): the method of a seeding solution's preparation manipulation, the same term for a stock and each dilution. Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/obi/terms?obo_id=OBI:0000652",
+            "first_used_in": "no dataset yet: the Haley v2 import (VH-Lab/NDI-matlab#1358; build pending)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
             "name": "happens during",
             "node": "RO:0002092",
             "definition": "X happens_during Y iff: (start(Y) before_or_simultaneous_with start(X)) AND (end(X) before_or_simultaneous_with end(Y))",
