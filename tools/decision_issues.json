@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-03T21:13:18Z",
+    "fetched_at": "2026-12-04T03:24:38Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -28,6 +28,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Migrated epoch date clocks (exp_global_time) store days in a seconds field"
+        },
+        "vh-lab/did-matlab#600": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Migrated calculation documents fail validateDocument (quantityShape): 21 in 20211116, 1,490 in Soph"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -222,7 +229,7 @@
             "author": "jesshaley",
             "closed_at": null,
             "state": "open",
-            "state_reason": null,
+            "state_reason": "reopened",
             "title": "Fit symbols get term nodes and a symbol field"
         },
         "waltham-data-science/did-schema#477": {
@@ -241,9 +248,9 @@
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
-            "closed_at": "2026-12-03T17:37:24Z",
-            "state": "closed",
-            "state_reason": "completed",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": "reopened",
             "title": "Bindings become required: `variable` on every statement, and a node on every term (OPEN_WORK #129, #32)"
         },
         "waltham-data-science/empty-ontology#50": {
