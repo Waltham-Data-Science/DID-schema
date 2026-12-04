@@ -708,9 +708,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1258,
+          "accepted_lines": 1259,
           "accepted_lines_by_kind": {
-            "Decided by": 1138,
+            "Decided by": 1139,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8873,6 +8873,14 @@
               "tag": "Priebe speed fit definitions",
               "date": "2026-12-04",
               "anchor": "Decided by Jess Haley, 2026-12-04 [Priebe speed fit"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2894,
+              "kind": "Decided by",
+              "tag": "stimulus parameter terms batch 1",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [stimulus parameter terms"
             },
             {
               "document": "did_v2_image_model_plan.md",
