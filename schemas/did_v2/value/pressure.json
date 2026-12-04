@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "pressure",
             "type": "pressure",
             "blank_value": [],
             "default_value": [

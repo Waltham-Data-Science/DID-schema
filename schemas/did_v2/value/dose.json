@@ -28,7 +28,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "dose",
             "type": "structure",
             "blank_value": {},
             "default_value": {},

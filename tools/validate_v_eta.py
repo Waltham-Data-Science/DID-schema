@@ -498,15 +498,36 @@ def r13_one_shape(t):
     return len(blocks) + len(entries), bad
 
 
+KIND_CELL = "<kind cell>"   # how a rule's `fields` names the value kind's cell
+
+
+def kind_cell(cn, d):
+    """The value cell class CN declares itself: the field named for the kind
+    (Jess Haley, 2026-12-02 [a quantity cell is named for its kind]), or None."""
+    return next((f for f in d.get("fields", []) if f["name"] == cn), None)
+
+
 def r14_values(t):
-    """Every direct subclass of `value` declares exactly one `value` field."""
+    """Every direct subclass of `value` declares exactly one value cell, the
+    field named for its kind, and no role field `value` ([a quantity cell is
+    named for its kind], Jess Haley, 2026-12-02, which supersedes the `value`
+    role field of [flat document layout is the target]); no cell carries the
+    data-body flag, which `value` declares ([external is declared on value,
+    not in the kind cell], 2026-12-03)."""
     bad, n = [], 0
     for cn, (_, _, d) in t.classes.items():
         if any(s["class_name"] == "value" for s in d["document_class"]["superclasses"]):
             n += 1
-            k = sum(1 for f in d["fields"] if f["name"] == "value")
+            k = sum(1 for f in d["fields"] if f["name"] == cn)
             if k != 1:
-                bad.append(f"{cn} declares {k} `value` fields")
+                bad.append(f"{cn} declares {k} cell(s) named `{cn}`, expected exactly one")
+            if any(f["name"] == "value" for f in d["fields"]):
+                bad.append(f"{cn} declares the role field `value`; its cell is `{cn}`")
+            c = kind_cell(cn, d)
+            if c and any(x["name"] in ("external", "data_body") for x in c.get("fields") or []):
+                bad.append(f"{cn}.{cn} carries the data-body flag; `value` declares `external`")
+    if not any(f["name"] == "external" for f in t.doc("value").get("fields", [])):
+        bad.append("`value` declares no `external`")
     return n, bad
 
 
@@ -574,13 +595,12 @@ def _has_edge(doc, name):
     return False
 
 
-_VALUE_PATH = re.compile(r"^(?:[A-Za-z]\w*\.)?value(?:$|[.(])")
-
-
-def _value_named_in_gaps(gaps):
+def _value_named_in_gaps(gaps, cell="value"):
     """True when a gap (a {field, reason} the run's migration report lists for
-    the document, with a reason) names the value or a field within it:
-    `value`, `<block>.value`, `<block>.value.<field>...`."""
+    the document, with a reason) names the value cell CELL or a field within
+    it: `<cell>`, `<cell>.<field>...`, `<cell>(k)...` (and, on a nested
+    document, `<block>.<cell>...`)."""
+    path = re.compile(r"^(?:[A-Za-z]\w*\.)?" + re.escape(cell) + r"(?:$|[.(])")
     entries = gaps or []
     if isinstance(entries, dict):
         entries = [entries]
@@ -589,12 +609,12 @@ def _value_named_in_gaps(gaps):
             continue
         field, reason = e.get("field"), e.get("reason")
         if (isinstance(field, str) and isinstance(reason, str) and reason.strip()
-                and _VALUE_PATH.match(field.strip())):
+                and path.match(field.strip())):
             return True
     return False
 
 
-def value_inline_or_body(doc, gaps=None):
+def value_inline_or_body(doc, gaps=None, cell="value"):
     """THE DOCUMENT CHECK for rule `value_inline_or_body` (Jess Haley,
     2026-10-21, signed; data_body AMENDMENT 5 and its clarification): a value
     document is inline (its `value` filled) or in data bodies (`data_body`
@@ -613,11 +633,11 @@ def value_inline_or_body(doc, gaps=None):
     lists for this document ([gap accepted when the report lists it], Jess
     Haley, 2026-11-01: the document no longer carries them, `base.needs_info`
     being dropped by [migration record]); none given, none are listed."""
-    if doc.get("data_body") is True or _has_edge(doc, "value_id"):
+    if doc.get("external") is True or _has_edge(doc, "value_id"):
         return []
-    if _is_blank(doc.get("value")) and not _value_named_in_gaps(gaps):
-        return [(f"rule {VALUE_RULE}: `value` is empty, `data_body` is not true and "
-                 "there is no `value_id` edge -- the value is nowhere")]
+    if _is_blank(doc.get(cell)) and not _value_named_in_gaps(gaps, cell):
+        return [(f"rule {VALUE_RULE}: the cell `{cell}` is empty, `external` is not true "
+                 "and there is no `value_id` edge -- the value is nowhere")]
     return []
 
 
@@ -632,18 +652,19 @@ def r16_value_inline_or_body(t):
     r = rules.get(VALUE_RULE)
     if r is None:
         bad.append(f"value declares no rule {VALUE_RULE!r}")
-    elif sorted(r["fields"]) != ["data_body", "value", "value_id"]:
-        bad.append(f"rule {VALUE_RULE} covers {r['fields']}, expected value, data_body, value_id")
+    elif sorted(r["fields"]) != sorted([KIND_CELL, "external", "value_id"]):
+        bad.append(f"rule {VALUE_RULE} covers {r['fields']}, expected "
+                   f"{KIND_CELL}, external, value_id")
     n = 1
     for cn, (_, _, d) in t.classes.items():
         if cn == "value" or "value" not in t.chain(cn):
             continue
         for f in d.get("fields", []):
-            if f["name"] == "value":
+            if f["name"] == cn:
                 n += 1
                 if f.get("mustBeNonEmpty"):
-                    bad.append(f"{cn}.value is mustBeNonEmpty; rule {VALUE_RULE} on `value` "
-                               "replaces it (set it false)")
+                    bad.append(f"{cn}.{cn} is mustBeNonEmpty; rule {VALUE_RULE} on the kind "
+                               "cell replaces it (set it false)")
     return n, bad
 
 
@@ -652,7 +673,7 @@ def r17_one_fit_entry(t):
     block (a tuning curve's, a contrast sensitivity's) begins with exactly the
     fields of `model_fit.value`, in its order and shape; what follows them is
     that calculator's own results. Documentation and required-ness may differ."""
-    ref = next(f for f in t.doc("model_fit")["fields"] if f["name"] == "value")["fields"]
+    ref = kind_cell("model_fit", t.doc("model_fit"))["fields"]
     want = [_shape(x) for x in ref]
     bad, n = [], 0
     for cn, (_, _, d) in t.classes.items():
@@ -668,7 +689,7 @@ def r17_one_fit_entry(t):
                 bad.append(f"{cn}.{path} does not begin with the fit entry "
                            f"{[x['name'] for x in ref]}: {names}")
     if n == 0:
-        bad.append("no `model_fit` block found besides model_fit.value")
+        bad.append("no `model_fit` block found besides model_fit's own cell")
     return n, bad
 
 
@@ -680,13 +701,13 @@ _NOT_CANONICAL = ("source_unit", "source_value", "source_numeric", "approximate"
 
 
 def value_cells(t):
-    """{value class: its own `value` field}, for every class under `value`
-    that declares a `value` cell with fields of its own."""
+    """{value class: its own cell}, for every class under `value` that
+    declares a cell (the field named for the kind) with fields of its own."""
     out = {}
     for cn, (_, _, d) in t.classes.items():
         if cn == "value" or "value" not in t.chain(cn):
             continue
-        f = next((x for x in d.get("fields", []) if x["name"] == "value"), None)
+        f = kind_cell(cn, d)
         if f is not None and f.get("fields"):
             out[cn] = f
     return out
@@ -698,7 +719,7 @@ def quantity_references(t, cells):
     refs = []
     for cn, (_, _, d) in t.classes.items():
         for path, f in walk_fields(d.get("fields")):
-            if f.get("type") in cells and not (cn == f["type"] and path == "value"):
+            if f.get("type") in cells and not (cn == f["type"] and path == cn):
                 refs.append((cn, path, f["type"], f))
     return refs
 
@@ -715,9 +736,9 @@ def r18_quantity_references(t):
         n += 1
         if f.get("fields") and _strip_docs(f["fields"]) != _strip_docs(cells[vc]["fields"]):
             bad.append(f"{cn}.{path} names {vc} but its own `fields` differ from "
-                       f"{vc}.value; drop them (the cell is read from {vc})")
+                       f"{vc}'s cell; drop them (the cell is read from {vc})")
     if not cells:
-        bad.append("no value class declares a `value` cell")
+        bad.append("no value class declares a cell named for its kind")
     return n, bad
 
 
@@ -743,7 +764,7 @@ RULES = [
     ("R11 CURIE prefix spelling", lambda c: r11_curies(c["tree"], c["reg"], c["curie"])),
     ("R12 source_unit and variable are bound terms", lambda c: r12_vocabulary_slots(c["tree"])),
     ("R13 one method shape, one entry", lambda c: r13_one_shape(c["tree"])),
-    ("R14 one `value` per value class", lambda c: r14_values(c["tree"])),
+    ("R14 one kind cell per value class, named for its kind", lambda c: r14_values(c["tree"])),
     ("R15 closed value sets are registered terms", lambda c: r15_value_sets(c["reg"], c["tree"].root)),
     ("R16 a value is inline or in bodies (value_inline_or_body)",
      lambda c: r16_value_inline_or_body(c["tree"])),

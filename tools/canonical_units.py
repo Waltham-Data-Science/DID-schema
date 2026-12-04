@@ -68,7 +68,9 @@ CANONICAL_UNITS = {
 }
 
 # The entry and response `unit` slots that must be bound terms (C2 [units bound],
-# M1 [remaining units bound]): (class, dotted field path).
+# M1 [remaining units bound]): (class, dotted field path). A value kind's cell
+# is named for its kind ([a quantity cell is named for its kind], Jess Haley,
+# 2026-12-02): `tuning_curve.tuning_curve.response_unit`.
 BOUND_UNIT_FIELDS = [
     ("statement", "conditions.unit"), ("data_body", "conditions.unit"),
     ("interaction", "method.parameters.unit"), ("method", "parameters.unit"),
@@ -77,19 +79,19 @@ BOUND_UNIT_FIELDS = [
     # `acquisition_epoch`'s copy left with the class (2026-11-19, [retired
     # classes leave V2] step 3)
     ("data", "covariates.unit"),
-    ("tuning_curve", "value.response_unit"), ("contrast_sensitivity", "value.response_unit"),
-    ("model_fit", "value.independent_variables.unit"), ("model_fit", "value.dependent_variable.unit"),
-    ("tuning_curve", "value.model_fit.independent_variables.unit"),
-    ("tuning_curve", "value.model_fit.dependent_variable.unit"),
-    ("contrast_sensitivity", "value.model_fit.independent_variables.unit"),
-    ("contrast_sensitivity", "value.model_fit.dependent_variable.unit"),
+    ("tuning_curve", "tuning_curve.response_unit"), ("contrast_sensitivity", "contrast_sensitivity.response_unit"),
+    ("model_fit", "model_fit.independent_variables.unit"), ("model_fit", "model_fit.dependent_variable.unit"),
+    ("tuning_curve", "tuning_curve.model_fit.independent_variables.unit"),
+    ("tuning_curve", "tuning_curve.model_fit.dependent_variable.unit"),
+    ("contrast_sensitivity", "contrast_sensitivity.model_fit.independent_variables.unit"),
+    ("contrast_sensitivity", "contrast_sensitivity.model_fit.dependent_variable.unit"),
     # a fit coefficient or constraint is an ordinary list item, its unit bound as
     # every entry's is ([one shape for measured numbers], section 8 answer 5)
-    ("model_fit", "value.coefficients.unit"), ("model_fit", "value.constraints.unit"),
-    ("tuning_curve", "value.model_fit.coefficients.unit"),
-    ("tuning_curve", "value.model_fit.constraints.unit"),
-    ("contrast_sensitivity", "value.model_fit.coefficients.unit"),
-    ("contrast_sensitivity", "value.model_fit.constraints.unit"),
+    ("model_fit", "model_fit.coefficients.unit"), ("model_fit", "model_fit.constraints.unit"),
+    ("tuning_curve", "tuning_curve.model_fit.coefficients.unit"),
+    ("tuning_curve", "tuning_curve.model_fit.constraints.unit"),
+    ("contrast_sensitivity", "contrast_sensitivity.model_fit.coefficients.unit"),
+    ("contrast_sensitivity", "contrast_sensitivity.model_fit.constraints.unit"),
 ]
 
 
@@ -117,7 +119,7 @@ def check(classes, terms):
                 # the field names its value class and the cell is read from it.
                 src = classes.get(f["type"]) or {}
                 cell = next((x.get("fields") for x in src.get("fields", [])
-                             if x["name"] == "value"), None) or []
+                             if x["name"] == f["type"]), None) or []
             subs = [x["name"] for x in cell]
             got = subs[:subs.index("source_unit")] if "source_unit" in subs else subs
             want = [s for s, _, _ in CANONICAL_UNITS[f["type"]]]

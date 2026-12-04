@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "charge",
             "type": "charge",
             "blank_value": [],
             "default_value": [

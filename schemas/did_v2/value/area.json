@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "area",
             "type": "area",
             "blank_value": [],
             "default_value": [

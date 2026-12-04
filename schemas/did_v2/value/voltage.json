@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "voltage",
             "type": "voltage",
             "blank_value": [],
             "default_value": [
