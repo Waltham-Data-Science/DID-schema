@@ -202,7 +202,8 @@
         "assertion + term",
         "directed_relation",
         "entity",
-        "assertion + count"
+        "assertion + count",
+        "assertion + text"
       ],
       "target_completeness": {
         "state": "full",
@@ -440,8 +441,14 @@
         "entity"
       ],
       "target_completeness": {
-        "state": "full",
-        "unresolved_sites": []
+        "state": "partial",
+        "unresolved_sites": [
+          {
+            "why": "dynamic class name `assertion + kind`",
+            "site": "DID-matlab/src/did/+did2/+convert/+entities/entityDoc.m:127"
+          }
+        ],
+        "warning": "`targets` IS A LOWER BOUND for this class. This tool could not read every document_class write, so the emitted set may be larger than what is listed. Do not confirm this row as an end state from `targets` alone -- read the sites below."
       }
     },
     "neuron_extracellular": {
@@ -570,9 +577,9 @@
     "probe_geometry": {
       "targets": [
         "observation + length",
-        "assertion + term",
         "relative_time_reference",
-        "coordinate_system"
+        "coordinate_system",
+        "assertion + text"
       ],
       "target_completeness": {
         "state": "full",
@@ -735,7 +742,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "target_completeness": {
         "state": "full",
@@ -746,7 +754,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "target_completeness": {
         "state": "full",
@@ -937,7 +946,7 @@
         "unresolved_sites": [
           {
             "why": "value kind `kind` passed to `jStatement` is not a literal",
-            "site": "DID-matlab/src/did/+did2/+convert/+migrators_j/treatment.m:165"
+            "site": "DID-matlab/src/did/+did2/+convert/+migrators_j/treatment.m:176"
           }
         ],
         "warning": "`targets` IS A LOWER BOUND for this class. This tool could not read every document_class write, so the emitted set may be larger than what is listed. Do not confirm this row as an end state from `targets` alone -- read the sites below."
@@ -1013,7 +1022,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "target_completeness": {
         "state": "full",
