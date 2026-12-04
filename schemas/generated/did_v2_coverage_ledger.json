@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1263,
+          "accepted_lines": 1266,
           "accepted_lines_by_kind": {
-            "Decided by": 1143,
+            "Decided by": 1146,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8909,6 +8909,30 @@
               "tag": "B line offset and depth offset terms",
               "date": "2026-12-04",
               "anchor": "Decided by Jess Haley, 2026-12-04 [B line offset and depth"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2904,
+              "kind": "Decided by",
+              "tag": "amplitude import part tracked by the Dabrowska import",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [amplitude import part"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2906,
+              "kind": "Decided by",
+              "tag": "nothing to build in DID-matlab for a presentation with no epoch time",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [nothing to build in"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2908,
+              "kind": "Decided by",
+              "tag": "time model remainder tracked elsewhere",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [time model remainder"
             },
             {
               "document": "did_v2_image_model_plan.md",

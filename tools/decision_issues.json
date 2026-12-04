@@ -1,11 +1,11 @@
 {
-    "fetched_at": "2026-12-04T05:35:14Z",
+    "fetched_at": "2026-12-04T19:21:33Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-04T08:40:38Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "resolveEpochProbemap: wiring, owners and observes"
         },
         "vh-lab/did-matlab#486": {
@@ -24,17 +24,24 @@
         },
         "vh-lab/did-matlab#567": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-04T11:06:35Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Migrated epoch date clocks (exp_global_time) store days in a seconds field"
         },
         "vh-lab/did-matlab#600": {
             "author": "jesshaley",
+            "closed_at": "2026-12-04T16:10:34Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Migrated calculation documents fail validateDocument (quantityShape): 21 in 20211116, 1,490 in Soph"
+        },
+        "vh-lab/did-matlab#608": {
+            "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
-            "title": "Migrated calculation documents fail validateDocument (quantityShape): 21 in 20211116, 1,490 in Soph"
+            "title": "Remove the old-shape time writers now that did-schema main declares the time model"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -234,9 +241,9 @@
         },
         "waltham-data-science/did-schema#477": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-04T16:10:31Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Priebe speed fit coefficients get symbols and terms"
         },
         "waltham-data-science/did-schema#478": {
