@@ -219,7 +219,7 @@ def test_a_row_that_is_not_term_valued_names_no_set(tree):
 # `value_id`. One rule on `value` replaces the per-class required `value` of
 # the nine classes that set it.
 
-NINE = ("term", "date", "logical", "polynomial", "model_fit", "tuning_curve",
+NINE = ("term", "datetime", "logical", "polynomial", "model_fit", "tuning_curve",
         "contrast_sensitivity", "harmonic_component", "receptive_field")
 
 

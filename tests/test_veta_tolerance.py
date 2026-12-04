@@ -55,7 +55,14 @@ def _places():
             tol = next((x for x in fields if x["name"] == "tolerance"), None)
             out.append((f"{cls}.{path}".rstrip("."), tol))
         for x in fields:
-            sub = x.get("fields") or cells.get(x.get("type"))
+            t = x.get("type")
+            if isinstance(t, list):
+                # a choice of value leaves: each leaf's cell, under the field
+                for leaf in t:
+                    if cells.get(leaf):
+                        walk(cells[leaf], cls, path + x["name"] + "." + leaf + ".")
+                continue
+            sub = x.get("fields") or cells.get(t)
             if sub:
                 walk(sub, cls, path + x["name"] + ".")
 
@@ -95,7 +102,7 @@ def test_every_tolerance_is_a_non_negative_minus_plus_pair():
 def test_the_amendment_reaches_counts_scores_dates_and_the_dose_ratio():
     _files, places = _places()
     have = {p for p, t in places if t is not None}
-    for p in ("count.value", "score.value", "date.value",
+    for p in ("count.value", "score.value", "datetime.value",
               "dose.value.amount_per_body_mass",
               "dose.value.count"):
         assert p in have, p

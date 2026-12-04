@@ -56,8 +56,8 @@
             "year": {
               "target_kind": "assertion",
               "ndi_target": "copyrightYear",
-              "value_kind": "date",
-              "notes": "a date assertion about the dataset entity, variable schema:copyrightYear (registered \"copyrightYear\", synonym \"copyright year\"; T19: an existing term, so no EMPTY term was minted)."
+              "value_kind": "datetime",
+              "notes": "a datetime assertion about the dataset entity, variable schema:copyrightYear (registered \"copyrightYear\", synonym \"copyright year\"; T19: an existing term, so no EMPTY term was minted)."
             },
             "customUsageClause": {
               "target_kind": "deferred",
@@ -181,7 +181,7 @@
         "releaseDate": {
           "target_kind": "assertion",
           "ndi_target": "release date",
-          "value_kind": "date"
+          "value_kind": "datetime"
         },
         "repository": {
           "target_kind": "global_identifier",

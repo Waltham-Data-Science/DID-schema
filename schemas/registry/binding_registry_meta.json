@@ -2830,10 +2830,10 @@
             "child_role": "the timeline mapped from (`input_id`)",
             "parent_role": "the timeline mapped to (`output_id`)",
             "child_types": [
-                "relative_time_reference"
+                "time_reference"
             ],
             "parent_types": [
-                "relative_time_reference"
+                "time_reference"
             ],
             "timed": false,
             "ordered": false,

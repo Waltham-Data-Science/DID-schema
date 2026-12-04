@@ -395,6 +395,12 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "origin_relation": {
+            "type": "ontology_term",
+            "meaning": "How a time stands to its origin (or frame): a registered term whose definition fixes what any number on the time counts from.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) close it to RO:0002092, BFO:0000062 and BFO:0000063; [a bare date-time has no frame and no origin relation] (2026-12-02) makes it required only on a time with a frame or an origin (rule origin_relation_with_frame_or_origin)."
+        },
         "parameters": {
             "type": "structure",
             "meaning": "A method document's settings: the same list as an inline `method.parameters`.",
@@ -468,6 +474,12 @@
                 "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "repeat": {
+            "type": "structure",
+            "meaning": "A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [repeat on a time] (2026-11-09) and [regular repeats stay on the time] (2026-12-01) decide the shape; [inline times declare repeat and clock tolerance] (2026-12-02) puts it on the inline time too."
+        },
         "roles": {
             "type": "ontology_term",
             "meaning": "A child's contributor roles in a contribution relation.",
@@ -498,6 +510,11 @@
                 "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "time_reference": {
+            "type": "structure",
+            "meaning": "An interaction's own moment, an inline time: its `value` holds `start` and `end` as a shared `time_reference` does; never beside a `time_reference_id` (did-schema #306).",
+            "status": "Proposed (not decided)"
+        },
         "type": {
             "type": "ontology_term",
             "meaning": "What kind of entity an entity is (organism, culture, tissue, device, session, dataset, group, ...).",
@@ -518,7 +535,7 @@
             "meaning": "How much or what: the role field, typed by the document's value kind (the `value` mixin in `superclasses`), whose kinds name the slots inside it ([flat document layout is the target]).",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
             "role": true,
-            "open": "Proposed (not decided): the `value` of `absolute_time_reference` and `relative_time_reference` is declared by classes that are not value kinds; the time classes are rewritten by the time-model pass (#306). (`demo.value` is decided: [demo takes a number value kind].)",
+            "open": "Proposed (not decided): `time_reference.value` (the time, `start` and `end` cells: [time fields are value start and end]) is declared by a class that is not a value kind; it replaced the `value` of the retired `absolute_time_reference` and `relative_time_reference` on 2026-12-02 ([old time classes retire as the new value lands], #306). (`demo.value` is decided: [demo takes a number value kind].)",
             "decided": {
                 "name": {
                     "tag": "naming review limited to flagged names",

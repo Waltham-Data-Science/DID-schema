@@ -1,6 +1,6 @@
 {
     "document_class": {
-        "class_name": "date",
+        "class_name": "datetime",
         "class_version": "1.0.0",
         "superclasses": [
             {
@@ -21,11 +21,11 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A date value cell (a real date, not a duration). One entry, or a list of them along the value's `dimensions`, whose `covariates` say what each entry is (#73 review D1; `keys` until 2026-10-22).",
+            "documentation": "A date-time value cell (a real date or date-time, not a duration). One entry, or a list of them along the value's `dimensions`, whose `covariates` say what each entry is (#73 review D1; `keys` until 2026-10-22). Renamed from `date` (Decided by Jess Haley, 2026-12-03 [the date leaf becomes datetime], did_v2_go_forward_class_audit.md): `instant` became `datetime`, written at the precision the source had and never forced to UTC; `zone` added; `precision` dropped (the text carries it).",
             "constraints": {},
             "fields": [
                 {
-                    "name": "instant",
+                    "name": "datetime",
                     "type": "char",
                     "blank_value": "",
                     "default_value": "",
@@ -34,27 +34,21 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "ISO-8601 UTC instant (sorts and ranges).",
+                    "documentation": "ISO 8601 date or date-time, written at the precision the source had and never padded or forced to UTC ([date-time written at source precision], [a date reading is an ISO date-time, zone only when known]): '2021', '2024-01', '2024-01-15', '2024-01-15T09:30:00'. A `Z` or a `zone` makes it an instant. Was `date.instant` ([the date leaf becomes datetime], Jess Haley 2026-12-03).",
                     "constraints": {}
                 },
                 {
-                    "name": "precision",
+                    "name": "zone",
                     "type": "char",
-                    "blank_value": "day",
-                    "default_value": "day",
-                    "mustBeNonEmpty": true,
+                    "blank_value": "",
+                    "default_value": "",
+                    "mustBeNonEmpty": false,
                     "mustBeScalar": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "year|month|day. Calendar units only (year, month, day): a time written to the hour, minute or second is an instant with a `tolerance` that covers it (T14; Jess Haley 2026-11-09 [tenet audit 6 8 11], did_v2_go_forward_class_audit.md).",
-                    "constraints": {
-                        "enum": [
-                            "year",
-                            "month",
-                            "day"
-                        ]
-                    }
+                    "documentation": "Optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the date-time is an instant. Absent when the source stated none ([a date reading is an ISO date-time, zone only when known]; added by [the date leaf becomes datetime], Jess Haley 2026-12-03).",
+                    "constraints": {}
                 },
                 {
                     "name": "source_value",
@@ -79,7 +73,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "True when the date is uncertain (a guess or an estimate). Independent of `precision`, which says how much of the date was stated.",
+                    "documentation": "True when the date-time is uncertain (a guess or an estimate). Independent of the precision the text was written at.",
                     "constraints": {}
                 },
                 {

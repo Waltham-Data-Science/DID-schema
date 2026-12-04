@@ -625,7 +625,11 @@ def test_isspike_is_left_alone_and_the_inert_spelling_is_counted():
     # epochid, filenavigator, stimulus_presentation, stimulus_response,
     # stimulus_response_scalar_parameters). The INERT list was already empty;
     # it stays empty.
-    assert walked == 87, f"schema count moved; re-derive the inert set ({walked})"
+    # FORTY-FIFTH MOVEMENT, re-derived not bumped: 87 -> 85 on 2026-12-02,
+    # [old time classes retire as the new value lands] (Jess Haley):
+    # relative_time_reference and absolute_time_reference retired. Neither
+    # declared an inert `min`/`max`; the list stays empty.
+    assert walked == 85, f"schema count moved; re-derive the inert set ({walked})"
     assert sorted(inert) == []
 
 
@@ -720,10 +724,19 @@ def test_relative_reference_still_requires_a_referent_no_migrator_can_mint():
     `+migrators_j/private/jEpochDocId.m:31` carries the grep that shows no
     migrator constructs an `epoch`.
 
-    WHEN THE EPOCH MINT LANDS THIS TEST MUST BE INVERTED, not patched."""
-    _tier, d = BUILT["relative_time_reference"]
-    rel = next(x for x in d["depends_on"] if x["name"] == "referent_id")
-    assert rel["mustBeNonEmpty"] is True
+    WHEN THE EPOCH MINT LANDS THIS TEST MUST BE INVERTED, not patched.
+
+    INVERTED 2026-12-02 ([old time classes retire as the new value lands],
+    Jess Haley): relative_time_reference and its required `referent_id` are
+    retired. A time names what it belongs to by `frame_id` and what a reading
+    counts from by `origin_id`, both optional edges, so no required edge is
+    left empty in pass 1 (the epoch mint, epochMint, supplies the epoch)."""
+    assert "relative_time_reference" not in BUILT
+    _tier, d = BUILT["time_reference"]
+    edges = {x["name"]: x for x in d["depends_on"]}
+    assert "referent_id" not in edges
+    assert edges["frame_id"]["mustBeNonEmpty"] is False
+    assert edges["origin_id"]["mustBeNonEmpty"] is False
     # #73 item 57 (2026-09-25): the epoch's `session_id` EDGE is dropped. Its
     # session is `base.session_id`, required on every document, and session
     # documents are 1:1 with those values (#51) -- the edge restated it.
