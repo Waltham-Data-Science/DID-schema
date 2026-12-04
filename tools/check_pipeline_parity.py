@@ -81,9 +81,19 @@ NDI_MIGRATE = os.path.join("src", "ndi", "+ndi", "+migrate")
 # source. NDI's second pass calls them by name (e.g. +internal/strainAssembly.m,
 # +internal/sessionCohort.m at NDI-matlab V2 d135bdc7); they transform no
 # document, so they are helpers, not passes.
+# `timeModel` only reports whether the loaded schema declares the time model:
+# it returns cache.hasTimeModel(), a logical, and writes no document
+# (DID-matlab +did2/+convert/timeModel.m:1,17 at V2 6eb597a5); NDI asks it in
+# +internal/stimulusBathToBath.m:275 (NDI-matlab V2 ef5ad67f).
+# `sessionTime` builds and returns the session's one shared time for its
+# caller (did2.build.timeReference, +did2/+convert/sessionTime.m:1,43 at
+# 6eb597a5; with 'FoldedId' it also lists the folded id in the run's report)
+# and adds nothing to a batch; NDI's bath assembly takes it as an anchor in
+# +internal/stimulusBathToBath.m:282 (ef5ad67f).
 NOT_A_PASS = {"v1_to_v2", "universalRenames", "readers", "migrators",
               "migrators_e", "migrators_i", "migrators_j", "v",
-              "migrationTime", "roundtrip", "epochIndex", "mintId", "mintKey"}
+              "migrationTime", "roundtrip", "epochIndex", "mintId", "mintKey",
+              "timeModel", "sessionTime"}
 
 # ---------------------------------------------------------------------------
 # THE DECLARED DIVERGENCES. Each entry is a pass that one side runs and the
@@ -123,12 +133,6 @@ DECLARED_DIVERGENCES = {
         "marker). CONSEQUENCE: the function is corpus-measured, but NDI's "
         "stimulus call site is exercised by NDI's unit tests and e2e, not by "
         "the six-corpus gate, which runs no NDI second pass."),
-    "migrationReport": (
-        "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. did2.convert.migrationReport "
-        "holds the run's gaps and carries ([migration record]); NDI begins and "
-        "collects it in +ndi/+migrate/local.m. The harness reaches the same "
-        "function inside did2.convert.v1_to_v2 (its 'call' and 'collect'), so "
-        "it is corpus-exercised; it transforms no document."),
     "migrationRecord": (
         "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. did2.convert.migrationRecord "
         "writes the run's one `migration` document and its report "
