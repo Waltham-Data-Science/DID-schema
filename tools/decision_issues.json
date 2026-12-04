@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-04T19:21:33Z",
+    "fetched_at": "2026-12-04T20:46:03Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -197,6 +197,13 @@
             "state_reason": "completed",
             "title": "Acquisition system as a device entity: wiring, clocks, epoch ids (walkthrough Q1-Q8)"
         },
+        "waltham-data-science/did-schema#378": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Decisions waiting for the team (2026-11-25 triage)"
+        },
         "waltham-data-science/did-schema#386": {
             "author": "jesshaley",
             "closed_at": "2026-12-01T08:07:16Z",
@@ -276,9 +283,9 @@
         },
         "waltham-data-science/empty-ontology#55": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-04T19:45:22Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Obsolete EMPTY:0000162 amplitude in favour of NCIT:C70831"
         }
     },
