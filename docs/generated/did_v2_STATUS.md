@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1250 decision line(s) accepted, 2 rejected; 45 cited by a class, 1205 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1252 decision line(s) accepted, 2 rejected; 45 cited by a class, 1207 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1355,6 +1355,8 @@ field). If one decides a class's disposition, that class should cite it.
 - signal amplitude is the general amplitude. "Decided by Jess Haley, 2026-12-03 [signal amplitude is the" (did_v2_go_forward_class_audit.md:2872).
 - binding check reaches nested fields. "Decided by Jess Haley, 2026-12-03 [binding check reaches" (did_v2_go_forward_class_audit.md:2874).
 - response properties under measurement. "Decided by Jess Haley, 2026-12-03 [response properties" (did_v2_go_forward_class_audit.md:2876).
+- nested check lands before arming. "Decided by Jess Haley, 2026-12-03 [nested check lands" (did_v2_go_forward_class_audit.md:2878).
+- non-area image node carried. "Decided by Jess Haley, 2026-12-03 [non-area image node" (did_v2_go_forward_class_audit.md:2880).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
