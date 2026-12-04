@@ -3170,6 +3170,25 @@
       "decides": "what a non-area ontology node on an image means, and the term its variable takes",
       "resolved_by": "a dataset that holds such images, and the team's decision on their values",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-198",
+      "v1_class": "pyraview",
+      "fields": [
+        "the whole pyraview document: its resolution levels (level1.bin ...), its filter settings, and its element and epoch"
+      ],
+      "when": "every v1 pyraview: [pyraview levels per epoch] puts each level on the epoch's recording observation, and no corpus holds a pyraview together with that recording observation (PRED, the only corpus with a pyraview, holds no epoch files, so no recording observation is built); the document is carried whole as v1 and counted ([pyraview carried until a dataset has its recording], DID-matlab +did2/+convert/+migrators_j/pyraview.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "pyraview carried until a dataset has its recording"
+      },
+      "homes": [
+        "data bodies of an observation of the element's signal in that epoch, once a dataset holds a pyraview and its recording observation"
+      ],
+      "decides": "which observation owns the pyramid's levels (the raw recording's, or an observation of the filtered signal the levels are made from)",
+      "resolved_by": "a dataset that holds a pyraview and its epoch's recording observation, and the team's decision on where the levels go",
+      "kind_basis": "decided"
     }
   ]
 }
