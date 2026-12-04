@@ -340,7 +340,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1226 decision line(s) accepted, 2 rejected; 45 cited by a class, 1181 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1250 decision line(s) accepted, 2 rejected; 45 cited by a class, 1205 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1331,6 +1331,30 @@ field). If one decides a class's disposition, that class should cite it.
 - a field may be typed as one of two value leaves. "Decided by Jess Haley, 2026-12-03 [a field may be typed as" (did_v2_go_forward_class_audit.md:2824).
 - external is declared on value, not in the kind cell. "Decided by Jess Haley, 2026-12-03 [external is declared on" (did_v2_go_forward_class_audit.md:2826).
 - a presentation with no epoch time on its clock is carried. "Decided by Jess Haley, 2026-12-03 [a presentation with no" (did_v2_go_forward_class_audit.md:2828).
+- A61's unit is tracked with the Dab import. "Decided by Jess Haley, 2026-12-03 [A61's unit is tracked" (did_v2_go_forward_class_audit.md:2830).
+- the unseen-epoch writer is tracked with the ingest. "Decided by Jess Haley, 2026-12-03 [the unseen-epoch writer" (did_v2_go_forward_class_audit.md:2832).
+- a one-epoch wiring keeps its epoch's time. "Decided by Jess Haley, 2026-12-03 [a one-epoch wiring keeps" (did_v2_go_forward_class_audit.md:2834).
+- the one-kind-cell rule. "Decided by Jess Haley, 2026-12-03 [the one-kind-cell rule]" (did_v2_go_forward_class_audit.md:2836).
+- class-prefixed reads through the switch window. "Decided by Jess Haley, 2026-12-03 [class-prefixed reads" (did_v2_go_forward_class_audit.md:2838).
+- flat accessor names. "Decided by Jess Haley, 2026-12-03 [flat accessor names]" (did_v2_go_forward_class_audit.md:2840).
+- fit symbols need term nodes. "Decided by Jess Haley, 2026-12-03 [fit symbols need term" (did_v2_go_forward_class_audit.md:2842).
+- Rm and k are scale factors. "Decided by Jess Haley, 2026-12-03 [Rm and k are scale" (did_v2_go_forward_class_audit.md:2844).
+- fit symbol scope. "Decided by Jess Haley, 2026-12-03 [fit symbol scope]" (did_v2_go_forward_class_audit.md:2846).
+- fit coefficients share general terms. "Decided by Jess Haley, 2026-12-03 [fit coefficients share" (did_v2_go_forward_class_audit.md:2848).
+- a fit with an equation names every symbol. "Decided by Jess Haley, 2026-12-03 [a fit with an equation" (did_v2_go_forward_class_audit.md:2850).
+- fit symbol terms batch 1. "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch" (did_v2_go_forward_class_audit.md:2852).
+- EMPTY amplitude made obsolete. "Decided by Jess Haley, 2026-12-03 [EMPTY amplitude made" (did_v2_go_forward_class_audit.md:2854).
+- binding check armed after a corpus count. "Decided by Jess Haley, 2026-12-03 [binding check armed" (did_v2_go_forward_class_audit.md:2856).
+- no kind value alias. "Decided by Jess Haley, 2026-12-03 [no kind value alias]" (did_v2_go_forward_class_audit.md:2858).
+- fit terms name their meaning. "Decided by Jess Haley, 2026-12-03 [fit terms name their" (did_v2_go_forward_class_audit.md:2860).
+- difference of Gaussians named added and subtracted. "Decided by Jess Haley, 2026-12-03 [difference of Gaussians" (did_v2_go_forward_class_audit.md:2862).
+- fit symbol terms batch 2. "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch" (did_v2_go_forward_class_audit.md:2864).
+- fit symbol terms list 1. "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 1]" (did_v2_go_forward_class_audit.md:2866).
+- response properties not under parameter. "Decided by Jess Haley, 2026-12-03 [response properties not" (did_v2_go_forward_class_audit.md:2868).
+- fit symbol terms list 2. "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 2]" (did_v2_go_forward_class_audit.md:2870).
+- signal amplitude is the general amplitude. "Decided by Jess Haley, 2026-12-03 [signal amplitude is the" (did_v2_go_forward_class_audit.md:2872).
+- binding check reaches nested fields. "Decided by Jess Haley, 2026-12-03 [binding check reaches" (did_v2_go_forward_class_audit.md:2874).
+- response properties under measurement. "Decided by Jess Haley, 2026-12-03 [response properties" (did_v2_go_forward_class_audit.md:2876).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

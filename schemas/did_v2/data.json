@@ -54,7 +54,7 @@
                     "documentation": "What the axis is (time, channel, presentation, row, spatial position, ...). REQUIRED ([along by index]: \"Why do dimensions not have terms?\"; \"3y\"). NOT unique: a channel x channel matrix has two `channel` dimensions, so a dimension is named by its INDEX, never by its term.",
                     "constraints": {
                         "binding": {
-                            "strength": "preferred",
+                            "strength": "required",
                             "node_form": "curie"
                         }
                     },
@@ -147,7 +147,7 @@
                     "documentation": "What the covariate states about each position (onset time, offset time, electrode depth, control condition, gene). Registry-keyed for its value set (D9). A covariate is identified by its variable, its `along` and its `key`: two covariates may share a variable when they differ in `along` (a channel x channel matrix) or in `key` (the two gene columns of a gene-list mapping), and a condition's variable appears nowhere among the covariates (rule `variable_once`, relaxed by Jess Haley 2026-11-01 [covariate variable may repeat]; a batch check across the statement and its bodies).",
                     "constraints": {
                         "binding": {
-                            "strength": "preferred",
+                            "strength": "required",
                             "node_form": "curie"
                         }
                     },
