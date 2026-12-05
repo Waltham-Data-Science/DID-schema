@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1267,
+          "accepted_lines": 1268,
           "accepted_lines_by_kind": {
-            "Decided by": 1147,
+            "Decided by": 1148,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8941,6 +8941,14 @@
               "tag": "pyraview carried until a dataset has its recording",
               "date": "2026-12-04",
               "anchor": "Decided by Jess Haley, 2026-12-04 [pyraview carried until a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2912,
+              "kind": "Decided by",
+              "tag": "fitcurve carried until its table",
+              "date": "2026-12-05",
+              "anchor": "Decided by Jess Haley, 2026-12-05 [fitcurve carried until"
             },
             {
               "document": "did_v2_image_model_plan.md",

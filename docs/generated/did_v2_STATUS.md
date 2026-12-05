@@ -342,7 +342,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1267 decision line(s) accepted, 2 rejected; 45 cited by a class, 1222 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1268 decision line(s) accepted, 2 rejected; 45 cited by a class, 1223 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1374,6 +1374,7 @@ field). If one decides a class's disposition, that class should cite it.
 - nothing to build in DID-matlab for a presentation with no epoch time. "Decided by Jess Haley, 2026-12-04 [nothing to build in" (did_v2_go_forward_class_audit.md:2906).
 - time model remainder tracked elsewhere. "Decided by Jess Haley, 2026-12-04 [time model remainder" (did_v2_go_forward_class_audit.md:2908).
 - pyraview carried until a dataset has its recording. "Decided by Jess Haley, 2026-12-04 [pyraview carried until a" (did_v2_go_forward_class_audit.md:2910).
+- fitcurve carried until its table. "Decided by Jess Haley, 2026-12-05 [fitcurve carried until" (did_v2_go_forward_class_audit.md:2912).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
