@@ -3189,6 +3189,44 @@
       "decides": "which observation owns the pyramid's levels (the raw recording's, or an observation of the filtered signal the levels are made from)",
       "resolved_by": "a dataset that holds a pyraview and its epoch's recording observation, and the team's decision on where the levels go",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-199",
+      "v1_class": "fitcurve",
+      "fields": [
+        "the whole fit: its equation, coefficients, constraints and fit variables"
+      ],
+      "when": "a v1 `fitcurve` whose fit type no table of [free-text fits by a table per fit] maps yet; the document is carried whole as v1 and counted (DID-matlab +did2/+convert/+migrators_j/private/jModelFit.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "fitcurve carried until its table"
+      },
+      "homes": [
+        "a model_fit whose coefficients name registered terms and symbols, from the fit type's table"
+      ],
+      "decides": "the symbol-to-term table for the fit type",
+      "resolved_by": "the fit type's table, approved by the team (Waltham-Data-Science/did-schema#478)",
+      "kind_basis": "decided"
+    },
+    {
+      "id": "carry-200",
+      "v1_class": "vmspikefit",
+      "fields": [
+        "the whole fit: its equation, coefficients, constraints and fit variables"
+      ],
+      "when": "a v1 `vmspikefit` whose fit type no table of [free-text fits by a table per fit] maps yet (every `vmspikefit` until a writer is found); the document is carried whole as v1 and counted (DID-matlab +did2/+convert/+migrators_j/private/jModelFit.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "free-text fits by a table per fit"
+      },
+      "homes": [
+        "a model_fit whose coefficients name registered terms and symbols, from the fit type's table"
+      ],
+      "decides": "the symbol-to-term table for the fit type",
+      "resolved_by": "the fit type's table, approved by the team (Waltham-Data-Science/did-schema#478)",
+      "kind_basis": "decided"
     }
   ]
 }
