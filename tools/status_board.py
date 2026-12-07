@@ -625,7 +625,7 @@ def _top_level_args(text, code, open_paren):
 #
 #   IDIOM 4  did2.build.statement('observation', ..., 'ValueKind', 'intensity')
 #            did2.build.document('entity', ...)
-#            did2.build.relativeTimeReference(...)   (and the other builders
+#            did2.build.timeReference(...)   (and the other builders
 #            named in BUILDER_FIXED_CLASS, each of which mints one fixed class)
 #   IDIOM 5  jStatement(preBody, 'manipulation', ..., 'ValueKind', 'dose')
 #            -- a WRAPPER: a function whose body passes one of its own
@@ -648,9 +648,13 @@ BUILDER_CLASS_ARG = ("statement", "document")
 # (tests/test_status_board_evidence.py checks this table against those files).
 # `method` reads its class from the schema (`methodShape(...).docClass`):
 # `method` on #88, `method_parameters` before it.
+#
+# `relativeTimeReference` and `absoluteTimeReference` left the table when
+# DID-matlab deleted them (DID-matlab #610, 9a535274; locked 2026-12-07): every
+# time is now built by `did2.build.timeReference`, which forwards
+# 'time_reference' (and did so before; the table had not listed it).
 BUILDER_FIXED_CLASS = {
-    "relativeTimeReference": "relative_time_reference",
-    "absoluteTimeReference": "absolute_time_reference",
+    "timeReference": "time_reference",
     "sampledBody": "sampled_body",
     "opaqueBody": "opaque_body",
     "directedRelation": "directed_relation",

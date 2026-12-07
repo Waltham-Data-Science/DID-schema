@@ -9,12 +9,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 542,
+        "line": 552,
         "spelling": "SpikeInterfaceSortingOutputs",
         "text": "'SpikeInterfaceSortingOutputs', ..."
        },
        {
-        "line": 603,
+        "line": 613,
         "spelling": "SpikeInterfaceSortingOutputs",
         "text": "'SpikeInterfaceSortingOutputs', 'spike_interface_sorting_outputs'; ..."
        }
@@ -270,50 +270,45 @@
      {
       "pass": "epochMint",
       "path": "src/did/+did2/+convert/epochMint.m",
-      "site_count": 9,
+      "site_count": 8,
       "sites": [
        {
-        "line": 2291,
+        "line": 2275,
         "spelling": "base",
         "text": "if isfield(v1, 'base') && isstruct(v1.base) && isfield(v1.base, 'session_id')"
        },
        {
-        "line": 2471,
+        "line": 2455,
         "spelling": "base",
         "text": "if isfield(v1, 'base') && isstruct(v1.base) && isfield(v1.base, 'session_id')"
        },
        {
-        "line": 2581,
+        "line": 2565,
         "spelling": "base",
         "text": "if isfield(v1, 'base') && isstruct(v1.base) && isfield(v1.base, 'session_id')"
        },
        {
-        "line": 2804,
-        "spelling": "base",
-        "text": "if isfield(old, 'base') && isfield(old.base, 'creation_timestamp')"
-       },
-       {
-        "line": 3456,
+        "line": 3369,
         "spelling": "base",
         "text": "struct('base', struct('id', f))));"
        },
        {
-        "line": 4136,
+        "line": 4036,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'name') ..."
        },
        {
-        "line": 4237,
+        "line": 4137,
         "spelling": "base",
         "text": "if ~isfield(b, 'base') || ~isstruct(b.base) || ~isfield(b.base, name); return; end"
        },
        {
-        "line": 4651,
+        "line": 4526,
         "spelling": "base",
         "text": "if ~isstruct(body) || ~isfield(body, 'base') || ~isstruct(body.base)"
        },
        {
-        "line": 4677,
+        "line": 4552,
         "spelling": "base",
         "text": "if ~isfield(b, 'base') || ~isstruct(b.base) || ~isscalar(b.base) ..."
        }
@@ -347,17 +342,17 @@
         "text": "if ~isstruct(blk) || ~isscalar(blk) || any(strcmp(names{k}, {'base', 'document_class', 'files'}))"
        },
        {
-        "line": 1774,
+        "line": 1768,
         "spelling": "base",
         "text": "if isstruct(src) && isfield(src, 'base') && isstruct(src.base)"
        },
        {
-        "line": 1799,
+        "line": 1793,
         "spelling": "base",
         "text": "if isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 1885,
+        "line": 1879,
         "spelling": "base",
         "text": "if ~isstruct(body) || ~isfield(body, 'base') || ~isstruct(body.base)"
        }
@@ -381,7 +376,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 191,
+        "line": 179,
         "spelling": "base",
         "text": "if isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name) ..."
        }
@@ -434,12 +429,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 455,
+        "line": 452,
         "spelling": "base",
         "text": "if isstruct(bathBodies{j}) && isfield(bathBodies{j}, 'base') ..."
        },
        {
-        "line": 1258,
+        "line": 1239,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, name)"
        }
@@ -451,22 +446,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 4758,
+        "line": 4733,
         "spelling": "base",
         "text": "if isfield(bodies{pv.anchorIdx}, 'base'); anchorId = char(bodies{pv.anchorIdx}.base.id); end"
        },
        {
-        "line": 5043,
+        "line": 5018,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'name') ..."
        },
        {
-        "line": 5120,
+        "line": 5095,
         "spelling": "base",
         "text": "if isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 5355,
+        "line": 5330,
         "spelling": "base",
         "text": "struct('base', struct('id', frame)));"
        }
@@ -662,7 +657,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 566,
+        "line": 576,
         "spelling": "binaryseries_parameters",
         "text": "'binaryseries_parameters', ..."
        }
@@ -747,7 +742,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 582,
+        "line": 592,
         "spelling": "binnedspikeratevm",
         "text": "'binnedspikeratevm', ..."
        }
@@ -892,12 +887,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 547,
+        "line": 557,
         "spelling": "cellTypeLabels",
         "text": "'cellTypeLabels', ..."
        },
        {
-        "line": 604,
+        "line": 614,
         "spelling": "cellTypeLabels",
         "text": "'cellTypeLabels',           'cell_type_labels'; ..."
        }
@@ -972,7 +967,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 599,
+        "line": 609,
         "spelling": "contrast_sensitivity_calc",
         "text": "'contrastsensitivity_calc', 'contrast_sensitivity_calc'; ..."
        }
@@ -1002,7 +997,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 560,
+        "line": 570,
         "spelling": "contrast_tuning",
         "text": "'contrast_tuning', ..."
        }
@@ -1044,7 +1039,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 598,
+        "line": 608,
         "spelling": "contrast_tuning_calc",
         "text": "'contrasttuning_calc',      'contrast_tuning_calc'; ..."
        }
@@ -1086,7 +1081,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2418,
+        "line": 2402,
         "spelling": "control_stimulus_ids",
         "text": "'control_stimulus_ids', 'openminds_stimulus'};"
        }
@@ -1110,7 +1105,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 583,
+        "line": 593,
         "spelling": "control_stimulus_ids",
         "text": "'control_stimulus_ids', ..."
        }
@@ -1206,7 +1201,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 523,
+        "line": 533,
         "spelling": "daqmetadatareader",
         "text": "'daqmetadatareader', ..."
        }
@@ -1274,22 +1269,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 1362,
+        "line": 1351,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "if ~strcmp(rows(k).class_name, 'daqmetadatareader_epochdata_ingested')"
        },
        {
-        "line": 1393,
+        "line": 1382,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "'daqmetadatareader_epochdata_ingested');"
        },
        {
-        "line": 2417,
+        "line": 2401,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "handedOn = {'stimulus_presentation', 'daqmetadatareader_epochdata_ingested', ..."
        },
        {
-        "line": 3110,
+        "line": 3023,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "'daqmetadatareader_epochdata_ingested', ..."
        }
@@ -1301,7 +1296,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 517,
+        "line": 527,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "'daqmetadatareader_epochdata_ingested', ..."
        }
@@ -1391,7 +1386,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 521,
+        "line": 531,
         "spelling": "daqreader",
         "text": "'daqreader', ..."
        }
@@ -1438,7 +1433,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 3422,
+        "line": 3335,
         "spelling": "daqreader_epochdata_ingested",
         "text": "if ~isstruct(b) || ~any(strcmp(classNameOf(b), {'daqreader_epochdata_ingested', ..."
        }
@@ -1450,7 +1445,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 543,
+        "line": 553,
         "spelling": "daqreader_epochdata_ingested",
         "text": "'daqreader_epochdata_ingested', ..."
        }
@@ -1462,7 +1457,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2884,
+        "line": 2866,
         "spelling": "daqreader_epochdata_ingested",
         "text": "if isfield(b, 'daqreader_epochdata_ingested') && isstruct(b.daqreader_epochdata_ingested) ..."
        }
@@ -1544,7 +1539,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 544,
+        "line": 554,
         "spelling": "daqreader_image_epochdata_ingested",
         "text": "'daqreader_image_epochdata_ingested', ..."
        }
@@ -1626,7 +1621,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 3423,
+        "line": 3336,
         "spelling": "daqreader_mfdaq_epochdata_ingested",
         "text": "'daqreader_mfdaq_epochdata_ingested'}))"
        }
@@ -1638,7 +1633,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 514,
+        "line": 524,
         "spelling": "daqreader_mfdaq_epochdata_ingested",
         "text": "'daqreader_mfdaq_epochdata_ingested', ..."
        }
@@ -1783,7 +1778,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 522,
+        "line": 532,
         "spelling": "daqreader_ndr",
         "text": "'daqreader_ndr', ..."
        }
@@ -1866,7 +1861,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 519,
+        "line": 529,
         "spelling": "daqsystem",
         "text": "'daqsystem', ..."
        }
@@ -1946,7 +1941,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 571,
+        "line": 581,
         "spelling": "dataset_remote",
         "text": "'dataset_remote', ..."
        }
@@ -2013,7 +2008,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 585,
+        "line": 595,
         "spelling": "dataset_session_info",
         "text": "'dataset_session_info', ..."
        }
@@ -2100,12 +2095,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 564,
+        "line": 574,
         "spelling": "demoNDI",
         "text": "'demoNDI', ..."
        },
        {
-        "line": 612,
+        "line": 622,
         "spelling": "demoNDI",
         "text": "'demoNDI',                  'demo_ndi'; ..."
        }
@@ -2171,12 +2166,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 565,
+        "line": 575,
         "spelling": "demoNDIMock",
         "text": "'demoNDIMock', ..."
        },
        {
-        "line": 613,
+        "line": 623,
         "spelling": "demoNDIMock",
         "text": "'demoNDIMock',              'demo_ndi_mock'; ..."
        }
@@ -2322,7 +2317,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 533,
+        "line": 543,
         "spelling": "distance_metadata",
         "text": "'distance_metadata', ..."
        }
@@ -2442,7 +2437,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 536,
+        "line": 546,
         "spelling": "electrode_offset_voltage",
         "text": "'electrode_offset_voltage', ..."
        }
@@ -2630,7 +2625,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 509,
+        "line": 519,
         "spelling": "element",
         "text": "'treatment_transfer', 'virus_injection', 'element', 'element_epoch', ..."
        }
@@ -2642,7 +2637,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 587,
+        "line": 578,
         "spelling": "element",
         "text": "if strcmp(cn, 'element') || strcmp(cn, 'entity')"
        }
@@ -2654,22 +2649,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 3782,
+        "line": 3757,
         "spelling": "element",
         "text": "if isempty(b) || isempty(docIds{k}) || ~strcmp(classOf{k}, 'element') ..."
        },
        {
-        "line": 3783,
+        "line": 3758,
         "spelling": "element",
         "text": "|| ~isfield(b, 'element') || ~isstruct(b.element) || ~isfield(b.element, 'name')"
        },
        {
-        "line": 3809,
+        "line": 3784,
         "spelling": "element",
         "text": "'element', depValueOf(b, 'stimulus_element_id')); %#ok<AGROW>"
        },
        {
-        "line": 3897,
+        "line": 3872,
         "spelling": "element",
         "text": "held{end+1} = struct('id', docIds{k}, 'element', el); %#ok<AGROW>"
        }
@@ -2792,7 +2787,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 4752,
+        "line": 4627,
         "spelling": "element_epoch",
         "text": "tf = strcmp(className, 'acquisition_epoch') || (strcmp(className, 'element_epoch') ..."
        }
@@ -2804,7 +2799,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 509,
+        "line": 519,
         "spelling": "element_epoch",
         "text": "'treatment_transfer', 'virus_injection', 'element', 'element_epoch', ..."
        }
@@ -2816,32 +2811,32 @@
       "site_count": 6,
       "sites": [
        {
-        "line": 402,
+        "line": 400,
         "spelling": "element_epoch",
         "text": "if ~strcmp(clockSource, 'element_epoch')"
        },
        {
-        "line": 513,
+        "line": 509,
         "spelling": "element_epoch",
         "text": "case 'element_epoch'"
        },
        {
-        "line": 948,
+        "line": 929,
         "spelling": "element_epoch",
         "text": "if ~any(strcmp(cn, {'acquisition_epoch', 'element_epoch'})); continue; end"
        },
        {
-        "line": 967,
+        "line": 948,
         "spelling": "element_epoch",
         "text": "elseif isfield(b, 'element_epoch') && isstruct(b.element_epoch) ..."
        },
        {
-        "line": 983,
+        "line": 964,
         "spelling": "element_epoch",
         "text": "% the stimulator's clock for that epoch; SOURCE 'element_epoch' when found."
        },
        {
-        "line": 993,
+        "line": 974,
         "spelling": "element_epoch",
         "text": "source = 'element_epoch';"
        }
@@ -2853,7 +2848,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 5259,
+        "line": 5234,
         "spelling": "element_epoch",
         "text": "tf = strcmp(className, 'acquisition_epoch') || (strcmp(className, 'element_epoch') ..."
        }
@@ -2956,7 +2951,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 1466,
+        "line": 1459,
         "spelling": "ensemble",
         "text": "if strcmp(elType, 'ensemble')"
        }
@@ -3110,22 +3105,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 3975,
+        "line": 3875,
         "spelling": "epochfiles_ingested",
         "text": "if ~strcmp(rows(k).class_name, 'epochfiles_ingested'); continue; end"
        },
        {
-        "line": 4067,
+        "line": 3967,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 4526,
+        "line": 4401,
         "spelling": "epochfiles_ingested",
         "text": "case 'epochfiles_ingested'"
        },
        {
-        "line": 4527,
+        "line": 4402,
         "spelling": "epochfiles_ingested",
         "text": "if ~isfield(b, 'epochfiles_ingested') || ~isstruct(b.epochfiles_ingested)"
        }
@@ -3171,7 +3166,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 515,
+        "line": 525,
         "spelling": "epochfiles_ingested",
         "text": "'epochfiles_ingested', ..."
        }
@@ -3183,32 +3178,32 @@
       "site_count": 6,
       "sites": [
        {
-        "line": 928,
+        "line": 926,
         "spelling": "epochfiles_ingested",
         "text": "if ~strcmp(classOf{k}, 'epochfiles_ingested'); continue; end"
        },
        {
-        "line": 2624,
+        "line": 2606,
         "spelling": "epochfiles_ingested",
         "text": "if strcmp(classOf{k}, 'epochfiles_ingested') && isKey(epochFileWhy, id)"
        },
        {
-        "line": 3236,
+        "line": 3211,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 3485,
+        "line": 3460,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 3504,
+        "line": 3479,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 3821,
+        "line": 3796,
         "spelling": "epochfiles_ingested",
         "text": "case 'epochfiles_ingested'"
        }
@@ -3311,52 +3306,52 @@
       "site_count": 10,
       "sites": [
        {
-        "line": 1002,
+        "line": 995,
         "spelling": "epochid",
         "text": "es = valueForSource(epochValues{k}, epochSources{k}, 'epochid');"
        },
        {
-        "line": 1267,
+        "line": 1256,
         "spelling": "epochid",
         "text": "% #88: the parked string is the 'epochid' parameter entry; the edge"
        },
        {
-        "line": 1277,
+        "line": 1266,
         "spelling": "epochid",
         "text": "&& strcmp(char(e.variable.name), 'epochid'));"
        },
        {
-        "line": 1369,
+        "line": 1358,
         "spelling": "epochid",
         "text": "es = valueForSource(epochValues{k}, epochSources{k}, 'epochid');"
        },
        {
-        "line": 1882,
+        "line": 1866,
         "spelling": "epochid",
         "text": "es = valueForSource(epochValues{k}, epochSources{k}, 'epochid');"
        },
        {
-        "line": 2287,
+        "line": 2271,
         "spelling": "epochid",
         "text": "if isfield(v1, 'epochid') && isstruct(v1.epochid) && isfield(v1.epochid, 'epochid')"
        },
        {
-        "line": 2467,
+        "line": 2451,
         "spelling": "epochid",
         "text": "if isfield(v1, 'epochid') && isstruct(v1.epochid) && isfield(v1.epochid, 'epochid')"
        },
        {
-        "line": 2577,
+        "line": 2561,
         "spelling": "epochid",
         "text": "if isfield(v1, 'epochid') && isstruct(v1.epochid) && isfield(v1.epochid, 'epochid')"
        },
        {
-        "line": 3752,
+        "line": 3652,
         "spelling": "epochid",
         "text": "es = charField(node.(trName{1}), {'epoch_id', 'epochId', 'epochID', 'epochid'});"
        },
        {
-        "line": 3757,
+        "line": 3657,
         "spelling": "epochid",
         "text": "es = charField(node, {'epoch_id', 'epochId', 'epochID', 'epochid'});"
        }
@@ -3368,27 +3363,27 @@
       "site_count": 5,
       "sites": [
        {
-        "line": 853,
+        "line": 839,
         "spelling": "epochid",
         "text": "if isfield(v1Body, 'epochid') && isstruct(v1Body.epochid) ..."
        },
        {
-        "line": 854,
+        "line": 840,
         "spelling": "epochid",
         "text": "&& isfield(v1Body.epochid, 'epochid')"
        },
        {
-        "line": 912,
+        "line": 898,
         "spelling": "epochid",
         "text": "if isfield(v1Body, 'epochid') && isstruct(v1Body.epochid) ..."
        },
        {
-        "line": 913,
+        "line": 899,
         "spelling": "epochid",
         "text": "&& isfield(v1Body.epochid, 'epochid')"
        },
        {
-        "line": 952,
+        "line": 933,
         "spelling": "epochid",
         "text": "if isfield(b, 'epochid') && isstruct(b.epochid) && isfield(b.epochid, 'epochid')"
        }
@@ -3400,17 +3395,17 @@
       "site_count": 3,
       "sites": [
        {
-        "line": 3508,
+        "line": 3483,
         "spelling": "epochid",
         "text": "es = charField(body.epochfiles_ingested, {'epoch_id', 'epochId', 'epochid'});"
        },
        {
-        "line": 4995,
+        "line": 4970,
         "spelling": "epochid",
         "text": "if isfield(b, 'epochid') && isstruct(b.epochid)"
        },
        {
-        "line": 4996,
+        "line": 4971,
         "spelling": "epochid",
         "text": "es = charField(b.epochid, {'epochid', 'epoch_id'});"
        }
@@ -3502,12 +3497,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 576,
+        "line": 586,
         "spelling": "fileReference",
         "text": "'fileReference', ..."
        },
        {
-        "line": 615,
+        "line": 625,
         "spelling": "fileReference",
         "text": "'fileReference',            'file_reference'; ..."
        }
@@ -3576,7 +3571,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 520,
+        "line": 530,
         "spelling": "filenavigator",
         "text": "'filenavigator', ..."
        }
@@ -3698,7 +3693,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 586,
+        "line": 596,
         "spelling": "fitcurve",
         "text": "'fitcurve', ..."
        }
@@ -3791,12 +3786,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 548,
+        "line": 558,
         "spelling": "geneExpression",
         "text": "'geneExpression', ..."
        },
        {
-        "line": 605,
+        "line": 615,
         "spelling": "geneExpression",
         "text": "'geneExpression',           'gene_expression'; ..."
        }
@@ -3847,12 +3842,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 549,
+        "line": 559,
         "spelling": "geneList",
         "text": "'geneList', ..."
        },
        {
-        "line": 606,
+        "line": 616,
         "spelling": "geneList",
         "text": "'geneList',                 'gene_list'; ..."
        }
@@ -3915,12 +3910,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 550,
+        "line": 560,
         "spelling": "geneListMapping",
         "text": "'geneListMapping', ..."
        },
        {
-        "line": 607,
+        "line": 617,
         "spelling": "geneListMapping",
         "text": "'geneListMapping',          'gene_list_mapping'; ..."
        }
@@ -4120,7 +4115,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 529,
+        "line": 539,
         "spelling": "hartley_calc",
         "text": "'hartley_calc', ..."
        }
@@ -4150,7 +4145,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 584,
+        "line": 594,
         "spelling": "image",
         "text": "'image', ..."
        }
@@ -4311,12 +4306,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 518,
+        "line": 528,
         "spelling": "imageStack",
         "text": "'imageStack', ..."
        },
        {
-        "line": 600,
+        "line": 610,
         "spelling": "imageStack",
         "text": "'imageStack',               'image_stack'; ..."
        }
@@ -4486,7 +4481,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 528,
+        "line": 538,
         "spelling": "jrclust_clusters",
         "text": "'jrclust_clusters', ..."
        }
@@ -4576,7 +4571,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 541,
+        "line": 551,
         "spelling": "kiasort_clusters",
         "text": "'kiasort_clusters', ..."
        }
@@ -4634,7 +4629,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 540,
+        "line": 550,
         "spelling": "kilosort_clusters",
         "text": "'kilosort_clusters', ..."
        }
@@ -4692,12 +4687,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 578,
+        "line": 588,
         "spelling": "lightsheetZarrLevel",
         "text": "'lightsheetZarrLevel', ..."
        },
        {
-        "line": 617,
+        "line": 627,
         "spelling": "lightsheetZarrLevel",
         "text": "'lightsheetZarrLevel',      'lightsheet_zarr_level'; ..."
        }
@@ -4796,12 +4791,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 577,
+        "line": 587,
         "spelling": "lightsheetZarrPyramid",
         "text": "'lightsheetZarrPyramid', ..."
        },
        {
-        "line": 616,
+        "line": 626,
         "spelling": "lightsheetZarrPyramid",
         "text": "'lightsheetZarrPyramid',    'lightsheet_zarr_pyramid'; ..."
        }
@@ -4890,7 +4885,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 555,
+        "line": 565,
         "spelling": "measurement",
         "text": "'measurement', ..."
        }
@@ -5011,7 +5006,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 572,
+        "line": 582,
         "spelling": "metadata_editor",
         "text": "'metadata_editor', ..."
        }
@@ -5125,7 +5120,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 527,
+        "line": 537,
         "spelling": "neuron_extracellular",
         "text": "'neuron_extracellular', ..."
        }
@@ -5351,7 +5346,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 567,
+        "line": 577,
         "spelling": "oneepoch",
         "text": "'oneepoch', ..."
        }
@@ -5416,12 +5411,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 568,
+        "line": 578,
         "spelling": "ontologyImage",
         "text": "'ontologyImage', ..."
        },
        {
-        "line": 614,
+        "line": 624,
         "spelling": "ontologyImage",
         "text": "'ontologyImage',            'ontology_image'; ..."
        }
@@ -5564,12 +5559,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 574,
+        "line": 584,
         "spelling": "ontologyLabel",
         "text": "'ontologyLabel', ..."
        },
        {
-        "line": 602,
+        "line": 612,
         "spelling": "ontologyLabel",
         "text": "'ontologyLabel',            'ontology_label'; ..."
        }
@@ -5657,12 +5652,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 589,
+        "line": 599,
         "spelling": "ontologyTableRow",
         "text": "'ontologyTableRow', ..."
        },
        {
-        "line": 618,
+        "line": 628,
         "spelling": "ontologyTableRow",
         "text": "'ontologyTableRow',         'ontology_table_row'};"
        }
@@ -5735,7 +5730,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 590,
+        "line": 600,
         "spelling": "openminds",
         "text": "'openminds', ..."
        }
@@ -5865,7 +5860,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 592,
+        "line": 602,
         "spelling": "openminds_element",
         "text": "'openminds_element', ..."
        }
@@ -5917,7 +5912,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2418,
+        "line": 2402,
         "spelling": "openminds_stimulus",
         "text": "'control_stimulus_ids', 'openminds_stimulus'};"
        }
@@ -5929,7 +5924,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 593,
+        "line": 603,
         "spelling": "openminds_stimulus",
         "text": "'openminds_stimulus', ..."
        }
@@ -5994,7 +5989,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 591,
+        "line": 601,
         "spelling": "openminds_subject",
         "text": "'openminds_subject', ..."
        }
@@ -6046,7 +6041,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 510,
+        "line": 520,
         "spelling": "oridirtuning_calc",
         "text": "'tuningcurve_calc', 'contrasttuning_calc', 'oridirtuning_calc', ..."
        }
@@ -6076,7 +6071,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 559,
+        "line": 569,
         "spelling": "orientation_direction_tuning",
         "text": "'orientation_direction_tuning', ..."
        }
@@ -6164,7 +6159,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 532,
+        "line": 542,
         "spelling": "position_metadata",
         "text": "'position_metadata', ..."
        }
@@ -6273,7 +6268,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 534,
+        "line": 544,
         "spelling": "probe_geometry",
         "text": "'probe_geometry', ..."
        }
@@ -6415,7 +6410,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 526,
+        "line": 536,
         "spelling": "probe_location",
         "text": "'probe_location', ..."
        }
@@ -6549,27 +6544,27 @@
       "site_count": 5,
       "sites": [
        {
-        "line": 1877,
+        "line": 1861,
         "spelling": "pyraview",
         "text": "&& isstruct(bodies{k}) && isfield(bodies{k}, 'pyraview')"
        },
        {
-        "line": 1880,
+        "line": 1864,
         "spelling": "pyraview",
         "text": "if ~strcmp(rows(k).class_name, 'pyraview'); continue; end"
        },
        {
-        "line": 1895,
+        "line": 1879,
         "spelling": "pyraview",
         "text": "migrator = armingMigratorFor(armingMigrators, 'pyraview');"
        },
        {
-        "line": 2274,
+        "line": 2258,
         "spelling": "pyraview",
         "text": "if ~isfield(q(k), 'class_name') || ~strcmp(q(k).class_name, 'pyraview') ..."
        },
        {
-        "line": 3116,
+        "line": 3029,
         "spelling": "pyraview",
         "text": "'pyraview', ..."
        }
@@ -6581,7 +6576,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 575,
+        "line": 585,
         "spelling": "pyraview",
         "text": "'pyraview', ..."
        }
@@ -6662,42 +6657,42 @@
       "site_count": 8,
       "sites": [
        {
-        "line": 822,
+        "line": 815,
         "spelling": "session",
         "text": "if ~strcmp(rows(k).class_name, 'session'); continue; end"
        },
        {
-        "line": 995,
+        "line": 988,
         "spelling": "session",
         "text": "SESSION_ANCHOR = char([0 'session']);   % referent placeholder: the session document"
        },
        {
-        "line": 2267,
+        "line": 2251,
         "spelling": "session",
         "text": "if strcmp(classNameOf(b), 'session')"
        },
        {
-        "line": 2425,
+        "line": 2409,
         "spelling": "session",
         "text": "if strcmp(cn, 'session')"
        },
        {
-        "line": 2557,
+        "line": 2541,
         "spelling": "session",
         "text": "if strcmp(classNameOf(b), 'session')"
        },
        {
-        "line": 3483,
+        "line": 3396,
         "spelling": "session",
         "text": "%   entity class with a bound type) answers its TYPE ('session', 'epoch',"
        },
        {
-        "line": 3484,
+        "line": 3397,
         "spelling": "session",
         "text": "%   ...), so the rows below keep comparing on 'session' and 'epoch'. The"
        },
        {
-        "line": 3498,
+        "line": 3411,
         "spelling": "session",
         "text": "% \"Session\"; [vocabulary nodes] L1, L2), the handle is 'epoch', 'session'"
        }
@@ -6783,17 +6778,17 @@
       "site_count": 3,
       "sites": [
        {
-        "line": 36,
+        "line": 32,
         "spelling": "session",
         "text": "%   leaves it) or an `entity` whose `type` is 'session' (the V_eta form"
        },
        {
-        "line": 129,
+        "line": 117,
         "spelling": "session",
         "text": "if strcmp(cls, 'session')"
        },
        {
-        "line": 140,
+        "line": 128,
         "spelling": "session",
         "text": "tf = did2.build.isVocabulary(t, 'entity_type', 'session');   % by node (L2)"
        }
@@ -6805,7 +6800,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 569,
+        "line": 579,
         "spelling": "session",
         "text": "'session', ..."
        }
@@ -6851,7 +6846,7 @@
         "text": "&& ~any(strcmp(classOf{k}, {'session', 'dataset', 'software', ..."
        },
        {
-        "line": 5110,
+        "line": 5085,
         "spelling": "session",
         "text": "% \"Session\"; [vocabulary nodes] L1, L2), the handle is 'epoch', 'session'"
        }
@@ -6948,7 +6943,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 570,
+        "line": 580,
         "spelling": "session_in_a_dataset",
         "text": "'session_in_a_dataset', ..."
        }
@@ -7052,7 +7047,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 579,
+        "line": 589,
         "spelling": "simple_calc",
         "text": "'simple_calc', ..."
        }
@@ -7162,7 +7157,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 535,
+        "line": 545,
         "spelling": "site2channelmap",
         "text": "'site2channelmap', ..."
        }
@@ -7249,7 +7244,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 539,
+        "line": 549,
         "spelling": "sorting_parameters",
         "text": "'sorting_parameters', ..."
        }
@@ -7318,12 +7313,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 551,
+        "line": 561,
         "spelling": "spatialGeneExpressionCells",
         "text": "'spatialGeneExpressionCells', ..."
        },
        {
-        "line": 608,
+        "line": 618,
         "spelling": "spatialGeneExpressionCells",
         "text": "'spatialGeneExpressionCells',   'spatial_gene_expression_cells'; ..."
        }
@@ -7409,12 +7404,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 552,
+        "line": 562,
         "spelling": "spatialGeneExpressionPyramid",
         "text": "'spatialGeneExpressionPyramid', ..."
        },
        {
-        "line": 609,
+        "line": 619,
         "spelling": "spatialGeneExpressionPyramid",
         "text": "'spatialGeneExpressionPyramid', 'spatial_gene_expression_pyramid'; ..."
        }
@@ -7506,12 +7501,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 554,
+        "line": 564,
         "spelling": "spatialGeneExpressionROI",
         "text": "'spatialGeneExpressionROI', ..."
        },
        {
-        "line": 611,
+        "line": 621,
         "spelling": "spatialGeneExpressionROI",
         "text": "'spatialGeneExpressionROI',     'spatial_gene_expression_roi'; ..."
        }
@@ -7584,12 +7579,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 553,
+        "line": 563,
         "spelling": "spatialGeneExpressionTiles",
         "text": "'spatialGeneExpressionTiles', ..."
        },
        {
-        "line": 610,
+        "line": 620,
         "spelling": "spatialGeneExpressionTiles",
         "text": "'spatialGeneExpressionTiles',   'spatial_gene_expression_tiles'; ..."
        }
@@ -7692,7 +7687,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 561,
+        "line": 571,
         "spelling": "spatial_frequency_tuning",
         "text": "'spatial_frequency_tuning', ..."
        }
@@ -7722,7 +7717,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 511,
+        "line": 521,
         "spelling": "spatial_frequency_tuning_calc",
         "text": "'spatial_frequency_tuning_calc', 'temporal_frequency_tuning_calc', ..."
        }
@@ -7752,7 +7747,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 563,
+        "line": 573,
         "spelling": "speed_tuning",
         "text": "'speed_tuning', ..."
        }
@@ -7782,7 +7777,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 601,
+        "line": 611,
         "spelling": "speed_tuning_calc",
         "text": "'speedtuning_calc',         'speed_tuning_calc'; ..."
        }
@@ -7812,7 +7807,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 581,
+        "line": 591,
         "spelling": "spike_clusters",
         "text": "'spike_clusters', ..."
        }
@@ -7918,7 +7913,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 537,
+        "line": 547,
         "spelling": "spike_extraction_parameters",
         "text": "'spike_extraction_parameters', ..."
        }
@@ -8020,7 +8015,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2542,
+        "line": 2526,
         "spelling": "spike_extraction_parameters_modification",
         "text": "CLASSES = {'spike_extraction_parameters_modification', 'vmspikefilteringparameters'};"
        }
@@ -8032,7 +8027,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 538,
+        "line": 548,
         "spelling": "spike_extraction_parameters_modification",
         "text": "'spike_extraction_parameters_modification', ..."
        }
@@ -8165,12 +8160,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 2437,
+        "line": 2421,
         "spelling": "spikewaves",
         "text": "if ~isfield(q(k), 'class_name') || ~strcmp(q(k).class_name, 'spikewaves') ..."
        },
        {
-        "line": 2498,
+        "line": 2482,
         "spelling": "spikewaves",
         "text": "if strcmp(classNameOf(stamped{j}), 'spikewaves'); nStampedSw = nStampedSw + 1; end"
        }
@@ -8182,7 +8177,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 580,
+        "line": 590,
         "spelling": "spikewaves",
         "text": "'spikewaves', ..."
        }
@@ -8276,12 +8271,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 2984,
+        "line": 2897,
         "spelling": "stimulus_bath",
         "text": "rec = struct('input_index', 0, 'id', id, 'class_name', 'stimulus_bath', 'body', b);"
        },
        {
-        "line": 2991,
+        "line": 2904,
         "spelling": "stimulus_bath",
         "text": "did2.convert.reportNote('carried_as_v1', 'stimulus_bath', id, carriedNotes{k});"
        }
@@ -8293,7 +8288,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 531,
+        "line": 541,
         "spelling": "stimulus_bath",
         "text": "'stimulus_bath', ..."
        }
@@ -8305,27 +8300,27 @@
       "site_count": 5,
       "sites": [
        {
-        "line": 885,
+        "line": 871,
         "spelling": "stimulus_bath",
         "text": "rec = struct('input_index', 0, 'id', id, 'class_name', 'stimulus_bath', 'body', b);"
        },
        {
-        "line": 894,
+        "line": 880,
         "spelling": "stimulus_bath",
         "text": "did2.convert.reportNote('carried_as_v1', 'stimulus_bath', id, notes{k});"
        },
        {
-        "line": 1041,
+        "line": 1022,
         "spelling": "stimulus_bath",
         "text": "if isfield(body, 'stimulus_bath') && isstruct(body.stimulus_bath) ..."
        },
        {
-        "line": 1060,
+        "line": 1041,
         "spelling": "stimulus_bath",
         "text": "if ~(isfield(body, 'stimulus_bath') && isstruct(body.stimulus_bath) ..."
        },
        {
-        "line": 1208,
+        "line": 1189,
         "spelling": "stimulus_bath",
         "text": "if isfield(qEntry, 'class_name') && strcmp(qEntry.class_name, 'stimulus_bath')"
        }
@@ -8399,7 +8394,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 557,
+        "line": 567,
         "spelling": "stimulus_parameter",
         "text": "'stimulus_parameter', ..."
        }
@@ -8549,7 +8544,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2417,
+        "line": 2401,
         "spelling": "stimulus_presentation",
         "text": "handedOn = {'stimulus_presentation', 'daqmetadatareader_epochdata_ingested', ..."
        }
@@ -8573,7 +8568,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 573,
+        "line": 583,
         "spelling": "stimulus_presentation",
         "text": "'stimulus_presentation', ..."
        }
@@ -8585,7 +8580,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 3802,
+        "line": 3777,
         "spelling": "stimulus_presentation",
         "text": "case 'stimulus_presentation'"
        }
@@ -8807,22 +8802,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 1547,
+        "line": 1536,
         "spelling": "stimulus_response_scalar",
         "text": "'stimulus_response_scalar')));"
        },
        {
-        "line": 1555,
+        "line": 1544,
         "spelling": "stimulus_response_scalar",
         "text": "if ~strcmp(rows(k).class_name, 'stimulus_response_scalar'); continue; end"
        },
        {
-        "line": 1578,
+        "line": 1567,
         "spelling": "stimulus_response_scalar",
         "text": "migrator = armingMigratorFor(armingMigrators, 'stimulus_response_scalar');"
        },
        {
-        "line": 3112,
+        "line": 3025,
         "spelling": "stimulus_response_scalar",
         "text": "'stimulus_response_scalar', ..."
        }
@@ -8846,7 +8841,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 512,
+        "line": 522,
         "spelling": "stimulus_response_scalar",
         "text": "'contrastsensitivity_calc', 'stimulus_response_scalar', ..."
        }
@@ -9008,7 +9003,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 513,
+        "line": 523,
         "spelling": "stimulus_response_scalar_parameters_basic",
         "text": "'stimulus_response_scalar_parameters_basic', ..."
        }
@@ -9120,7 +9115,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 558,
+        "line": 568,
         "spelling": "stimulus_tuningcurve",
         "text": "'stimulus_tuningcurve', ..."
        }
@@ -9253,12 +9248,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 3914,
+        "line": 3814,
         "spelling": "subject",
         "text": "if isstruct(bodies{k}) && isfield(bodies{k}, 'subject') && isstruct(bodies{k}.subject)"
        },
        {
-        "line": 3915,
+        "line": 3815,
         "spelling": "subject",
         "text": "subjBlock = 'subject';                       % pre-#73"
        }
@@ -9304,7 +9299,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 508,
+        "line": 518,
         "spelling": "subject",
         "text": "names = {'subject', 'subject_group', 'treatment', 'treatment_drug', ..."
        }
@@ -9353,7 +9348,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 508,
+        "line": 518,
         "spelling": "subject_group",
         "text": "names = {'subject', 'subject_group', 'treatment', 'treatment_drug', ..."
        }
@@ -9428,7 +9423,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 556,
+        "line": 566,
         "spelling": "subjectmeasurement",
         "text": "'subjectmeasurement', ..."
        }
@@ -9487,7 +9482,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 525,
+        "line": 535,
         "spelling": "syncgraph",
         "text": "'syncgraph', ..."
        }
@@ -9557,7 +9552,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 524,
+        "line": 534,
         "spelling": "syncrule",
         "text": "'syncrule', ..."
        }
@@ -9640,27 +9635,27 @@
       "site_count": 5,
       "sites": [
        {
-        "line": 1701,
+        "line": 1690,
         "spelling": "syncrule_mapping",
         "text": "if ~strcmp(rows(k).class_name, 'syncrule_mapping'); continue; end"
        },
        {
-        "line": 1769,
+        "line": 1753,
         "spelling": "syncrule_mapping",
         "text": "migrator = armingMigratorFor(armingMigrators, 'syncrule_mapping');"
        },
        {
-        "line": 3114,
+        "line": 3027,
         "spelling": "syncrule_mapping",
         "text": "'syncrule_mapping', ..."
        },
        {
-        "line": 3616,
+        "line": 3529,
         "spelling": "syncrule_mapping",
         "text": "if isfield(body, 'syncrule_mapping') && isstruct(body.syncrule_mapping)"
        },
        {
-        "line": 3727,
+        "line": 3627,
         "spelling": "syncrule_mapping",
         "text": "|| ~isfield(body, 'syncrule_mapping') || ~isstruct(body.syncrule_mapping) ..."
        }
@@ -9672,7 +9667,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 516,
+        "line": 526,
         "spelling": "syncrule_mapping",
         "text": "'syncrule_mapping', ..."
        }
@@ -9760,7 +9755,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 562,
+        "line": 572,
         "spelling": "temporal_frequency_tuning",
         "text": "'temporal_frequency_tuning', ..."
        }
@@ -9790,7 +9785,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 511,
+        "line": 521,
         "spelling": "temporal_frequency_tuning_calc",
         "text": "'spatial_frequency_tuning_calc', 'temporal_frequency_tuning_calc', ..."
        }
@@ -9820,7 +9815,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 508,
+        "line": 518,
         "spelling": "treatment",
         "text": "names = {'subject', 'subject_group', 'treatment', 'treatment_drug', ..."
        }
@@ -9889,7 +9884,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 508,
+        "line": 518,
         "spelling": "treatment_drug",
         "text": "names = {'subject', 'subject_group', 'treatment', 'treatment_drug', ..."
        }
@@ -9994,7 +9989,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 509,
+        "line": 519,
         "spelling": "treatment_transfer",
         "text": "'treatment_transfer', 'virus_injection', 'element', 'element_epoch', ..."
        }
@@ -10075,7 +10070,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 510,
+        "line": 520,
         "spelling": "tuningcurve_calc",
         "text": "'tuningcurve_calc', 'contrasttuning_calc', 'oridirtuning_calc', ..."
        }
@@ -10251,7 +10246,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 509,
+        "line": 519,
         "spelling": "virus_injection",
         "text": "'treatment_transfer', 'virus_injection', 'element', 'element_epoch', ..."
        }
@@ -10358,7 +10353,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 545,
+        "line": 555,
         "spelling": "vmneuralresponseresiduals",
         "text": "'vmneuralresponseresiduals', ..."
        }
@@ -10457,7 +10452,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2542,
+        "line": 2526,
         "spelling": "vmspikefilteringparameters",
         "text": "CLASSES = {'spike_extraction_parameters_modification', 'vmspikefilteringparameters'};"
        }
@@ -10469,7 +10464,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 588,
+        "line": 598,
         "spelling": "vmspikefilteringparameters",
         "text": "'vmspikefilteringparameters', ..."
        }
@@ -10576,7 +10571,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 587,
+        "line": 597,
         "spelling": "vmspikefit",
         "text": "'vmspikefit', ..."
        }
@@ -10665,7 +10660,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 546,
+        "line": 556,
         "spelling": "vmspikesummary",
         "text": "'vmspikesummary', ..."
        }
