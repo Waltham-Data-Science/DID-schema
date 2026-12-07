@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1273,
+          "accepted_lines": 1274,
           "accepted_lines_by_kind": {
-            "Decided by": 1153,
+            "Decided by": 1154,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8989,6 +8989,14 @@
               "tag": "a blank's angle carried with its grid keys",
               "date": "2026-12-07",
               "anchor": "Decided by Jess Haley, 2026-12-07 [a blank's angle carried"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2924,
+              "kind": "Decided by",
+              "tag": "a yes/no setting is logical, a version is a term",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [a yes/no setting is"
             },
             {
               "document": "did_v2_image_model_plan.md",
