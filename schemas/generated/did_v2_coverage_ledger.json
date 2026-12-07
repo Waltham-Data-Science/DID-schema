@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1286,
+          "accepted_lines": 1288,
           "accepted_lines_by_kind": {
-            "Decided by": 1166,
+            "Decided by": 1168,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9093,6 +9093,22 @@
               "tag": "glider, order, figure and bar profile values",
               "date": "2026-12-07",
               "anchor": "Decided by Jess Haley, 2026-12-07 [glider, order, figure"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2950,
+              "kind": "Decided by",
+              "tag": "parents of the stimulus setting terms",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [parents of the stimulus"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2952,
+              "kind": "Decided by",
+              "tag": "Haley border amplitude fit terms",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [Haley border amplitude"
             },
             {
               "document": "did_v2_image_model_plan.md",
