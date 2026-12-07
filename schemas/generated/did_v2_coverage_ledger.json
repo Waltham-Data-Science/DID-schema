@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1268,
+          "accepted_lines": 1271,
           "accepted_lines_by_kind": {
-            "Decided by": 1148,
+            "Decided by": 1151,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8949,6 +8949,30 @@
               "tag": "fitcurve carried until its table",
               "date": "2026-12-05",
               "anchor": "Decided by Jess Haley, 2026-12-05 [fitcurve carried until"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2914,
+              "kind": "Decided by",
+              "tag": "unused fit conversion deleted",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [unused fit conversion"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2916,
+              "kind": "Decided by",
+              "tag": "fit carry note quotes name and equation",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [fit carry note quotes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2918,
+              "kind": "Decided by",
+              "tag": "pyraview conversion kept behind a switch",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [pyraview conversion kept"
             },
             {
               "document": "did_v2_image_model_plan.md",
