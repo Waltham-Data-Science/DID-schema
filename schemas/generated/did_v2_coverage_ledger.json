@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1284,
+          "accepted_lines": 1285,
           "accepted_lines_by_kind": {
-            "Decided by": 1164,
+            "Decided by": 1165,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9077,6 +9077,14 @@
               "tag": "animation and flicker values",
               "date": "2026-12-07",
               "anchor": "Decided by Jess Haley, 2026-12-07 [animation and flicker"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2946,
+              "kind": "Decided by",
+              "tag": "aperture shape split three ways",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [aperture shape split"
             },
             {
               "document": "did_v2_image_model_plan.md",
