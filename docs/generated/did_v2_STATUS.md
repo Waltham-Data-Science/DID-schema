@@ -46,13 +46,13 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: V_eta migrator packages read | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass`, `DID-matlab:convert` |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass` |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | `DID-matlab:convert` |
-| build: migrator files inspected | 540 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 236 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 304 |
+| build: migrator files inspected | 544 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 239 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 305 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 110848 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 54403 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 56445 |
+| build: migrator lines inspected | 111044 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 54707 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 56337 |
 | build: classes queried | 0 |
 | build: open classes MINTED as a document class | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
@@ -142,8 +142,8 @@ is a batch post-pass, `DID-matlab:migrators_j/fitcurve.m:139` is not.
 | 1 | `b.document_class = struct('class_name', '<class>', ...)` | 34 | 1 | 33 |
 | 2 | `b.document_class = classBlock('<class>', {supers})` | 0 | 0 | 0 |
 | 3 | `b.document_class.class_name = '<class>';` | 3 | 1 | 2 |
-| 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 107 | 68 | 39 |
-| 5 | a wrapper of idiom 4: `jStatement(preBody, '<class>', ...)` | 47 | 47 | 0 |
+| 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 94 | 60 | 34 |
+| 5 | a wrapper of idiom 4: `jStatement(preBody, '<class>', ...)` | 46 | 46 | 0 |
 | - | class name is a VARIABLE -- unresolved here | 23 | 2 | 21 |
 
 **THE THREE IDIOMS ARE RE-MEASURED IN THE NEW ROOTS, NOT ASSUMED TO CARRY
@@ -204,8 +204,8 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncgraph.m:40` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncrule.m:160` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1570` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:2654` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1552` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:2636` | `entry.class` |
 | `DID-matlab:convert/resolveOpenmindsCitations.m:1154` | `assertion + yearKind` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
 | `DID-matlab:migrators_j/treatment.m:176` | `manipulation + kind` |

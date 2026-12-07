@@ -310,3 +310,5 @@ RE-DERIVED 2026-10-14 (NDI-matlab#979 merged `lightsheetZarrPyramid` and `lights
 RE-DERIVED 2026-11-09 (sibling lock's NDI `main` moved to `73f46d194` by [lock moved to NDI main], which brought in `spatialGeneExpressionROI`; `check_prose_counts`): **105 NDI templates** on origin/main (was 104); NDI `origin/main` at `73f46d194`: 1,374 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1374). Re-derive, do not quote.
 
 RE-DERIVED 2026-12-01 (ndi_m_files, sibling lock moved for VH-Lab/NDI-matlab#1321: NDI `main` merged into `V2`; `check_prose_counts`): NDI `origin/main` at `dd4719689`: 1,391 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1391). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.
+
+RE-DERIVED 2026-12-07 (ndi_m_files, sibling lock moved to today's sibling heads, [move the NDIcalc-vis lock], did-schema #503; `check_prose_counts`): NDI `origin/main` at `55ac72c02`: 1,397 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1397). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.

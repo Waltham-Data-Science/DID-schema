@@ -317,4 +317,6 @@ RE-DERIVED 2026-11-19 (the last eleven retire classes deleted, [retired classes 
 
 RE-DERIVED 2026-12-01 (ndi_m_files, sibling lock moved for VH-Lab/NDI-matlab#1321: NDI `main` merged into `V2`; `check_prose_counts`): NDI `origin/main` at `dd4719689`: 1,391 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1391). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.
 
+RE-DERIVED 2026-12-07 (ndi_m_files, sibling lock moved to today's sibling heads, [move the NDIcalc-vis lock], did-schema #503; `check_prose_counts`): NDI `origin/main` at `55ac72c02`: 1,397 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1397). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.
+
 RE-DERIVED 2026-12-02 (relative_time_reference and absolute_time_reference retired, [old time classes retire as the new value lands], did_v2_go_forward_class_audit.md, did-schema #306; `check_prose_counts` re-derives all nouns): **85 distinct V_eta class names** (was 87; -2: absolute_time_reference, relative_time_reference). Re-derive with `check_prose_counts`, do not quote these directly.

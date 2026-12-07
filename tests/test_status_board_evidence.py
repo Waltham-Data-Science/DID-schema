@@ -739,8 +739,13 @@ _IDIOM_SOURCES = [
      "manipulation + formulation"),
     ("4 builder, entity document", "lightsheet_zarr_pyramid.m", None,
      "software = did2.build.document('entity'", None, "entity"),
-    ("4 builder, fixed class", "private/jSessionAnchor.m", None,
-     "did2.build.relativeTimeReference(", None, "relative_time_reference"),
+    # Re-pointed when the sibling lock moved to DID-matlab bb35b650:
+    # did2.build.relativeTimeReference is deleted there (DID-matlab #610), and
+    # jSessionAnchor names the session's one time through
+    # did2.convert.sessionTime; jTreatmentAnchor.m's did2.build.timeReference
+    # call is the same idiom (a builder that mints one fixed class).
+    ("4 builder, fixed class", "private/jTreatmentAnchor.m", None,
+     "ref = did2.build.timeReference(", None, "time_reference"),
     # Re-pointed when the sibling lock moved to DID-matlab e73aec7:
     # treatment_drug.m's temperature manipulation left the generic migration
     # (DID-matlab dd8acc9e, "Move dataset-specific logic out of the generic
@@ -872,7 +877,21 @@ def test_every_fixed_class_builder_is_read_from_did2_build():
     `method` reads its class from the schema (`methodShape`), so it is checked
     by name instead."""
     base = os.path.join(_did_root(), "src/did/+did2/+build")
-    assert len(sb.BUILDER_FIXED_CLASS) >= 7, sb.BUILDER_FIXED_CLASS
+    # The floor is derived from the builders, not a fixed count: every builder
+    # that forwards a literal class must be in the table. (It was `>= 7` until
+    # DID-matlab #610 deleted relativeTimeReference and absoluteTimeReference;
+    # the table then also gained timeReference, which it had never listed.)
+    forwarding = set()
+    for name in sorted(os.listdir(base)):
+        if name.endswith(".m"):
+            with open(os.path.join(base, name)) as fh:
+                if re.search(r"^\s*doc\s*=\s*forward\('[a-z_]+'", fh.read(), re.MULTILINE):
+                    forwarding.add(name[:-2])
+    print(f"DENOMINATOR: {len(forwarding)} did2.build builder(s) forward a literal class")
+    assert forwarding, "no builder forwards a literal class -- the scan read nothing"
+    missing = forwarding - set(sb.BUILDER_FIXED_CLASS)
+    assert not missing, (
+        f"did2.build builder(s) {sorted(missing)} mint a fixed class the table does not list")
     for fn, cls in sorted(sb.BUILDER_FIXED_CLASS.items()):
         with open(os.path.join(base, fn + ".m")) as fh:
             src = fh.read()
