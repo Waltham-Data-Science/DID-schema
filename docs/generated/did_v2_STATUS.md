@@ -342,7 +342,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1276 decision line(s) accepted, 2 rejected; 45 cited by a class, 1231 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1283 decision line(s) accepted, 2 rejected; 45 cited by a class, 1238 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1383,6 +1383,13 @@ field). If one decides a class's disposition, that class should cite it.
 - a yes/no setting is logical, a version is a term. "Decided by Jess Haley, 2026-12-07 [a yes/no setting is" (did_v2_go_forward_class_audit.md:2924).
 - frame rate and color depth from Wikidata. "Decided by Jess Haley, 2026-12-07 [frame rate and color" (did_v2_go_forward_class_audit.md:2926).
 - move the NDIcalc-vis lock. "Decided by Jess Haley, 2026-12-07 [move the NDIcalc-vis" (did_v2_go_forward_class_audit.md:2928).
+- waveform values from Wikidata. "Decided by Jess Haley, 2026-12-07 [waveform values from" (did_v2_go_forward_class_audit.md:2930).
+- display region and color rows. "Decided by Jess Haley, 2026-12-07 [display region and color" (did_v2_go_forward_class_audit.md:2932).
+- distance, phase, smoothing and background time rows. "Decided by Jess Haley, 2026-12-07 [distance, phase" (did_v2_go_forward_class_audit.md:2934).
+- grating and bar setting rows. "Decided by Jess Haley, 2026-12-07 [grating and bar setting" (did_v2_go_forward_class_audit.md:2936).
+- grid noise and flashed-grid rows. "Decided by Jess Haley, 2026-12-07 [grid noise and" (did_v2_go_forward_class_audit.md:2938).
+- sequence timing and image rows. "Decided by Jess Haley, 2026-12-07 [sequence timing and" (did_v2_go_forward_class_audit.md:2940).
+- center-surround and polygon rows. "Decided by Jess Haley, 2026-12-07 [center-surround and" (did_v2_go_forward_class_audit.md:2942).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

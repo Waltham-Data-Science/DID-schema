@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1276,
+          "accepted_lines": 1283,
           "accepted_lines_by_kind": {
-            "Decided by": 1156,
+            "Decided by": 1163,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9013,6 +9013,62 @@
               "tag": "move the NDIcalc-vis lock",
               "date": "2026-12-07",
               "anchor": "Decided by Jess Haley, 2026-12-07 [move the NDIcalc-vis"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2930,
+              "kind": "Decided by",
+              "tag": "waveform values from Wikidata",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [waveform values from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2932,
+              "kind": "Decided by",
+              "tag": "display region and color rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [display region and color"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2934,
+              "kind": "Decided by",
+              "tag": "distance, phase, smoothing and background time rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [distance, phase"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2936,
+              "kind": "Decided by",
+              "tag": "grating and bar setting rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [grating and bar setting"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2938,
+              "kind": "Decided by",
+              "tag": "grid noise and flashed-grid rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [grid noise and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2940,
+              "kind": "Decided by",
+              "tag": "sequence timing and image rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [sequence timing and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2942,
+              "kind": "Decided by",
+              "tag": "center-surround and polygon rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [center-surround and"
             },
             {
               "document": "did_v2_image_model_plan.md",
