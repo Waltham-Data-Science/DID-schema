@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-04T20:46:03Z",
+    "fetched_at": "2026-12-07T19:12:57Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -38,9 +38,9 @@
         },
         "vh-lab/did-matlab#608": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-07T17:00:24Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Remove the old-shape time writers now that did-schema main declares the time model"
         },
         "vh-lab/ndi-matlab#1018": {
@@ -259,6 +259,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Free-text model fits (fitcurve, vmspikefit) get terms"
+        },
+        "waltham-data-science/did-schema#503": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "NDIcalc-vis-matlab lock move: targets for speed_tuning_bootstrap and speedtuning_bootstrap_calc"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
