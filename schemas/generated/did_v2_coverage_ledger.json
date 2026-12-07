@@ -704,9 +704,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1285,
+          "accepted_lines": 1286,
           "accepted_lines_by_kind": {
-            "Decided by": 1165,
+            "Decided by": 1166,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9085,6 +9085,14 @@
               "tag": "aperture shape split three ways",
               "date": "2026-12-07",
               "anchor": "Decided by Jess Haley, 2026-12-07 [aperture shape split"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2948,
+              "kind": "Decided by",
+              "tag": "glider, order, figure and bar profile values",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [glider, order, figure"
             },
             {
               "document": "did_v2_image_model_plan.md",
