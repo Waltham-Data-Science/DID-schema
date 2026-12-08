@@ -1,46 +1,46 @@
 {
-    "fetched_at": "2026-11-10T20:11:11Z",
+    "fetched_at": "2026-12-08T21:47:42Z",
     "issues": {
         "VH-Lab/DID-matlab#395": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:14:47Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Correct the three comments that still say \"#30, NOT BUILT\" (did-schema OPEN_WORK #30)"
         },
         "VH-Lab/DID-matlab#396": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:14:56Z",
+            "state": "closed",
+            "state_reason": "not_planned",
             "title": "acquisition_epoch is still the carrier of the ensemble cache (did-schema OPEN_WORK #60)"
         },
         "VH-Lab/DID-matlab#397": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T21:45:06Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Two code reads of the old class name session_relative_reference (did-schema OPEN_WORK #65)"
         },
         "VH-Lab/DID-matlab#398": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:14:49Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "epochMint still reads the old method_parameters class: re-check the inline method slot (did-schema OPEN_WORK #74)"
         },
         "VH-Lab/DID-matlab#399": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:14:52Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "census digest: print a denominator for EDGE-FAMILY CARDINALITY VIOLATIONS (did-schema OPEN_WORK #79)"
         },
         "VH-Lab/DID-matlab#400": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:23:38Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "epochclocktimes reaches no v2 target (did-schema OPEN_WORK #113 step 3)"
         },
         "VH-Lab/DID-matlab#401": {
@@ -52,31 +52,24 @@
         },
         "VH-Lab/DID-matlab#402": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:14:54Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "V_epsilon / V_zeta names left in code (did-schema OPEN_WORK #128)"
         },
         "VH-Lab/NDI-matlab#1184": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:15:01Z",
+            "state": "closed",
+            "state_reason": "not_planned",
             "title": "ontologyImage: build the raster arm in the second pass (did-schema OPEN_WORK #47)"
         },
         "VH-Lab/NDI-matlab#1185": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:23:36Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "A second pass for spike_interface_sorting_outputs, the one spike class with no carry row (did-schema OPEN_WORK #9)"
-        },
-        "Waltham-Data-Science/DID-schema#100": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Is `metadata_editor` always written alongside the openMINDS dataset graph? (blocked: needs the metadata-editor app) (OPEN_WORK #73, #72 group B)"
         },
         "Waltham-Data-Science/DID-schema#106": {
             "author": "jesshaley",
@@ -85,67 +78,32 @@
             "state_reason": null,
             "title": "Corpus proof for the spatial-transcriptomics family (deferred: no corpus holds it) (OPEN_WORK #124)"
         },
-        "Waltham-Data-Science/DID-schema#146": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": "reopened",
-            "title": "A home for an `imageStack`'s `document_id` edge (OPEN_WORK #139)"
-        },
         "Waltham-Data-Science/DID-schema#150": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T16:20:25Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Homes for calculator fields the tuning folds cannot place (OPEN_WORK #143)"
-        },
-        "Waltham-Data-Science/DID-schema#158": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Homes for openMINDS Strain and fragment fields (OPEN_WORK #149)"
-        },
-        "Waltham-Data-Science/DID-schema#197": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Homes for spikewaves, spike_clusters and binnedspikeratevm (carried as v1, carry-101..103)"
-        },
-        "Waltham-Data-Science/DID-schema#200": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "A home for a statement's v1 name (carry-106)"
         },
         "Waltham-Data-Science/DID-schema#212": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T14:06:48Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Homes for the carries recorded 2026-10-28 (carry-112, carry-114, carry-116, carry-117, carry-118)"
-        },
-        "Waltham-Data-Science/DID-schema#232": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Homes for an openMINDS element's openminds_id and description (carry-128)"
         },
         "Waltham-Data-Science/DID-schema#234": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-01T14:06:45Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Homes for the retire classes now carried as v1 (carry-136..146)"
         },
         "Waltham-Data-Science/DID-schema#260": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T05:23:34Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Homes for NDIcalc-vis hartley_reverse_correlation and reverse_correlation (carried as v1)"
         },
         "Waltham-Data-Science/DID-schema#286": {
@@ -157,9 +115,9 @@
         },
         "Waltham-Data-Science/DID-schema#287": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-11-19T18:30:21Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Migrators or decided homes for the seven v1 classes with no migrator (carry-158..carry-164; OPEN_WORK #136, #103)"
         },
         "Waltham-Data-Science/DID-schema#306": {
@@ -180,7 +138,7 @@
             "author": "jesshaley",
             "closed_at": null,
             "state": "open",
-            "state_reason": null,
+            "state_reason": "reopened",
             "title": "Bindings become required: `variable` on every statement, and a node on every term (OPEN_WORK #129, #32)"
         },
         "Waltham-Data-Science/DID-schema#91": {
@@ -192,9 +150,9 @@
         },
         "Waltham-Data-Science/DID-schema#94": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": "reopened",
+            "closed_at": "2026-11-30T03:44:34Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Stimulus model: non-grating stimuli need a value model, and the unfolded presentations need a disposition (OPEN_WORK #31)"
         },
         "Waltham-Data-Science/empty-ontology#37": {
