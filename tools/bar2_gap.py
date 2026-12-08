@@ -280,8 +280,8 @@ def corpus_split(v1_class, docs, carried, batch, present_rows, register):
              if anyc else "no row names the class"))
     if carried:
         return ("CARRIED",
-                f"{carried} of {docs} carried unchanged as v1 by the carry register "
-                f"({rows})")
+                (f"{carried} of {docs} carried unchanged as v1 by the carry register "
+                 f"({rows})"))
     return ("BATCH_PASS",
             (f"{batch} of {docs} converted by a DID batch pass and rebuilt clean in "
              f"the round trip; their shape is NOT checked against a decided target "
@@ -323,8 +323,8 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
                 # round trip compared after it are at decided shape.
                 v2, d2 = verdict_for(v1_class, row)
                 if v2 == AT:
-                    return (AT, f"{batch} of {docs} converted by a DID batch pass "
-                                f"and rebuilt clean in the round trip; {d2}")
+                    return (AT, (f"{batch} of {docs} converted by a DID batch pass "
+                                 f"and rebuilt clean in the round trip; {d2}"))
             if v == "CARRIED" and batch:
                 d += (f"; {batch} converted by a DID batch pass and rebuilt clean "
                       f"in the round trip (shape NOT checked here)")
