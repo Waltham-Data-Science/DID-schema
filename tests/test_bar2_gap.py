@@ -233,7 +233,27 @@ def test_generic_verdict_printed(tmp_path, capsys):
     B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
     out = capsys.readouterr().out
     assert "LOSSLESS" in out and "-> PASS" in out
-    assert "GENERIC MIGRATION (integrity + lossless): DONE" in out
+    # [flat layout is part of generic migration] (Jess Haley, 2026-12-01): a clean,
+    # lossless corpus whose v2 documents are nested is NOT generically migrated.
+    assert "FLAT LAYOUT" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT DONE" in out
+
+
+def test_generic_done_needs_the_flat_layout(tmp_path, capsys):
+    rep = {"corpus": "F", "quarantine_count": 0, "fragment_count": 0,
+           "reference_integrity": {"orphan_count": 0},
+           "source_census": {"by_class": {}}, "layout": "flat"}
+    rep.update(_rt())
+    (tmp_path / "F-summary.json").write_text(json.dumps(rep))
+    B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
+    out = capsys.readouterr().out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout): DONE" in out
+
+
+def test_a_report_with_no_layout_is_not_flat():
+    ok, detail = B.flat_layout_for({})
+    assert not ok and "nested" in detail
+    assert B.flat_layout_for({"layout": "nested"})[0] is False
 
 
 # ---- CARRIED and BATCH_PASS: what the corpus did with the class (2026-12-08) --
