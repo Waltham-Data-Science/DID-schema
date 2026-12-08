@@ -871,6 +871,31 @@
             "synonyms": [
                 "GENEPIO"
             ]
+        },
+        "dcterms": {
+            "label": "Dublin Core Metadata Initiative Terms",
+            "uri_base": "http://purl.org/dc/terms/",
+            "uri_style": "direct",
+            "approximate": false,
+            "documentation": "Bioregistry prefix `dcterms`. Registered for dcterms:bibliographicCitation, the node of the openMINDS dataset-citation field `how to cite` (Jess Haley 2026-12-08 [how to cite is a bibliographic citation], did_v2_go_forward_class_audit.md).",
+            "pattern_source": "https://bioregistry.io/api/registry/dcterms (2026-12-08): uri_format http://purl.org/dc/terms/$1, no pattern published",
+            "spelling": "dcterms",
+            "spelling_source": "Bioregistry preferred prefix `dcterms` (DCMI Terms namespace http://purl.org/dc/terms/)",
+            "synonyms": [
+                "dct",
+                "dc.terms"
+            ]
+        },
+        "dcat": {
+            "label": "W3C Data Catalog Vocabulary (DCAT)",
+            "uri_base": "http://www.w3.org/ns/dcat#",
+            "uri_style": "direct",
+            "approximate": false,
+            "documentation": "Bioregistry prefix `dcat`. Registered for dcat:contactPoint, the node of the openMINDS dataset-citation field `support channel` (Jess Haley 2026-12-08 [support channel is a contact point], did_v2_go_forward_class_audit.md).",
+            "pattern_source": "https://bioregistry.io/api/registry/dcat (2026-12-08): uri_format http://www.w3.org/ns/dcat#$1, no pattern published",
+            "spelling": "dcat",
+            "spelling_source": "W3C DCAT namespace (https://www.w3.org/TR/vocab-dcat-3/)",
+            "synonyms": []
         }
     },
     "uri_styles": {

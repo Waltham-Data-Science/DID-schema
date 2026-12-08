@@ -751,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1288,
+          "accepted_lines": 1291,
           "accepted_lines_by_kind": {
-            "Decided by": 1168,
+            "Decided by": 1171,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9156,6 +9156,30 @@
               "tag": "Haley border amplitude fit terms",
               "date": "2026-12-07",
               "anchor": "Decided by Jess Haley, 2026-12-07 [Haley border amplitude"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2954,
+              "kind": "Decided by",
+              "tag": "how to cite is a bibliographic citation",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [how to cite is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2956,
+              "kind": "Decided by",
+              "tag": "version innovation is release notes",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [version innovation is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2958,
+              "kind": "Decided by",
+              "tag": "support channel is a contact point",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [support channel is a"
             },
             {
               "document": "did_v2_image_model_plan.md",
