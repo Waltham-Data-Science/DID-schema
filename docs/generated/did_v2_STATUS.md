@@ -50,9 +50,9 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 239 |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | 305 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 111044 |
+| build: migrator lines inspected | 111116 |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 54707 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 56337 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 56409 |
 | build: classes queried | 0 |
 | build: open classes MINTED as a document class | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
@@ -189,8 +189,8 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+entities/entityDoc.m:127` | `assertion + kind` |
 | `DID-matlab:convert/+roundtrip/daqmetadatareader.m:40` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/daqreader.m:40` | `CLASS` |
-| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:196` | `CLASS;` |
-| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:229` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:203` | `CLASS;` |
+| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:236` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/daqsystem.m:63` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:97` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/filenavigator.m:43` | `CLASS` |
@@ -204,8 +204,8 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncgraph.m:40` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncrule.m:160` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1552` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:2636` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1560` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:2644` | `entry.class` |
 | `DID-matlab:convert/resolveOpenmindsCitations.m:1154` | `assertion + yearKind` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
 | `DID-matlab:migrators_j/treatment.m:176` | `manipulation + kind` |

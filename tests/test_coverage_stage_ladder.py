@@ -1342,9 +1342,14 @@ class ConfirmedTargetsCase(unittest.TestCase):
         # confirmed set names `time_reference`, which DID-matlab's writers at the
         # locked head do not emit yet. It sits at stage 2 with rung 3 `no` until
         # the lock moves to the writers (DID-matlab #580); pinned here.
+        # element RETURNED to rung 3 on 2026-12-08, when the lock moved to
+        # DID-matlab fe3991b6: #615 declares resolveEpochProbemap's emission as
+        # `time_reference` (it was the retired `relative_time_reference`). It
+        # reaches 3 by the declared batch-pass emission, and stops at 4
+        # (corpus-proven), which this container does not measure.
         st = rows["element"]["stage"]
-        self.assertEqual(st["reached"], 2, f"element: {st}")
-        self.assertEqual(st["blocked_by"], 3, f"element: {st}")
+        self.assertEqual(st["reached"], 3, f"element: {st}")
+        self.assertEqual(st["blocked_by"], 4, f"element: {st}")
         # pyraview LEFT the confirmed rows 2026-09-29: jess signed [pyraview levels],
         # which supersedes its 2026-08-13 confirmation with decided_targets
         # [sampled_body]. It now reads rung 3 `yes` -- AT THE CLASS LEVEL ONLY: the
@@ -1417,14 +1422,16 @@ class ConfirmedTargetsCase(unittest.TestCase):
         with open(path) as fh:
             rows = {r["v1_class"]: r for r in json.load(fh)["rows"]}
         # 2026-12-02 ([old time classes retire as the new value lands]): rung 3
-        # reads `no` until DID-matlab's writers emit `time_reference` (#580); its
-        # reason still names the decided set, and element.m still mints no
-        # observation.
+        # read `no` until DID-matlab's writers emit `time_reference` (#580).
+        # 2026-12-08, lock at DID-matlab fe3991b6: the batch pass now DECLARES
+        # `time_reference` (#615), so rung 3 reads `yes` again, its reason names
+        # that pass, and element.m itself still mints no observation.
         el = rows["element"]
         self.assertIn("observation + voltage", el["decided_targets"])
         self.assertIn("time_reference", el["decided_targets"])
         self.assertNotIn("observation + voltage", el["targets"])
         rung3 = next(r for r in el["stage"]["ladder"] if r["stage"] == 3)
-        self.assertEqual(rung3["state"], "no")
+        self.assertEqual(rung3["state"], "yes")
+        self.assertIn("resolveEpochProbemap", rung3["why"])
         self.assertIn("`time_reference`", rung3["why"])
         self.assertIn("observation + voltage", rung3["why"])
