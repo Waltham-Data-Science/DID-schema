@@ -150,42 +150,47 @@ HUSK_BRIDGE = {
 # per-corpus DONE verdict needs the census of the FULL ndi.migrate.local output.
 SECOND_PASS = {
     "stimulus_presentation": {
-        "emits": "one method document per distinct stimulus (deduped; was "
-                 "visual_grating until 2026-10-21) + manipulation + item (was "
-                 "timed_sequence until 2026-10-04) whose value has one presentation "
-                 "dimension and the covariates `onset time`, `offset time` (when v1 "
-                 "recorded ends) and `control condition` (XCO:0000099, logical; when v1 "
-                 "named a control); item.value.offset / control_item were deleted "
-                 "2026-10-22 (data_body plan AMENDMENT 6)",
+        "emits": "one method document per distinct stimulus (deduped) + "
+                 "manipulation + item whose value has one presentation dimension "
+                 "and the covariates `onset time` (EMPTY:0000368), `offset time` "
+                 "(EMPTY:0000369, when v1 recorded ends) and `control condition` "
+                 "(XCO:0000099, logical; when v1 named a control); no "
+                 "item.value.offset / control_item (data_body plan AMENDMENT 6)",
         "assembler": "ndi.migrate.internal.stimulusPresentationToItem "
                      "(local.m, the stimulus step)",
-        "e2e": "TestStimulusPresentation / TestGratingValue (run 92 green) on the "
-               "SUPERSEDED key shape; the covariate shape (AMENDMENT 6, 2026-10-22) is "
-               "NOT YET MEASURED end to end. The signed decomposition replaced the "
-               "flattening pass 2026-08-17.",
+        "e2e": "TestStimulusPresentationItem, TestControlCovariate. Read at NDI-matlab "
+               "V2 3af8504a (2026-12-08): stimulusPresentationToItem.m writes the "
+               "covariates and names neither item.value.offset nor control_item.",
         "caveat": "a presentation with no responding animal is left as "
-                  "passthrough by the pass (measured as single_grating_candidates). "
-                  "At NDI 30a120cb3 the pass still writes item.value.offset and "
-                  "item.value.control_item (stimulusPresentationToItem.m), the shape "
-                  "AMENDMENT 6 deleted.",
+                  "passthrough by the pass (measured as single_grating_candidates); "
+                  "B's presentations have no clock and are carried (carry-109, "
+                  "NDI-matlab #785), so no corpus presentation is measured through "
+                  "this pass yet.",
     },
     "control_stimulus_ids": {
-        "emits": "NO v2 document: the control is folded into the presentation's "
-                 "item value as the `control condition` covariate (XCO:0000099, "
-                 "logical, true where the presentation was a control; all false for "
-                 "a v1 NaN control). Jess Haley, 2026-10-22 [control as covariate], "
-                 "did_v2_stimulus_response_model_plan.md, superseding "
-                 "[control record is a calculation]; responses point at the "
-                 "presentation only.",
-        "assembler": "the stimulus step of ndi.migrate.local, beside "
-                     "ndi.migrate.internal.stimulusPresentationToItem. At NDI "
-                     "30a120cb3 it is still ndi.migrate.internal.controlCalculation "
-                     "(local.m), minting the superseded calculation + item.",
-        "e2e": "NOT YET MEASURED on the covariate shape (TestControlCalculation, "
-               "NDI #1021 6d1585916, covered the superseded calculation).",
-        "caveat": "until NDI's second pass moves, a migrated corpus carries the "
-                  "superseded control calculation; the overlay records the decided "
-                  "shape, not a measurement of it.",
+        "emits": "a control-pairing `calculation` with the same id: software "
+                 "ndi_app_tuning_response, method the pairing rule, value the "
+                 "per-trial pairing, input_id the presentation manipulation and its "
+                 "entity_id (Jess Haley, 2026-10-26 [control pairing is a "
+                 "calculation], which amends [control as covariate]; 2026-10-27 "
+                 "[control pairing points at the presentation]); a standalone "
+                 "item's control stays carried (carry-090)",
+        "assembler": "the stimulus step of ndi.migrate.local "
+                     "(stimulusPresentationToItem.m controlCalculations)",
+        "e2e": "TestControlCovariate; the calculation is built (NDI-matlab 9b99061 "
+               "#1072, 1bf464ced).",
+        "caveat": "",
+    },
+    "daqmetadatareader_epochdata_ingested": {
+        "emits": "an opaque_body (same id) of its epoch's presentation manipulation, "
+                 "joined by session and epoch id (Jess Haley, 2026-10-26 [ingested "
+                 "stimulus file is a body of the presentation]); with no single "
+                 "match it stays v1",
+        "assembler": "ndi.migrate.internal.ingestedStimulusBodies (local.m)",
+        "e2e": "TestIngestedStimulusBodies. DID's pass 1 carries it for this pass "
+               "(carry-046).",
+        "caveat": "B's presentations are carried (carry-109), so on B its "
+                  "presentation is not there to join to.",
     },
     "ensemble": {
         "emits": "member_of edges + a derived (times,ids) cache",
