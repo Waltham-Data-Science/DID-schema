@@ -304,3 +304,9 @@ def test_carried_and_batch_pass_keep_a_corpus_not_done(tmp_path):
     reg.write_text(json.dumps({"rows": list(_REGISTER.values())}))
     rc = B.run([str(tmp_path)], ledger_path=led, register_path=reg)
     assert rc == 1
+
+
+def test_round_trip_batch_pass_credited_by_the_ledger_is_at_decided():
+    v, d = B.verdict_for("archive", _row("yes", decided=["time_reference"]),
+                         docs=7, batch=7, register=_REGISTER)
+    assert v == "AT_DECIDED" and "7 of 7 converted by a DID batch pass" in d

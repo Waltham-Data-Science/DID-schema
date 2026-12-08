@@ -317,6 +317,14 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
         if split:
             rest = docs - carried - batch
             v, d = split
+            if v == "BATCH_PASS" and row is not None:
+                # The ledger credits the batch pass with the decided targets
+                # (rung 3 yes from the pass's declaration): the documents the
+                # round trip compared after it are at decided shape.
+                v2, d2 = verdict_for(v1_class, row)
+                if v2 == AT:
+                    return (AT, f"{batch} of {docs} converted by a DID batch pass "
+                                f"and rebuilt clean in the round trip; {d2}")
             if v == "CARRIED" and batch:
                 d += (f"; {batch} converted by a DID batch pass and rebuilt clean "
                       f"in the round trip (shape NOT checked here)")
