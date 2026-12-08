@@ -515,10 +515,8 @@
       ],
       "second_pass": [],
       "how": "sorted unit -> a DERIVED subject (grain B, fresh id) + a derived_from directed_relation (unit <- recording subject) + a observation + score of sort quality + anchor",
-      "flags": "mints a NEW subject AND carries the recording subject; mean_waveform + cell-type term_assertion deferred -- DECIDED 2026-09-25 (#73 review item 48, not yet built in the migrator): every statement about the unit is a CALCULATION (computed from the spike sort, T2 rule) with input_id -> the sorting output: cluster_index and quality_label -> label_calculation, quality_number -> score_calculation, mean_waveform -> voltage_calculation (keys [sample, channel]; the channel/sample counts become the keys' sizes). The unit subject and its derived_from relation are unchanged.",
+      "flags": "decided_targets follow [neuron uses the sorted unit's cell] (Jess Haley, 2026-10-27): the neuron mints no entity and no derived_from relation of its own, so `entity (subject)` and `directed_relation` were removed ([neuron decided targets follow the cell decision], Jess Haley, 2026-12-08, did_v2_go_forward_class_audit.md; did-schema#515); the text below predates that. | mints a NEW subject AND carries the recording subject; mean_waveform + cell-type term_assertion deferred -- DECIDED 2026-09-25 (#73 review item 48, not yet built in the migrator): every statement about the unit is a CALCULATION (computed from the spike sort, T2 rule) with input_id -> the sorting output: cluster_index and quality_label -> label_calculation, quality_number -> score_calculation, mean_waveform -> voltage_calculation (keys [sample, channel]; the channel/sample counts become the keys' sizes). The unit subject and its derived_from relation are unchanged.",
       "decided_targets": [
-        "entity (subject)",
-        "directed_relation",
         "calculation + label",
         "calculation + score",
         "calculation + voltage",
