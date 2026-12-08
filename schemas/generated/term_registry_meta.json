@@ -16978,22 +16978,8 @@
             "synonyms": []
         },
         {
-            "name": "line stimulus offset from receptive field centre",
-            "node": "EMPTY:0000541",
-            "definition": "The signed distance of the centre of a line-shaped visual stimulus from the centre of a receptive field, measured along the direction perpendicular to the line's long axis.",
-            "status": "decided",
-            "decided": "Jess Haley, 2026-12-04 [B line offset and depth offset terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md row T72); minted in empty-ontology #60",
-            "first_used_in": "NDI-matlab stimulus recipe for NewStim stimuli (stimulusRecipe.m; build pending, Waltham-Data-Science/did-schema#89)",
-            "obsolete": false,
-            "number_unit": false,
-            "canonical_unit": false,
-            "factor": false,
-            "equivalent": [],
-            "synonyms": []
-        },
-        {
             "name": "Gaussian window",
-            "node": "EMPTY:0000542",
+            "node": "EMPTY:0000541",
             "definition": "An aperture through which a stimulus is shown with a weight that falls off as a two-dimensional Gaussian from the centre of its region.",
             "status": "decided",
             "decided": "Jess Haley, 2026-12-07 [aperture shape split three ways] [parents of the stimulus setting terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md value of windowShape 8); minted in empty-ontology #60",
@@ -17007,7 +16993,7 @@
         },
         {
             "name": "negative correlation",
-            "node": "EMPTY:0000543",
+            "node": "EMPTY:0000542",
             "definition": "A glider correlation whose product of square values is -1.",
             "status": "decided",
             "decided": "Jess Haley, 2026-12-07 [glider, order, figure and bar profile values] [parents of the stimulus setting terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md value of glidergridstim correlator_sign -1); minted in empty-ontology #60",
@@ -17021,7 +17007,7 @@
         },
         {
             "name": "positive correlation",
-            "node": "EMPTY:0000544",
+            "node": "EMPTY:0000543",
             "definition": "A glider correlation whose product of square values is +1.",
             "status": "decided",
             "decided": "Jess Haley, 2026-12-07 [glider, order, figure and bar profile values] [parents of the stimulus setting terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md value of glidergridstim correlator_sign 1); minted in empty-ontology #60",
@@ -17035,7 +17021,7 @@
         },
         {
             "name": "sequential order",
-            "node": "EMPTY:0000545",
+            "node": "EMPTY:0000544",
             "definition": "An order of presentation in which the elements of a stimulus are shown in their listed sequence.",
             "status": "decided",
             "decided": "Jess Haley, 2026-12-07 [glider, order, figure and bar profile values] [parents of the stimulus setting terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md value of blinkingstim random 0); minted in empty-ontology #60",
@@ -17049,7 +17035,7 @@
         },
         {
             "name": "bar pattern profile",
-            "node": "EMPTY:0000546",
+            "node": "EMPTY:0000545",
             "definition": "A spatial luminance profile of bars of one width, repeating at the pattern's spatial frequency on the background.",
             "status": "decided",
             "decided": "Jess Haley, 2026-12-07 [glider, order, figure and bar profile values] [parents of the stimulus setting terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md value of imageType 6); minted in empty-ontology #60",
@@ -17063,7 +17049,7 @@
         },
         {
             "name": "edge profile",
-            "node": "EMPTY:0000547",
+            "node": "EMPTY:0000546",
             "definition": "A spatial luminance profile in which each cycle holds a bar and a linear ramp between the bar color and the background.",
             "status": "decided",
             "decided": "Jess Haley, 2026-12-07 [glider, order, figure and bar profile values] [parents of the stimulus setting terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md value of imageType 7); minted in empty-ontology #60",
@@ -17077,7 +17063,7 @@
         },
         {
             "name": "bump profile",
-            "node": "EMPTY:0000548",
+            "node": "EMPTY:0000547",
             "definition": "A spatial luminance profile of bars, each with a smooth rise and fall of luminance inside it.",
             "status": "decided",
             "decided": "Jess Haley, 2026-12-07 [glider, order, figure and bar profile values] [parents of the stimulus setting terms], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md value of imageType 8); minted in empty-ontology #60",
