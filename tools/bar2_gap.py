@@ -19,7 +19,11 @@ workflows call it by path.
              loss, listed). A source a batch pass changed with no round-trip
              inverse was not checked, so it makes the corpus NOT MEASURED, as
              does a report with no round trip; NOT MEASURED is never PASS.
-  GENERIC MIGRATION DONE  per corpus: integrity + lossless. This is "done" for
+  FLAT LAYOUT every v2 document in the flat layout, with session membership
+             stated (2026-12-01, Jess Haley, [flat layout is part of generic
+             migration]: "generic migration is not complete until it is built").
+             Read from the report's top-level `layout`; absent means nested.
+  GENERIC MIGRATION DONE  per corpus: integrity + lossless + flat layout. This is "done" for
              the generic stage, which is plumbing and frozen; a v1 document
              carried unchanged is not a defect of it. The DECIDED SHAPE verdict
              below it is the stricter test a per-dataset v2 import answers.
@@ -430,6 +434,24 @@ def lossless_for(rep):
     return ("PASS", "; ".join(parts))
 
 
+def flat_layout_for(rep):
+    """FLAT LAYOUT, required for GENERIC MIGRATION DONE (Jess Haley, 2026-12-01
+    [flat layout is part of generic migration], did_v2_go_forward_class_audit.md:
+    "generic migration is not complete until it is built"; tracked in
+    Waltham-Data-Science/did-schema#414). A corpus report states it with a
+    top-level `layout` of "flat", the schema's switch-window key ([layout key is
+    flat or absent]). Absent means nested: today's v2 documents have class
+    blocks, so a report that does not say "flat" is NOT flat. Returns
+    (passed, detail)."""
+    lay = rep.get("layout")
+    if lay == "flat":
+        return (True, 'the report states layout "flat"')
+    return (False, (f"the report states layout {lay!r}" if lay is not None else
+                    "the report states no layout, so its v2 documents are nested "
+                    "(class blocks); [flat layout is part of generic migration] "
+                    "is not built (did-schema#414)"))
+
+
 def read_report(path):
     rep = json.loads(Path(path).read_text())
     name = rep.get("corpus") or rep.get("name") or Path(path).stem.replace("-summary", "")
@@ -511,15 +533,17 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         loss_state, loss_detail = lossless_for(rep)
         print(f"  LOSSLESS (every v1 document carried, converted or unchanged as v1): "
               f"{loss_detail} -> {loss_state}")
-        if not integrity:
+        flat, flat_detail = flat_layout_for(rep)
+        print(f"  FLAT LAYOUT (every v2 document flat, membership stated): "
+              f"{flat_detail} -> {'PASS' if flat else 'FAIL'}")
+        if not integrity or loss_state == "FAIL" or not flat:
             generic = "NOT DONE"
         elif loss_state == "PASS":
             generic = "DONE"
-        elif loss_state == "FAIL":
-            generic = "NOT DONE"
         else:
             generic = "NOT MEASURED"
-        print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless): {generic}")
+        print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless + flat "
+              f"layout): {generic}")
         buckets = {AT: [], "SECOND_PASS": [], **{k: [] for k in FAIL_KINDS}}
         carried_n, batch_n, rows_used = corpus_counts(rep)
         for c in present:
