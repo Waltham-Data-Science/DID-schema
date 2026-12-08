@@ -455,8 +455,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The variable, as a term or a label ({name}, no node). Open by design: no binding, because it names the model's own symbol, a term or a label (Jess Haley 2026-11-10 [unbound term fields sorted], did_v2_go_forward_class_audit.md).",
-                                    "constraints": {},
+                                    "documentation": "Which independent variable: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
                                     "fields": [
                                         {
                                             "name": "node",
@@ -582,8 +587,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The variable, as a term or a label ({name}, no node). Open by design: no binding, because it names the model's own symbol, a term or a label (Jess Haley 2026-11-10 [unbound term fields sorted], did_v2_go_forward_class_audit.md).",
-                                    "constraints": {},
+                                    "documentation": "Which dependent variable: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
                                     "fields": [
                                         {
                                             "name": "node",
@@ -709,8 +719,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Which coefficient: a term, or a label ({name}, no node). Open by design: no binding, because it names the model's own symbol, a term or a label (Jess Haley 2026-11-10 [unbound term fields sorted], did_v2_go_forward_class_audit.md).",
-                                    "constraints": {},
+                                    "documentation": "Which coefficient: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
                                     "fields": [
                                         {
                                             "name": "node",
@@ -750,7 +765,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every coefficient carries one, unique within the fit (S1: a rule, not declared on this class yet; siblings first). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_parameter_names`.",
+                                    "documentation": "The coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`, [fit symbols unique across the fit]). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_parameter_names`.",
                                     "constraints": {}
                                 },
                                 {
@@ -914,8 +929,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Which coefficient: a term, or a label naming the symbol in `equation` (\"a\", \"b\", \"c\"). Open by design: no binding, because it names the model's own symbol, a term or a label (Jess Haley 2026-11-10 [unbound term fields sorted], did_v2_go_forward_class_audit.md).",
-                                    "constraints": {},
+                                    "documentation": "Which constrained coefficient: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
                                     "fields": [
                                         {
                                             "name": "node",
@@ -955,7 +975,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The constrained coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every constrained coefficient carries one, unique within the fit (S1: a rule, not declared on this class yet; siblings first). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_constraints`.",
+                                    "documentation": "The constrained coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every constrained coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`, [fit symbols unique across the fit]). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_constraints`.",
                                     "constraints": {}
                                 },
                                 {
@@ -1776,6 +1796,15 @@
                 "covariates.unit"
             ],
             "statement": "A fit metric with no fixed unit (`preferred_value`, `half_maximum_below`, `half_maximum_above`, `bandwidth`) is in the `unit` of the curve's covariate along the tuned dimension; orientation and direction preferences and the half width at half maximum are degrees, a spatial-frequency preference cycles per degree and a temporal-frequency preference hertz (Jess Haley 2026-10-22 [calculator units])."
+        },
+        {
+            "name": "fit_symbols_named",
+            "fields": [
+                "value.model_fit.coefficients.symbol",
+                "value.model_fit.constraints.symbol",
+                "value.model_fit.equation"
+            ],
+            "statement": "When a fit's `equation` is non-empty, every coefficient and constraint entry carries a `symbol`, unique across the fit's coefficients and constraints together (the equation uses one namespace for both) (Jess Haley 2026-12-03 [a fit with an equation names every symbol] S1; 2026-12-04 [fit symbols unique across the fit], which names the rule; checked by DID-matlab did2.build.checkFitSymbolsNamed, VH-Lab/DID-matlab#602)."
         }
     ]
 }
