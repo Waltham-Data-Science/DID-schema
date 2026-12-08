@@ -16234,6 +16234,48 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "rate of change",
+            "node": "SIO:001365",
+            "definition": "The amount of change accumulated per unit time.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-07 [Haley border amplitude fit terms], did_v2_go_forward_class_audit.md (Q1: the single border amplitude fit's `slope` and the joint fit's `b`)",
+            "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley; build pending, Waltham-Data-Science/did-schema#474)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "initial value",
+            "node": "EMPTY:0000489",
+            "definition": "The value of a quantity that changes with elapsed time at the start of the period over which it is followed, where the elapsed time is zero.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-07 [Haley border amplitude fit terms], did_v2_go_forward_class_audit.md (Q2: the single border amplitude fit's `intercept`); minted in empty-ontology #59",
+            "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley; build pending, Waltham-Data-Science/did-schema#474)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "initial value per unit target seeding OD600",
+            "node": "EMPTY:0000490",
+            "definition": "A parameter of a fitted model of a quantity against the growth duration and the target seeding OD600 of a bacterial patch, in which the quantity's initial value (at growth duration zero) is proportional to the target seeding OD600: the initial value per unit of that OD600.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-07 [Haley border amplitude fit terms], did_v2_go_forward_class_audit.md (Q3: the joint border amplitude fit's `a`); minted in empty-ontology #59",
+            "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley; build pending, Waltham-Data-Science/did-schema#474)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }
