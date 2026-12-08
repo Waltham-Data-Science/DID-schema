@@ -436,8 +436,8 @@
       "by_stage_reached": {
         "0": 14,
         "1": 25,
-        "2": 18,
-        "3": 59,
+        "2": 17,
+        "3": 60,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -456,8 +456,8 @@
         },
         "3": {
           "not measured": 32,
-          "yes": 57,
-          "no": 19,
+          "yes": 58,
+          "no": 18,
           "n/a": 8
         },
         "4": {
@@ -467,7 +467,7 @@
       "per_stage_satisfied_independently": {
         "1": 102,
         "2": 76,
-        "3": 57,
+        "3": 58,
         "4": 0
       },
       "capped": {
@@ -479,8 +479,8 @@
         "highest_rung_satisfied_independently_histogram": {
           "0": 13,
           "1": 27,
-          "2": 19,
-          "3": 57,
+          "2": 18,
+          "3": 58,
           "4": 0
         },
         "genuinely_untouched": 7,
@@ -751,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1291,
+          "accepted_lines": 1292,
           "accepted_lines_by_kind": {
-            "Decided by": 1171,
+            "Decided by": 1172,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9161,13 +9161,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 2954,
               "kind": "Decided by",
+              "tag": "neuron decided targets follow the cell decision",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [neuron decided targets"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2955,
+              "kind": "Decided by",
               "tag": "how to cite is a bibliographic citation",
               "date": "2026-12-08",
               "anchor": "Decided by Jess Haley, 2026-12-08 [how to cite is a"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2956,
+              "line": 2957,
               "kind": "Decided by",
               "tag": "version innovation is release notes",
               "date": "2026-12-08",
@@ -9175,7 +9183,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2958,
+              "line": 2959,
               "kind": "Decided by",
               "tag": "support channel is a contact point",
               "date": "2026-12-08",
@@ -17573,8 +17581,6 @@
         "time_reference"
       ],
       "decided_targets": [
-        "entity (subject)",
-        "directed_relation",
         "calculation + label",
         "calculation + score",
         "calculation + voltage",
@@ -17590,18 +17596,16 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 7,
+        "schema_targets_named": 5,
         "schema_targets_built": [
           "calculation + label",
           "calculation + score",
           "calculation + voltage",
-          "directed_relation",
           "entity (software)",
-          "entity (subject)",
           "time_reference"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -17618,7 +17622,7 @@
       ],
       "second_pass": [],
       "how": "sorted unit -> a DERIVED subject (grain B, fresh id) + a derived_from directed_relation (unit <- recording subject) + a observation + score of sort quality + anchor",
-      "target_flags": "mints a NEW subject AND carries the recording subject; mean_waveform + cell-type term_assertion deferred -- DECIDED 2026-09-25 (#73 review item 48, not yet built in the migrator): every statement about the unit is a CALCULATION (computed from the spike sort, T2 rule) with input_id -> the sorting output: cluster_index and quality_label -> label_calculation, quality_number -> score_calculation, mean_waveform -> voltage_calculation (keys [sample, channel]; the channel/sample counts become the keys' sizes). The unit subject and its derived_from relation are unchanged.",
+      "target_flags": "decided_targets follow [neuron uses the sorted unit's cell] (Jess Haley, 2026-10-27): the neuron mints no entity and no derived_from relation of its own, so `entity (subject)` and `directed_relation` were removed ([neuron decided targets follow the cell decision], Jess Haley, 2026-12-08, did_v2_go_forward_class_audit.md; did-schema#515); the text below predates that. | mints a NEW subject AND carries the recording subject; mean_waveform + cell-type term_assertion deferred -- DECIDED 2026-09-25 (#73 review item 48, not yet built in the migrator): every statement about the unit is a CALCULATION (computed from the spike sort, T2 rule) with input_id -> the sorting output: cluster_index and quality_label -> label_calculation, quality_number -> score_calculation, mean_waveform -> voltage_calculation (keys [sample, channel]; the channel/sample counts become the keys' sizes). The unit subject and its derived_from relation are unchanged.",
       "decided_by_citation": {
         "document": "did_v2_spatial_transcriptomics_plan.md",
         "tag": "spatial_transcriptomics_family",
@@ -17668,10 +17672,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 2,
-        "reached_name": "its decided target classes EXIST in the build",
-        "blocked_by": 3,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -17683,13 +17687,13 @@
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
             "state": "yes",
-            "why": "all 7 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "why": "all 5 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "no",
-            "why": "the decided target(s) `entity (subject)`, `directed_relation`, `calculation + label`, `calculation + score`, `calculation + voltage`, `time_reference`, `entity (software)` are not all among what the migrator emits today (`assertion + text`, `entity`, `calculation + label`, `calculation + score`, `calculation + voltage`, `time_reference`). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -17699,7 +17703,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 2,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,

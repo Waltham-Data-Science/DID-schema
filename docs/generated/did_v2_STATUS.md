@@ -300,7 +300,7 @@ DENOMINATOR: 73 class(es) cite 86 decision line(s); 0 citation(s) do not resolve
 | `kilosort_clusters` | consumed by migrator (no tombstone) | 1 of 1 | [spike-sorter output, amends the 2026-08-17 confirm sheet]. "TEAM-SIGN-OFF [spike-sorter output, amends the 2026-08-17" (did_v2_go_forward_class_audit.md:1023). |
 | `lightsheetZarrLevel` | consumed by migrator (no tombstone) | 1 of 1 | [lightsheet migrator points 1-11]. "TEAM-SIGN-OFF [lightsheet migrator points 1-11]" (OPEN_ITEMS.md:317). |
 | `lightsheetZarrPyramid` | consumed by migrator (no tombstone) | 3 of 3 | [lightsheet migrator points 1-11]. "TEAM-SIGN-OFF [lightsheet migrator points 1-11]" (OPEN_ITEMS.md:317). |
-| `neuron_extracellular` | consumed by migrator (no tombstone) | 7 of 7 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
+| `neuron_extracellular` | consumed by migrator (no tombstone) | 5 of 5 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `ngrid` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [image / ngrid]. "TEAM-SIGN-OFF [image / ngrid]: jess@walthamdatascience.com" (did_v2_image_model_plan.md:154). |
 | `ontologyImage` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `openminds` | consumed by migrator (no tombstone) | no target recorded | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
@@ -342,7 +342,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1291 decision line(s) accepted, 2 rejected; 45 cited by a class, 1246 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1292 decision line(s) accepted, 2 rejected; 45 cited by a class, 1247 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1395,9 +1395,10 @@ field). If one decides a class's disposition, that class should cite it.
 - glider, order, figure and bar profile values. "Decided by Jess Haley, 2026-12-07 [glider, order, figure" (did_v2_go_forward_class_audit.md:2948).
 - parents of the stimulus setting terms. "Decided by Jess Haley, 2026-12-07 [parents of the stimulus" (did_v2_go_forward_class_audit.md:2950).
 - Haley border amplitude fit terms. "Decided by Jess Haley, 2026-12-07 [Haley border amplitude" (did_v2_go_forward_class_audit.md:2952).
-- how to cite is a bibliographic citation. "Decided by Jess Haley, 2026-12-08 [how to cite is a" (did_v2_go_forward_class_audit.md:2954).
-- version innovation is release notes. "Decided by Jess Haley, 2026-12-08 [version innovation is" (did_v2_go_forward_class_audit.md:2956).
-- support channel is a contact point. "Decided by Jess Haley, 2026-12-08 [support channel is a" (did_v2_go_forward_class_audit.md:2958).
+- neuron decided targets follow the cell decision. "Decided by Jess Haley, 2026-12-08 [neuron decided targets" (did_v2_go_forward_class_audit.md:2954).
+- how to cite is a bibliographic citation. "Decided by Jess Haley, 2026-12-08 [how to cite is a" (did_v2_go_forward_class_audit.md:2955).
+- version innovation is release notes. "Decided by Jess Haley, 2026-12-08 [version innovation is" (did_v2_go_forward_class_audit.md:2957).
+- support channel is a contact point. "Decided by Jess Haley, 2026-12-08 [support channel is a" (did_v2_go_forward_class_audit.md:2959).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
