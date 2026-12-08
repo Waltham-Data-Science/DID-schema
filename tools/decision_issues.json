@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-07T19:12:57Z",
+    "fetched_at": "2026-12-08T21:43:47Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -199,9 +199,9 @@
         },
         "waltham-data-science/did-schema#378": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-07T20:21:47Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Decisions waiting for the team (2026-11-25 triage)"
         },
         "waltham-data-science/did-schema#386": {
