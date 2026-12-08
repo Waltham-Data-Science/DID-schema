@@ -391,7 +391,16 @@ class TestTheCommittedLedger(unittest.TestCase):
             # confirmed set, which resolveEpochProbemap at the locked DID-matlab
             # head does not declare; it returns when the lock moves to the
             # writers (DID-matlab #580).
-            ["epochfiles_ingested", "fileReference", "generic_file", "stimulus_bath",
+            # SEVEN since the lock moved to DID-matlab fe3991b6 (2026-12-08):
+            # element RETURNED, as predicted above, and
+            # daqreader_mfdaq_epochdata_ingested JOINED. DID-matlab #615 renamed
+            # the passes' stale `relative_time_reference` / `relative_reference`
+            # declarations to `time_reference`, the class the time model writes,
+            # and declared the archive pass (resolveEpochProbemap reads every
+            # archive, writes its clocks as `time_reference` and its files as
+            # `opaque_body`, then retires it).
+            ["daqreader_mfdaq_epochdata_ingested", "element", "epochfiles_ingested",
+             "fileReference", "generic_file", "stimulus_bath",
              "stimulus_response_scalar_parameters_basic"])
 
     def test_a_dormant_pass_credited_nothing(self):

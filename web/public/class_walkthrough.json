@@ -446,22 +446,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 4733,
+        "line": 4751,
         "spelling": "base",
         "text": "if isfield(bodies{pv.anchorIdx}, 'base'); anchorId = char(bodies{pv.anchorIdx}.base.id); end"
        },
        {
-        "line": 5018,
+        "line": 5036,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'name') ..."
        },
        {
-        "line": 5095,
+        "line": 5113,
         "spelling": "base",
         "text": "if isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 5330,
+        "line": 5348,
         "spelling": "base",
         "text": "struct('base', struct('id', frame)));"
        }
@@ -1308,7 +1308,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 689,
+        "line": 697,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "if strcmp(classOf{k}, 'daqmetadatareader_epochdata_ingested')"
        }
@@ -1457,7 +1457,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2866,
+        "line": 2874,
         "spelling": "daqreader_epochdata_ingested",
         "text": "if isfield(b, 'daqreader_epochdata_ingested') && isstruct(b.daqreader_epochdata_ingested) ..."
        }
@@ -2649,22 +2649,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 3757,
+        "line": 3765,
         "spelling": "element",
         "text": "if isempty(b) || isempty(docIds{k}) || ~strcmp(classOf{k}, 'element') ..."
        },
        {
-        "line": 3758,
+        "line": 3766,
         "spelling": "element",
         "text": "|| ~isfield(b, 'element') || ~isstruct(b.element) || ~isfield(b.element, 'name')"
        },
        {
-        "line": 3784,
+        "line": 3792,
         "spelling": "element",
         "text": "'element', depValueOf(b, 'stimulus_element_id')); %#ok<AGROW>"
        },
        {
-        "line": 3872,
+        "line": 3880,
         "spelling": "element",
         "text": "held{end+1} = struct('id', docIds{k}, 'element', el); %#ok<AGROW>"
        }
@@ -2848,7 +2848,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 5234,
+        "line": 5252,
         "spelling": "element_epoch",
         "text": "tf = strcmp(className, 'acquisition_epoch') || (strcmp(className, 'element_epoch') ..."
        }
@@ -2951,7 +2951,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 1459,
+        "line": 1467,
         "spelling": "ensemble",
         "text": "if strcmp(elType, 'ensemble')"
        }
@@ -3178,32 +3178,32 @@
       "site_count": 6,
       "sites": [
        {
-        "line": 926,
+        "line": 934,
         "spelling": "epochfiles_ingested",
         "text": "if ~strcmp(classOf{k}, 'epochfiles_ingested'); continue; end"
        },
        {
-        "line": 2606,
+        "line": 2614,
         "spelling": "epochfiles_ingested",
         "text": "if strcmp(classOf{k}, 'epochfiles_ingested') && isKey(epochFileWhy, id)"
        },
        {
-        "line": 3211,
+        "line": 3219,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 3460,
+        "line": 3468,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 3479,
+        "line": 3487,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 3796,
+        "line": 3804,
         "spelling": "epochfiles_ingested",
         "text": "case 'epochfiles_ingested'"
        }
@@ -3395,17 +3395,17 @@
       "site_count": 3,
       "sites": [
        {
-        "line": 3483,
+        "line": 3491,
         "spelling": "epochid",
         "text": "es = charField(body.epochfiles_ingested, {'epoch_id', 'epochId', 'epochid'});"
        },
        {
-        "line": 4970,
+        "line": 4988,
         "spelling": "epochid",
         "text": "if isfield(b, 'epochid') && isstruct(b.epochid)"
        },
        {
-        "line": 4971,
+        "line": 4989,
         "spelling": "epochid",
         "text": "es = charField(b.epochid, {'epochid', 'epoch_id'});"
        }
@@ -6841,12 +6841,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 782,
+        "line": 790,
         "spelling": "session",
         "text": "&& ~any(strcmp(classOf{k}, {'session', 'dataset', 'software', ..."
        },
        {
-        "line": 5085,
+        "line": 5103,
         "spelling": "session",
         "text": "% \"Session\"; [vocabulary nodes] L1, L2), the handle is 'epoch', 'session'"
        }
@@ -8580,7 +8580,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 3777,
+        "line": 3785,
         "spelling": "stimulus_presentation",
         "text": "case 'stimulus_presentation'"
        }
