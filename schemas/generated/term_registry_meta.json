@@ -17256,6 +17256,54 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "Bibliographic Citation",
+            "node": "dcterms:bibliographicCitation",
+            "definition": "A bibliographic reference for the resource.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-08 [how to cite is a bibliographic citation], did_v2_go_forward_class_audit.md: the variable of the openMINDS dataset-citation field `how to cite` (openMINDS: \"Preferred format for citing a particular object or legal person.\")",
+            "first_used_in": "DID-matlab openMINDS dataset citation (`+roundtrip/metadata_editor.m` HowToCite; did-schema #89)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": [
+                "how to cite"
+            ]
+        },
+        {
+            "name": "releaseNotes",
+            "node": "schema:releaseNotes",
+            "definition": "Description of what changed in this version.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-08 [version innovation is release notes], did_v2_go_forward_class_audit.md: the variable of the openMINDS dataset-citation field `version innovation` (openMINDS: \"Documentation on what changed in comparison to a previously published form of something.\")",
+            "first_used_in": "DID-matlab openMINDS dataset citation (`+roundtrip/metadata_editor.m` VersionInnovation; did-schema #89)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": [
+                "version innovation"
+            ]
+        },
+        {
+            "name": "contact point",
+            "node": "dcat:contactPoint",
+            "definition": "Relevant contact information for the catalogued resource. Use of vCard is recommended.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-08 [support channel is a contact point], did_v2_go_forward_class_audit.md: the variable of the openMINDS dataset-citation field `support channel` (openMINDS: \"Way of communication used to interact with users or customers.\")",
+            "first_used_in": "DID-matlab openMINDS dataset citation (`+roundtrip/metadata_editor.m` SupportChannel; did-schema #89)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": [
+                "support channel"
+            ]
         }
     ]
 }

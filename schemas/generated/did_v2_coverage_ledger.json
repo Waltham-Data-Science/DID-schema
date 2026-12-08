@@ -751,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1289,
+          "accepted_lines": 1292,
           "accepted_lines_by_kind": {
-            "Decided by": 1169,
+            "Decided by": 1172,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9164,6 +9164,30 @@
               "tag": "neuron decided targets follow the cell decision",
               "date": "2026-12-08",
               "anchor": "Decided by Jess Haley, 2026-12-08 [neuron decided targets"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2955,
+              "kind": "Decided by",
+              "tag": "how to cite is a bibliographic citation",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [how to cite is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2957,
+              "kind": "Decided by",
+              "tag": "version innovation is release notes",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [version innovation is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2959,
+              "kind": "Decided by",
+              "tag": "support channel is a contact point",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [support channel is a"
             },
             {
               "document": "did_v2_image_model_plan.md",
