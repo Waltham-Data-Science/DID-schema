@@ -3247,6 +3247,64 @@
       "resolved_by": "the key's row in the stimulus kind's recipe table, approved by the team (Waltham-Data-Science/did-schema#89)",
       "kind_basis": "decided",
       "scope": "field"
+    },
+    {
+      "id": "carry-202",
+      "v1_class": "control_stimulus_ids",
+      "fields": [
+        "control_stimulus_ids.control_stimulus_id_method.<method, controlid or controlid_value>"
+      ],
+      "when": "a v1 `control_stimulus_ids` whose `control_stimulus_id_method` holds `method`, `controlid` or `controlid_value` (every one of the 1,428 control records in B, 20211116 and Soph): the control record converts, and each of the three fields is not written as a method parameter with a name-only variable but held in the run's migration report as a carried field and counted, its v1 value kept exactly (B's `psuedorandom` included) (NDI-matlab +migrate/+internal/stimulusPresentationToItem.m controlCalculation)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "control rule fields carried"
+      },
+      "homes": [
+        "the control method's term and two registered variables (Waltham-Data-Science/did-schema#500's proposal: control stimulus pairing, control marker parameter, control marker value)"
+      ],
+      "decides": "the terms for the control pairing method and its two settings",
+      "resolved_by": "the team's decision on the terms proposed in Waltham-Data-Science/did-schema#500",
+      "kind_basis": "decided",
+      "scope": "field"
+    },
+    {
+      "id": "carry-203",
+      "v1_class": "speed_tuning_bootstrap",
+      "fields": [
+        "the whole document (no v2 target is decided for it)"
+      ],
+      "when": "always: a v1 `speed_tuning_bootstrap` (NDIcalc-vis-matlab ca03e33 `ndi_common/database_documents/vision/speed_tuning_bootstrap.json`, added by VH-Lab/NDIcalc-vis-matlab#109) has no decided V_eta target; it is carried whole as v1 and counted rather than quarantined (DID-matlab +did2/+convert/noMigratorCarryRows.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "bootstrap classes carried for now"
+      },
+      "homes": [
+        "a calculation under the tuning model plan (did_v2_tuning_model_plan.md), to be proposed in Waltham-Data-Science/did-schema#503"
+      ],
+      "decides": "the V_eta target of the class",
+      "resolved_by": "a decided target for the class (Waltham-Data-Science/did-schema#503)",
+      "kind_basis": "decided"
+    },
+    {
+      "id": "carry-204",
+      "v1_class": "speedtuning_bootstrap_calc",
+      "fields": [
+        "the whole document (no v2 target is decided for it)"
+      ],
+      "when": "always: a v1 `speedtuning_bootstrap_calc` (NDIcalc-vis-matlab ca03e33 `ndi_common/database_documents/calc/speedtuning_bootstrap_calc.json`, added by VH-Lab/NDIcalc-vis-matlab#109) has no decided V_eta target; it is carried whole as v1 and counted rather than quarantined (DID-matlab +did2/+convert/noMigratorCarryRows.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "bootstrap classes carried for now"
+      },
+      "homes": [
+        "a calculation under the tuning model plan (did_v2_tuning_model_plan.md), to be proposed in Waltham-Data-Science/did-schema#503"
+      ],
+      "decides": "the V_eta target of the class",
+      "resolved_by": "a decided target for the class (Waltham-Data-Science/did-schema#503)",
+      "kind_basis": "decided"
     }
   ]
 }

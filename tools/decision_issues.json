@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-09T02:29:24Z",
+    "fetched_at": "2026-12-09T17:21:23Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -259,6 +259,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Free-text model fits (fitcurve, vmspikefit) get terms"
+        },
+        "waltham-data-science/did-schema#500": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Control-rule fields (method, controlid, controlid_value) are written without term nodes"
         },
         "waltham-data-science/did-schema#503": {
             "author": "jesshaley",
