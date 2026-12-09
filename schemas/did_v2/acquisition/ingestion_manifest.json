@@ -25,7 +25,7 @@
     "file": [],
     "fields": [
         {
-            "name": "files",
+            "name": "file_paths",
             "type": "string",
             "blank_value": [],
             "default_value": [],
@@ -34,7 +34,7 @@
             "mustNotHaveNaN": false,
             "queryable": false,
             "ontology": null,
-            "documentation": "List of file references ingested for this epoch. Entries are either NDI-scheme URIs (e.g., 'epochid://t00001') or absolute filesystem paths to the source files. Length varies per epoch (3-6 entries seen in the discovery corpora).",
+            "documentation": "The files' original paths at ingestion, as an ordered list (one epoch's files). v1's leading `epochid://<epoch_id>` entry is not stored: it repeats the `epoch_id` edge, and NDI's reader restores it in memory (Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths], did_v2_go_forward_class_audit.md). A v1 list holding any other entry that is not a path is not converted: the epochfiles_ingested is kept whole (carry-190).",
             "constraints": {}
         }
     ]
