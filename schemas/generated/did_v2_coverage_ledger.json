@@ -751,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1297,
+          "accepted_lines": 1299,
           "accepted_lines_by_kind": {
-            "Decided by": 1177,
+            "Decided by": 1179,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9228,6 +9228,22 @@
               "tag": "#91 superseded",
               "date": "2026-12-09",
               "anchor": "Decided by Jess Haley, 2026-12-09 [#91 superseded]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2971,
+              "kind": "Decided by",
+              "tag": "control rule fields carried",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [control rule fields"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2973,
+              "kind": "Decided by",
+              "tag": "bootstrap classes carried for now",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes"
             },
             {
               "document": "did_v2_image_model_plan.md",
