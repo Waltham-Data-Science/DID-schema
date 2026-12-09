@@ -178,7 +178,6 @@ def _structure_blank_is_rebuilt(ftype, blank):
 # Each entry is (class_name, dotted field path, declared type).
 # ---------------------------------------------------------------------------
 KNOWN_DIVERGENT = {
-    ("absolute_time_reference", "value.duration", "time"),
     ("chemical", "chemical.concentration", "concentration"),   # #73 item 59: was value.amount
     ("concentration", "concentration", "concentration"),
     ("current", "current", "current"),
@@ -200,9 +199,6 @@ KNOWN_DIVERGENT = {
     ("mass", "mass", "mass"),
     # the three pyraview rows left with the class (deleted 2026-10-30, [one
     # folder, final classes only])
-    ("relative_time_reference", "value.duration", "time"),
-    ("relative_time_reference", "value.end", "time"),   # CHANGE 6 (2026-10-02): the same time cell as start/duration
-    ("relative_time_reference", "value.start", "time"),
     # ("sampled_body", "sample_time.dt"/".t0") REMOVED 2026-08-15: the body-side
     # `sample_time` retired into `axes` (signed sec.2, step 5), so these two rows
     # name fields that no longer exist. Deleted in the same commit that retired
@@ -239,6 +235,8 @@ def _scan():
             stats["fields"] += 1
             here = path + [f.get("name", "<unnamed>")]
             ftype = f.get("type")
+            if isinstance(ftype, list):
+                ftype = "structure"   # a choice of value leaves reads as a composite
             blank = f.get("blank_value")
             stats["by_type"][ftype] = stats["by_type"].get(ftype, 0) + 1
             if not _accepts(ftype, blank):

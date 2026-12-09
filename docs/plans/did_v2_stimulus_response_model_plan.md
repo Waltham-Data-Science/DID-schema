@@ -627,3 +627,5 @@ Decided by Jess Haley, 2026-10-22 [presentation times from the file]: NDI's seco
 Decided by Jess Haley, 2026-10-22 [presentation file declared]: `presentation_time.bin` is an optional declared file on `item` and `manipulation`, because the stimulus fold keeps it attached ([presentation times from the file], 7.1c) and did2.validate.fileList would otherwise flag it undeclared (answer "both ok"). Built: the file record on both classes.
 
 RE-DERIVED 2026-12-01 (ndi_m_files, sibling lock moved for VH-Lab/NDI-matlab#1321: NDI `main` merged into `V2`; `check_prose_counts`): NDI `origin/main` at `dd4719689`: 1,391 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1391). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.
+
+RE-DERIVED 2026-12-07 (ndi_m_files, sibling lock moved to today's sibling heads, [move the NDIcalc-vis lock], did-schema #503; `check_prose_counts`): NDI `origin/main` at `55ac72c02`: 1,397 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1397). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.

@@ -110,7 +110,9 @@ def check(classes, terms):
     n_cells = 0
     for cn, d in sorted(classes.items()):
         for path, f in _walk(d.get("fields")):
-            if f.get("type") not in CANONICAL_UNITS:
+            if isinstance(f.get("type"), list) or f.get("type") not in CANONICAL_UNITS:
+                # a choice of value leaves ([a field may be typed as one of two
+                # value leaves]) is checked through each leaf's own class
                 continue
             n_cells += 1
             cell = f.get("fields")

@@ -233,4 +233,100 @@ def test_generic_verdict_printed(tmp_path, capsys):
     B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
     out = capsys.readouterr().out
     assert "LOSSLESS" in out and "-> PASS" in out
-    assert "GENERIC MIGRATION (integrity + lossless): DONE" in out
+    # [flat layout is part of generic migration] (Jess Haley, 2026-12-01): a clean,
+    # lossless corpus whose v2 documents are nested is NOT generically migrated.
+    assert "FLAT LAYOUT" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT DONE" in out
+
+
+def test_generic_done_needs_the_flat_layout(tmp_path, capsys):
+    rep = {"corpus": "F", "quarantine_count": 0, "fragment_count": 0,
+           "reference_integrity": {"orphan_count": 0},
+           "source_census": {"by_class": {}}, "layout": "flat"}
+    rep.update(_rt())
+    (tmp_path / "F-summary.json").write_text(json.dumps(rep))
+    B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
+    out = capsys.readouterr().out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout): DONE" in out
+
+
+def test_a_report_with_no_layout_is_not_flat():
+    ok, detail = B.flat_layout_for({})
+    assert not ok and "nested" in detail
+    assert B.flat_layout_for({"layout": "nested"})[0] is False
+
+
+# ---- CARRIED and BATCH_PASS: what the corpus did with the class (2026-12-08) --
+
+_REGISTER = {
+    "carry-900": {"id": "carry-900", "v1_class": "widget", "kind": "needs_mapping",
+                  "decision": {"tag": "widgets need a map"}},
+    "carry-901": {"id": "carry-901", "v1_class": "*", "kind": "needs_mapping",
+                  "decision": {"tag": "dependents of a carried document carry"}},
+}
+
+
+def test_a_class_carried_whole_is_carried_not_at_decided():
+    # The ledger alone says AT_DECIDED; the corpus carried every document as v1.
+    v, d = B.verdict_for("widget", _row("yes", decided=["entity"]), docs=5,
+                         carried=5, present_rows=["carry-900", "carry-901"],
+                         register=_REGISTER)
+    assert v == "CARRIED"
+    assert "5 of 5" in d and "carry-900 needs_mapping [widgets need a map]" in d
+    # its own row is named, so the any-class row is not
+    assert "carry-901" not in d
+
+
+def test_any_class_row_is_named_only_when_no_row_names_the_class():
+    v, d = B.verdict_for("gadget", _row("yes", decided=["entity"]), docs=3,
+                         carried=3, present_rows=["carry-900", "carry-901"],
+                         register=_REGISTER)
+    assert v == "CARRIED"
+    assert "no row names the class" in d and "carry-901" in d
+
+
+def test_a_partly_carried_class_says_what_the_rest_is():
+    v, d = B.verdict_for("widget", _row("no", targets=["a"], decided=["b"]),
+                         docs=10, carried=4, present_rows=["carry-900"],
+                         register=_REGISTER)
+    assert v == "CARRIED"
+    assert "4 of 10" in d and "the other 6: SUPERSEDED" in d
+
+
+def test_round_trip_batch_pass_is_not_superseded():
+    # The migrator emits nothing (rung 3 no) but the round trip compared every
+    # document after a batch pass: not SUPERSEDED, and not AT_DECIDED either.
+    v, d = B.verdict_for("archive", _row("no", decided=["time_reference"]),
+                         docs=7, batch=7, register=_REGISTER)
+    assert v == "BATCH_PASS"
+    assert "NOT checked" in d
+
+
+def test_ledger_batch_pass_with_no_decided_list_is_not_undecided():
+    row = _row("not measured", target_source="decided",
+               disposition="consumed by migrator (no tombstone)")
+    row["build_state"] = {"batch_pass_emits": {"somePass": ["opaque_body"]}}
+    v, d = B.verdict_for("epochish", row)
+    assert v == "BATCH_PASS" and "somePass" in d
+
+
+def test_carried_and_batch_pass_keep_a_corpus_not_done(tmp_path):
+    led = _ledger(tmp_path, [
+        _row("yes", decided=["subject"]) | {"v1_class": "subject"},
+        _row("yes", decided=["entity"]) | {"v1_class": "widget"},
+    ])
+    rep = _write(tmp_path, "Carry", {"subject": 3, "widget": 2})
+    d = json.loads(rep.read_text())
+    d["whole_batch_round_trip"] = {"stored_as_v1_by_class": {"widget": 2}}
+    d["carried_as_v1"] = {"register_rows": ["carry-900"]}
+    rep.write_text(json.dumps(d))
+    reg = Path(tmp_path) / "register.json"
+    reg.write_text(json.dumps({"rows": list(_REGISTER.values())}))
+    rc = B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    assert rc == 1
+
+
+def test_round_trip_batch_pass_credited_by_the_ledger_is_at_decided():
+    v, d = B.verdict_for("archive", _row("yes", decided=["time_reference"]),
+                         docs=7, batch=7, register=_REGISTER)
+    assert v == "AT_DECIDED" and "7 of 7 converted by a DID batch pass" in d

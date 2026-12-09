@@ -95,9 +95,12 @@ ENTRY_LISTS = ("conditions", "parameters")
 # the time_reference families governed by the uniqueness rule (#52, CHANGE 5)
 # unique by clock AND referent ([device clocks on one epoch], Jess Haley 2026-10-26)
 _CLOCK_AND_REFERENT = ["value.clock", "referent_id"]
-REFERENT_UNIQUE = {("directed_relation", "time_reference_id"): _CLOCK_AND_REFERENT,
-                   ("interaction", "time_reference_id"): _CLOCK_AND_REFERENT,
-                   ("entity", "time_reference_id"): _CLOCK_AND_REFERENT}
+# Jess Haley 2026-12-02: [an interaction has one time] makes
+# interaction.time_reference_id single and drops its referent_unique_by, and
+# [times are linked from the time, not the epoch] drops entity.time_reference_id;
+# [a directed relation has one time] (Jess Haley, 2026-12-02) drops the last
+# one, directed_relation's: no family carries the rule now.
+REFERENT_UNIQUE = {}
 
 
 def load(p):
@@ -237,7 +240,9 @@ def r3_fields(t, meta):
     from its enum; a char-like scalar has a text blank and default."""
     fd = meta["$defs"]["field_definition"]
     required = fd.get("required", [])
-    types = set(fd["properties"]["type"]["enum"])
+    # the type is one name from the enum, or a list of value classes (a
+    # choice of value leaves, judged by r19_leaf_choices)
+    types = set(fd["properties"]["type"]["anyOf"][0]["enum"])
     bad, n = [], 0
     for cn, (_, _, d) in t.classes.items():
         for path, f in walk_fields(d.get("fields")):
@@ -245,7 +250,9 @@ def r3_fields(t, meta):
             miss = [k for k in required if k not in f]
             if miss:
                 bad.append(f"{cn}.{path} lacks {miss}")
-            if f.get("type") not in types:
+            if isinstance(f.get("type"), list):
+                pass   # a choice of value leaves: r19_leaf_choices
+            elif f.get("type") not in types:
                 bad.append(f"{cn}.{path} has type {f.get('type')!r}, not in the meta enum")
             if (f.get("type") in REC._CHARLIKE_BLANK_TYPES and f.get("mustBeScalar", True)
                     and not (isinstance(f.get("blank_value"), str)
@@ -719,6 +726,8 @@ def quantity_references(t, cells):
     refs = []
     for cn, (_, _, d) in t.classes.items():
         for path, f in walk_fields(d.get("fields")):
+            if isinstance(f.get("type"), list):
+                continue   # a choice of value leaves: r19_leaf_choices
             if f.get("type") in cells and not (cn == f["type"] and path == cn):
                 refs.append((cn, path, f["type"], f))
     return refs
@@ -739,6 +748,61 @@ def r18_quantity_references(t):
                        f"{vc}'s cell; drop them (the cell is read from {vc})")
     if not cells:
         bad.append("no value class declares a cell named for its kind")
+    return n, bad
+
+
+def leaf_tag(t, leaf, cell):
+    """The slot that says a cell is LEAF: its first `canonical` field, else the
+    first field its cell requires, else its first field (DID-matlab
+    did2.schema.cache leafTag)."""
+    d = t.classes[leaf][2]
+    canon = d.get("canonical") or []
+    if canon:
+        return canon[0]["field"]
+    for f in cell["fields"]:
+        if f.get("mustBeNonEmpty") is True:
+            return f["name"]
+    return cell["fields"][0]["name"]
+
+
+def r19_leaf_choices(t):
+    """[a field may be typed as one of two value leaves] (Jess Haley,
+    2026-12-03; did-schema #306): a field whose `type` is a list names two or
+    more distinct value classes, each with a `value` cell; it declares no
+    `fields`; a name two of the leaves declare is declared identically
+    (documentation aside); each leaf's tag slot is its own and no other leaf
+    declares it. DID-matlab's did2.schema.cache (expandLeafChoice) refuses the
+    same schemas."""
+    cells = value_cells(t)
+    bad, n = [], 0
+    for cn, (_, _, d) in t.classes.items():
+        for path, f in walk_fields(d.get("fields")):
+            leaves = f.get("type")
+            if not isinstance(leaves, list):
+                continue
+            n += 1
+            where = f"{cn}.{path}"
+            if len(leaves) < 2 or len(set(leaves)) != len(leaves):
+                bad.append(f"{where}: a list type names two or more different value classes")
+                continue
+            missing = [x for x in leaves if x not in cells]
+            if missing:
+                bad.append(f"{where}: {missing} in its type is not a value class with a cell")
+                continue
+            if f.get("fields"):
+                bad.append(f"{where}: a choice of leaves declares no `fields` (they are the leaves')")
+            seen, tags, names = {}, [], {}
+            for leaf in leaves:
+                names[leaf] = [x["name"] for x in cells[leaf]["fields"]]
+                for x in cells[leaf]["fields"]:
+                    if x["name"] in seen and _strip_docs(seen[x["name"]]) != _strip_docs(x):
+                        bad.append(f"{where}: {x['name']!r} is declared differently by {leaves}")
+                    seen.setdefault(x["name"], x)
+                tags.append(leaf_tag(t, leaf, cells[leaf]))
+            for leaf, tag in zip(leaves, tags):
+                others = [o for o in leaves if o != leaf and tag in names[o]]
+                if others or tags.count(tag) > 1:
+                    bad.append(f"{where}: {leaf}'s tag {tag!r} does not tell it apart from {others}")
     return n, bad
 
 
@@ -770,6 +834,7 @@ RULES = [
      lambda c: r16_value_inline_or_body(c["tree"])),
     ("R17 one fit entry", lambda c: r17_one_fit_entry(c["tree"])),
     ("R18 a nested quantity names its value class", lambda c: r18_quantity_references(c["tree"])),
+    ("R19 a choice of value leaves can be told apart", lambda c: r19_leaf_choices(c["tree"])),
 ]
 
 

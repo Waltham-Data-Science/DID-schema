@@ -816,8 +816,12 @@ _JOIN_KINDS = {
                     "model_fit", "position", "score", "term", "time",
                     "velocity", "voltage"],
 }
+# A value kind renamed since: the retired join name keeps the old kind, its
+# mixin is the kind's current name ([the date leaf becomes datetime], Jess
+# Haley 2026-12-03: `date_assertion` is an assertion with the `datetime` mixin).
+_KIND_RENAMED = {"date": "datetime"}
 SUPERSEDED_BY_ENTITY_COMPOSITION = {
-    f"{_k}_{_d}": [_d, _k] for _d, _ks in _JOIN_KINDS.items() for _k in _ks}
+    f"{_k}_{_d}": [_d, _KIND_RENAMED.get(_k, _k)] for _d, _ks in _JOIN_KINDS.items() for _k in _ks}
 for _e in ("subject", "strain", "product", "software", "person", "organization",
            "funding", "web_resource", "dataset", "study", "publication", "session",
            "epoch"):

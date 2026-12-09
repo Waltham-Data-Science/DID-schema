@@ -41,6 +41,19 @@
       ],
       "credited_rung_3": [
         {
+          "v1_class": "daqreader_mfdaq_epochdata_ingested",
+          "emits": {
+            "resolveEpochProbemap": [
+              "time_reference",
+              "opaque_body"
+            ]
+          },
+          "decided_targets": [
+            "time_reference"
+          ],
+          "stage_reached": 3
+        },
+        {
           "v1_class": "element",
           "emits": {
             "resolveEpochProbemap": [
@@ -51,7 +64,7 @@
               "observation + temperature",
               "observation + time",
               "opaque_body",
-              "relative_time_reference"
+              "time_reference"
             ]
           },
           "decided_targets": [
@@ -59,7 +72,7 @@
             "assertion + term",
             "directed_relation",
             "opaque_body",
-            "relative_time_reference",
+            "time_reference",
             "observation + voltage",
             "observation + current",
             "observation + intensity",
@@ -79,7 +92,7 @@
               "observation + temperature",
               "manipulation + term",
               "ingestion_manifest",
-              "relative_reference",
+              "time_reference",
               "opaque_body",
               "observation + intensity",
               "directed_relation",
@@ -122,7 +135,7 @@
           "v1_class": "stimulus_bath",
           "emits": {
             "resolveDeferredBaths": [
-              "relative_time_reference",
+              "time_reference",
               "manipulation + formulation",
               "formulation",
               "chemical",
@@ -156,6 +169,12 @@
           "v1_class": "daqmetadatareader_epochdata_ingested",
           "passes": [
             "epochMint"
+          ]
+        },
+        {
+          "v1_class": "daqreader_mfdaq_epochdata_ingested",
+          "passes": [
+            "resolveEpochProbemap"
           ]
         },
         {
@@ -215,6 +234,12 @@
           ]
         },
         {
+          "v1_class": "spike_extraction_parameters_modification",
+          "passes": [
+            "epochMint"
+          ]
+        },
+        {
           "v1_class": "spikewaves",
           "passes": [
             "epochMint"
@@ -261,6 +286,12 @@
           "passes": [
             "resolveValidIntervals"
           ]
+        },
+        {
+          "v1_class": "vmspikefilteringparameters",
+          "passes": [
+            "epochMint"
+          ]
         }
       ],
       "declared_matching_no_row": [
@@ -293,6 +324,12 @@
           ]
         },
         {
+          "v1_class": "spike_extraction_parameters_modification",
+          "passes": [
+            "epochMint"
+          ]
+        },
+        {
           "v1_class": "spikewaves",
           "passes": [
             "epochMint"
@@ -320,6 +357,12 @@
           "v1_class": "valid_interval",
           "passes": [
             "resolveValidIntervals"
+          ]
+        },
+        {
+          "v1_class": "vmspikefilteringparameters",
+          "passes": [
+            "epochMint"
           ]
         }
       ]
@@ -393,8 +436,8 @@
       "by_stage_reached": {
         "0": 14,
         "1": 25,
-        "2": 16,
-        "3": 61,
+        "2": 17,
+        "3": 60,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -413,8 +456,8 @@
         },
         "3": {
           "not measured": 32,
-          "yes": 59,
-          "no": 17,
+          "yes": 58,
+          "no": 18,
           "n/a": 8
         },
         "4": {
@@ -424,7 +467,7 @@
       "per_stage_satisfied_independently": {
         "1": 102,
         "2": 76,
-        "3": 59,
+        "3": 58,
         "4": 0
       },
       "capped": {
@@ -436,8 +479,8 @@
         "highest_rung_satisfied_independently_histogram": {
           "0": 13,
           "1": 27,
-          "2": 17,
-          "3": 59,
+          "2": 18,
+          "3": 58,
           "4": 0
         },
         "genuinely_untouched": 7,
@@ -708,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1232,
+          "accepted_lines": 1292,
           "accepted_lines_by_kind": {
-            "Decided by": 1112,
+            "Decided by": 1172,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -8667,6 +8710,486 @@
               "anchor": "Decided by Jess Haley, 2026-12-03 [flat accessor names]"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2842,
+              "kind": "Decided by",
+              "tag": "fit symbols need term nodes",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbols need term"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2844,
+              "kind": "Decided by",
+              "tag": "Rm and k are scale factors",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [Rm and k are scale"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2846,
+              "kind": "Decided by",
+              "tag": "fit symbol scope",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol scope]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2848,
+              "kind": "Decided by",
+              "tag": "fit coefficients share general terms",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit coefficients share"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2850,
+              "kind": "Decided by",
+              "tag": "a fit with an equation names every symbol",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [a fit with an equation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2852,
+              "kind": "Decided by",
+              "tag": "fit symbol terms batch 1",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2854,
+              "kind": "Decided by",
+              "tag": "EMPTY amplitude made obsolete",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [EMPTY amplitude made"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2856,
+              "kind": "Decided by",
+              "tag": "binding check armed after a corpus count",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [binding check armed"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2858,
+              "kind": "Decided by",
+              "tag": "no kind value alias",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [no kind value alias]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2860,
+              "kind": "Decided by",
+              "tag": "fit terms name their meaning",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit terms name their"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2862,
+              "kind": "Decided by",
+              "tag": "difference of Gaussians named added and subtracted",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [difference of Gaussians"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2864,
+              "kind": "Decided by",
+              "tag": "fit symbol terms batch 2",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2866,
+              "kind": "Decided by",
+              "tag": "fit symbol terms list 1",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 1]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2868,
+              "kind": "Decided by",
+              "tag": "response properties not under parameter",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [response properties not"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2870,
+              "kind": "Decided by",
+              "tag": "fit symbol terms list 2",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 2]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2872,
+              "kind": "Decided by",
+              "tag": "signal amplitude is the general amplitude",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [signal amplitude is the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2874,
+              "kind": "Decided by",
+              "tag": "binding check reaches nested fields",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [binding check reaches"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2876,
+              "kind": "Decided by",
+              "tag": "response properties under measurement",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [response properties"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2878,
+              "kind": "Decided by",
+              "tag": "nested check lands before arming",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [nested check lands"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2880,
+              "kind": "Decided by",
+              "tag": "non-area image node carried",
+              "date": "2026-12-03",
+              "anchor": "Decided by Jess Haley, 2026-12-03 [non-area image node"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2882,
+              "kind": "Decided by",
+              "tag": "corpus runs fail on an invalid document",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [corpus runs fail on an"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2884,
+              "kind": "Decided by",
+              "tag": "fit symbols unique across the fit",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [fit symbols unique"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2886,
+              "kind": "Decided by",
+              "tag": "stimulus parameters by a closed mapping",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [stimulus parameters by a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2888,
+              "kind": "Decided by",
+              "tag": "Priebe speed fit terms",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [Priebe speed fit terms]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2890,
+              "kind": "Decided by",
+              "tag": "free-text fits by a table per fit",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [free-text fits by a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2892,
+              "kind": "Decided by",
+              "tag": "Priebe speed fit definitions",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [Priebe speed fit"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2894,
+              "kind": "Decided by",
+              "tag": "stimulus parameter terms batch 1",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [stimulus parameter terms"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2896,
+              "kind": "Decided by",
+              "tag": "B stimulus labels mapped",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [B stimulus labels"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2898,
+              "kind": "Decided by",
+              "tag": "time filters compare spans",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [time filters compare"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2900,
+              "kind": "Decided by",
+              "tag": "stimulus parameter terms batch 2",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [stimulus parameter terms"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2902,
+              "kind": "Decided by",
+              "tag": "B line offset and depth offset terms",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [B line offset and depth"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2904,
+              "kind": "Decided by",
+              "tag": "amplitude import part tracked by the Dabrowska import",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [amplitude import part"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2906,
+              "kind": "Decided by",
+              "tag": "nothing to build in DID-matlab for a presentation with no epoch time",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [nothing to build in"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2908,
+              "kind": "Decided by",
+              "tag": "time model remainder tracked elsewhere",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [time model remainder"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2910,
+              "kind": "Decided by",
+              "tag": "pyraview carried until a dataset has its recording",
+              "date": "2026-12-04",
+              "anchor": "Decided by Jess Haley, 2026-12-04 [pyraview carried until a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2912,
+              "kind": "Decided by",
+              "tag": "fitcurve carried until its table",
+              "date": "2026-12-05",
+              "anchor": "Decided by Jess Haley, 2026-12-05 [fitcurve carried until"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2914,
+              "kind": "Decided by",
+              "tag": "unused fit conversion deleted",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [unused fit conversion"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2916,
+              "kind": "Decided by",
+              "tag": "fit carry note quotes name and equation",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [fit carry note quotes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2918,
+              "kind": "Decided by",
+              "tag": "pyraview conversion kept behind a switch",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [pyraview conversion kept"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2920,
+              "kind": "Decided by",
+              "tag": "malformed pyraview counted as malformed",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [malformed pyraview"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2922,
+              "kind": "Decided by",
+              "tag": "a blank's angle carried with its grid keys",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [a blank's angle carried"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2924,
+              "kind": "Decided by",
+              "tag": "a yes/no setting is logical, a version is a term",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [a yes/no setting is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2926,
+              "kind": "Decided by",
+              "tag": "frame rate and color depth from Wikidata",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [frame rate and color"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2928,
+              "kind": "Decided by",
+              "tag": "move the NDIcalc-vis lock",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [move the NDIcalc-vis"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2930,
+              "kind": "Decided by",
+              "tag": "waveform values from Wikidata",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [waveform values from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2932,
+              "kind": "Decided by",
+              "tag": "display region and color rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [display region and color"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2934,
+              "kind": "Decided by",
+              "tag": "distance, phase, smoothing and background time rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [distance, phase"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2936,
+              "kind": "Decided by",
+              "tag": "grating and bar setting rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [grating and bar setting"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2938,
+              "kind": "Decided by",
+              "tag": "grid noise and flashed-grid rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [grid noise and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2940,
+              "kind": "Decided by",
+              "tag": "sequence timing and image rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [sequence timing and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2942,
+              "kind": "Decided by",
+              "tag": "center-surround and polygon rows",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [center-surround and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2944,
+              "kind": "Decided by",
+              "tag": "animation and flicker values",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [animation and flicker"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2946,
+              "kind": "Decided by",
+              "tag": "aperture shape split three ways",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [aperture shape split"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2948,
+              "kind": "Decided by",
+              "tag": "glider, order, figure and bar profile values",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [glider, order, figure"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2950,
+              "kind": "Decided by",
+              "tag": "parents of the stimulus setting terms",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [parents of the stimulus"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2952,
+              "kind": "Decided by",
+              "tag": "Haley border amplitude fit terms",
+              "date": "2026-12-07",
+              "anchor": "Decided by Jess Haley, 2026-12-07 [Haley border amplitude"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2954,
+              "kind": "Decided by",
+              "tag": "neuron decided targets follow the cell decision",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [neuron decided targets"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2955,
+              "kind": "Decided by",
+              "tag": "how to cite is a bibliographic citation",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [how to cite is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2957,
+              "kind": "Decided by",
+              "tag": "version innovation is release notes",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [version innovation is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2959,
+              "kind": "Decided by",
+              "tag": "support channel is a contact point",
+              "date": "2026-12-08",
+              "anchor": "Decided by Jess Haley, 2026-12-08 [support channel is a"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -10768,7 +11291,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `statement`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `statement`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -11118,7 +11641,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + term`, `calculation + label`, `directed_relation`, `entity (dataset)` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + term`, `calculation + label`, `directed_relation`, `entity (dataset)` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -11148,7 +11671,7 @@
         "contrast_sensitivity_calculation",
         "assertion + text",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [],
       "decided_targets_source": null,
@@ -11243,10 +11766,10 @@
         "assertion + text",
         "contrast_tuning_calculation",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "contrast_tuning_calculation"
       ],
@@ -11263,7 +11786,7 @@
         "schema_targets_built": [
           "contrast_tuning_calculation",
           "entity (software)",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -11346,10 +11869,10 @@
         "assertion + text",
         "contrast_tuning_calculation",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "contrast_tuning_calculation"
       ],
@@ -11366,7 +11889,7 @@
         "schema_targets_built": [
           "contrast_tuning_calculation",
           "entity (software)",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -11807,7 +12330,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `opaque_body` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `opaque_body` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -11968,10 +12491,10 @@
       "nonprod": false,
       "gap": false,
       "targets": [
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -11984,7 +12507,7 @@
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -12113,11 +12636,11 @@
       "nonprod": false,
       "gap": false,
       "targets": [
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
         "observation + intensity",
-        "relative_time_reference",
+        "time_reference",
         "sampled_body"
       ],
       "decided_targets_source": "curated_targets_file",
@@ -12132,8 +12655,8 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "observation + intensity",
-          "relative_time_reference",
-          "sampled_body"
+          "sampled_body",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
@@ -12235,7 +12758,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + intensity`, `relative_time_reference`, `sampled_body` are not all among what the migrator emits today (`relative_time_reference`). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + intensity`, `time_reference`, `sampled_body` are not all among what the migrator emits today (`time_reference`). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -12263,7 +12786,7 @@
       "gap": false,
       "targets": [],
       "decided_targets": [
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "confirmed_emission",
       "decided_signoff": null,
@@ -12276,17 +12799,24 @@
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
-        "batch_pass_consumers": [],
-        "batch_pass_emits": {},
-        "batch_pass_emits_decided_targets": false,
+        "batch_pass_consumers": [
+          "resolveEpochProbemap"
+        ],
+        "batch_pass_emits": {
+          "resolveEpochProbemap": [
+            "time_reference",
+            "opaque_body"
+          ]
+        },
+        "batch_pass_emits_decided_targets": true,
         "helper_consumers": [],
         "helper_emits": {},
-        "helper_emits_decided_targets": false,
+        "helper_emits_decided_targets": true,
         "emitted_by_migrator": null,
         "emitted_by_targets": [],
         "emitted_by_emits_decided_targets": false
@@ -12344,10 +12874,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 2,
-        "reached_name": "its decided target classes EXIST in the build",
-        "blocked_by": 3,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -12364,8 +12894,8 @@
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "no",
-            "why": "the decided target(s) `relative_time_reference` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "state": "yes",
+            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.resolveEpochProbemap` -> `opaque_body`, `time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
           },
           {
             "stage": 4,
@@ -12375,7 +12905,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 2,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -13295,11 +13825,11 @@
       "gap": false,
       "targets": [
         "observation + voltage",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
         "observation + voltage",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "confirmed_emission",
       "decided_signoff": null,
@@ -13313,7 +13843,7 @@
         "schema_targets_named": 2,
         "schema_targets_built": [
           "observation + voltage",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -13396,14 +13926,15 @@
         "assertion + term",
         "directed_relation",
         "entity",
-        "assertion + count"
+        "assertion + count",
+        "assertion + text"
       ],
       "decided_targets": [
         "entity (subject)",
         "assertion + term",
         "directed_relation",
         "opaque_body",
-        "relative_time_reference",
+        "time_reference",
         "observation + voltage",
         "observation + current",
         "observation + intensity",
@@ -13430,7 +13961,7 @@
           "observation + temperature",
           "observation + voltage",
           "opaque_body",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
@@ -13447,7 +13978,7 @@
             "observation + temperature",
             "observation + time",
             "opaque_body",
-            "relative_time_reference"
+            "time_reference"
           ]
         },
         "batch_pass_emits_decided_targets": true,
@@ -13545,7 +14076,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "yes",
-            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.resolveEpochProbemap` -> `observation + acceleration`, `observation + current`, `observation + intensity`, `observation + temperature`, `observation + time`, `observation + voltage`, `opaque_body`, `relative_time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
+            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.resolveEpochProbemap` -> `observation + acceleration`, `observation + current`, `observation + intensity`, `observation + temperature`, `observation + time`, `observation + voltage`, `opaque_body`, `time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
           },
           {
             "stage": 4,
@@ -13593,12 +14124,12 @@
         ],
         "batch_pass_emits": {
           "epochMint": [
-            "relative_reference"
+            "time_reference"
           ],
           "resolveEpochProbemap": [
             "observation + time",
             "opaque_body",
-            "relative_time_reference"
+            "time_reference"
           ]
         },
         "batch_pass_emits_decided_targets": false,
@@ -13817,7 +14348,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `entity (subject)`, `directed_relation`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `entity (subject)`, `directed_relation`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -13853,7 +14384,7 @@
       "gap": false,
       "targets": [],
       "decided_targets": [
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -13866,7 +14397,7 @@
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
@@ -13881,7 +14412,7 @@
         "emitted_by_targets": [
           "relative_time_reference"
         ],
-        "emitted_by_emits_decided_targets": true
+        "emitted_by_emits_decided_targets": false
       },
       "carried": [],
       "second_pass": [],
@@ -13949,10 +14480,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
-        "blocked_by_state": "not measured",
+        "reached": 2,
+        "reached_name": "its decided target classes EXIST in the build",
+        "blocked_by": 3,
+        "blocked_by_state": "no",
         "ladder": [
           {
             "stage": 1,
@@ -13969,8 +14500,8 @@
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "no migrator can be named after this class -- it is SUPERCLASS-ONLY and its content rides as a block on another class's document -- and the target map DECLARES the emission carried by `pyraview`'s migrator: `relative_time_reference`. Authored with its citation, not inferred: 8 of the 9 rows whose decided target another migrator emits name a SHARED target, where nothing is attributable. NOT a corpus proof"
+            "state": "no",
+            "why": "the decided target(s) `time_reference` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -13980,7 +14511,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 2,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -14033,7 +14564,7 @@
             "observation + temperature",
             "manipulation + term",
             "ingestion_manifest",
-            "relative_reference",
+            "time_reference",
             "opaque_body",
             "observation + intensity",
             "directed_relation",
@@ -14131,7 +14662,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "yes",
-            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.resolveEpochProbemap` -> `directed_relation`, `ingestion_manifest`, `manipulation + term`, `manipulation + voltage`, `observation + acceleration`, `observation + current`, `observation + intensity`, `observation + logical`, `observation + temperature`, `observation + time`, `observation + voltage`, `opaque_body`, `relative_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
+            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.resolveEpochProbemap` -> `directed_relation`, `ingestion_manifest`, `manipulation + term`, `manipulation + voltage`, `observation + acceleration`, `observation + current`, `observation + intensity`, `observation + logical`, `observation + temperature`, `observation + time`, `observation + voltage`, `opaque_body`, `time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
           },
           {
             "stage": 4,
@@ -14696,18 +15227,13 @@
       "source": "ndi",
       "nonprod": false,
       "gap": false,
-      "targets": [
-        "assertion + text",
-        "calculation + model_fit",
-        "entity",
-        "relative_time_reference"
-      ],
+      "targets": [],
       "decided_targets": [
         "calculation + model_fit"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
-      "target_source": "emitted",
+      "target_source": "decided",
       "no_target_reason": null,
       "no_target_reason_label": null,
       "no_target_account": null,
@@ -14719,7 +15245,7 @@
           "calculation + model_fit"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -14786,10 +15312,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
-        "blocked_by_state": "not measured",
+        "reached": 2,
+        "reached_name": "its decided target classes EXIST in the build",
+        "blocked_by": 3,
+        "blocked_by_state": "no",
         "ladder": [
           {
             "stage": 1,
@@ -14806,8 +15332,8 @@
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "no",
+            "why": "the decided target(s) `calculation + model_fit` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -14817,7 +15343,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 2,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -15388,14 +15914,14 @@
         "sampled_body",
         "assertion + text",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
         "receptive_field_calculation",
         "sampled_body",
         "assertion + text",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "confirmed_emission",
       "decided_signoff": null,
@@ -15411,8 +15937,8 @@
           "assertion + text",
           "entity",
           "receptive_field_calculation",
-          "relative_time_reference",
-          "sampled_body"
+          "sampled_body",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -15530,14 +16056,13 @@
       "targets": [
         "sampled_body",
         "observation + intensity",
-        "relative_time_reference",
-        "absolute_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
         "observation + intensity",
         "calculation + label",
         "sampled_body",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -15552,8 +16077,8 @@
         "schema_targets_built": [
           "calculation + label",
           "observation + intensity",
-          "relative_time_reference",
-          "sampled_body"
+          "sampled_body",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
@@ -15644,7 +16169,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + intensity`, `calculation + label`, `sampled_body`, `relative_time_reference` are not all among what the migrator emits today (`sampled_body`, `observation + intensity`, `relative_time_reference`, `absolute_time_reference`). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + intensity`, `calculation + label`, `sampled_body`, `time_reference` are not all among what the migrator emits today (`sampled_body`, `observation + intensity`, `time_reference`). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -15806,14 +16331,13 @@
       "targets": [
         "sampled_body",
         "observation + intensity",
-        "relative_time_reference",
-        "absolute_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
         "observation + intensity",
         "calculation + label",
         "sampled_body",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -15828,8 +16352,8 @@
         "schema_targets_built": [
           "calculation + label",
           "observation + intensity",
-          "relative_time_reference",
-          "sampled_body"
+          "sampled_body",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
@@ -15920,7 +16444,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + intensity`, `calculation + label`, `sampled_body`, `relative_time_reference` are not all among what the migrator emits today (`sampled_body`, `observation + intensity`, `relative_time_reference`, `absolute_time_reference`). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + intensity`, `calculation + label`, `sampled_body`, `time_reference` are not all among what the migrator emits today (`sampled_body`, `observation + intensity`, `time_reference`). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -16076,8 +16600,8 @@
         "assertion + text",
         "entity",
         "opaque_body",
-        "relative_time_reference",
-        "calculation + label"
+        "calculation + label",
+        "time_reference"
       ],
       "decided_targets": [
         "calculation + label"
@@ -16227,8 +16751,8 @@
         "opaque_body",
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "calculation + label"
+        "calculation + label",
+        "time_reference"
       ],
       "decided_targets": [
         "calculation + label"
@@ -16365,8 +16889,8 @@
         "opaque_body",
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "calculation + label"
+        "calculation + label",
+        "time_reference"
       ],
       "decided_targets": [
         "calculation + label"
@@ -16635,8 +17159,8 @@
         "assertion + text",
         "entity",
         "observation + intensity",
-        "relative_time_reference",
-        "opaque_body"
+        "opaque_body",
+        "time_reference"
       ],
       "decided_targets": [
         "observation + intensity",
@@ -16775,7 +17299,7 @@
       "gap": false,
       "targets": [
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [],
       "decided_targets_source": null,
@@ -17051,18 +17575,16 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "calculation + label",
-        "calculation + score",
-        "calculation + voltage"
-      ],
-      "decided_targets": [
-        "entity (subject)",
-        "directed_relation",
         "calculation + label",
         "calculation + score",
         "calculation + voltage",
-        "relative_time_reference",
+        "time_reference"
+      ],
+      "decided_targets": [
+        "calculation + label",
+        "calculation + score",
+        "calculation + voltage",
+        "time_reference",
         "entity (software)"
       ],
       "decided_targets_source": "curated_targets_file",
@@ -17074,18 +17596,16 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 7,
+        "schema_targets_named": 5,
         "schema_targets_built": [
           "calculation + label",
           "calculation + score",
           "calculation + voltage",
-          "directed_relation",
           "entity (software)",
-          "entity (subject)",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -17102,7 +17622,7 @@
       ],
       "second_pass": [],
       "how": "sorted unit -> a DERIVED subject (grain B, fresh id) + a derived_from directed_relation (unit <- recording subject) + a observation + score of sort quality + anchor",
-      "target_flags": "mints a NEW subject AND carries the recording subject; mean_waveform + cell-type term_assertion deferred -- DECIDED 2026-09-25 (#73 review item 48, not yet built in the migrator): every statement about the unit is a CALCULATION (computed from the spike sort, T2 rule) with input_id -> the sorting output: cluster_index and quality_label -> label_calculation, quality_number -> score_calculation, mean_waveform -> voltage_calculation (keys [sample, channel]; the channel/sample counts become the keys' sizes). The unit subject and its derived_from relation are unchanged.",
+      "target_flags": "decided_targets follow [neuron uses the sorted unit's cell] (Jess Haley, 2026-10-27): the neuron mints no entity and no derived_from relation of its own, so `entity (subject)` and `directed_relation` were removed ([neuron decided targets follow the cell decision], Jess Haley, 2026-12-08, did_v2_go_forward_class_audit.md; did-schema#515); the text below predates that. | mints a NEW subject AND carries the recording subject; mean_waveform + cell-type term_assertion deferred -- DECIDED 2026-09-25 (#73 review item 48, not yet built in the migrator): every statement about the unit is a CALCULATION (computed from the spike sort, T2 rule) with input_id -> the sorting output: cluster_index and quality_label -> label_calculation, quality_number -> score_calculation, mean_waveform -> voltage_calculation (keys [sample, channel]; the channel/sample counts become the keys' sizes). The unit subject and its derived_from relation are unchanged.",
       "decided_by_citation": {
         "document": "did_v2_spatial_transcriptomics_plan.md",
         "tag": "spatial_transcriptomics_family",
@@ -17152,10 +17672,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 2,
-        "reached_name": "its decided target classes EXIST in the build",
-        "blocked_by": 3,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -17167,13 +17687,13 @@
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
             "state": "yes",
-            "why": "all 7 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "why": "all 5 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "no",
-            "why": "the decided target(s) `entity (subject)`, `directed_relation`, `calculation + label`, `calculation + score`, `calculation + voltage`, `relative_time_reference`, `entity (software)` are not all among what the migrator emits today (`assertion + text`, `entity`, `relative_time_reference`, `calculation + label`, `calculation + score`, `calculation + voltage`). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -17183,7 +17703,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 2,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -17409,15 +17929,15 @@
       "gap": false,
       "targets": [
         "observation + term",
-        "relative_time_reference",
         "observation + intensity",
-        "sampled_body"
+        "sampled_body",
+        "time_reference"
       ],
       "decided_targets": [
         "observation + intensity",
         "observation + term",
         "sampled_body",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -17432,8 +17952,8 @@
         "schema_targets_built": [
           "observation + intensity",
           "observation + term",
-          "relative_time_reference",
-          "sampled_body"
+          "sampled_body",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -18156,10 +18676,10 @@
         "assertion + text",
         "entity",
         "orientation_direction_tuning_calculation",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "orientation_direction_tuning_calculation"
       ],
@@ -18176,7 +18696,7 @@
         "schema_targets_built": [
           "entity (software)",
           "orientation_direction_tuning_calculation",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -18297,10 +18817,10 @@
         "assertion + text",
         "entity",
         "orientation_direction_tuning_calculation",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "orientation_direction_tuning_calculation"
       ],
@@ -18317,7 +18837,7 @@
         "schema_targets_built": [
           "entity (software)",
           "orientation_direction_tuning_calculation",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -18399,7 +18919,7 @@
       "targets": [],
       "decided_targets": [
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "confirmed_emission",
       "decided_signoff": null,
@@ -18413,7 +18933,7 @@
         "schema_targets_named": 2,
         "schema_targets_built": [
           "observation + term",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
@@ -18466,7 +18986,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + term`, `relative_time_reference` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + term`, `time_reference` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -18494,14 +19014,14 @@
       "gap": false,
       "targets": [
         "observation + length",
-        "assertion + term",
-        "relative_time_reference",
-        "coordinate_system"
+        "coordinate_system",
+        "assertion + text",
+        "time_reference"
       ],
       "decided_targets": [
         "observation + position",
         "assertion + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -18516,7 +19036,7 @@
         "schema_targets_built": [
           "assertion + term",
           "observation + position",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
@@ -18607,7 +19127,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + position`, `assertion + term`, `relative_time_reference` are not all among what the migrator emits today (`observation + length`, `assertion + term`, `relative_time_reference`, `coordinate_system`). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + position`, `assertion + term`, `time_reference` are not all among what the migrator emits today (`observation + length`, `coordinate_system`, `assertion + text`, `time_reference`). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -18635,11 +19155,11 @@
       "gap": false,
       "targets": [
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "confirmed_emission",
       "decided_signoff": null,
@@ -18653,7 +19173,7 @@
         "schema_targets_named": 2,
         "schema_targets_built": [
           "observation + term",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -18906,8 +19426,8 @@
       "targets": [
         "observation + voltage",
         "sampled_body",
-        "relative_time_reference",
-        "method"
+        "method",
+        "time_reference"
       ],
       "decided_targets": [
         "sampled_body"
@@ -19703,7 +20223,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + label`, `calculation + position`, `calculation + area`, `calculation + count`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + label`, `calculation + position`, `calculation + area`, `calculation + count`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -19841,7 +20361,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + count`, `sampled_body`, `coordinate_system`, `calculation + count`, `entity (software)` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + count`, `sampled_body`, `coordinate_system`, `calculation + count`, `entity (software)` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -19973,7 +20493,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + position`, `calculation + count` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + position`, `calculation + count` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -20103,7 +20623,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `sampled_body` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `sampled_body` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -20132,11 +20652,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "spatial_frequency_tuning_calculation"
+        "spatial_frequency_tuning_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "spatial_frequency_tuning_calculation"
       ],
@@ -20152,8 +20672,8 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
-          "spatial_frequency_tuning_calculation"
+          "spatial_frequency_tuning_calculation",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -20235,11 +20755,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "spatial_frequency_tuning_calculation"
+        "spatial_frequency_tuning_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "spatial_frequency_tuning_calculation"
       ],
@@ -20255,8 +20775,8 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
-          "spatial_frequency_tuning_calculation"
+          "spatial_frequency_tuning_calculation",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -20338,11 +20858,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "speed_tuning_calculation"
+        "speed_tuning_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "speed_tuning_calculation"
       ],
@@ -20358,8 +20878,8 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
-          "speed_tuning_calculation"
+          "speed_tuning_calculation",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -20441,11 +20961,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "speed_tuning_calculation"
+        "speed_tuning_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "speed_tuning_calculation"
       ],
@@ -20461,8 +20981,8 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
-          "speed_tuning_calculation"
+          "speed_tuning_calculation",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -20632,7 +21152,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "decided_targets": [
         "method"
@@ -20766,7 +21287,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "decided_targets": [
         "method"
@@ -20787,7 +21309,9 @@
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
-        "batch_pass_consumers": [],
+        "batch_pass_consumers": [
+          "epochMint"
+        ],
         "batch_pass_emits": {},
         "batch_pass_emits_decided_targets": false,
         "helper_consumers": [],
@@ -20902,8 +21426,8 @@
         "calculation + time",
         "calculation + voltage",
         "entity",
-        "relative_time_reference",
-        "sampled_body"
+        "sampled_body",
+        "time_reference"
       ],
       "decided_targets": [],
       "decided_targets_source": null,
@@ -21026,7 +21550,7 @@
         ],
         "batch_pass_emits": {
           "resolveDeferredBaths": [
-            "relative_time_reference",
+            "time_reference",
             "manipulation + formulation",
             "formulation",
             "chemical",
@@ -21048,7 +21572,7 @@
       "second_pass": [
         "manipulation",
         "formulation",
-        "relative_time_reference"
+        "time_reference"
       ],
       "how": "DEFERRED in pass 1 (errors needsSessionContext); assembled downstream (resolveDeferredBaths / ndi.migrate.local), once the stimulator element's subject + epoch anchor resolve, into a `manipulation` whose value kind is `formulation`: its `value` is empty and its `value_id` edge names the bath's `formulation` document (ingredient_id -> one `chemical` per mixture row). A bath is not a dose: a dose always has an amount (Jess Haley, 2026-10-21; did_v2_go_forward_class_audit.md).",
       "target_flags": "pass-1 migrator always errors (intentional deferral); until 2026-10-21 the bath was a `dose_manipulation` with an empty `dose.value`, which the value rule (`value_inline_or_body`, data_body AMENDMENT 5) refuses; the pinned pre-#73 NDI stimulusBathToBath still writes the old dose shape; REGION PARTS (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md: a statement about an anatomical region of a subject targets that region's part entity, one per subject and region, `part_of` the subject; replaces D3's located-by-default): an anatomical bath location (a Marder compartment, UBERON:8910017-22 / 8910010) gets an `anatomical location` term_observation co-anchored with the bath, which the NDI second pass promotes to the compartment's part and moves the bath onto; the generic bath (NCIm:C0179246 or 'bath': every Dabrowska bath, Marder's 'bath') gets none and stays on the subject (resolveDeferredBaths and NDI stimulusBathToBath both).",
@@ -21115,7 +21639,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "yes",
-            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.resolveDeferredBaths` -> `assertion + term`, `chemical`, `directed_relation`, `entity`, `formulation`, `manipulation + formulation`, `observation + term`, `relative_time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
+            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.resolveDeferredBaths` -> `assertion + term`, `chemical`, `directed_relation`, `entity`, `formulation`, `manipulation + formulation`, `observation + term`, `time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
           },
           {
             "stage": 4,
@@ -21511,7 +22035,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `item`, `manipulation + item` are not all among what the migrator emits today (nothing). 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `item`, `manipulation + item` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -21661,7 +22185,7 @@
         "assertion + text",
         "calculation + harmonic_component",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets": [
         "calculation + harmonic_component"
@@ -22053,11 +22577,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "tuning_curve_calculation"
+        "tuning_curve_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "tuning_curve_calculation"
       ],
@@ -22073,7 +22597,7 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
+          "time_reference",
           "tuning_curve_calculation"
         ],
         "schema_targets_missing": [],
@@ -22921,11 +23445,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "temporal_frequency_tuning_calculation"
+        "temporal_frequency_tuning_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "temporal_frequency_tuning_calculation"
       ],
@@ -22941,8 +23465,8 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
-          "temporal_frequency_tuning_calculation"
+          "temporal_frequency_tuning_calculation",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -23024,11 +23548,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "temporal_frequency_tuning_calculation"
+        "temporal_frequency_tuning_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "temporal_frequency_tuning_calculation"
       ],
@@ -23044,8 +23568,8 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
-          "temporal_frequency_tuning_calculation"
+          "temporal_frequency_tuning_calculation",
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -23137,7 +23661,8 @@
         "relative_time_reference",
         "assertion + term",
         "directed_relation",
-        "entity"
+        "entity",
+        "time_reference"
       ],
       "decided_targets": [
         "manipulation + temperature",
@@ -23146,7 +23671,7 @@
         "chemical",
         "manipulation + term",
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -23165,7 +23690,7 @@
           "manipulation + temperature",
           "manipulation + term",
           "observation + term",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -23289,21 +23814,20 @@
       "targets": [
         "manipulation + dose",
         "observation + term",
-        "absolute_time_reference",
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "relative_time_reference",
         "assertion + term",
         "directed_relation",
-        "entity"
+        "entity",
+        "time_reference"
       ],
       "decided_targets": [
         "manipulation + dose",
         "formulation",
         "chemical",
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -23320,7 +23844,7 @@
           "formulation",
           "manipulation + dose",
           "observation + term",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -23496,11 +24020,11 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "tuning_curve_calculation"
+        "tuning_curve_calculation",
+        "time_reference"
       ],
       "decided_targets": [
-        "relative_time_reference",
+        "time_reference",
         "entity (software)",
         "tuning_curve_calculation"
       ],
@@ -23516,7 +24040,7 @@
         "schema_targets_named": 3,
         "schema_targets_built": [
           "entity (software)",
-          "relative_time_reference",
+          "time_reference",
           "tuning_curve_calculation"
         ],
         "schema_targets_missing": [],
@@ -23671,7 +24195,7 @@
       ],
       "second_pass": [
         "observation + time",
-        "relative_time_reference"
+        "time_reference"
       ],
       "how": "NO PASS-1 MIGRATOR, deliberately: the document is carried whole as v1 (did2.convert.noMigratorCarryRows, carry-164, [classes without a migrator carry as v1]), stamped did_v1 and never validated against v2, which is what stops it stranding; its v1 tombstone is deleted (2026-11-01, [one folder, final classes only]). (Until DID-matlab carried it, it passed through under its own tombstone via the identity migrator.) CORRECTED 2026-09-25 (#73 item 52): an earlier version of this note said the second pass was RE-ARMED as of 2026-08-18. It was NOT: the signed amendment of that date says 'IS NOT RE-ARMED YET', and resolveValidIntervals.m at 775353d (2026-08-13, the head of both DID-matlab V_eta branches) is still 'DORMANT BY DECISION -- census only; emits nothing', its preserved code being the rejected 1->N shape. THE SIGNED TARGET (TEAM-SIGN-OFF [logical_observation amendment 1], did_v2_logical_observation_plan.md, 2026-08-18): the leaf is `observation + time`, NOT `logical_observation` (retired, #73 item 52), and THE INTERVAL TIMES ARE THE VALUE. One statement per source document carrying an N x 2 array of `time` cells keyed [interval (a bare regular index), endpoint (labels `start`, `end`)], so the pairing is DECLARED rather than positional (T14). WHY THE BOOLEAN ARRAY WAS WITHDRAWN: the v1 class declares four fields (timeref_structt0, t0, timeref_structt1, t1) and NOT ONE IS A BOOLEAN, so a boolean array would have been INVENTED on every migrated document, and for a list of VALID intervals every element of it is true by construction. Each statement is anchored by a `relative_time_reference` via `time_reference_id` (start = t0, duration = t1 - t0, clock de-encoded from clocktypestring), whose `referent_id` names the minted `epoch` DOCUMENT. A batch pass and not a migrator for the same structural reason as resolveSessionAnchors: that document's id exists only after did2.convert.epochMint has minted it corpus-wide, and a single-document migrator holds an epoch STRING it cannot map to a document id.",
       "target_flags": "ADDS, NEVER REMOVES. The source document is KEPT, carried whole as v1 (carry-164; its v1 tombstone is deleted 2026-11-01), so it is never validated against v2 and cannot trip mustBeNonEmpty or undeclaredField. SIGNED: TEAM-SIGN-OFF [logical_observation] 2026-08-12 plus TEAM-SIGN-OFF [logical_observation amendment 1] 2026-08-18, which supersedes the LEAF AND THE VALUE only -- the 2026-08-12 reasoning about `variable` carrying the semantic, about `sequence` being deleted, about transitive inheritance and about the three reading states all stand. `logical_observation` was left with NO CONSUMER (valid_interval was its only one) and is RETIRED, #73 item 52 (2026-09-25); `logical` stays, like every value. `sequence` is DELETED: v1's array-append order is invisible to its only consumer (tuning_response.m:253-256 indexes identifyvalidintervals's RETURN VALUE, and markgarbage.m:178-204 accumulates every row through a set union without indexing by position). OPEN SUB-QUESTION, deliberately not pre-empted: NDI's loadvalidinterval inherits a derived element's validity from its `underlying_element` (markgarbage.m:146-155), and whether V_eta re-derives that at query time or materialises it is a team call -- both remain buildable.",
@@ -23746,7 +24270,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "yes",
-            "why": "no per-class migrator, but `second_pass` records `observation + time`, `relative_time_reference` minted for this class in the NDI second pass"
+            "why": "no per-class migrator, but `second_pass` records `observation + time`, `time_reference` minted for this class in the NDI second pass"
           },
           {
             "stage": 2,
@@ -23758,7 +24282,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + time` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 79 shared helper(s) declare; 16 MINT a document while declaring nothing (jAbsoluteReference, jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jNgridBody, jSessionAnchor, jSoftware, jSorterOutput, jTreatmentAnchor, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + time` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -23787,22 +24311,21 @@
       "targets": [
         "manipulation + dose",
         "observation + term",
-        "absolute_time_reference",
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "relative_time_reference",
         "observation + time",
         "assertion + term",
         "directed_relation",
-        "entity"
+        "entity",
+        "time_reference"
       ],
       "decided_targets": [
         "manipulation + dose",
         "formulation",
         "chemical",
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
@@ -23819,7 +24342,7 @@
           "formulation",
           "manipulation + dose",
           "observation + term",
-          "relative_time_reference"
+          "time_reference"
         ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
@@ -23993,7 +24516,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "decided_targets": [
         "method"
@@ -24014,7 +24538,9 @@
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
-        "batch_pass_consumers": [],
+        "batch_pass_consumers": [
+          "epochMint"
+        ],
         "batch_pass_emits": {},
         "batch_pass_emits_decided_targets": false,
         "helper_consumers": [],
@@ -24124,18 +24650,13 @@
       "source": "ndi",
       "nonprod": false,
       "gap": false,
-      "targets": [
-        "assertion + text",
-        "calculation + model_fit",
-        "entity",
-        "relative_time_reference"
-      ],
+      "targets": [],
       "decided_targets": [
         "calculation + model_fit"
       ],
       "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
-      "target_source": "emitted",
+      "target_source": "decided",
       "no_target_reason": null,
       "no_target_reason_label": null,
       "no_target_account": null,
@@ -24147,7 +24668,7 @@
           "calculation + model_fit"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -24214,10 +24735,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
-        "blocked_by_state": "not measured",
+        "reached": 2,
+        "reached_name": "its decided target classes EXIST in the build",
+        "blocked_by": 3,
+        "blocked_by_state": "no",
         "ladder": [
           {
             "stage": 1,
@@ -24234,8 +24755,8 @@
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "no",
+            "why": "the decided target(s) `calculation + model_fit` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -24245,7 +24766,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 2,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,

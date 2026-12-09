@@ -182,6 +182,15 @@ CARRIED_AS_V1 = {
 # tree today. validate_v_eta.py fails if one comes back: re-adding a retired
 # name is a decision, made by deleting it from this set in the same change.
 RETIRED_CLASSES = {
+    # persist classes retired 2026-12-02 ([old time classes retire as the new
+    # value lands], Jess Haley, did_v2_go_forward_class_audit.md; did-schema
+    # #306): one change declares `time_reference.value` and retires both, so
+    # the schema never holds two time shapes. It lands after DID-matlab's
+    # writers write the new shape ([each time writer writes the new shape],
+    # DID-matlab #580) and its rule interaction_has_time (DID-matlab #577);
+    # DID-matlab reads both shapes since #575 (timeReferenceView).
+    "absolute_time_reference",
+    "relative_time_reference",
     # the last eleven retire classes, deleted 2026-11-19 ([retired classes
     # leave V2] step 3, [one folder, final classes only], [retire check now]):
     # at DID-matlab V2 f79dd21a no v1 document passes through the generic

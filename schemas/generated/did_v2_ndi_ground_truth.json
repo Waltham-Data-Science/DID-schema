@@ -1,7 +1,7 @@
 {
   "_comment": "GROUND TRUTH for the did_v1 side of the V_eta migration: the NDI document templates, read from origin/main. THIS FILE IS AUTHORITATIVE -- schemas/V_alpha and the V_delta conversion markdown are history, not evidence. Where a template and its WRITER disagree, the writer wins (see writer_divergence): the data follows the writer. Regenerate with tools/ndi_ground_truth.py. See did_v2_ground_truth_plan.md.",
   "ndi_ref": "origin/main",
-  "ndi_main_commit": "dd4719689272c7854055ecd3b9afcec093fa2b46",
+  "ndi_main_commit": "55ac72c02242621234d44b6f4483dd8137f126cb",
   "summary": {
     "ndi_classes": 105,
     "v_alpha_classes_compared": 80,
@@ -11,7 +11,7 @@
     "writer_divergences": 3,
     "writer_dependencies_no_template": 0,
     "writer_dependency_scan": {
-      "m_files_scanned": 1391,
+      "m_files_scanned": 1397,
       "dependency_call_sites": 177,
       "distinct_dependencies_written": [
         "cells_document_id",
@@ -73,11 +73,11 @@
       "dependency_names_ndi_states_nothing_about": 9
     },
     "ndicalc_vis_template_scan": {
-      "candidates": 13,
+      "candidates": 15,
       "unreadable": 0,
       "unparseable": 0,
       "not_a_document_class": 0,
-      "classes": 13,
+      "classes": 15,
       "ref_used": "origin/main",
       "also_in_ndi": []
     },
@@ -5310,7 +5310,7 @@
       }
     }
   },
-  "ndicalc_vis_commit": "8d9541373b037dc27d198b84957b6a6c113552e5",
+  "ndicalc_vis_commit": "ca03e33cf3e42869bcb363c3084de5333e94eb0c",
   "ndicalc_vis_classes": {
     "contrast_tuning": {
       "fields": [
@@ -5586,6 +5586,53 @@
         "base"
       ],
       "path": "ndi_common/database_documents/vision/speed_tuning.json @origin/main"
+    },
+    "speed_tuning_bootstrap": {
+      "fields": [
+        "bootstrap",
+        "indexes",
+        "point_estimate",
+        "properties",
+        "significance"
+      ],
+      "raw_fields": [
+        "bootstrap",
+        "indexes",
+        "point_estimate",
+        "properties",
+        "significance"
+      ],
+      "depends_on": [
+        "element_id",
+        "stimulus_tuningcurve_id"
+      ],
+      "_template_mustbenotempty": 0,
+      "files": [],
+      "superclasses": [
+        "base",
+        "ngrid"
+      ],
+      "path": "ndi_common/database_documents/vision/speed_tuning_bootstrap.json @origin/main"
+    },
+    "speedtuning_bootstrap_calc": {
+      "fields": [
+        "depends_on",
+        "input_parameters"
+      ],
+      "raw_fields": [
+        "depends_on",
+        "input_parameters"
+      ],
+      "depends_on": [],
+      "_template_mustbenotempty": 0,
+      "files": [
+        "speed_tuning_bootstrap_fits.ngrid"
+      ],
+      "superclasses": [
+        "calculator",
+        "speed_tuning_bootstrap"
+      ],
+      "path": "ndi_common/database_documents/calc/speedtuning_bootstrap_calc.json @origin/main"
     },
     "speedtuning_calc": {
       "fields": [

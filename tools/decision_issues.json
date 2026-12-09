@@ -1,18 +1,18 @@
 {
-    "fetched_at": "2026-12-03T06:24:20Z",
+    "fetched_at": "2026-12-09T02:29:24Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-04T08:40:38Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "resolveEpochProbemap: wiring, owners and observes"
         },
         "vh-lab/did-matlab#486": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T16:43:53Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Keep the term check on during migration; readers of obsoleted assay terms"
         },
         "vh-lab/did-matlab#487": {
@@ -24,10 +24,24 @@
         },
         "vh-lab/did-matlab#567": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-04T11:06:35Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Migrated epoch date clocks (exp_global_time) store days in a seconds field"
+        },
+        "vh-lab/did-matlab#600": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-04T16:10:34Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Migrated calculation documents fail validateDocument (quantityShape): 21 in 20211116, 1,490 in Soph"
+        },
+        "vh-lab/did-matlab#608": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-07T17:00:24Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Remove the old-shape time writers now that did-schema main declares the time model"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -157,9 +171,9 @@
         },
         "waltham-data-science/did-schema#344": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T15:13:37Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Registry rows still to add: assay labels, compressor settings, hartley columns"
         },
         "waltham-data-science/did-schema#345": {
@@ -178,10 +192,17 @@
         },
         "waltham-data-science/did-schema#350": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-03T15:32:42Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Acquisition system as a device entity: wiring, clocks, epoch ids (walkthrough Q1-Q8)"
+        },
+        "waltham-data-science/did-schema#378": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-07T20:21:47Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Decisions waiting for the team (2026-11-25 triage)"
         },
         "waltham-data-science/did-schema#386": {
             "author": "jesshaley",
@@ -218,11 +239,39 @@
             "state_reason": "completed",
             "title": "stimulus_response_scalar response_type 'mean+F1' has no term"
         },
-        "waltham-data-science/did-schema#89": {
+        "waltham-data-science/did-schema#474": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-09T01:46:28Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Fit symbols get term nodes and a symbol field"
+        },
+        "waltham-data-science/did-schema#477": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-04T16:10:31Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Priebe speed fit coefficients get symbols and terms"
+        },
+        "waltham-data-science/did-schema#478": {
             "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
+            "title": "Free-text model fits (fitcurve, vmspikefit) get terms"
+        },
+        "waltham-data-science/did-schema#503": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "NDIcalc-vis-matlab lock move: targets for speed_tuning_bootstrap and speedtuning_bootstrap_calc"
+        },
+        "waltham-data-science/did-schema#89": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": "reopened",
             "title": "Bindings become required: `variable` on every statement, and a node on every term (OPEN_WORK #129, #32)"
         },
         "waltham-data-science/empty-ontology#50": {
@@ -238,6 +287,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Mint the staged EMPTY terms for spike extraction and fixture classes"
+        },
+        "waltham-data-science/empty-ontology#55": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-04T19:45:22Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Obsolete EMPTY:0000162 amplitude in favour of NCIT:C70831"
         }
     },
     "why": "The state of the GitHub issues that decision lines with a build left name in `Tracked in:`, read offline by tools/check_decision_issues.py. Written by `--refresh` (network); moved deliberately and committed. [build state lives in issues], Jess Haley, 2026-11-26."

@@ -223,7 +223,7 @@ def test_a_row_that_is_not_term_valued_names_no_set(tree):
 # (top level in a flat document, beside the cell; 2026-12-03 [external is
 # declared on value, not in the kind cell]).
 
-NINE = ("term", "date", "logical", "polynomial", "model_fit", "tuning_curve",
+NINE = ("term", "datetime", "logical", "polynomial", "model_fit", "tuning_curve",
         "contrast_sensitivity", "harmonic_component", "receptive_field")
 
 

@@ -470,9 +470,11 @@ def test_the_three_pivot_fields_declare_a_checkable_shape():
     assert want <= set(got), sorted(got)
     for key in want:
         assert got[key]["shape"] == "node_form", got[key]
-        assert got[key]["strength"] == "preferred", (
-            got[key], ("required would reject the registry's own rows, which "
-                      "carry an empty `node` on all five species/cell-type rows"))
+        # statement.variable is `required` since Jess Haley's decision of
+        # 2026-12-01 (did_v2_go_forward_class_audit.md [every variable binding
+        # required]); the other two are not variables and stay `preferred`.
+        want_strength = "required" if key == ("statement", "variable") else "preferred"
+        assert got[key]["strength"] == want_strength, (got[key], want_strength)
     unenforceable = {(e["class"], e["field"])
                      for e in LIVE["findings"]["B9_unenforceable_as_declared"]["detail"]}
     assert not (want & unenforceable), (

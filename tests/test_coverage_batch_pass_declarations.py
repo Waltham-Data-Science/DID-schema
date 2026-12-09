@@ -386,8 +386,21 @@ class TestTheCommittedLedger(unittest.TestCase):
             # longer folds it (DID-matlab 0ec02b61, PR #251): [ingested stimulus
             # file is a body of the presentation] moved that fold to NDI's
             # second pass, so no DID batch pass declares it.
-            ["element",
-             "epochfiles_ingested", "fileReference", "generic_file", "stimulus_bath",
+            # FIVE since 2026-12-02: element LEFT. [old time classes retire as
+            # the new value lands] (Jess Haley) puts `time_reference` in its
+            # confirmed set, which resolveEpochProbemap at the locked DID-matlab
+            # head does not declare; it returns when the lock moves to the
+            # writers (DID-matlab #580).
+            # SEVEN since the lock moved to DID-matlab fe3991b6 (2026-12-08):
+            # element RETURNED, as predicted above, and
+            # daqreader_mfdaq_epochdata_ingested JOINED. DID-matlab #615 renamed
+            # the passes' stale `relative_time_reference` / `relative_reference`
+            # declarations to `time_reference`, the class the time model writes,
+            # and declared the archive pass (resolveEpochProbemap reads every
+            # archive, writes its clocks as `time_reference` and its files as
+            # `opaque_body`, then retires it).
+            ["daqreader_mfdaq_epochdata_ingested", "element", "epochfiles_ingested",
+             "fileReference", "generic_file", "stimulus_bath",
              "stimulus_response_scalar_parameters_basic"])
 
     def test_a_dormant_pass_credited_nothing(self):

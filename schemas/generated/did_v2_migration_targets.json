@@ -30,7 +30,7 @@
         "contrast_sensitivity_calculation",
         "assertion + text",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -42,7 +42,7 @@
         "assertion + text",
         "contrast_tuning_calculation",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -54,7 +54,7 @@
         "assertion + text",
         "contrast_tuning_calculation",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -99,7 +99,7 @@
     },
     "daqreader_epochdata_ingested": {
       "targets": [
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -108,7 +108,7 @@
     },
     "daqreader_image_epochdata_ingested": {
       "targets": [
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -190,7 +190,7 @@
     "electrode_offset_voltage": {
       "targets": [
         "observation + voltage",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -202,7 +202,8 @@
         "assertion + term",
         "directed_relation",
         "entity",
-        "assertion + count"
+        "assertion + count",
+        "assertion + text"
       ],
       "target_completeness": {
         "state": "full",
@@ -274,14 +275,9 @@
       }
     },
     "fitcurve": {
-      "targets": [
-        "assertion + text",
-        "calculation + model_fit",
-        "entity",
-        "relative_time_reference"
-      ],
+      "targets": [],
       "target_completeness": {
-        "state": "full",
+        "state": "carry_forward",
         "unresolved_sites": []
       }
     },
@@ -326,7 +322,7 @@
         "sampled_body",
         "assertion + text",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -337,8 +333,7 @@
       "targets": [
         "sampled_body",
         "observation + intensity",
-        "relative_time_reference",
-        "absolute_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -352,8 +347,7 @@
       "targets": [
         "sampled_body",
         "observation + intensity",
-        "relative_time_reference",
-        "absolute_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -365,8 +359,8 @@
         "assertion + text",
         "entity",
         "opaque_body",
-        "relative_time_reference",
-        "calculation + label"
+        "calculation + label",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -378,8 +372,8 @@
         "opaque_body",
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "calculation + label"
+        "calculation + label",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -391,8 +385,8 @@
         "opaque_body",
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "calculation + label"
+        "calculation + label",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -413,8 +407,8 @@
         "assertion + text",
         "entity",
         "observation + intensity",
-        "relative_time_reference",
-        "opaque_body"
+        "opaque_body",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -424,7 +418,7 @@
     "measurement": {
       "targets": [
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -440,18 +434,24 @@
         "entity"
       ],
       "target_completeness": {
-        "state": "full",
-        "unresolved_sites": []
+        "state": "partial",
+        "unresolved_sites": [
+          {
+            "why": "dynamic class name `assertion + kind`",
+            "site": "DID-matlab/src/did/+did2/+convert/+entities/entityDoc.m:127"
+          }
+        ],
+        "warning": "`targets` IS A LOWER BOUND for this class. This tool could not read every document_class write, so the emitted set may be larger than what is listed. Do not confirm this row as an end state from `targets` alone -- read the sites below."
       }
     },
     "neuron_extracellular": {
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
         "calculation + label",
         "calculation + score",
-        "calculation + voltage"
+        "calculation + voltage",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -481,9 +481,9 @@
     "ontology_image": {
       "targets": [
         "observation + term",
-        "relative_time_reference",
         "observation + intensity",
-        "sampled_body"
+        "sampled_body",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -541,7 +541,7 @@
         "assertion + text",
         "entity",
         "orientation_direction_tuning_calculation",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -553,7 +553,7 @@
         "assertion + text",
         "entity",
         "orientation_direction_tuning_calculation",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -570,9 +570,9 @@
     "probe_geometry": {
       "targets": [
         "observation + length",
-        "assertion + term",
-        "relative_time_reference",
-        "coordinate_system"
+        "coordinate_system",
+        "assertion + text",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -582,7 +582,7 @@
     "probe_location": {
       "targets": [
         "observation + term",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -596,8 +596,8 @@
       "targets": [
         "observation + voltage",
         "sampled_body",
-        "relative_time_reference",
-        "method"
+        "method",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -652,8 +652,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "spatial_frequency_tuning_calculation"
+        "spatial_frequency_tuning_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -664,8 +664,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "spatial_frequency_tuning_calculation"
+        "spatial_frequency_tuning_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -704,8 +704,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "speed_tuning_calculation"
+        "speed_tuning_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -716,8 +716,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "speed_tuning_calculation"
+        "speed_tuning_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -735,7 +735,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "target_completeness": {
         "state": "full",
@@ -746,7 +747,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "target_completeness": {
         "state": "full",
@@ -766,8 +768,8 @@
         "calculation + time",
         "calculation + voltage",
         "entity",
-        "relative_time_reference",
-        "sampled_body"
+        "sampled_body",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -806,7 +808,7 @@
         "assertion + text",
         "calculation + harmonic_component",
         "entity",
-        "relative_time_reference"
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -827,8 +829,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "tuning_curve_calculation"
+        "tuning_curve_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -896,8 +898,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "temporal_frequency_tuning_calculation"
+        "temporal_frequency_tuning_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -908,8 +910,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "temporal_frequency_tuning_calculation"
+        "temporal_frequency_tuning_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -930,14 +932,15 @@
         "relative_time_reference",
         "assertion + term",
         "directed_relation",
-        "entity"
+        "entity",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "partial",
         "unresolved_sites": [
           {
             "why": "value kind `kind` passed to `jStatement` is not a literal",
-            "site": "DID-matlab/src/did/+did2/+convert/+migrators_j/treatment.m:165"
+            "site": "DID-matlab/src/did/+did2/+convert/+migrators_j/treatment.m:176"
           }
         ],
         "warning": "`targets` IS A LOWER BOUND for this class. This tool could not read every document_class write, so the emitted set may be larger than what is listed. Do not confirm this row as an end state from `targets` alone -- read the sites below."
@@ -947,14 +950,13 @@
       "targets": [
         "manipulation + dose",
         "observation + term",
-        "absolute_time_reference",
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "relative_time_reference",
         "assertion + term",
         "directed_relation",
-        "entity"
+        "entity",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -972,8 +974,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "relative_time_reference",
-        "tuning_curve_calculation"
+        "tuning_curve_calculation",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -987,15 +989,14 @@
       "targets": [
         "manipulation + dose",
         "observation + term",
-        "absolute_time_reference",
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "relative_time_reference",
         "observation + time",
         "assertion + term",
         "directed_relation",
-        "entity"
+        "entity",
+        "time_reference"
       ],
       "target_completeness": {
         "state": "full",
@@ -1013,7 +1014,8 @@
       "targets": [
         "assertion + text",
         "entity",
-        "method"
+        "method",
+        "directed_relation"
       ],
       "target_completeness": {
         "state": "full",
@@ -1021,14 +1023,9 @@
       }
     },
     "vmspikefit": {
-      "targets": [
-        "assertion + text",
-        "calculation + model_fit",
-        "entity",
-        "relative_time_reference"
-      ],
+      "targets": [],
       "target_completeness": {
-        "state": "full",
+        "state": "carry_forward",
         "unresolved_sites": []
       }
     },

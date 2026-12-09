@@ -133,10 +133,10 @@
             "named_by": []
         },
         {
-            "class_name": "date",
+            "class_name": "datetime",
             "canonicals": [
-                "instant",
-                "precision"
+                "datetime",
+                "zone"
             ],
             "has_source_unit": false,
             "source_unit_values": null,
@@ -441,11 +441,12 @@
             "has_source_unit": true,
             "source_unit_values": null,
             "named_by": [
-                "absolute_time_reference.value.duration",
-                "relative_time_reference.value.duration",
-                "relative_time_reference.value.end",
-                "relative_time_reference.value.start",
-                "time_reference.clock_tolerance"
+                "interaction.time_reference.clock_tolerance",
+                "interaction.time_reference.repeat.gap",
+                "interaction.time_reference.repeat.period",
+                "time_reference.clock_tolerance",
+                "time_reference.repeat.gap",
+                "time_reference.repeat.period"
             ]
         },
         {

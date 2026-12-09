@@ -14,8 +14,8 @@ else is **Proposed (not decided)**, whatever any prose says.
 
 | | count |
 |---|---|
-| target classes | 94 |
-| settled (persist) | 94 |
+| target classes | 92 |
+| settled (persist) | 92 |
 | `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 0 |
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |
@@ -46,21 +46,21 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: V_eta migrator packages read | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass`, `DID-matlab:convert` |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass` |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | `DID-matlab:convert` |
-| build: migrator files inspected | 514 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 227 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 287 |
+| build: migrator files inspected | 544 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 239 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 305 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 105361 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 52471 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 52890 |
+| build: migrator lines inspected | 111116 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 54707 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 56409 |
 | build: classes queried | 0 |
 | build: open classes MINTED as a document class | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a batch post-pass (rows overlap) | 0 |
 | build: of those, discounted (decision retires the class) | 0 |
-| build: `document_class` writes whose class name is a VARIABLE | 21 |
+| build: `document_class` writes whose class name is a VARIABLE | 23 |
 | build: &nbsp;&nbsp;-- of those, in a per-document migrator | 2 |
-| build: &nbsp;&nbsp;-- of those, in a batch post-pass | 19 |
+| build: &nbsp;&nbsp;-- of those, in a batch post-pass | 21 |
 | corpus: `*-summary.json` reports read | 0 |
 | corpus: reports carrying an `unconverted_count` | 0 |
 | corpus: documents behind those reports | 0 |
@@ -139,12 +139,12 @@ is a batch post-pass, `DID-matlab:migrators_j/fitcurve.m:139` is not.
 
 | idiom | shape | sites | per-document migrator | batch post-pass |
 |---|---|---|---|---|
-| 1 | `b.document_class = struct('class_name', '<class>', ...)` | 33 | 1 | 32 |
+| 1 | `b.document_class = struct('class_name', '<class>', ...)` | 34 | 1 | 33 |
 | 2 | `b.document_class = classBlock('<class>', {supers})` | 0 | 0 | 0 |
-| 3 | `b.document_class.class_name = '<class>';` | 1 | 1 | 0 |
-| 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 105 | 66 | 39 |
-| 5 | a wrapper of idiom 4: `jStatement(preBody, '<class>', ...)` | 47 | 47 | 0 |
-| - | class name is a VARIABLE -- unresolved here | 21 | 2 | 19 |
+| 3 | `b.document_class.class_name = '<class>';` | 3 | 1 | 2 |
+| 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 94 | 60 | 34 |
+| 5 | a wrapper of idiom 4: `jStatement(preBody, '<class>', ...)` | 46 | 46 | 0 |
+| - | class name is a VARIABLE -- unresolved here | 23 | 2 | 21 |
 
 **THE THREE IDIOMS ARE RE-MEASURED IN THE NEW ROOTS, NOT ASSUMED TO CARRY
 OVER.** The per-group columns are counted per file, so which idioms the
@@ -186,10 +186,11 @@ artifact are therefore a FLOOR.
 
 | unresolved `document_class` write | class name expression |
 |---|---|
+| `DID-matlab:convert/+entities/entityDoc.m:127` | `assertion + kind` |
 | `DID-matlab:convert/+roundtrip/daqmetadatareader.m:40` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/daqreader.m:40` | `CLASS` |
-| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:196` | `CLASS;` |
-| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:229` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:203` | `CLASS;` |
+| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:236` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/daqsystem.m:63` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:97` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/filenavigator.m:43` | `CLASS` |
@@ -197,16 +198,17 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+roundtrip/imageStack.m:122` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/private/calcParts.m:154` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/demoInverse.m:24` | `v1Class` |
-| `DID-matlab:convert/+roundtrip/private/methodDocParts.m:79` | `v1Class` |
+| `DID-matlab:convert/+roundtrip/private/methodDocParts.m:126` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96` | `v1Class` |
-| `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:207` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:214` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncgraph.m:40` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/syncrule.m:160` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1467` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:2421` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1560` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:2644` | `entry.class` |
+| `DID-matlab:convert/resolveOpenmindsCitations.m:1154` | `assertion + yearKind` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
-| `DID-matlab:migrators_j/treatment.m:165` | `manipulation + kind` |
+| `DID-matlab:migrators_j/treatment.m:176` | `manipulation + kind` |
 
 **THE OTHER CATEGORIES ARE REPORTED SEPARATELY AND ARE NEVER SUMMED.** A
 migrator that WRITES a block of that name (`x.<class> = ...`), one that
@@ -298,7 +300,7 @@ DENOMINATOR: 73 class(es) cite 86 decision line(s); 0 citation(s) do not resolve
 | `kilosort_clusters` | consumed by migrator (no tombstone) | 1 of 1 | [spike-sorter output, amends the 2026-08-17 confirm sheet]. "TEAM-SIGN-OFF [spike-sorter output, amends the 2026-08-17" (did_v2_go_forward_class_audit.md:1023). |
 | `lightsheetZarrLevel` | consumed by migrator (no tombstone) | 1 of 1 | [lightsheet migrator points 1-11]. "TEAM-SIGN-OFF [lightsheet migrator points 1-11]" (OPEN_ITEMS.md:317). |
 | `lightsheetZarrPyramid` | consumed by migrator (no tombstone) | 3 of 3 | [lightsheet migrator points 1-11]. "TEAM-SIGN-OFF [lightsheet migrator points 1-11]" (OPEN_ITEMS.md:317). |
-| `neuron_extracellular` | consumed by migrator (no tombstone) | 7 of 7 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
+| `neuron_extracellular` | consumed by migrator (no tombstone) | 5 of 5 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `ngrid` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [image / ngrid]. "TEAM-SIGN-OFF [image / ngrid]: jess@walthamdatascience.com" (did_v2_image_model_plan.md:154). |
 | `ontologyImage` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `openminds` | consumed by migrator (no tombstone) | no target recorded | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
@@ -340,7 +342,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1232 decision line(s) accepted, 2 rejected; 45 cited by a class, 1187 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1292 decision line(s) accepted, 2 rejected; 45 cited by a class, 1247 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1337,6 +1339,66 @@ field). If one decides a class's disposition, that class should cite it.
 - the one-kind-cell rule. "Decided by Jess Haley, 2026-12-03 [the one-kind-cell rule]" (did_v2_go_forward_class_audit.md:2836).
 - class-prefixed reads through the switch window. "Decided by Jess Haley, 2026-12-03 [class-prefixed reads" (did_v2_go_forward_class_audit.md:2838).
 - flat accessor names. "Decided by Jess Haley, 2026-12-03 [flat accessor names]" (did_v2_go_forward_class_audit.md:2840).
+- fit symbols need term nodes. "Decided by Jess Haley, 2026-12-03 [fit symbols need term" (did_v2_go_forward_class_audit.md:2842).
+- Rm and k are scale factors. "Decided by Jess Haley, 2026-12-03 [Rm and k are scale" (did_v2_go_forward_class_audit.md:2844).
+- fit symbol scope. "Decided by Jess Haley, 2026-12-03 [fit symbol scope]" (did_v2_go_forward_class_audit.md:2846).
+- fit coefficients share general terms. "Decided by Jess Haley, 2026-12-03 [fit coefficients share" (did_v2_go_forward_class_audit.md:2848).
+- a fit with an equation names every symbol. "Decided by Jess Haley, 2026-12-03 [a fit with an equation" (did_v2_go_forward_class_audit.md:2850).
+- fit symbol terms batch 1. "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch" (did_v2_go_forward_class_audit.md:2852).
+- EMPTY amplitude made obsolete. "Decided by Jess Haley, 2026-12-03 [EMPTY amplitude made" (did_v2_go_forward_class_audit.md:2854).
+- binding check armed after a corpus count. "Decided by Jess Haley, 2026-12-03 [binding check armed" (did_v2_go_forward_class_audit.md:2856).
+- no kind value alias. "Decided by Jess Haley, 2026-12-03 [no kind value alias]" (did_v2_go_forward_class_audit.md:2858).
+- fit terms name their meaning. "Decided by Jess Haley, 2026-12-03 [fit terms name their" (did_v2_go_forward_class_audit.md:2860).
+- difference of Gaussians named added and subtracted. "Decided by Jess Haley, 2026-12-03 [difference of Gaussians" (did_v2_go_forward_class_audit.md:2862).
+- fit symbol terms batch 2. "Decided by Jess Haley, 2026-12-03 [fit symbol terms batch" (did_v2_go_forward_class_audit.md:2864).
+- fit symbol terms list 1. "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 1]" (did_v2_go_forward_class_audit.md:2866).
+- response properties not under parameter. "Decided by Jess Haley, 2026-12-03 [response properties not" (did_v2_go_forward_class_audit.md:2868).
+- fit symbol terms list 2. "Decided by Jess Haley, 2026-12-03 [fit symbol terms list 2]" (did_v2_go_forward_class_audit.md:2870).
+- signal amplitude is the general amplitude. "Decided by Jess Haley, 2026-12-03 [signal amplitude is the" (did_v2_go_forward_class_audit.md:2872).
+- binding check reaches nested fields. "Decided by Jess Haley, 2026-12-03 [binding check reaches" (did_v2_go_forward_class_audit.md:2874).
+- response properties under measurement. "Decided by Jess Haley, 2026-12-03 [response properties" (did_v2_go_forward_class_audit.md:2876).
+- nested check lands before arming. "Decided by Jess Haley, 2026-12-03 [nested check lands" (did_v2_go_forward_class_audit.md:2878).
+- non-area image node carried. "Decided by Jess Haley, 2026-12-03 [non-area image node" (did_v2_go_forward_class_audit.md:2880).
+- corpus runs fail on an invalid document. "Decided by Jess Haley, 2026-12-04 [corpus runs fail on an" (did_v2_go_forward_class_audit.md:2882).
+- fit symbols unique across the fit. "Decided by Jess Haley, 2026-12-04 [fit symbols unique" (did_v2_go_forward_class_audit.md:2884).
+- stimulus parameters by a closed mapping. "Decided by Jess Haley, 2026-12-04 [stimulus parameters by a" (did_v2_go_forward_class_audit.md:2886).
+- Priebe speed fit terms. "Decided by Jess Haley, 2026-12-04 [Priebe speed fit terms]" (did_v2_go_forward_class_audit.md:2888).
+- free-text fits by a table per fit. "Decided by Jess Haley, 2026-12-04 [free-text fits by a" (did_v2_go_forward_class_audit.md:2890).
+- Priebe speed fit definitions. "Decided by Jess Haley, 2026-12-04 [Priebe speed fit" (did_v2_go_forward_class_audit.md:2892).
+- stimulus parameter terms batch 1. "Decided by Jess Haley, 2026-12-04 [stimulus parameter terms" (did_v2_go_forward_class_audit.md:2894).
+- B stimulus labels mapped. "Decided by Jess Haley, 2026-12-04 [B stimulus labels" (did_v2_go_forward_class_audit.md:2896).
+- time filters compare spans. "Decided by Jess Haley, 2026-12-04 [time filters compare" (did_v2_go_forward_class_audit.md:2898).
+- stimulus parameter terms batch 2. "Decided by Jess Haley, 2026-12-04 [stimulus parameter terms" (did_v2_go_forward_class_audit.md:2900).
+- B line offset and depth offset terms. "Decided by Jess Haley, 2026-12-04 [B line offset and depth" (did_v2_go_forward_class_audit.md:2902).
+- amplitude import part tracked by the Dabrowska import. "Decided by Jess Haley, 2026-12-04 [amplitude import part" (did_v2_go_forward_class_audit.md:2904).
+- nothing to build in DID-matlab for a presentation with no epoch time. "Decided by Jess Haley, 2026-12-04 [nothing to build in" (did_v2_go_forward_class_audit.md:2906).
+- time model remainder tracked elsewhere. "Decided by Jess Haley, 2026-12-04 [time model remainder" (did_v2_go_forward_class_audit.md:2908).
+- pyraview carried until a dataset has its recording. "Decided by Jess Haley, 2026-12-04 [pyraview carried until a" (did_v2_go_forward_class_audit.md:2910).
+- fitcurve carried until its table. "Decided by Jess Haley, 2026-12-05 [fitcurve carried until" (did_v2_go_forward_class_audit.md:2912).
+- unused fit conversion deleted. "Decided by Jess Haley, 2026-12-07 [unused fit conversion" (did_v2_go_forward_class_audit.md:2914).
+- fit carry note quotes name and equation. "Decided by Jess Haley, 2026-12-07 [fit carry note quotes" (did_v2_go_forward_class_audit.md:2916).
+- pyraview conversion kept behind a switch. "Decided by Jess Haley, 2026-12-07 [pyraview conversion kept" (did_v2_go_forward_class_audit.md:2918).
+- malformed pyraview counted as malformed. "Decided by Jess Haley, 2026-12-07 [malformed pyraview" (did_v2_go_forward_class_audit.md:2920).
+- a blank's angle carried with its grid keys. "Decided by Jess Haley, 2026-12-07 [a blank's angle carried" (did_v2_go_forward_class_audit.md:2922).
+- a yes/no setting is logical, a version is a term. "Decided by Jess Haley, 2026-12-07 [a yes/no setting is" (did_v2_go_forward_class_audit.md:2924).
+- frame rate and color depth from Wikidata. "Decided by Jess Haley, 2026-12-07 [frame rate and color" (did_v2_go_forward_class_audit.md:2926).
+- move the NDIcalc-vis lock. "Decided by Jess Haley, 2026-12-07 [move the NDIcalc-vis" (did_v2_go_forward_class_audit.md:2928).
+- waveform values from Wikidata. "Decided by Jess Haley, 2026-12-07 [waveform values from" (did_v2_go_forward_class_audit.md:2930).
+- display region and color rows. "Decided by Jess Haley, 2026-12-07 [display region and color" (did_v2_go_forward_class_audit.md:2932).
+- distance, phase, smoothing and background time rows. "Decided by Jess Haley, 2026-12-07 [distance, phase" (did_v2_go_forward_class_audit.md:2934).
+- grating and bar setting rows. "Decided by Jess Haley, 2026-12-07 [grating and bar setting" (did_v2_go_forward_class_audit.md:2936).
+- grid noise and flashed-grid rows. "Decided by Jess Haley, 2026-12-07 [grid noise and" (did_v2_go_forward_class_audit.md:2938).
+- sequence timing and image rows. "Decided by Jess Haley, 2026-12-07 [sequence timing and" (did_v2_go_forward_class_audit.md:2940).
+- center-surround and polygon rows. "Decided by Jess Haley, 2026-12-07 [center-surround and" (did_v2_go_forward_class_audit.md:2942).
+- animation and flicker values. "Decided by Jess Haley, 2026-12-07 [animation and flicker" (did_v2_go_forward_class_audit.md:2944).
+- aperture shape split three ways. "Decided by Jess Haley, 2026-12-07 [aperture shape split" (did_v2_go_forward_class_audit.md:2946).
+- glider, order, figure and bar profile values. "Decided by Jess Haley, 2026-12-07 [glider, order, figure" (did_v2_go_forward_class_audit.md:2948).
+- parents of the stimulus setting terms. "Decided by Jess Haley, 2026-12-07 [parents of the stimulus" (did_v2_go_forward_class_audit.md:2950).
+- Haley border amplitude fit terms. "Decided by Jess Haley, 2026-12-07 [Haley border amplitude" (did_v2_go_forward_class_audit.md:2952).
+- neuron decided targets follow the cell decision. "Decided by Jess Haley, 2026-12-08 [neuron decided targets" (did_v2_go_forward_class_audit.md:2954).
+- how to cite is a bibliographic citation. "Decided by Jess Haley, 2026-12-08 [how to cite is a" (did_v2_go_forward_class_audit.md:2955).
+- version innovation is release notes. "Decided by Jess Haley, 2026-12-08 [version innovation is" (did_v2_go_forward_class_audit.md:2957).
+- support channel is a contact point. "Decided by Jess Haley, 2026-12-08 [support channel is a" (did_v2_go_forward_class_audit.md:2959).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

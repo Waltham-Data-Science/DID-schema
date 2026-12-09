@@ -162,235 +162,205 @@ def _through_reference(field):
     return dict(field, fields=cell["fields"])
 
 
-# ---------------------------------------------------------------- the family
+# ------------------------------------------- the time model (did-schema #306)
+#
+# 2026-12-02, [old time classes retire as the new value lands] (Jess Haley,
+# did_v2_go_forward_class_audit.md): one change declares `time_reference.value`
+# and retires the two classes this file used to pin (TARGETS). The tests that
+# pinned their CHANGE 1-6 shapes are replaced by the ones below, which pin the
+# retirement and the decided shape: [one time reference class], [time fields
+# are value start and end], [a date reading is an ISO date-time, zone only when
+# known], [date-time written at source precision], [frame lives on the time],
+# [what a time is measured from], [time readings have no clock term] and [time
+# combinations refused by rule].
 
-def test_the_two_targets_exist_under_the_abstract_root():
-    """DENOMINATOR: 2 target classes + 1 abstract root, all three inspected."""
-    _root_tier, root = BUILT["time_reference"]
-    assert root["document_class"].get("abstract") is True
-    assert [s["class_name"] for s in root["document_class"]["superclasses"]] == ["base"]
+def test_the_two_old_classes_are_retired():
+    """DENOMINATOR: 2 retired names, each looked up in the built set, the
+    dispositions and RETIRED_CLASSES, against a built set whose size is
+    asserted first."""
+    assert len(BUILT) == CLASS_COUNT, f"{len(BUILT)} schemas loaded, {CLASS_COUNT} registered"
+    src = Path(os.path.join(REPO_ROOT, "tools", "veta_record.py")).read_text()
+    start = src.index("RETIRED_CLASSES = {")
+    ns = {}
+    exec(src[start:src.index("\n}\n", start) + 3], ns)   # noqa: S102 -- the tool's own literal
+    with open(os.path.join(os.path.dirname(VETA), "registry", "did_v2_class_dispositions.json")) as fh:
+        disp = json.load(fh)["classes"]
+    assert len(TARGETS) == 2
     for name in TARGETS:
-        _tier, d = BUILT[name]
-        assert [s["class_name"] for s in d["document_class"]["superclasses"]] == \
-            ["time_reference"], name
+        assert name not in BUILT, f"{name} came back"
+        assert name not in disp, f"{name} still has a disposition row"
+        assert name in ns["RETIRED_CLASSES"], f"{name} is not recorded as retired"
 
 
-def test_change_1_end_is_gone_and_duration_is_the_extent():
-    """CHANGE 1, on BOTH children.
-
-    The team's case: "approximately 10 hours after another event, but exactly 60
-    minutes in duration". With start+end both offsets inherit the anchor's
-    fuzziness and the exactness of their DIFFERENCE is unrecoverable. `end` is
-    recoverable as start + duration, so nothing is lost the other way.
-
-    DENOMINATOR: 2 target classes, both inspected.
-    """
-    checked = 0
-    for name in TARGETS:
-        _tier, d = BUILT[name]
-        value = _field(d, "value")
-        subs = _subnames(value)
-        assert "duration" in subs, (name, subs)
-        # CHANGE 6 (2026-10-02) brings `end` back BESIDE `duration`, not instead of
-        # it: each is its own fact with its own precision, so CHANGE 1's case
-        # (approximate anchor, exact extent) and its reverse (approximate anchor,
-        # exact end) are both expressible.
-        assert "end" in subs, (name, subs)
-        assert subs.index("end") > subs.index("duration"), (name, subs)
-        assert "end_utc" not in subs, (name, subs)
-        # the extent is a `time` cell, so canonical seconds + source provenance
-        # come for free. The FIELD is still named `duration` and the TYPE is now
-        # `time` -- TEAM-SIGN-OFF [time dtype], 2026-08-17 -- and that split is
-        # the decision itself: the role lives on the field name, never on the
-        # type, so `start` (an offset) and `duration` (an extent) can share one
-        # dimensioned cell without either name claiming the other's job.
-        assert _sub(value, "duration")["type"] == "time", name
-        checked += 1
-    assert checked == 2
-
-
-def test_change_2_no_value_level_approximate_survives():
-    """CHANGE 2. `value.approximate` is deleted on both children.
-
-    The argument, in two cases. (1) start or duration present -- the cells
-    already say which fact is approximate, so a value-level flag can only restate
-    or contradict them. (2) neither present -- the assertion is purely
-    qualitative, and an Allen relation is true or false; "approximately during
-    the session" is not a weaker claim, it is not a claim. THE ABSENCE IS THE
-    IMPRECISION.
-
-    DENOMINATOR: 2 target classes, both inspected, and the count is ASSERTED --
-    see the note below on why a stated denominator was not enough here.
-    """
-    checked = 0
-    for name in TARGETS:
-        _tier, d = BUILT[name]
-        subs = _subnames(_field(d, "value"))
-        # `"approximate" not in subs` is a NEGATIVE assertion, and it is equally
-        # true of an EMPTY `subs` -- the `demo_ndi` grep in test form, where zero
-        # hits was a property of the query rather than of the repository. This
-        # test passed unchanged against a build whose `value` block on BOTH
-        # children declared no sub-fields at all (demonstrated 2026-08-10 on a
-        # perturbed copy). So pin that there is something to search FIRST, and
-        # pin it with the two cells the docstring's own argument depends on:
-        # `start.approximate` and `duration.approximate` are what make a
-        # value-level flag redundant, so if they are gone the argument for
-        # deleting it is gone too and this test must stop passing.
-        assert subs, (name, "value declares no sub-fields; nothing was searched")
-        assert "start" in subs and "duration" in subs, (name, subs)
-        assert "approximate" not in subs, (name, subs)
-        checked += 1
-    assert checked == 2
-
-
-def test_the_three_precisions_are_distinct_and_none_restates_another():
-    """clock_tolerance (the TIMELINE) / start.approximate (the ANCHOR) /
-    duration.approximate (the EXTENT). Each qualifies a different thing, which
-    is why deleting the fourth (the value-level flag) lost nothing."""
+def test_time_reference_is_the_one_concrete_time_class():
     _t, root = BUILT["time_reference"]
-    # `time`, not `duration` (TEAM-SIGN-OFF [time dtype], 2026-08-17).
-    # `clock_tolerance` is one of the two fields that were neither an instant nor
-    # an extent -- it is a TOLERANCE -- and it is why the old type name was
-    # withdrawn rather than narrowed.
+    assert root["document_class"].get("abstract") is False
+    assert [s["class_name"] for s in root["document_class"]["superclasses"]] == ["base"]
+    subclasses = [n for n, (_t2, d) in BUILT.items()
+                  if "time_reference" in [s["class_name"] for s in d["document_class"].get("superclasses", [])]]
+    assert subclasses == [], subclasses
+
+
+def test_the_value_is_start_and_end_each_seconds_or_datetime_with_a_zone():
+    """[time fields are value start and end]; no duration is stored ([interval
+    ends are inclusive]); no clock term ([time readings have no clock term]).
+    AMENDED by [a time's start and end are time or datetime cells] and [a
+    field may be typed as one of two value leaves] (Jess Haley, 2026-12-03):
+    each end is typed ["time", "datetime"] and declares no fields of its own;
+    the `seconds` slot is the time leaf's, `datetime` and `zone` the datetime
+    leaf's. DENOMINATOR: 2 cells, both inspected."""
+    _t, root = BUILT["time_reference"]
+    value = _field(root, "value")
+    assert _subnames(value) == ["start", "end"], _subnames(value)
+    leaves = {}
+    for leaf in ("time", "datetime"):
+        _t2, d = BUILT[leaf]
+        leaves[leaf] = _field(d, leaf)   # a kind's cell is named for its kind (2026-12-02)
+    assert _sub(leaves["time"], "seconds")["type"] == "double"
+    assert _sub(leaves["datetime"], "datetime")["type"] == "char"
+    assert "zone" in _subnames(leaves["datetime"])
+    for cell in ("start", "end"):
+        c = _sub(value, cell)
+        assert c["type"] == ["time", "datetime"], (cell, c["type"])
+        assert not c.get("fields"), cell
+        assert "`seconds` is" in c["documentation"] and "`datetime` is" in c["documentation"], \
+            (cell, "the time's meaning of its slots stays on the field")
+    # [date-time written at source precision]: never padded, so no pattern
+    assert "pattern" not in _sub(leaves["datetime"], "datetime")["constraints"]
+    assert _sub(leaves["datetime"], "zone")["type"] == "char"
+    assert value["mustBeNonEmpty"] is False   # a time with no numbers is "during" its frame
+
+
+def test_the_time_edges_and_rules():
+    _t, root = BUILT["time_reference"]
+    edges = {d["name"]: d for d in root["depends_on"]}
+    assert set(edges) == {"frame_id", "origin_id", "clock_owner_id"}, sorted(edges)
+    assert edges["frame_id"]["multiple"] is True
+    assert edges["frame_id"]["must_refer_to_document_class"] == "entity"
+    assert edges["origin_id"]["multiple"] is False
+    assert edges["clock_owner_id"]["must_refer_to_document_class"] == "entity"
+    assert [r["name"] for r in root["rules"]] == [
+        "absolute_reading_no_origin", "relative_reading_owner", "reading_one_epoch_frame",
+        "reading_end_not_before_start", "origin_acyclic", "origin_relation_with_frame_or_origin"]
+
+
+def test_every_time_states_its_relation_to_its_origin():
+    """[a time states its relation to its origin], [origin relations are RO and
+    BFO terms] (Jess Haley, 2026-12-02): a closed `origin_relation` on the
+    shared time and on the inline time, the same three terms on both, each
+    registered. AMENDED by [a bare date-time has no frame and no origin
+    relation] (2026-12-02): not required by the field; the rule
+    origin_relation_with_frame_or_origin requires it on a time with a frame or
+    an origin and refuses it on one with neither, on both carriers.
+    DENOMINATOR: 2 carriers x 3 terms."""
+    want = [("RO:0002092", "happens during"), ("BFO:0000062", "preceded by"),
+            ("BFO:0000063", "precedes")]
+    with open(os.path.join(os.path.dirname(VETA), "registry", "did_v2_term_registry.json")) as fh:
+        registered = {(t["node"], t["name"]) for t in json.load(fh)["terms"]}
+    carriers = [_field(BUILT["time_reference"][1], "origin_relation"),
+                _sub(_field(BUILT["interaction"][1], "time_reference"), "origin_relation")]
+    n = 0
+    for f in carriers:
+        assert f["type"] == "ontology_term"
+        assert f["mustBeNonEmpty"] is False
+        b = f["constraints"]["binding"]
+        assert b["strength"] == "required" and b["root"] == "time_origin_relation"
+        assert [(v["node"], v["name"]) for v in b["values"]] == want
+        for v in want:
+            assert v in registered, v
+            n += 1
+    assert n == 6
+    for cls in ("time_reference", "interaction"):
+        rules = [r["name"] for r in BUILT[cls][1]["rules"]]
+        assert "origin_relation_with_frame_or_origin" in rules, cls
+
+
+def test_inline_and_shared_times_declare_the_same_leaves():
+    """[inline times declare repeat and clock tolerance] (Jess Haley,
+    2026-12-02: "I thought we bound inline to match data type leafs?"): the
+    inline time declares what the shared time declares, leaf for leaf.
+    [repeat on a time]: `repeat {count, period, gap}`, count at least 1,
+    period and gap time value cells. DENOMINATOR: 4 fields on each carrier."""
+    _t, root = BUILT["time_reference"]
+    inline = _field(BUILT["interaction"][1], "time_reference")
+    names = ["origin_relation", "value", "repeat", "clock_tolerance"]
+    assert [f["name"] for f in root["fields"]] == names
+    assert _subnames(inline) == names
+    for n in names:
+        a, b = dict(_field(root, n)), dict(_sub(inline, n))
+        a.pop("documentation")
+        b.pop("documentation")
+        if n == "repeat" or n == "value":
+            for f in (a, b):
+                f["fields"] = [{k: v for k, v in x.items() if k != "documentation"} for x in f["fields"]]
+        if n == "clock_tolerance":
+            # the inline cell takes the struct blank the validator accepts; the
+            # shared one keeps its known 0.0 blank (KNOWN_DIVERGENT)
+            a.pop("blank_value")
+            b.pop("blank_value")
+        assert a == b or n == "value", n
+    rpt = _field(root, "repeat")
+    assert _subnames(rpt) == ["count", "period", "gap"]
+    assert _sub(rpt, "count")["type"] == "integer"
+    assert _sub(rpt, "count")["constraints"]["minimum"] == 1
+    assert _sub(rpt, "period")["type"] == _sub(rpt, "gap")["type"] == "time"
+
+
+def test_a_date_reading_may_keep_its_clock_owner():
+    """[a date reading keeps its clock owner] (Jess Haley, 2026-12-02): no rule
+    refuses `clock_owner_id` beside a `datetime`; the edge says so."""
+    _t, root = BUILT["time_reference"]
+    owner = next(e for e in root["depends_on"] if e["name"] == "clock_owner_id")
+    assert owner["mustBeNonEmpty"] is False
+    assert "[a date reading keeps its clock owner]" in owner["documentation"]
+    assert "absolute_reading_no_origin" in [r["name"] for r in root["rules"]]
+    assert "clock_owner" not in " ".join(
+        r["statement"] for r in root["rules"] if r["name"] == "absolute_reading_no_origin")
+
+
+def test_change_4_clock_tolerance_stays_on_the_one_time_class():
+    """CHANGE 4 survives the collapse: `clock_tolerance` carries v1's `approx_`
+    ([time readings have no clock term]: "`clock_tolerance` stays")."""
+    _t, root = BUILT["time_reference"]
     assert _field(root, "clock_tolerance")["type"] == "time"
 
-    _t, rel = BUILT["relative_time_reference"]
-    value = _field(rel, "value")
-    assert _sub(_through_reference(_sub(value, "start")), "approximate")["type"] == "boolean"
-    assert _sub(_through_reference(_sub(value, "duration")), "approximate")["type"] == "boolean"
 
-    _t, absolute = BUILT["absolute_time_reference"]
-    value = _field(absolute, "value")
-    assert _sub(_sub(value, "start"), "approximate")["type"] == "boolean"
-    assert _sub(_through_reference(_sub(value, "duration")), "approximate")["type"] == "boolean"
-
-
-def test_change_4_clock_tolerance_sits_on_the_ROOT_not_the_relative_child():
-    """The team caught this one. A UTC time good to +/-5 s can land on EITHER
-    class -- as a wall-clock instant it is an absolute_time_reference, as offsets
-    measured in UTC seconds from a referent it is a relative_time_reference with
-    `clock: utc`. On the relative child only, every absolute reference would have
-    silently dropped its tolerance.
-
-    DENOMINATOR: 1 abstract root + 2 target classes, all three inspected, and the
-    count is ASSERTED. The two `not in` assertions here are the same negative
-    shape as CHANGE 2's and carry the same hazard -- `clock_tolerance` is absent
-    from an empty list too -- so each collection is pinned non-empty before it is
-    searched. Verified 2026-08-10: with `value.fields` emptied on both children
-    this test passed unchanged.
-    """
-    _t, root = BUILT["time_reference"]
-    root_own = [f["name"] for f in root["fields"]]
-    assert "clock_tolerance" in root_own, root_own
-    checked = 0
-    for name in TARGETS:
-        _tier, d = BUILT[name]
-        own = [f["name"] for f in d["fields"]]
-        subs = _subnames(_field(d, "value"))
-        assert "value" in own, (name, own)
-        assert subs, (name, "value declares no sub-fields; nothing was searched")
-        assert "clock_tolerance" not in own, (name, own)
-        assert "clock_tolerance" not in subs, (name, subs)
-        checked += 1
-    assert checked == 2
+def test_an_interaction_has_one_time_shared_or_inline():
+    """[an interaction has one time], [an interaction has a time], [shared time
+    for a moment in its own right], [frame lives on the time]."""
+    _t, d = BUILT["interaction"]
+    edges = {e["name"]: e for e in d["depends_on"]}
+    tr = edges["time_reference_id"]
+    assert tr["multiple"] is False
+    assert "referent_unique_by" not in tr and "min_count" not in tr
+    assert tr["must_refer_to_document_class"] == "time_reference"
+    inline = _field(d, "time_reference")
+    assert _subnames(inline) == ["origin_relation", "value", "repeat", "clock_tolerance"]
+    assert _subnames(_sub(inline, "value")) == ["start", "end"]
+    for e in ("frame_id", "origin_id", "clock_owner_id"):
+        assert e in edges, e
+    rules = [r["name"] for r in d["rules"]]
+    for r in ("time_shared_or_inline", "interaction_has_time", "absolute_reading_no_origin",
+              "reading_end_not_before_start"):
+        assert r in rules, r
 
 
-# ------------------------------------------------- absolute_time_reference's shape
-
-def test_absolute_reference_anchor_is_a_cell_carrying_its_own_provenance():
-    """The flat start_utc / source_start / source_timezone fields are gone: the
-    canonical instant and the string the source actually wrote travel together,
-    exactly as every dimensioned value does (T14)."""
-    _t, d = BUILT["absolute_time_reference"]
-    value = _field(d, "value")
-    assert _subnames(value) == ["start", "duration", "end"], _subnames(value)
-    start = _sub(value, "start")
-    assert _subnames(start) == [
-        "utc", "source_value", "source_timezone", "source_utc_offset",
-        "approximate", "tolerance"], _subnames(start)
-    assert _sub(start, "utc")["type"] == "timestamp"
-    # the canonical slot is OPTIONAL: an unlabelled local time is not
-    # convertible, and recording the source string with an empty canonical is
-    # the honest state
-    assert _sub(start, "utc")["mustBeNonEmpty"] is False
+def test_an_entity_carries_no_time_edge():
+    """[times are linked from the time, not the epoch]: a time names its entity
+    by `frame_id`."""
+    _t, d = BUILT["entity"]
+    assert "time_reference_id" not in [e["name"] for e in d["depends_on"]]
 
 
-def test_source_end_is_not_renamed_source_duration():
-    """The source wrote an END INSTANT, not a quantity of time. Filing that
-    string in a duration's source slot would label it as something it is not --
-    the distance_metadata assumed-shape error. Since CHANGE 6 (2026-10-02) it
-    lives in the END cell, `end.source_value`, beside the end's canonical `utc`:
-    still the source's end, never a duration."""
-    _t, d = BUILT["absolute_time_reference"]
-    value = _field(d, "value")
-    assert "source_end" not in _subnames(value)
-    end = _sub(value, "end")
-    assert _subnames(end) == [
-        "utc", "source_value", "source_timezone", "source_utc_offset",
-        "approximate", "tolerance"], _subnames(end)
-    assert _sub(end, "source_value")["type"] == "char"
-    assert "source_duration" not in _subnames(value)
-    # The duration cell is read through its reference (`time`), and pinned
-    # non-empty first, so the `not in` below cannot pass on an empty list.
-    duration_cell = _subnames(_through_reference(_sub(value, "duration")))
-    assert duration_cell, "absolute_time_reference.value.duration: no cell was read"
-    assert "source_duration" not in duration_cell, duration_cell
+def test_clock_alignment_maps_two_times():
+    """[clock alignment maps two times]."""
+    _t, d = BUILT["clock_alignment"]
+    edges = {e["name"]: e for e in d["depends_on"]}
+    assert edges["input_id"]["must_refer_to_document_class"] == "time_reference"
+    assert edges["output_id"]["must_refer_to_document_class"] == "time_reference"
 
 
-def test_end_is_checked_against_start_and_duration():
-    """CHANGE 6: rule end_consistent on both classes (DID-matlab checks it by
-    name), and the relative clock rule now covers an end offset too."""
-    for name in TARGETS:
-        _t, d = BUILT[name]
-        rules = {r["name"]: r for r in d.get("rules", [])}
-        assert "end_consistent" in rules, (name, list(rules))
-        assert set(rules["end_consistent"]["fields"]) == \
-            {"value.start", "value.duration", "value.end"}
-    _t, d = BUILT["relative_time_reference"]
-    rules = {r["name"]: r for r in d["rules"]}
-    assert "value.end" in rules["clock_with_start"]["fields"]
-
-
-# ------------------------------------------------- relative_time_reference's shape
-
-def test_relative_to_is_required_and_says_it_cannot_be_filled_in_pass_one():
-    """Fork A: a reference must name what it is measured against.
-
-    The documentation carries the pass-1 blocker on purpose. A migrator holds
-    `base.session_id`; the edge needs the session DOCUMENT's `base.id`, and NDI
-    mints those independently (+ndi/document.m:57-58 vs +ndi/session.m:215).
-    Anyone who reads this schema and reaches for jSessionAnchor needs to hit that
-    sentence before they write an empty required edge into 127,719 documents.
-    """
-    _t, d = BUILT["relative_time_reference"]
-    rel = next(x for x in d["depends_on"] if x["name"] == "referent_id")
-    assert rel["mustBeNonEmpty"] is True
-    assert rel["must_refer_to_document_class"] == "base"
-    assert "resolveSessionAnchors" in rel["documentation"]
-
-
-def test_relative_reference_value_is_exactly_the_signed_four():
-    _t, d = BUILT["relative_time_reference"]
-    # the signed four, plus CHANGE 6's `end` (2026-10-02)
-    assert _subnames(_field(d, "value")) == \
-        ["relation", "clock", "start", "duration", "end"]
-
-
-def test_relation_still_binds_all_thirteen_allen_relations():
-    """Unchanged by increment 2, asserted here because the fold's vocabulary map
-    (resolveSessionAnchors.owlTimeTerm) reads it: five of v1's six enum members
-    map onto these, and `concurrent_with` is REFUSED because it is ambiguous
-    between intervalEquals and intervalOverlaps."""
-    _t, d = BUILT["relative_time_reference"]
-    binding = _sub(_field(d, "value"), "relation")["constraints"]["binding"]
-    assert binding["root"] == "owl_time_interval"
-    assert len(binding["values"]) == 13
-    for curie in ("time:intervalBefore", "time:intervalAfter",
-                  "time:intervalStarts", "time:intervalFinishes",
-                  "time:intervalDuring", "time:intervalEquals",
-                  "time:intervalOverlaps"):
-        assert {"node": curie, "name": curie.split(":")[1]} in binding["values"], curie
-
+# ---------------------------------------------------------------- the family
 
 def test_the_time_curie_prefix_resolves():
     """A binding that LOOKS governed and is not is worse than a plain enum. The
@@ -508,29 +478,14 @@ def test_is_approximate_survives_on_the_root_and_says_it_is_deprecated():
     assert "clock_tolerance" in names, names
 
 
-def test_the_targets_declare_no_field_the_retiring_classes_would_collide_with():
-    """#69's silent-duplicate hazard, checked for this family specifically: a
-    child redeclaring an ancestor's field creates two storage locations with
-    nothing saying which is authoritative, and `resolvePlacement`'s collision
-    check does not fire across blocks.
-
-    DENOMINATOR: 2 targets x every field declared on the abstract root.
-    """
-    _t, root = BUILT["time_reference"]
-    root_fields = {f["name"] for f in root["fields"]}
-    for name in TARGETS:
-        _tier, d = BUILT[name]
-        own = {f["name"] for f in d["fields"]}
-        assert not (own & root_fields), (name, sorted(own & root_fields))
-
-
 def test_change_7_every_time_value_can_state_an_asymmetric_tolerance():
     """CHANGE 7 (2026-10-02): `tolerance {minus, plus}` -- a BOUND, both
     non-negative, in the cell's canonical unit. It is on every time value the
     references carry (absolute start/end/duration, relative start/duration/end),
     and on every dimensioned cell (mass, length, ...), not only on time.
 
-    DENOMINATOR: 6 reference cells + every dimensioned cell type in the build.
+    DENOMINATOR: every dimensioned cell type in the build (the 6 reference
+    cells retired with their classes, 2026-12-02).
     """
     def check(cell, where):
         tol = _sub(cell, "tolerance")
@@ -541,14 +496,12 @@ def test_change_7_every_time_value_can_state_an_asymmetric_tolerance():
             assert _sub(tol, b)["constraints"].get("minimum") == 0, (where, b)
         assert tol["mustBeNonEmpty"] is False, where   # absent = none stated
 
-    n = 0
-    for cls, cells in (("absolute_time_reference", ("start", "duration", "end")),
-                       ("relative_time_reference", ("start", "duration", "end"))):
-        value = _field(BUILT[cls][1], "value")
-        for c in cells:
-            check(_through_reference(_sub(value, c)), f"{cls}.value.{c}")
-            n += 1
-    assert n == 6
+    # The six reference cells left with their classes on 2026-12-02 ([old time
+    # classes retire as the new value lands]); the time model's cells are
+    # `seconds` / `datetime` / `zone` ([time fields are value start and end]).
+    # Whether they carry a tolerance is not decided. The dimensioned cells
+    # below, `time` among them, still do.
+    assert "relative_time_reference" not in BUILT and "absolute_time_reference" not in BUILT
     dims = 0
     for name, (_tier, d) in BUILT.items():
         f = next((x for x in d.get("fields", []) if x["name"] == name), None)

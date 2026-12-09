@@ -46,7 +46,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The clock this rule aligns, from did_clocktype -- the SAME FOUR terms as relative_time_reference.value.clock, which is what gate 1 of this cluster's sign-off requires. Each value is a registered term ([clock terms get nodes]): the node is compared, the name is the term label. <- v1 `epochclocktype`.",
+            "documentation": "The clock this rule aligns, from did_clocktype -- the SAME FOUR clock terms the retired relative_time_reference.value.clock took (they stay registered for reading and rebuilding v1 clocks, [time readings have no clock term]), which is what gate 1 of this cluster's sign-off requires. Each value is a registered term ([clock terms get nodes]): the node is compared, the name is the term label. <- v1 `epochclocktype`.",
             "constraints": {
                 "binding": {
                     "root": "did_clocktype",
@@ -196,10 +196,10 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "WHAT knob this is. Bound {strength: preferred, node_form: curie}, and UNIQUE within the list. Identity lives in a bound variable, so domain-specific knobs are DATA rather than schema and no class or field is minted per program. A knob with no ontology term is a LABEL ({name}, no node; item 33), so every setting fits this list and nothing needs an untyped bag. The entry has the same shape as a condition entry, and as a covariate's without `along`.",
+                            "documentation": "WHAT knob this is. Bound {strength: required, node_form: curie}, and UNIQUE within the list. Identity lives in a bound variable, so domain-specific knobs are DATA rather than schema and no class or field is minted per program. Every knob names a registered term; a name-only label ({name}, no node) is refused (Jess Haley 2026-12-03 [binding check armed after a corpus count], under [every variable binding required]; it replaces item 33's label), so a knob with no term gets one registered (T19) and nothing needs an untyped bag. The entry has the same shape as a condition entry, and as a covariate's without `along`.",
                             "constraints": {
                                 "binding": {
-                                    "strength": "preferred",
+                                    "strength": "required",
                                     "node_form": "curie"
                                 }
                             },

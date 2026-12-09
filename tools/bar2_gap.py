@@ -19,7 +19,11 @@ workflows call it by path.
              loss, listed). A source a batch pass changed with no round-trip
              inverse was not checked, so it makes the corpus NOT MEASURED, as
              does a report with no round trip; NOT MEASURED is never PASS.
-  GENERIC MIGRATION DONE  per corpus: integrity + lossless. This is "done" for
+  FLAT LAYOUT every v2 document in the flat layout, with session membership
+             stated (2026-12-01, Jess Haley, [flat layout is part of generic
+             migration]: "generic migration is not complete until it is built").
+             Read from the report's top-level `layout`; absent means nested.
+  GENERIC MIGRATION DONE  per corpus: integrity + lossless + flat layout. This is "done" for
              the generic stage, which is plumbing and frozen; a v1 document
              carried unchanged is not a defect of it. The DECIDED SHAPE verdict
              below it is the stricter test a per-dataset v2 import answers.
@@ -58,6 +62,24 @@ VERDICT per (corpus, v1 class present in it)
                to be PROVEN, which only a clean corpus run supplies.
   UNDECIDED    no decided shape is recorded (no targets, or target_source unknown)
                -- DONE cannot even be assessed.
+  CARRIED      the corpus carries some or all of the class's documents unchanged
+               as v1 (the round trip's `stored_as_v1_by_class`), each by a carry
+               register row. Not at decided shape, and the row says what it waits
+               for: usually a per-dataset import's map (`needs_mapping`) or NDI's
+               second pass. Read from the corpus, not from the ledger.
+  BATCH_PASS   the per-document migrator hands the class on, and a DID batch pass
+               converts it: the ledger records the pass (`build_state.
+               batch_pass_consumers`) or the round trip compared the documents
+               after a batch pass (`compared_after_batch_pass_by_class`). The pass's
+               output is not checked against a decided target list here (none is
+               recorded, or the pass's declaration does not name the class), so
+               this is NOT MEASURED -- never AT_DECIDED, never SUPERSEDED.
+
+WHY CARRIED AND BATCH_PASS EXIST (2026-12-08). Until then the verdict was read
+from the ledger's per-document migrator emission alone. A class the migrator
+hands on and a batch pass converts read "the migrator emits nothing" (SUPERSEDED)
+or UNDECIDED, and a class carried as v1 by a recorded carry row read the same --
+two different facts, neither of them a wrong shape, reported as one.
 
 A corpus is DONE (on the DID side) iff every class it contains is AT_DECIDED
 *and* the corpus passes INTEGRITY (0 quarantine / orphan / fragment, which this
@@ -77,6 +99,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LEDGER = HERE.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json"
+CARRY_REGISTER = HERE.parent / "schemas" / "registry" / "did_v2_carry_register.json"
 
 
 # ---- the husk/bridge overlay -------------------------------------------------
@@ -131,42 +154,47 @@ HUSK_BRIDGE = {
 # per-corpus DONE verdict needs the census of the FULL ndi.migrate.local output.
 SECOND_PASS = {
     "stimulus_presentation": {
-        "emits": "one method document per distinct stimulus (deduped; was "
-                 "visual_grating until 2026-10-21) + manipulation + item (was "
-                 "timed_sequence until 2026-10-04) whose value has one presentation "
-                 "dimension and the covariates `onset time`, `offset time` (when v1 "
-                 "recorded ends) and `control condition` (XCO:0000099, logical; when v1 "
-                 "named a control); item.value.offset / control_item were deleted "
-                 "2026-10-22 (data_body plan AMENDMENT 6)",
+        "emits": "one method document per distinct stimulus (deduped) + "
+                 "manipulation + item whose value has one presentation dimension "
+                 "and the covariates `onset time` (EMPTY:0000368), `offset time` "
+                 "(EMPTY:0000369, when v1 recorded ends) and `control condition` "
+                 "(XCO:0000099, logical; when v1 named a control); no "
+                 "item.value.offset / control_item (data_body plan AMENDMENT 6)",
         "assembler": "ndi.migrate.internal.stimulusPresentationToItem "
                      "(local.m, the stimulus step)",
-        "e2e": "TestStimulusPresentation / TestGratingValue (run 92 green) on the "
-               "SUPERSEDED key shape; the covariate shape (AMENDMENT 6, 2026-10-22) is "
-               "NOT YET MEASURED end to end. The signed decomposition replaced the "
-               "flattening pass 2026-08-17.",
+        "e2e": "TestStimulusPresentationItem, TestControlCovariate. Read at NDI-matlab "
+               "V2 3af8504a (2026-12-08): stimulusPresentationToItem.m writes the "
+               "covariates and names neither item.value.offset nor control_item.",
         "caveat": "a presentation with no responding animal is left as "
-                  "passthrough by the pass (measured as single_grating_candidates). "
-                  "At NDI 30a120cb3 the pass still writes item.value.offset and "
-                  "item.value.control_item (stimulusPresentationToItem.m), the shape "
-                  "AMENDMENT 6 deleted.",
+                  "passthrough by the pass (measured as single_grating_candidates); "
+                  "B's presentations have no clock and are carried (carry-109, "
+                  "NDI-matlab #785), so no corpus presentation is measured through "
+                  "this pass yet.",
     },
     "control_stimulus_ids": {
-        "emits": "NO v2 document: the control is folded into the presentation's "
-                 "item value as the `control condition` covariate (XCO:0000099, "
-                 "logical, true where the presentation was a control; all false for "
-                 "a v1 NaN control). Jess Haley, 2026-10-22 [control as covariate], "
-                 "did_v2_stimulus_response_model_plan.md, superseding "
-                 "[control record is a calculation]; responses point at the "
-                 "presentation only.",
-        "assembler": "the stimulus step of ndi.migrate.local, beside "
-                     "ndi.migrate.internal.stimulusPresentationToItem. At NDI "
-                     "30a120cb3 it is still ndi.migrate.internal.controlCalculation "
-                     "(local.m), minting the superseded calculation + item.",
-        "e2e": "NOT YET MEASURED on the covariate shape (TestControlCalculation, "
-               "NDI #1021 6d1585916, covered the superseded calculation).",
-        "caveat": "until NDI's second pass moves, a migrated corpus carries the "
-                  "superseded control calculation; the overlay records the decided "
-                  "shape, not a measurement of it.",
+        "emits": "a control-pairing `calculation` with the same id: software "
+                 "ndi_app_tuning_response, method the pairing rule, value the "
+                 "per-trial pairing, input_id the presentation manipulation and its "
+                 "entity_id (Jess Haley, 2026-10-26 [control pairing is a "
+                 "calculation], which amends [control as covariate]; 2026-10-27 "
+                 "[control pairing points at the presentation]); a standalone "
+                 "item's control stays carried (carry-090)",
+        "assembler": "the stimulus step of ndi.migrate.local "
+                     "(stimulusPresentationToItem.m controlCalculations)",
+        "e2e": "TestControlCovariate; the calculation is built (NDI-matlab 9b99061 "
+               "#1072, 1bf464ced).",
+        "caveat": "",
+    },
+    "daqmetadatareader_epochdata_ingested": {
+        "emits": "an opaque_body (same id) of its epoch's presentation manipulation, "
+                 "joined by session and epoch id (Jess Haley, 2026-10-26 [ingested "
+                 "stimulus file is a body of the presentation]); with no single "
+                 "match it stays v1",
+        "assembler": "ndi.migrate.internal.ingestedStimulusBodies (local.m)",
+        "e2e": "TestIngestedStimulusBodies. DID's pass 1 carries it for this pass "
+               "(carry-046).",
+        "caveat": "B's presentations are carried (carry-109), so on B its "
+                  "presentation is not there to join to.",
     },
     "ensemble": {
         "emits": "member_of edges + a derived (times,ids) cache",
@@ -207,8 +235,73 @@ def rung3_state(row) -> str:
     return "?"
 
 
-def verdict_for(v1_class, row):
-    """Return (verdict, detail) for one v1 class using the ledger row.
+def load_carry_register(path=CARRY_REGISTER):
+    """{row id: row} from the carry register; {} when it cannot be read (the
+    CARRIED detail then names no row, and says so)."""
+    try:
+        d = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {}
+    rows = d.get("rows", d) if isinstance(d, dict) else d
+    if isinstance(rows, dict):
+        rows = [dict(id=k, **v) for k, v in rows.items()]
+    return {r.get("id"): r for r in rows if isinstance(r, dict) and r.get("id")}
+
+
+def by_norm(counts):
+    """Sum a {class: n} map by normalised name (a report may spell one class
+    two ways, e.g. `imageStack` and `image_stack`)."""
+    out = {}
+    for k, v in (counts or {}).items():
+        out[norm(k)] = out.get(norm(k), 0) + (v or 0)
+    return out
+
+
+def carry_rows_for(v1_class, present_rows, register):
+    """The carry rows this report used that name the class, then the rows for
+    any class (`*`), as 'carry-NNN kind [decision tag]'."""
+    nc = norm(v1_class)
+    own, anyc = [], []
+    for rid in present_rows or []:
+        r = register.get(rid)
+        if not r:
+            continue
+        tag = (r.get("decision") or {}).get("tag", "")
+        text = f"{rid} {r.get('kind', '?')}" + (f" [{tag}]" if tag else "")
+        if norm(r.get("v1_class", "")) == nc:
+            own.append(text)
+        elif r.get("v1_class") == "*":
+            anyc.append(text)
+    return own, anyc
+
+
+def corpus_split(v1_class, docs, carried, batch, present_rows, register):
+    """(verdict, detail) from what the CORPUS did with the class, or None when the
+    corpus carried none of it and no batch pass is measured on it."""
+    if not carried and not batch:
+        return None
+    own, anyc = carry_rows_for(v1_class, present_rows, register)
+    # A row for any class (`*`) is named only when no row names the class: it
+    # is then the only candidate, and listing it beside a class's own row would
+    # suggest it applies there too.
+    rows = ("; ".join(own) if own else
+            ("no row names the class; a row for any class: " + "; ".join(anyc)
+             if anyc else "no row names the class"))
+    if carried:
+        return ("CARRIED",
+                (f"{carried} of {docs} carried unchanged as v1 by the carry register "
+                 f"({rows})"))
+    return ("BATCH_PASS",
+            (f"{batch} of {docs} converted by a DID batch pass and rebuilt clean in "
+             f"the round trip; their shape is NOT checked against a decided target "
+             f"list here"))
+
+
+def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
+                present_rows=None, register=None):
+    """Return (verdict, detail) for one v1 class using the ledger row and, when
+    given, what the corpus did with it (`docs` in the census, `carried` stored as
+    v1, `batch` compared after a batch pass).
 
     Matching is by NORMALISED name (lowercase, no underscores) because a corpus
     report's `source_census.by_class` keys are normalised (`stimuluspresentation`)
@@ -224,7 +317,31 @@ def verdict_for(v1_class, row):
                   f"NOT visible in a DID-only corpus report -- {sp['e2e']}")
         if sp["caveat"]:
             detail += f"  CAVEAT: {sp['caveat']}"
+        if carried:
+            detail += f"  (carried as v1 in DID's pass 1: {carried} of {docs})"
         return ("SECOND_PASS", detail)
+    if docs:
+        split = corpus_split(v1_class, docs, carried, batch, present_rows,
+                             register or {})
+        if split:
+            rest = docs - carried - batch
+            v, d = split
+            if v == "BATCH_PASS" and row is not None:
+                # The ledger credits the batch pass with the decided targets
+                # (rung 3 yes from the pass's declaration): the documents the
+                # round trip compared after it are at decided shape.
+                v2, d2 = verdict_for(v1_class, row)
+                if v2 == AT:
+                    return (AT, (f"{batch} of {docs} converted by a DID batch pass "
+                                 f"and rebuilt clean in the round trip; {d2}"))
+            if v == "CARRIED" and batch:
+                d += (f"; {batch} converted by a DID batch pass and rebuilt clean "
+                      f"in the round trip (shape NOT checked here)")
+            if v == "CARRIED" and rest > 0:
+                # The documents not carried are judged as before, and said.
+                v2, d2 = verdict_for(v1_class, row)
+                d += f"; the other {rest}: {v2} -- {d2}"
+            return (v, d)
     if row is None:
         return ("UNDECIDED", "class is not in the coverage ledger at all")
     r3 = rung3_state(row)
@@ -246,13 +363,20 @@ def verdict_for(v1_class, row):
                  f"(target_source={tsrc}, rung3={r3})"))
     if disp == "persist" and not decided:
         return ("AT_DECIDED", f"persist 1:1 (target_source={tsrc})")
+    bp = (row.get("build_state") or {}).get("batch_pass_emits") or {}
+    if bp and not decided:
+        return ("BATCH_PASS",
+                ("the migrator hands it on; the batch pass(es) "
+                 + "; ".join(f"{p} -> {t}" for p, t in sorted(bp.items()))
+                 + " convert it. No decided target list is recorded, so the "
+                   "shape is NOT checked here"))
     return ("UNDECIDED",
             (f"no decided shape recorded (targets={targets or '-'}, "
              f"target_source={tsrc}, disposition={disp}, rung3={r3})"))
 
 
 AT = "AT_DECIDED"
-FAIL_KINDS = ("SUPERSEDED", "HUSK", "BRIDGE", "UNDECIDED")
+FAIL_KINDS = ("CARRIED", "BATCH_PASS", "SUPERSEDED", "HUSK", "BRIDGE", "UNDECIDED")
 
 
 def lossless_for(rep):
@@ -310,6 +434,24 @@ def lossless_for(rep):
     return ("PASS", "; ".join(parts))
 
 
+def flat_layout_for(rep):
+    """FLAT LAYOUT, required for GENERIC MIGRATION DONE (Jess Haley, 2026-12-01
+    [flat layout is part of generic migration], did_v2_go_forward_class_audit.md:
+    "generic migration is not complete until it is built"; tracked in
+    Waltham-Data-Science/did-schema#414). A corpus report states it with a
+    top-level `layout` of "flat", the schema's switch-window key ([layout key is
+    flat or absent]). Absent means nested: today's v2 documents have class
+    blocks, so a report that does not say "flat" is NOT flat. Returns
+    (passed, detail)."""
+    lay = rep.get("layout")
+    if lay == "flat":
+        return (True, 'the report states layout "flat"')
+    return (False, (f"the report states layout {lay!r}" if lay is not None else
+                    "the report states no layout, so its v2 documents are nested "
+                    "(class blocks); [flat layout is part of generic migration] "
+                    "is not built (did-schema#414)"))
+
+
 def read_report(path):
     rep = json.loads(Path(path).read_text())
     name = rep.get("corpus") or rep.get("name") or Path(path).stem.replace("-summary", "")
@@ -350,8 +492,23 @@ def find_reports(roots):
     return uniq
 
 
-def run(roots, ledger_path=LEDGER, only=None, verbose=False):
+def corpus_counts(rep):
+    """(carried by class, batch-pass by class, carry rows used), normalised.
+    Carried is the round trip's `stored_as_v1_by_class` (measured), else the
+    report's `carried_as_v1.by_class`."""
+    rt = rep.get("whole_batch_round_trip") or {}
+    cav = rep.get("carried_as_v1") or {}
+    carried = rt.get("stored_as_v1_by_class")
+    if carried is None:
+        carried = cav.get("by_class") or {}
+    batch = rt.get("compared_after_batch_pass_by_class") or {}
+    return by_norm(carried), by_norm(batch), cav.get("register_rows") or []
+
+
+def run(roots, ledger_path=LEDGER, only=None, verbose=False,
+        register_path=CARRY_REGISTER):
     ledger = load_ledger(ledger_path)
+    register = load_carry_register(register_path)
     ledger_norm = {norm(k): v for k, v in ledger.items()}
     reports = find_reports(roots)
     print(f"DENOMINATOR: {len(roots)} root(s) named, {len(reports)} corpus "
@@ -376,20 +533,23 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False):
         loss_state, loss_detail = lossless_for(rep)
         print(f"  LOSSLESS (every v1 document carried, converted or unchanged as v1): "
               f"{loss_detail} -> {loss_state}")
-        if not integrity:
+        flat, flat_detail = flat_layout_for(rep)
+        print(f"  FLAT LAYOUT (every v2 document flat, membership stated): "
+              f"{flat_detail} -> {'PASS' if flat else 'FAIL'}")
+        if not integrity or loss_state == "FAIL" or not flat:
             generic = "NOT DONE"
         elif loss_state == "PASS":
             generic = "DONE"
-        elif loss_state == "FAIL":
-            generic = "NOT DONE"
         else:
             generic = "NOT MEASURED"
-        print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless): {generic}")
-        buckets = {AT: [], "SECOND_PASS": [], "SUPERSEDED": [],
-                   "HUSK": [], "BRIDGE": [], "UNDECIDED": []}
+        print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless + flat "
+              f"layout): {generic}")
+        buckets = {AT: [], "SECOND_PASS": [], **{k: [] for k in FAIL_KINDS}}
+        carried_n, batch_n, rows_used = corpus_counts(rep)
         for c in present:
             row = ledger_norm.get(norm(c))
-            v, detail = verdict_for(c, row)
+            v, detail = verdict_for(c, row, census[c], carried_n.get(norm(c), 0),
+                                    batch_n.get(norm(c), 0), rows_used, register)
             name = row["v1_class"] if row else c   # readable name when matched
             buckets.setdefault(v, []).append((name, census[c], detail))
         n_at = len(buckets[AT])
