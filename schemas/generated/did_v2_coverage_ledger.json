@@ -751,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1294,
+          "accepted_lines": 1297,
           "accepted_lines_by_kind": {
-            "Decided by": 1174,
+            "Decided by": 1177,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9204,6 +9204,30 @@
               "tag": "fit registry rows corrected",
               "date": "2026-12-09",
               "anchor": "Decided by Jess Haley, 2026-12-09 [fit registry rows"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2965,
+              "kind": "Decided by",
+              "tag": "body weight term",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [body weight term]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2967,
+              "kind": "Decided by",
+              "tag": "builder test terms substituted",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [builder test terms"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2969,
+              "kind": "Decided by",
+              "tag": "#91 superseded",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [#91 superseded]"
             },
             {
               "document": "did_v2_image_model_plan.md",
