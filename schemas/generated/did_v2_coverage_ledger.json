@@ -751,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1292,
+          "accepted_lines": 1294,
           "accepted_lines_by_kind": {
-            "Decided by": 1172,
+            "Decided by": 1174,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9190,6 +9190,22 @@
               "anchor": "Decided by Jess Haley, 2026-12-08 [support channel is a"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2961,
+              "kind": "Decided by",
+              "tag": "session query is member_of_session",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [session query is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2963,
+              "kind": "Decided by",
+              "tag": "fit registry rows corrected",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [fit registry rows"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -15262,7 +15278,7 @@
       ],
       "second_pass": [],
       "how": "generic curve fit -> a goodness-of-fit observation + score (fit_function carried as method) + anchor",
-      "target_flags": "fit_parameters vector deferred. DECIDED 2026-09-29 (#73 review item 68, jess; signed by the [spatial_transcriptomics_family] sign-off in did_v2_spatial_transcriptomics_plan.md, which agrees the #73 review items 1-71): target is `model_fit_calculation` (input_id -> the fit_example_data_id document; subject = its subject); fit_name -> model, fit_equation -> equation, fit_parameters + fit_parameter_names zipped -> coefficients[], fit_constraints -> constraints[], fit_sse -> goodness.sse, fit_data paths -> input_field / output_field. A fitted document with no subject is refused (counted) and keeps the v1 tombstone. The migrator today looks for an `element_id` the template never declares, so every document passes through unchanged.",
+      "target_flags": "the migrator carries every `fitcurve` whole as v1 and counted (carry-199) until the fit-type table of [free-text fits by a table per fit] maps its fit type ([fitcurve carried until its table], [unused fit conversion deleted], Jess Haley, did_v2_go_forward_class_audit.md; did-schema#478); `decided_targets` is the target once that table exists ([fit classes kept; session list rebuilt]). The `how` text and the text below predate those decisions ([fit registry rows corrected], Jess Haley, 2026-12-09). | fit_parameters vector deferred. DECIDED 2026-09-29 (#73 review item 68, jess; signed by the [spatial_transcriptomics_family] sign-off in did_v2_spatial_transcriptomics_plan.md, which agrees the #73 review items 1-71): target is `model_fit_calculation` (input_id -> the fit_example_data_id document; subject = its subject); fit_name -> model, fit_equation -> equation, fit_parameters + fit_parameter_names zipped -> coefficients[], fit_constraints -> constraints[], fit_sse -> goodness.sse, fit_data paths -> input_field / output_field. A fitted document with no subject is refused (counted) and keeps the v1 tombstone. The migrator today looks for an `element_id` the template never declares, so every document passes through unchanged.",
       "decided_by_citation": {
         "document": "did_v2_spatial_transcriptomics_plan.md",
         "tag": "spatial_transcriptomics_family",
@@ -24685,7 +24701,7 @@
       ],
       "second_pass": [],
       "how": "r_squared -> a goodness-of-fit observation + score (fit_function as method) + anchor",
-      "target_flags": "fit_parameters + fit file (possibly opaque_body) deferred DECIDED (#73 audit 2 D7, jess 2026-09-29; signed by the [#73 audit 2, D1-D13] sign-off in did_v2_spatial_transcriptomics_plan.md): vmspikefit -> model_fit_calculation -- its input (`fit_input_id`) is in the dataset, so it is a calculation, not a score_observation; subject from element_id; fit_sse_perpoint -> goodness.sse_per_point. The migrator follows (PR #76 checklist).",
+      "target_flags": "the migrator carries every `vmspikefit` whole as v1 and counted (carry-200) until the fit-type table of [free-text fits by a table per fit] maps its fit type ([free-text fits by a table per fit], [unused fit conversion deleted], Jess Haley, did_v2_go_forward_class_audit.md; did-schema#478); `decided_targets` is the target once that table exists ([fit classes kept; session list rebuilt]). The `how` text and the text below predate those decisions ([fit registry rows corrected], Jess Haley, 2026-12-09). | fit_parameters + fit file (possibly opaque_body) deferred DECIDED (#73 audit 2 D7, jess 2026-09-29; signed by the [#73 audit 2, D1-D13] sign-off in did_v2_spatial_transcriptomics_plan.md): vmspikefit -> model_fit_calculation -- its input (`fit_input_id`) is in the dataset, so it is a calculation, not a score_observation; subject from element_id; fit_sse_perpoint -> goodness.sse_per_point. The migrator follows (PR #76 checklist).",
       "decided_by_citation": {
         "document": "did_v2_spatial_transcriptomics_plan.md",
         "tag": "#73 audit 2, D1-D13",
