@@ -85,7 +85,11 @@ LEDGER_MD = os.path.join(REPO_ROOT, "docs", "generated", "did_v2_coverage_ledger
 # [lock moved to NDI main]), so 116.
 # A classifier whose denominator quietly shrinks is the failure every operating
 # rule in CLAUDE.md is written against.
-V1_UNIVERSE = 116
+# 120: the ledger reads NDIcalc-vis-matlab's templates at the locked commit
+# (did-schema #522, 2026-12-09), which adds the four calculator classes no
+# migrator names: hartley_reverse_correlation, reverse_correlation,
+# speed_tuning_bootstrap and speedtuning_bootstrap_calc.
+V1_UNIVERSE = 120
 
 # The completion rungs, written out here rather than imported so a change to
 # coverage.py's tuple is a test failure and not a silent redefinition. A FIFTH
@@ -699,10 +703,19 @@ class TestTheCommittedLedger(unittest.TestCase):
         # WHOLE AS v1 once its tombstone was deleted ([carried v1 validates
         # against NDI templates], tools/veta_record.py CARRIED_AS_V1) -- so it
         # moved to `nothing_built_but_excused_rows`, beside the dissolutions.
+        # 7 -> 11 on 2026-12-09: the ledger reads NDIcalc-vis-matlab's
+        # templates (did-schema #522), so its four calculator classes with no
+        # migrator get rows, and nothing is built for them: they are carried
+        # whole as v1 by DID-matlab's noMigratorCarryRows, as `animalsubject`
+        # and the two demo series are ([last rename-pass classes] carry-168 /
+        # carry-169; [bootstrap classes carried for now] carry-203 / carry-204).
         self.assertEqual(cap["genuinely_untouched_rows"], [
             "animalsubject", "base", "calculator",
             "demoNDISeries", "demoNDISeriesMixed",
-            "imageStack_parameters", "mock"])
+            "hartley_reverse_correlation",
+            "imageStack_parameters", "mock",
+            "reverse_correlation", "speed_tuning_bootstrap",
+            "speedtuning_bootstrap_calc"])
 
     def test_a_signed_dissolution_is_not_counted_as_untouched(self):
         # The rows that separate "nothing built" from "nothing known".
@@ -1230,7 +1243,10 @@ class TestMutationsRedden(unittest.TestCase):
         rows = _with_governance(
             _reclassify(copy.deepcopy(_rows()), coverage.CORPUS_SCAN))
         rollup = coverage._stage_rollup(rows, None)
-        self.assertEqual(rollup["capped"]["genuinely_untouched"], 7,
+        # 11 since 2026-12-09: the four NDIcalc-vis calculator classes the
+        # ledger now reads (did-schema #522); see
+        # test_the_untouched_rows_are_the_ones_we_expect
+        self.assertEqual(rollup["capped"]["genuinely_untouched"], 11,
                          "precondition: eight rows have nothing built and "
                          "nothing excused. Nine until `generic_file` was "
                          "credited to did2.convert.foldGenericFiles (OPEN_WORK "

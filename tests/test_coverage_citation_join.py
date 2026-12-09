@@ -51,7 +51,11 @@ LEDGER_MD = os.path.join(DOCS, "generated", "did_v2_coverage_ledger.md")
 # 115: NDI-matlab#979 added lightsheetZarrPyramid + lightsheetZarrLevel (2026-10).
 # 116: NDI-matlab main added spatialGeneExpressionROI (2026-11-02); the lock
 # moved to it on 2026-11-09 ([lock moved to NDI main]).
-V1_UNIVERSE = 116
+# 120: the ledger reads NDIcalc-vis-matlab's templates at the locked commit
+# (did-schema #522, 2026-12-09), which adds the four calculator classes no
+# migrator names: hartley_reverse_correlation, reverse_correlation,
+# speed_tuning_bootstrap and speedtuning_bootstrap_calc.
+V1_UNIVERSE = 120
 
 
 def _ledger():
