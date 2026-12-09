@@ -3227,6 +3227,26 @@
       "decides": "the symbol-to-term table for the fit type",
       "resolved_by": "the fit type's table, approved by the team (Waltham-Data-Science/did-schema#478)",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-201",
+      "v1_class": "stimulus_presentation",
+      "fields": [
+        "stimuli.parameters.<a key the stimulus kind's decided table does not map to a registered term>"
+      ],
+      "when": "a NewStim parameter key (a top-level key, a `dispprefs` entry, or an rcgratingstim base grating's key) that the recipe table of its stimulus kind does not map to a registered term, including a key whose row is not yet decided (the open rows of did-schema#89): the stimulus converts, and the key is not written as a method parameter with a name-only variable but held in the run's migration report as a carried field and counted (NDI-matlab +migrate/+internal/stimulusRecipe.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "stimulus parameters by a closed mapping"
+      },
+      "homes": [
+        "a method parameter whose variable is a registered term, from the stimulus kind's recipe table"
+      ],
+      "decides": "the registered term (and value terms) for the key, in a batch brought to the team",
+      "resolved_by": "the key's row in the stimulus kind's recipe table, approved by the team (Waltham-Data-Science/did-schema#89)",
+      "kind_basis": "decided",
+      "scope": "field"
     }
   ]
 }
