@@ -436,8 +436,8 @@
       "by_stage_reached": {
         "0": 14,
         "1": 25,
-        "2": 17,
-        "3": 60,
+        "2": 16,
+        "3": 61,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -456,8 +456,8 @@
         },
         "3": {
           "not measured": 32,
-          "yes": 58,
-          "no": 18,
+          "yes": 59,
+          "no": 17,
           "n/a": 8
         },
         "4": {
@@ -467,7 +467,7 @@
       "per_stage_satisfied_independently": {
         "1": 102,
         "2": 76,
-        "3": 58,
+        "3": 59,
         "4": 0
       },
       "capped": {
@@ -479,8 +479,8 @@
         "highest_rung_satisfied_independently_histogram": {
           "0": 13,
           "1": 27,
-          "2": 18,
-          "3": 58,
+          "2": 17,
+          "3": 59,
           "4": 0
         },
         "genuinely_untouched": 7,
@@ -751,9 +751,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1299,
+          "accepted_lines": 1300,
           "accepted_lines_by_kind": {
-            "Decided by": 1179,
+            "Decided by": 1180,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9244,6 +9244,14 @@
               "tag": "bootstrap classes carried for now",
               "date": "2026-12-09",
               "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2975,
+              "kind": "Decided by",
+              "tag": "probe_geometry row corrected",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [probe_geometry row"
             },
             {
               "document": "did_v2_image_model_plan.md",
@@ -19075,8 +19083,9 @@
         "time_reference"
       ],
       "decided_targets": [
-        "observation + position",
-        "assertion + term",
+        "observation + length",
+        "coordinate_system",
+        "assertion + text",
         "time_reference"
       ],
       "decided_targets_source": "curated_targets_file",
@@ -19088,14 +19097,15 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 3,
+        "schema_targets_named": 4,
         "schema_targets_built": [
-          "assertion + term",
-          "observation + position",
+          "assertion + text",
+          "coordinate_system",
+          "observation + length",
           "time_reference"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -19112,7 +19122,7 @@
       ],
       "second_pass": [],
       "how": "ONE observation + length PER POPULATED SPATIAL AXIS about the probe-subject (probe_id) + an optional probe_model assertion + term + anchor. The real NDI class is three already-named parallel per-site arrays (site_locations_leftright/_frontback/_depth) with a shared `unit`, not an N-by-D matrix, so each axis keeps its own name instead of being concatenated into one anonymous array",
-      "target_flags": "guarded: errors on the invented channel_positions/position_units/probe_type shape. Those names never existed, so channel_positions never matched and EVERY document was carried through unconverted. STILL DROPPED: shank_id, contact_shape+width/height/radius, manufacturer, has_planar_contour, contour_x/y -- needs a contact-geometry model -- DECIDED 2026-09-25 (#73 review item 4, recorded under item 50, not yet built in the migrator): probe sites are ONE position_observation (a position in the probe's coordinate_system), not one length_observation per axis.",
+      "target_flags": "decided_targets follow the later decisions ([probe_geometry row corrected], Jess Haley, 2026-12-09, did_v2_go_forward_class_audit.md; did-schema#522): site positions are one `observation + length` per populated axis under NCIT X-, Y- and Z-Coordinate (C44477-C44479) ([site positions are coordinates], 2026-10-27), each linked by `coordinate_system_id` to the probe's one `coordinate_system` ([site frame is a coordinate system], 2026-10-27), and the probe model is text under NCIT:C99285 \"Model Number\" ([fixture terms F21-F26] F21, 2026-12-01); a document with contact detail is carried whole (carry-001, [probe contact geometry carried]). The `how` text and the text below predate those decisions (the 2026-09-25 #73 item 4 'ONE position_observation' is superseded by them). | guarded: errors on the invented channel_positions/position_units/probe_type shape. Those names never existed, so channel_positions never matched and EVERY document was carried through unconverted. STILL DROPPED: shank_id, contact_shape+width/height/radius, manufacturer, has_planar_contour, contour_x/y -- needs a contact-geometry model -- DECIDED 2026-09-25 (#73 review item 4, recorded under item 50, not yet built in the migrator): probe sites are ONE position_observation (a position in the probe's coordinate_system), not one length_observation per axis.",
       "decided_by_citation": {
         "document": "did_v2_spatial_transcriptomics_plan.md",
         "tag": "spatial_transcriptomics_family",
@@ -19162,10 +19172,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 2,
-        "reached_name": "its decided target classes EXIST in the build",
-        "blocked_by": 3,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -19177,13 +19187,13 @@
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
             "state": "yes",
-            "why": "all 3 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "why": "all 4 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "no",
-            "why": "the decided target(s) `observation + position`, `assertion + term`, `time_reference` are not all among what the migrator emits today (`observation + length`, `coordinate_system`, `assertion + text`, `time_reference`). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -19193,7 +19203,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 2,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
