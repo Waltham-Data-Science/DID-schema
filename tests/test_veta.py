@@ -1013,7 +1013,11 @@ def test_phase1_source_cleanup_and_dep_typing():
     # keeps the field: that is the writer's shape.
     im_fields = [f["name"] for f in RECORDS["ingestion_manifest"][1]["fields"]]
     assert "epochprobemap" not in im_fields, im_fields
-    assert "files" in im_fields, im_fields
+    # [manifest file list is file_paths] (Jess Haley, 2026-12-01, #414): the
+    # file list is `file_paths`; `files` is gone (it also collided with the
+    # envelope key `files` on the flat schema)
+    assert "file_paths" in im_fields, im_fields
+    assert "files" not in im_fields, im_fields
     # the serialized probe map stays on the v1 document (NDI's template), which
     # is what resolveEpochProbemap decomposes
     assert "epochprobemap" in gt_efi["fields"], gt_efi["fields"]
