@@ -150,6 +150,7 @@ independent vs. correlated discussion.
 |--------------|----------------|----------------|---------|
 | `isa`        | classname      | —              | Document is of class `param1` or has `param1` somewhere in its superclass chain. `field` must be `""`. |
 | `depends_on` | dependency name| dependency value | Document has a `_depends_on` entry whose name is `param1` and whose value is `param2`. |
+| `member_of_session` | session id, or a list of them | — | Document is a member of session `param1` (or of any one in the list), by stated session membership: the `session_membership` index, which lists every session a document belongs to, supporting documents included. A carried v1 document matches through its own `base.session_id`. `field` must be `""`. Decided by Jess Haley, 2026-12-09 [session query is member_of_session] (`docs/plans/did_v2_go_forward_class_audit.md`). |
 
 ## Negation
 
@@ -208,7 +209,10 @@ schema authors must not assume `_queryable: true` makes them work:
 3. **Cross-document joins inside a single query.** Each query evaluates
    against one document at a time. `depends_on` is the only cross-document
    primitive and it tests a static dependency declaration, not arbitrary
-   join predicates. Multi-step queries are composed in consumer code by
+   join predicates. `member_of_session` is not a join either: it reads the
+   `session_membership` index that the database keeps
+   ([session membership is its own table]), so one document on its own,
+   without its database, cannot answer it. Multi-step queries are composed in consumer code by
    issuing successive queries.
 
 These gaps are not bugs. They are the price of keeping the query model
