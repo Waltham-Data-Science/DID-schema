@@ -17304,6 +17304,20 @@
             "synonyms": [
                 "support channel"
             ]
+        },
+        {
+            "name": "Body Weight",
+            "node": "NCIT:C81328",
+            "definition": "The weight of a subject.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-09 [body weight term], did_v2_go_forward_class_audit.md: a subject's body weight as a measured variable. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-09, label Body Weight, definition 'The weight of a subject.'); NDI-matlab 680094b5 +setup/+conv/+hunsberger/TreatmentCreator.m writes it for InitialWeight_g_",
+            "first_used_in": "NDI-matlab Hunsberger and Babu converters (InitialWeight_g_); DID-matlab fixture testBuildNumericShapeReaders",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }

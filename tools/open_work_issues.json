@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-09T02:29:41Z",
+    "fetched_at": "2026-12-09T17:07:52Z",
     "issues": {
         "VH-Lab/DID-matlab#401": {
             "author": "jesshaley",
@@ -42,13 +42,6 @@
             "state": "open",
             "state_reason": "reopened",
             "title": "Bindings become required: `variable` on every statement, and a node on every term (OPEN_WORK #129, #32)"
-        },
-        "Waltham-Data-Science/DID-schema#91": {
-            "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
-            "title": "Spatial-transcriptomics tiles and cells onto the data_body fields (axes, format, compression) (OPEN_WORK #125)"
         },
         "Waltham-Data-Science/empty-ontology#37": {
             "author": "jesshaley",
