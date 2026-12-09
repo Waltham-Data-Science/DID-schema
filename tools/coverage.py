@@ -67,6 +67,12 @@ CORPUS_SCAN = {"measured": False, "denominator": None,
 TEMPLATE_SCAN = {"candidates": 0, "unreadable": 0, "unparseable": 0,
                  "not_a_document_class": 0, "classes": 0,
                  "refs_tried": [], "source": None}
+# NDIcalc-vis-matlab's calculator templates (part C of v1_classes): read at the
+# locked commit, counted apart, so a calculator class with no DID migrator still
+# gets a row (did-schema #522: speed_tuning_bootstrap and
+# speedtuning_bootstrap_calc had none). NOT MEASURED when there is no checkout.
+NDICALC_SCAN = {"measured": False, "source": None, "candidates": 0,
+                "classes": 0, "added": [], "why": None}
 
 
 def targets_map():
@@ -107,6 +113,7 @@ def find_repo(name, env):
 
 NDI = find_repo("NDI-matlab", "NDI_MATLAB")
 DIDM = find_repo("DID-matlab", "DID_MATLAB")
+NDICALC = find_repo("NDIcalc-vis-matlab", "NDICALC_VIS_MATLAB")
 
 
 def snake(name):
@@ -351,6 +358,41 @@ def _ndi_worktree_templates():
     return out
 
 
+def _ndicalc_templates():
+    """{class_name: 'path @rev'} for NDIcalc-vis-matlab's templates
+    (ndi_common/database_documents/**.json) at the locked commit
+    (`sibling_lock.main_refs`), or {} with NDICALC_SCAN saying why."""
+    import subprocess
+    if not NDICALC:
+        NDICALC_SCAN["why"] = "no NDIcalc-vis-matlab checkout"
+        return {}
+    ddir = "ndi_common/database_documents"
+    for ref, rev in sibling_lock.main_refs("NDIcalc-vis-matlab"):
+        try:
+            files = subprocess.run(
+                ["git", "-C", NDICALC, "ls-tree", "-r", "--name-only", rev, "--", ddir],
+                capture_output=True, text=True, check=True).stdout.splitlines()
+        except (OSError, subprocess.CalledProcessError) as exc:
+            NDICALC_SCAN["why"] = f"{ref} @ {rev}: {type(exc).__name__}"
+            continue
+        out = {}
+        wanted = [f for f in files if f.endswith(".json")]
+        NDICALC_SCAN["candidates"] = len(wanted)
+        for f in wanted:
+            try:
+                d = json.loads(subprocess.run(
+                    ["git", "-C", NDICALC, "show", f"{rev}:{f}"],
+                    capture_output=True, text=True, check=True).stdout)
+            except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+                continue
+            cn = d.get("document_class", {}).get("class_name") if isinstance(d, dict) else None
+            if cn:
+                out[cn] = f"NDIcalc-vis-matlab {f} @{ref}"
+        NDICALC_SCAN.update(measured=True, source=f"{ref}@{rev}", classes=len(out), why=None)
+        return out
+    return {}
+
+
 def v1_classes():
     """The complete did_v1 SOURCE-class universe, keyed to its provenance.
 
@@ -392,6 +434,20 @@ def v1_classes():
                     continue
                 out[cn] = f"app-generated (migrators_{pkg}, no NDI template)"
                 have.add(cn)
+    # C. NDIcalc-vis-matlab calculator templates, at the locked commit: a
+    #    calculator class whose documents real corpora can hold even when no DID
+    #    migrator consumes it (did-schema #522). Run after B, and matched
+    #    ignoring case and underscores, so a class B already holds under its
+    #    migrator's spelling (contrast_sensitivity_calc for the template's
+    #    contrastsensitivity_calc) is not counted twice.
+    def _key(c):
+        return c.replace("_", "").lower()
+    held = {_key(c) for c in out}
+    for cn, prov in sorted(_ndicalc_templates().items()):
+        if _key(cn) not in held:
+            out[cn] = prov
+            held.add(_key(cn))
+            NDICALC_SCAN["added"].append(cn)
     return out
 
 
@@ -3950,6 +4006,14 @@ def main():
     if ts["unreadable"] or ts["unparseable"]:
         print("  *** SOME TEMPLATES WERE NOT CAPTURED. The v1 universe below is "
               "over the survivors.")
+    nc = NDICALC_SCAN
+    if nc["measured"]:
+        print(f'  DENOMINATOR: NDIcalc-vis-matlab templates from {nc["source"]} -- '
+              f'{nc["candidates"]} candidate(s), {nc["classes"]} class(es); '
+              f'{len(nc["added"])} not already a v1 class (by name, ignoring case and underscores), added: '
+              + (", ".join(sorted(nc["added"])) or "none"))
+    else:
+        print("  NDIcalc-vis-matlab templates: NOT MEASURED -- " + str(nc["why"]))
     tm = TARGETS_SCAN
     print("  DENOMINATOR: curated target map -- "
           + (f'{tm["rows"]} class row(s) read from '
