@@ -1608,8 +1608,8 @@ field). If one decides a class's disposition, that class should cite it.
 | disposition | count |
 |---|---|
 | consumed by migrator (no tombstone) | 95 |
-| no V_eta home, no migrator -- UNVERIFIED | 14 |
-| UNMAPPED (needs a V_eta home) | 3 |
+| no V_eta home, no migrator -- UNVERIFIED | 16 |
+| UNMAPPED (needs a V_eta home) | 5 |
 | test/demo fixture (non-production) | 2 |
 | dissolved → subject | 1 |
 | persist | 1 |
@@ -1622,10 +1622,12 @@ field). If one decides a class's disposition, that class should cite it.
 - `epochid`
 - `filter`
 - `generic_file`
+- `hartley_reverse_correlation`
 - `imageCollection`
 - `imageStack_parameters`
 - `ngrid`
 - `projectvar`
+- `reverse_correlation`
 - `stimulus_parameter_table`
 - `stimulus_response`
 - `stimulus_response_scalar_parameters`
