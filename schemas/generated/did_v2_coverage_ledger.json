@@ -786,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1313,
+          "accepted_lines": 1318,
           "accepted_lines_by_kind": {
-            "Decided by": 1193,
+            "Decided by": 1198,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9391,6 +9391,46 @@
               "tag": "probe map class name",
               "date": "2026-12-10",
               "anchor": "Decided by Jess Haley, 2026-12-10 [probe map class name]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3003,
+              "kind": "Decided by",
+              "tag": "DAQ setup is statements about the rig",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [DAQ setup is statements"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3005,
+              "kind": "Decided by",
+              "tag": "clock alignment setup is statements about the rigs",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [clock alignment setup is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3007,
+              "kind": "Decided by",
+              "tag": "reader nickname spelling not kept",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [reader nickname spelling"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3009,
+              "kind": "Decided by",
+              "tag": "dataset-level documents have no session membership",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [dataset-level documents"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3011,
+              "kind": "Decided by",
+              "tag": "an interaction's time is shared or inline, and names its frame",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [an interaction's time is"
             },
             {
               "document": "did_v2_image_model_plan.md",

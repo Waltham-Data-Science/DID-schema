@@ -342,7 +342,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1313 decision line(s) accepted, 2 rejected; 45 cited by a class, 1268 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1318 decision line(s) accepted, 2 rejected; 45 cited by a class, 1273 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1420,6 +1420,11 @@ field). If one decides a class's disposition, that class should cite it.
 - a bare-date manipulation belongs to its entity's sessions. "Decided by Jess Haley, 2026-12-10 [a bare-date manipulation" (did_v2_go_forward_class_audit.md:2997).
 - DID Dab test reads only Dabrowska. "Decided by Jess Haley, 2026-12-10 [DID Dab test reads only" (did_v2_go_forward_class_audit.md:2999).
 - probe map class name. "Decided by Jess Haley, 2026-12-10 [probe map class name]" (did_v2_go_forward_class_audit.md:3001).
+- DAQ setup is statements about the rig. "Decided by Jess Haley, 2026-12-10 [DAQ setup is statements" (did_v2_go_forward_class_audit.md:3003).
+- clock alignment setup is statements about the rigs. "Decided by Jess Haley, 2026-12-10 [clock alignment setup is" (did_v2_go_forward_class_audit.md:3005).
+- reader nickname spelling not kept. "Decided by Jess Haley, 2026-12-10 [reader nickname spelling" (did_v2_go_forward_class_audit.md:3007).
+- dataset-level documents have no session membership. "Decided by Jess Haley, 2026-12-10 [dataset-level documents" (did_v2_go_forward_class_audit.md:3009).
+- an interaction's time is shared or inline, and names its frame. "Decided by Jess Haley, 2026-12-10 [an interaction's time is" (did_v2_go_forward_class_audit.md:3011).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
