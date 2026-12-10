@@ -107,13 +107,17 @@ names: "Bar-1" there means integrity, "Bar-2" means done.)*
   decided final V_eta shape (no husks, no preserved raw bridges, no
   passed-through v1 tombstones, no superseded emissions), AND corpus-proven.
   Only the classes that corpus contains count.
-- **Done, for a migrated corpus** *(2026-10-24, `did_v2_go_forward_class_audit.md`
-  [migration not generalizable], [v1 import stages])*: integrity AND lossless
-  (every v1 item is carried, at a V_eta shape or unchanged as v1). Generic
-  migration is plumbing and is frozen; a v1 document carried unchanged is not a
-  defect of the generic stage. A *publishable* v2 dataset is a per-dataset
-  import whose meaning decisions are recorded in its decision workbook; the
-  definition above applies to that import, not to the generic stage.
+- **Done, for generic migration** *(2026-12-10, Jess Haley,
+  `did_v2_go_forward_class_audit.md` [generic migration means every class is
+  settled]; replaces the "lossless" definition of 2026-10-24)*: (1) every v2
+  class is settled: the class files, and the terms, bindings and statements
+  migration writes into them, have a decided final shape the team would defend
+  if designing from scratch; (2) every v1 class has a settled v2 home, and no
+  class is dropped or carried over in its v1 shape; (3) a v1 document that does
+  not migrate is one that is malformed or missing information: it stays
+  readable in the original v1 dataset and the run reports it by id with the
+  reason. A *publishable* v2 dataset is still a per-dataset import whose
+  meaning decisions are recorded in its decision workbook.
 - Report each corpus as **done** or **not done**, with the list of what is
   missing, the number and the run. Never report integrity as done.
 - Every corpus figure recorded before the migrator port landed on DID-matlab
@@ -482,9 +486,9 @@ or the status board.
 - **No corpus is reported done.** On DID-matlab 82453f4 (Test code run
   39907038888, 2026-10-23) every corpus passes integrity, and the done report
   reads "DONE on the DID side; PENDING the NDI e2e for the second-pass
-  class(es)" for 20211116, B, Dab, JH and Soph. 13 v1 classes stay as v1
-  documents by decision ([v1 passthroughs accepted]), so a corpus holding one
-  is not done.
+  class(es)" for 20211116, B, Dab, JH and Soph. The classes [v1 passthroughs accepted]
+  kept as v1 now each need a settled v2 home ([generic migration means every
+  class is settled], #535), so a corpus holding one is not done.
 - **`BindingConformance` is disarmed by default.** DID-matlab
   `+did2/+schema/cache.m` reads it with `envFlag('DID_ENFORCE_BINDING_CONFORMANCE')`,
   so it is on only when set. `RequiredDependencies`, `NonVacuousFields` and
