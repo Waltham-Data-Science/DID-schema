@@ -21,7 +21,7 @@ def test_subject_type_is_an_optional_bound_term_over_seven_values():
     did_v2_entity_composition_plan.md sec. 4): REQUIRED now, because it is what
     tells a worm from a dataset, and widened past the seven physical kinds,
     which it still begins with."""
-    t = _fields("entity")["type"]
+    t = _fields("entity")["entity_type"]
     assert t["type"] == "ontology_term"
     assert t["mustBeNonEmpty"] is True
     b = t["constraints"]["binding"]
@@ -39,8 +39,8 @@ def test_subject_type_is_an_optional_bound_term_over_seven_values():
 
 def test_subject_stays_a_bare_identity_otherwise():
     # `description` became `notes` ([one free-text field: notes], 2026-10-25)
-    assert set(_fields("entity")) == {"type", "name", "local_identifier",
-                                      "notes", "global_identifier"}
+    assert set(_fields("entity")) == {"entity_type", "name", "local_identifier",
+                                      "notes", "global_identifiers"}
 
 
 def test_distributive_is_an_optional_boolean_on_statements_and_relations():

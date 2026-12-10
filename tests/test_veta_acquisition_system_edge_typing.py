@@ -94,7 +94,7 @@ def test_the_target_class_exists_in_the_built_set():
     # an acquisition system is configuration, not an entity. This reverses the
     # `acquisition_system ⊂ entity` of did_v2_daq_family_decisions.md (2026-08-05),
     # which the plan's sec. 8 records.
-    assert supers == ["base"], (
+    assert supers == ["document"], (
         f"{TARGET} is ⊂ {supers}, not ⊂ base -- the 2026-10-08 entity decision "
         "makes it configuration, so a change here is a decision, not a drift")
     # no maturity_level ([one folder, final classes only])

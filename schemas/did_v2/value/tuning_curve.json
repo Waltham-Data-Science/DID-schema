@@ -331,7 +331,7 @@
                     "constraints": {}
                 },
                 {
-                    "name": "coordinates",
+                    "name": "angle_convention",
                     "type": "char",
                     "blank_value": "",
                     "default_value": "",
@@ -340,7 +340,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The coordinate basis for angle-valued independent variables (e.g., 'compass', 'cartesian'). Absent for non-angular curves. A closed list: 'compass' (what NDI-matlab +app/oridirtuning.m and NDIcalc-vis-matlab oridir_tuning.m write) or 'cartesian' (the other convention NDIcalc-vis's polar plots know) (Jess Haley 2026-11-09 [tenet audit 6 8 11], did_v2_go_forward_class_audit.md).",
+                    "documentation": "The coordinate basis for angle-valued independent variables (e.g., 'compass', 'cartesian'). Absent for non-angular curves. A closed list: 'compass' (what NDI-matlab +app/oridirtuning.m and NDIcalc-vis-matlab oridir_tuning.m write) or 'cartesian' (the other convention NDIcalc-vis's polar plots know) (Jess Haley 2026-11-09 [tenet audit 6 8 11], did_v2_go_forward_class_audit.md). Renamed from `coordinates` (Decided by Jess Haley, 2026-12-02 [one type per value slot path] V1, did_v2_go_forward_class_audit.md): `position`'s `coordinates` keeps its name and type, so a value slot path has one type across kinds.",
                     "constraints": {
                         "enum": [
                             "compass",
@@ -1276,15 +1276,15 @@
                                 },
                                 {
                                     "name": "half_maximum_below",
-                                    "type": "double",
-                                    "blank_value": 0,
-                                    "default_value": 0,
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists. In the unit of the curve's covariate along the tuned dimension, by rule `fit_metric_unit`.",
+                                    "documentation": "The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists. In the unit of the curve's covariate along the tuned dimension, by rule `fit_metric_unit`. A numeric array on every kind (Decided by Jess Haley, 2026-12-02 [one type per value slot path] V2): one element on a tuning curve, one per spatial frequency on contrast_sensitivity.",
                                     "constraints": {}
                                 },
                                 {
@@ -1687,15 +1687,15 @@
                         },
                         {
                             "name": "half_maximum_below",
-                            "type": "double",
-                            "blank_value": 0,
-                            "default_value": 0,
+                            "type": "matrix",
+                            "blank_value": [],
+                            "default_value": [],
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Set by the orientation/direction, spatial frequency, temporal frequency, contrast calculator(s). orientation/direction: Walking from the peak toward lower directions, wrapping around the circle, the first direction where the mean response falls to half its maximum, in degrees, in [0, 360) (v1 `vector.half_low`). NaN when the calculator found no such point (T14: attempted, not obtained; the reason is in `notes`). | spatial frequency: The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf], did_v2_tuning_model_plan.md). | temporal frequency: The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf], did_v2_tuning_model_plan.md). | contrast: The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists.",
+                            "documentation": "Set by the orientation/direction, spatial frequency, temporal frequency, contrast calculator(s). orientation/direction: Walking from the peak toward lower directions, wrapping around the circle, the first direction where the mean response falls to half its maximum, in degrees, in [0, 360) (v1 `vector.half_low`). NaN when the calculator found no such point (T14: attempted, not obtained; the reason is in `notes`). | spatial frequency: The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf], did_v2_tuning_model_plan.md). | temporal frequency: The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf], did_v2_tuning_model_plan.md). | contrast: The independent-variable value BELOW the peak where the response falls to half the maximum (v1 `l50`; on a contrast curve, which only rises, this is C50 -- v1 `interpolated_c50`). -Inf if no such point exists. A numeric array on every kind (Decided by Jess Haley, 2026-12-02 [one type per value slot path] V2): one element on a tuning curve, one per spatial frequency on contrast_sensitivity.",
                             "constraints": {}
                         },
                         {

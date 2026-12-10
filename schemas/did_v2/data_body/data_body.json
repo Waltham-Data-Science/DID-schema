@@ -489,7 +489,7 @@
             ]
         },
         {
-            "name": "filename",
+            "name": "file_name",
             "type": "char",
             "blank_value": "",
             "default_value": "",
@@ -498,7 +498,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Original filename of the payload, if any.",
+            "documentation": "Original filename of the payload, if any. Renamed from `filename`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -512,7 +512,8 @@
             "queryable": true,
             "ontology": null,
             "documentation": "Optional hash of the payload bytes AS STORED in `body_data` -- after `compression`, not before. A natural dedup / integrity key, checkable without decoding. did_v1 source: `generic_file.checksum`, the 32-character lowercase MD5 ndi.fun.file.MD5 computes over the stored file. The algorithm is declared beside it, in `hash_algorithm`.",
-            "constraints": {}
+            "constraints": {},
+            "text_kind": "hash"
         },
         {
             "name": "notes",
@@ -561,7 +562,7 @@
             "constraints": {}
         },
         {
-            "name": "file_created",
+            "name": "file_creation_timestamp",
             "type": "timestamp",
             "blank_value": "",
             "default_value": "",
@@ -570,11 +571,11 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the payload file was created, if the source recorded it. Named file_* so it is never confused with the document's own timestamp.",
+            "documentation": "When the payload file was created, if the source recorded it. Named file_* so it is never confused with the document's own timestamp. Renamed from `file_created`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
-            "name": "file_modified",
+            "name": "file_modification_timestamp",
             "type": "timestamp",
             "blank_value": "",
             "default_value": "",
@@ -583,7 +584,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the payload file was last modified, if the source recorded it.",
+            "documentation": "When the payload file was last modified, if the source recorded it. Renamed from `file_modified`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {

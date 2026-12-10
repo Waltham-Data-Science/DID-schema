@@ -4,17 +4,17 @@
 
 | Category | n |
 |---|--:|
-| ① Statement spine & genus | 13 |
+| ① Statement spine & genus | 12 |
 | ② Entities | 1 |
 | ③ Quantity & substance composites (value) | 47 |
 | ④ Data-type leaf tier | 8 |
 | ⑤ time_reference family | 1 |
 | ⑥ data_body family | 2 |
-| ⑦ Acquisition & infra (keep) | 13 |
+| ⑦ Acquisition & infra (keep) | 14 |
 | **Persist total** | **85** |
 
-## ① Statement spine & genus (13)
-`assertion`, `base`, `calculation`, `data`, `data_body`, `directed_relation`, `interaction`, `manipulation`, `observation`, `relation`, `statement`, `undirected_relation`, `value`
+## ① Statement spine & genus (12)
+`assertion`, `calculation`, `data`, `data_body`, `directed_relation`, `interaction`, `manipulation`, `observation`, `relation`, `statement`, `undirected_relation`, `value`
 
 ## ② Entities (1)
 `entity`
@@ -33,8 +33,8 @@ Kinds of entity (19, the values of entity.type in entity_type_bindings): organis
 ## ⑥ data_body family (2)
 `opaque_body`, `sampled_body`
 
-## ⑦ Acquisition & infra (keep) (13)
-`acquisition_configuration`, `acquisition_reader`, `clock_alignment`, `clock_alignment_configuration`, `clock_alignment_policy`, `coordinate_system`, `demo`, `epoch_file_pattern`, `epoch_parameter_reader`, `ingestion_manifest`, `method`, `migration`, `purpose`
+## ⑦ Acquisition & infra (keep) (14)
+`acquisition_configuration`, `acquisition_reader`, `clock_alignment`, `clock_alignment_configuration`, `clock_alignment_policy`, `coordinate_system`, `demo`, `document`, `epoch_file_pattern`, `epoch_parameter_reader`, `ingestion_manifest`, `method`, `migration`, `purpose`
 
 ---
 

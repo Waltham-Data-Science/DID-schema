@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Field-name census for the flat document layout. REPORT-ONLY.
+"""Field-name census for the flat document layout; with --enforce, the one-meaning gate.
 
 WHY THIS EXISTS
 ---------------
@@ -67,9 +67,32 @@ WHAT IT REPORTS (denominators first, unconditionally -- operating rule 5)
     tree's, an edge name equal to a field name, and each decided aspect's tag.
 
 It decides nothing. Which of two meanings keeps a name is the team's (operating
-rule 4); a row's `status` says whether it is decided. Collisions never fail the
-run: this is a report step in `tools/gates.py`, to be armed only when the team
-decides the open rows and the count is what they decided.
+rule 4); a row's `status` says whether it is decided.
+
+WITH --enforce (the gate)
+-------------------------
+Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class
+constraints] ("a field name has one meaning and one type across classes; each
+class sets its own required-ness and constraints"), 2026-12-02 [one type per
+value slot path] ("the field-name census enforces it") and 2026-12-01
+[duplicate-field check folds into the census] ("check_duplicate_field_declarations
+is retired into field_name_census once the census enforces one meaning per
+name"). The run fails on any of
+  E1  a TYPE or SHAPE collision (a CONSTRAINT collision is allowed: per-class
+      constraints);
+  E2  a value slot path with more than one type across kinds, except the two
+      the line leaves to a separate decision (`count` and `ph`:
+      SLOT_TYPES_DECIDED_SEPARATELY) and V3's `coefficients`, decided with an
+      open question on how an entry names its power
+      (SLOT_TYPES_PENDING_BUILD);
+  E3  a name declared twice in one class chain (two storage places for one
+      fact; what check_duplicate_field_declarations failed on);
+  E4  a field named like an envelope key;
+  E5  a class file's `text_kind` that is not the registry row's, or outside
+      the decided closed set.
+A name's one MEANING is its one registry row; whether that meaning's wording
+is right is the team's review ([field meanings reviewed in batches]), not a
+check.
 
 Usage:  python3 tools/field_name_census.py
         python3 tools/field_name_census.py --classes      # every class's flattened list
@@ -108,6 +131,19 @@ VALUE_ROOT = "value"
 KIND_CELL = "<kind cell>"
 
 TYPE, SHAPE, CONSTRAINT = "TYPE", "SHAPE", "CONSTRAINT"
+
+# [one type per value slot path] (Jess Haley, 2026-12-02): "`count` and `ph`
+# are decided separately". Until they are, these two paths are reported, not
+# failed.
+SLOT_TYPES_DECIDED_SEPARATELY = ("<kind cell>.count", "<kind cell>.ph")
+# [one type per value slot path] V3 is decided ("`polynomial.value.coefficients`
+# takes model_fit's named-entry list, each entry naming its power") but not
+# built: how an entry names its power (model_fit's entry has `variable`, a
+# required registered term, `symbol` and `numeric`; a `power` field would
+# change model_fit's entries too) is an open question to the team (asked on
+# did-schema #414, 2026-12-10). Reported, not failed, until it is answered and
+# built; then this list is emptied.
+SLOT_TYPES_PENDING_BUILD = ("<kind cell>.coefficients",)
 
 # The decided closed set of `text_kind` markers (Decided by Jess Haley,
 # 2026-12-01 [timestamps, entity_type and text_kind],
@@ -385,6 +421,29 @@ def census(classes, registry=None, edge_registry=None):
                     names.append(f["name"])
         flattened[cn] = names
 
+    # E3: a name two classes of one chain declare (check_duplicate_field_declarations)
+    chain_duplicates = []
+    for cn in sorted(classes):
+        seen = {}
+        for c in reversed(chain(classes, cn)):
+            for f in fields_of(classes, c):
+                seen.setdefault(f["name"], []).append(c)
+        for n, cs in sorted(seen.items()):
+            if len(cs) > 1:
+                chain_duplicates.append({"class": cn, "name": n, "declared_by": cs})
+    # E5: a class file's text_kind against the registry row's
+    text_kind_mismatch = []
+    rows = (registry or {}).get("names", {}) if isinstance(registry, dict) else {}
+    for name, ds in sorted(decls.items()):
+        for cn in sorted({d["class"] for d in ds}):
+            for f in fields_of(classes, cn):
+                if f["name"] != name or "text_kind" not in f:
+                    continue
+                want = (rows.get(name) or {}).get("text_kind")
+                if f["text_kind"] not in TEXT_KINDS or (rows and f["text_kind"] != want):
+                    text_kind_mismatch.append({"class": cn, "name": name,
+                                               "text_kind": f["text_kind"], "registry": want})
+
     reg = registry_check(decls, registry) if registry is not None else None
     edecls = edge_decls(classes)
     ereg = (edge_registry_check(edecls, set(decls), edge_registry)
@@ -407,7 +466,31 @@ def census(classes, registry=None, edge_registry=None):
         "edge_decls": edecls, "edge_registry": ereg,
         "class_field_names": class_field,
         "flattened": flattened, "registry": reg,
+        "chain_duplicates": chain_duplicates, "text_kind_mismatch": text_kind_mismatch,
     }
+
+
+def violations(c):
+    """The --enforce findings (E1-E5 in the module docstring), as text lines."""
+    v = []
+    for x in c["collisions"]:
+        if x["kind"] in (TYPE, SHAPE):
+            v.append(f"E1 {x['kind']} collision: `{x['name']}` ({x['detail']}; "
+                     f"{', '.join(x['classes'])})")
+    for p, by in c["slot_type_conflicts"].items():
+        if p in SLOT_TYPES_DECIDED_SEPARATELY or p in SLOT_TYPES_PENDING_BUILD:
+            continue
+        v.append(f"E2 value slot `{p}` has more than one type: "
+                 + " | ".join(f"{t} ({', '.join(ks)})" for t, ks in sorted(by.items())))
+    for x in c["chain_duplicates"]:
+        v.append(f"E3 `{x['name']}` is declared twice in the chain of {x['class']}: "
+                 f"{', '.join(x['declared_by'])}")
+    for x in c["reserved"]:
+        v.append(f"E4 `{x['name']}` is an envelope key, declared by {', '.join(x['classes'])}")
+    for x in c["text_kind_mismatch"]:
+        v.append(f"E5 {x['class']}.{x['name']} text_kind `{x['text_kind']}`, "
+                 f"registry row says `{x['registry']}`")
+    return v
 
 
 def registry_check(decls, registry):
@@ -684,7 +767,7 @@ def report(c, files_read, reg_why, show_classes=False, out=print, edge_reg_why=N
         for cn, names in c["flattened"].items():
             out(f"  {cn}: {', '.join(names) if names else '(none)'}")
     out("")
-    out("REPORT-ONLY: nothing above fails the run; the team decides each open row.")
+    out("REPORT: nothing above fails the run; the team decides each open row. The gate is the --enforce line below.")
 
 
 def to_json(c):
@@ -702,6 +785,8 @@ def main(argv=None):
     ap.add_argument("--classes", action="store_true",
                     help="also print every class's flattened field list")
     ap.add_argument("--json", metavar="OUT", help="write the census as JSON to OUT")
+    ap.add_argument("--enforce", action="store_true",
+                    help="fail on E1-E5 (see the module docstring)")
     a = ap.parse_args(argv)
     try:
         classes, files_read = load_classes(a.root)
@@ -719,6 +804,17 @@ def main(argv=None):
         with open(a.json, "w") as fh:
             json.dump(to_json(c), fh, indent=2, sort_keys=True)
             fh.write("\n")
+    v = violations(c)
+    print(f"ONE MEANING PER NAME: {len(v)} violation(s) (E1-E5) over {c['names']} name(s), "
+          f"{len(c['shared_slots'])} shared value slot path(s), {c['classes']} class chain(s); "
+          f"slot paths decided separately, reported not failed: "
+          f"{', '.join(p for p in SLOT_TYPES_DECIDED_SEPARATELY if p in c['slot_type_conflicts']) or 'none'}; "
+          f"decided, build pending (open question): "
+          f"{', '.join(p for p in SLOT_TYPES_PENDING_BUILD if p in c['slot_type_conflicts']) or 'none'}")
+    for line in v:
+        print("  " + line)
+    if a.enforce and v:
+        return 1
     return 0
 
 

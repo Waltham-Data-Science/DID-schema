@@ -4,7 +4,7 @@
         "class_version": "5.0.0",
         "superclasses": [
             {
-                "class_name": "base"
+                "class_name": "document"
             }
         ],
         "abstract": false
@@ -23,7 +23,7 @@
             "name": "origin_id",
             "mustBeNonEmpty": false,
             "documentation": "Optional: what a relative reading counts from ([what a time is measured from]): an epoch, a device (its own continuous clock), the session or dataset, an interaction, or another time. Origins do not loop (rule origin_acyclic). Never beside a date reading (rule absolute_reading_no_origin).",
-            "must_refer_to_document_class": "base",
+            "must_refer_to_document_class": "document",
             "multiple": false
         },
         {

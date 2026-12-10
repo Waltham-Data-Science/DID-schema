@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "schemas" / "registry" / "binding_registry_meta.json"
-BASE = ROOT / "schemas" / "did_v2" / "base.json"
+BASE = ROOT / "schemas" / "did_v2" / "document.json"   # the root class, `base` until [flat document layout is the target]
+INTERACTION = ROOT / "schemas" / "did_v2" / "interaction.json"
 PASSES = {"assertions", "distributive", "context", "nothing"}
 # entity types are stored by their ontology label since 2026-10-22 (Jess Haley
 # [vocabulary nodes] L2); culture is "cell culture" (OBI:0001876) since 2026-11-11 ([culture renamed cell culture])
@@ -56,9 +57,16 @@ def test_part_of_is_physical_and_records_use_included_in():
     assert set(inc["parent_types"]) == {"Study", "Data Set"}
 
 
-def test_session_id_is_an_edge_not_a_field():
-    base = json.loads(BASE.read_text())
-    assert "session_id" not in {f["name"] for f in base["fields"]}
-    edge = next(d for d in base["depends_on"] if d["name"] == "session_id")
-    assert edge["mustBeNonEmpty"] is True
-    assert edge["must_refer_to_document_class"] == "entity"
+def test_session_membership_is_stated_not_stored():
+    """Decided by Jess Haley, 2026-11-30 [session membership is stated, not
+    stored] (did_v2_go_forward_class_audit.md): the required `session_id` edge
+    on every document is removed (it was the field `base.session_id` until
+    2026-10-20), and every interaction's time names its frame, so
+    `time_reference_id` is required on `interaction`."""
+    root = json.loads(BASE.read_text())
+    assert root["document_class"]["class_name"] == "document"
+    assert "session_id" not in {f["name"] for f in root["fields"]}
+    assert "session_id" not in {d["name"] for d in root["depends_on"]}
+    inter = json.loads(INTERACTION.read_text())
+    tr = next(d for d in inter["depends_on"] if d["name"] == "time_reference_id")
+    assert tr["mustBeNonEmpty"] is True

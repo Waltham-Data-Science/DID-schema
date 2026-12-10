@@ -280,7 +280,7 @@
             ],
             "must_refer_to": {
                 "item": [
-                    "base"
+                    "document"
                 ]
             },
             "meaning": "A distinct document an item's value names, in order: value k names entry k (0-based).",
@@ -335,10 +335,10 @@
             ],
             "must_refer_to": {
                 "interaction": [
-                    "base"
+                    "document"
                 ],
                 "time_reference": [
-                    "base"
+                    "document"
                 ]
             },
             "meaning": "What a relative reading counts from: an epoch, a device, the session or dataset, an interaction or another time ([what a time is measured from]); on an interaction, its inline time's.",
@@ -442,7 +442,7 @@
             ],
             "must_refer_to": {
                 "coordinate_system": [
-                    "base"
+                    "document"
                 ]
             },
             "meaning": "The document a coordinate system's reference point is on.",
@@ -471,18 +471,6 @@
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [relatum_id kept] (did_v2_go_forward_class_audit.md)"
             ]
-        },
-        "session_id": {
-            "classes": [
-                "base"
-            ],
-            "must_refer_to": {
-                "base": [
-                    "entity"
-                ]
-            },
-            "meaning": "The session or dataset entity a document is stored with (storage scope, never membership).",
-            "status": "Proposed (not decided)"
         },
         "software_id": {
             "classes": [

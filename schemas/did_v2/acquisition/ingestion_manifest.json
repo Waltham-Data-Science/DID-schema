@@ -4,7 +4,7 @@
         "class_version": "2.0.0",
         "superclasses": [
             {
-                "class_name": "base"
+                "class_name": "document"
             }
         ]
     },
@@ -35,7 +35,8 @@
             "queryable": false,
             "ontology": null,
             "documentation": "The files' original paths at ingestion, as an ordered list (one epoch's files). v1's leading `epochid://<epoch_id>` entry is not stored: it repeats the `epoch_id` edge, and NDI's reader restores it in memory (Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths], did_v2_go_forward_class_audit.md). A v1 list holding any other entry that is not a path is not converted: the epochfiles_ingested is kept whole (carry-190).",
-            "constraints": {}
+            "constraints": {},
+            "text_kind": "file_path"
         }
     ]
 }

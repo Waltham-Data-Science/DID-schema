@@ -195,7 +195,7 @@ def test_the_two_old_classes_are_retired():
 def test_time_reference_is_the_one_concrete_time_class():
     _t, root = BUILT["time_reference"]
     assert root["document_class"].get("abstract") is False
-    assert [s["class_name"] for s in root["document_class"]["superclasses"]] == ["base"]
+    assert [s["class_name"] for s in root["document_class"]["superclasses"]] == ["document"]
     subclasses = [n for n, (_t2, d) in BUILT.items()
                   if "time_reference" in [s["class_name"] for s in d["document_class"].get("superclasses", [])]]
     assert subclasses == [], subclasses

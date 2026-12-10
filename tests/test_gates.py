@@ -147,11 +147,15 @@ def test_every_gate_ci_used_to_run_by_hand_is_still_in_the_chain():
     of claim this repository has been burned by when it was asserted instead of
     listed."""
     was_in_ci = ["ruff", "pytest", "check_migrator_vocabulary", "status_board",
-                 "check_duplicate_field_declarations", "check_constraint_refinement",
-                 "check_vacuous_tests"]
+                 "check_constraint_refinement", "check_vacuous_tests"]
     # check_signoff_header_staleness left deliberately, 2026-11-26 ([staleness
     # check removed], Jess Haley): it could not see a `Decided by` line.
-    assert len(was_in_ci) == 7
+    # check_duplicate_field_declarations left deliberately, 2026-12-10: retired
+    # into field_name_census, whose --enforce gate fails on what it failed on
+    # ([duplicate-field check folds into the census], Jess Haley, 2026-12-01).
+    assert "field_name_census" in g.BY_NAME
+    assert g.BY_NAME["field_name_census"].kind == "gate"
+    assert len(was_in_ci) == 6
     missing = [n for n in was_in_ci if n not in g.BY_NAME]
     assert not missing, f"the driver dropped a gate CI used to run: {missing}"
 

@@ -12,8 +12,8 @@
     "depends_on": [
         {
             "name": "time_reference_id",
-            "mustBeNonEmpty": false,
-            "documentation": "When the interaction happened: ONE shared `time_reference` (a moment in its own right: an epoch, a session, a stimulus presentation, a recording); the interaction's own moment is the inline `time_reference` instead, never both (rule time_shared_or_inline; Jess Haley 2026-11-30 [shared time for a moment in its own right]). An interaction has exactly one time and the edge's `referent_unique_by` is dropped (Jess Haley 2026-12-02 [an interaction has one time]): a reading on several clocks is one time per clock, related by `clock_alignment`. Optional because a time may be inline; an interaction with neither is refused by rule interaction_has_time ([an interaction has a time]), which replaces the edge's former `min_count` 1. Split-anchored intervals have no instance (every markvalidinterval call site passes one reference for both ends), so there are no `start_anchor`/`end_anchor` edges.",
+            "mustBeNonEmpty": true,
+            "documentation": "When the interaction happened: ONE shared `time_reference` (a moment in its own right: an epoch, a session, a stimulus presentation, a recording); the interaction's own moment is the inline `time_reference` instead, never both (rule time_shared_or_inline; Jess Haley 2026-11-30 [shared time for a moment in its own right]). An interaction has exactly one time and the edge's `referent_unique_by` is dropped (Jess Haley 2026-12-02 [an interaction has one time]): a reading on several clocks is one time per clock, related by `clock_alignment`. Optional because a time may be inline; an interaction with neither is refused by rule interaction_has_time ([an interaction has a time]), which replaces the edge's former `min_count` 1. Split-anchored intervals have no instance (every markvalidinterval call site passes one reference for both ends), so there are no `start_anchor`/`end_anchor` edges. REQUIRED: every interaction's time names its frame, now that the `session_id` edge is removed (Decided by Jess Haley, 2026-11-30 [session membership is stated, not stored], did_v2_go_forward_class_audit.md).",
             "must_refer_to_document_class": "time_reference",
             "multiple": false
         },
@@ -66,7 +66,7 @@
             "name": "origin_id",
             "mustBeNonEmpty": false,
             "documentation": "For an inline `time_reference` only: Optional: what a relative reading counts from ([what a time is measured from]): an epoch, a device (its own continuous clock), the session or dataset, an interaction, or another time. Origins do not loop (rule origin_acyclic). Never beside a date reading (rule absolute_reading_no_origin).",
-            "must_refer_to_document_class": "base",
+            "must_refer_to_document_class": "document",
             "multiple": false
         },
         {

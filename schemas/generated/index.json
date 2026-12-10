@@ -96,7 +96,7 @@
             "family": "acquisition",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/acquisition/acquisition_configuration.json",
             "disposition": "persist"
@@ -106,7 +106,7 @@
             "family": "acquisition",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/acquisition/acquisition_reader.json",
             "disposition": "persist"
@@ -149,14 +149,6 @@
                 "statement"
             ],
             "path": "schemas/did_v2/assertion.json",
-            "disposition": "persist"
-        },
-        {
-            "class_name": "base",
-            "family": "core",
-            "class_version": "1.0.0",
-            "superclasses": [],
-            "path": "schemas/did_v2/base.json",
             "disposition": "persist"
         },
         {
@@ -215,7 +207,7 @@
             "family": "time_reference",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/time_reference/clock_alignment_configuration.json",
             "disposition": "persist"
@@ -225,7 +217,7 @@
             "family": "time_reference",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/time_reference/clock_alignment_policy.json",
             "disposition": "persist"
@@ -286,7 +278,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/coordinate_system.json",
             "disposition": "persist"
@@ -316,7 +308,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/data.json",
             "disposition": "persist"
@@ -346,7 +338,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/demo.json",
             "disposition": "persist"
@@ -359,6 +351,14 @@
                 "relation"
             ],
             "path": "schemas/did_v2/relation/directed_relation.json",
+            "disposition": "persist"
+        },
+        {
+            "class_name": "document",
+            "family": "core",
+            "class_version": "1.0.0",
+            "superclasses": [],
+            "path": "schemas/did_v2/document.json",
             "disposition": "persist"
         },
         {
@@ -386,7 +386,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/entity.json",
             "disposition": "persist"
@@ -396,7 +396,7 @@
             "family": "acquisition",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/acquisition/epoch_file_pattern.json",
             "disposition": "persist"
@@ -406,7 +406,7 @@
             "family": "acquisition",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/acquisition/epoch_parameter_reader.json",
             "disposition": "persist"
@@ -486,7 +486,7 @@
             "family": "acquisition",
             "class_version": "2.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/acquisition/ingestion_manifest.json",
             "disposition": "persist"
@@ -586,7 +586,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/method.json",
             "disposition": "persist"
@@ -596,7 +596,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/migration.json",
             "disposition": "persist"
@@ -696,7 +696,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/purpose.json",
             "disposition": "persist",
@@ -728,7 +728,7 @@
             "family": "relation",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/relation/relation.json",
             "disposition": "persist"
@@ -788,7 +788,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/statement.json",
             "disposition": "persist"
@@ -858,7 +858,7 @@
             "family": "time_reference",
             "class_version": "5.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/time_reference/time_reference.json",
             "disposition": "persist"

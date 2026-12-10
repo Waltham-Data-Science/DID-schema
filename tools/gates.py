@@ -346,10 +346,6 @@ STEPS = [
          r"^\s*BLOCKING\s+: (\d+)", "blocking tombstones",
          requires=["DID-matlab"]),
 
-    Step("check_duplicate_field_declarations",
-         _t("check_duplicate_field_declarations.py", "--enforce"), "gate",
-         r"^DENOMINATOR: (\d+) V_eta classes read", "classes read"),
-
     # --enforce since 2026-10-28: Jess Haley [redeclarations only narrow].
     Step("check_constraint_refinement",
          _t("check_constraint_refinement.py", "--enforce"), "gate",
@@ -360,7 +356,7 @@ STEPS = [
     # registry row disagree", baseline 0 -- printed the disagreement and exited
     # 0. A finding whose baseline is zero and whose exit code is zero is a
     # report, not a gate. Every other ratchet in this chain
-    # (check_duplicate_field_declarations, check_vacuous_tests,
+    # (field_name_census, check_vacuous_tests,
     # check_migrator_vocabulary, check_tombstones) is already run with it.
     Step("check_binding_governance",
          _t("check_binding_governance.py", "--enforce"), "gate",
@@ -465,9 +461,14 @@ STEPS = [
     # target], 2026-12-01 [flat layout is part of generic migration]). It lists
     # every top-level field name the flat namespace would hold, the names two
     # classes declare with a different type, shape or constraint, a field named
-    # like an envelope key, and the field-name registry against the tree. The
-    # open rows are the team's to decide; arming it is a decision, not a fix.
-    Step("field_name_census", _t("field_name_census.py"), "report",
+    # like an envelope key, and the field-name registry against the tree.
+    # ARMED (--enforce) by Jess Haley's decisions [one meaning per name,
+    # per-class constraints], [one type per value slot path] and
+    # [duplicate-field check folds into the census] (2026-12-01/02,
+    # did_v2_go_forward_class_audit.md): it now also fails on a name declared
+    # twice in one chain, which check_duplicate_field_declarations (retired
+    # into it) failed on. The open rows' meanings stay the team's to review.
+    Step("field_name_census", _t("field_name_census.py", "--enforce"), "gate",
          r"^DENOMINATOR: (\d+) class file\(s\) read", "class files read"),
 
     Step("corpus_proof_snapshot", _t("corpus_proof_snapshot.py", "--check"),
@@ -745,20 +746,6 @@ EDGES = [
          "exactly a miscount of those lists, so grading it against a stale "
          "copy would re-create the defect.",
          "tools/check_prose_counts.py", r"binding_registry_meta\.json"),
-
-    Edge("validate_v_eta", "check_duplicate_field_declarations", "schemas/did_v2",
-         "it walks every class chain in the built schema root.",
-         "tools/check_duplicate_field_declarations.py", r'"did_v2"'),
-
-    Edge("ndi_ground_truth", "check_duplicate_field_declarations",
-         "schemas/generated/did_v2_ndi_ground_truth.json",
-         "the V1-FIDELITY split is DERIVED from the ground truth (2026-08-12), "
-         "not from a hand list beside it -- a row is NDI's own only if did_v1 "
-         "declares the name in two of the declaring blocks. Read a stale "
-         "artifact and a duplicate NDI forces reads as one V_eta invented, "
-         "which is an invitation to delete a field every real document carries.",
-         "tools/check_duplicate_field_declarations.py",
-         r"did_v2_ndi_ground_truth\.json"),
 
     Edge("validate_v_eta", "field_name_census", "schemas/did_v2",
          "the census reads every class file in the built tree; read before the "

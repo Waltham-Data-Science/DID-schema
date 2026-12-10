@@ -29,6 +29,8 @@ META_FILES = {
 
 # did_v1 / V_zeta class name -> the V_eta class it became (section 1 of the builder)
 RENAME = {
+    # [flat document layout is the target] (did_v2_go_forward_class_audit.md): the root class is `document`
+    "base": "document",
     # [purpose class] / [purpose renamed now] (did_v2_go_forward_class_audit.md)
     "interaction_purpose": "purpose",
     # [acquisition configuration renamed] (did_v2_standing_wiring_plan.md)

@@ -22,9 +22,6 @@
         "assertion": {
             "disposition": "persist"
         },
-        "base": {
-            "disposition": "persist"
-        },
         "calculation": {
             "disposition": "persist"
         },
@@ -83,6 +80,9 @@
             "disposition": "persist"
         },
         "directed_relation": {
+            "disposition": "persist"
+        },
+        "document": {
             "disposition": "persist"
         },
         "dose": {

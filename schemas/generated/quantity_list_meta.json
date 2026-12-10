@@ -461,7 +461,7 @@
                 "response_unit",
                 "response_type",
                 "harmonic",
-                "coordinates",
+                "angle_convention",
                 "model_fit",
                 "significance",
                 "circular_statistics",

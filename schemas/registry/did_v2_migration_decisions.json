@@ -10,6 +10,15 @@
         "entity (software)"
       ]
     },
+    "base": {
+      "carried": [],
+      "second_pass": [],
+      "how": "The root class. Its fields `id` and `creation_timestamp` sit at the top level of every flat v2 document as `id` and `document_creation_timestamp`; it has no block and no `session_id` edge.",
+      "flags": "Recorded with the flat schema switch (did-schema #414). The decisions are did_v2_go_forward_class_audit.md [flat document layout is the target] (the root class is `document`) and [document_creation_timestamp]. A v1 `base` is the root of every v1 document, not a document class written on its own.",
+      "decided_targets": [
+        "document"
+      ]
+    },
     "binaryseries_parameters": {
       "carried": [],
       "second_pass": [],

@@ -4,7 +4,7 @@
         "class_version": "1.0.0",
         "superclasses": [
             {
-                "class_name": "base"
+                "class_name": "document"
             }
         ]
     },
@@ -19,7 +19,7 @@
     "file": [],
     "fields": [
         {
-            "name": "file_pattern",
+            "name": "file_patterns",
             "type": "string",
             "blank_value": [],
             "default_value": [],
@@ -28,11 +28,12 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Which files comprise ONE epoch, as declared patterns. SYNTAX: whatever the class behind `software_id` applies (Jess Haley 2026-10-22 [audit mechanical fixes 2]); for ndi.file.navigator, a regular expression in which `#` stands for the epoch's common stem, so vhlab's literal names and regexes ('reference.txt', '.*\\.rhd\\>') and the Haley import's '.*_1\\.mp4\\>' are all of it. PARSED, never eval'd: the v1 form was a string handed to eval.",
-            "constraints": {}
+            "documentation": "Which files comprise ONE epoch, as declared patterns. SYNTAX: whatever the class behind `software_id` applies (Jess Haley 2026-10-22 [audit mechanical fixes 2]); for ndi.file.navigator, a regular expression in which `#` stands for the epoch's common stem, so vhlab's literal names and regexes ('reference.txt', '.*\\.rhd\\>') and the Haley import's '.*_1\\.mp4\\>' are all of it. PARSED, never eval'd: the v1 form was a string handed to eval. Renamed from `file_pattern`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "constraints": {},
+            "text_kind": "file_pattern"
         },
         {
-            "name": "epoch_map_pattern",
+            "name": "probe_map_patterns",
             "type": "string",
             "blank_value": [],
             "default_value": [],
@@ -41,11 +42,12 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Which of the epoch's files is the probe-map file ({'(.*)epochprobemap.ndi'}). Same parsed-not-eval'd rule.",
-            "constraints": {}
+            "documentation": "Which of the epoch's files is the probe-map file ({'(.*)epochprobemap.ndi'}). Same parsed-not-eval'd rule. Renamed from `epoch_map_pattern`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "constraints": {},
+            "text_kind": "file_pattern"
         },
         {
-            "name": "epoch_map_format",
+            "name": "probe_map_class",
             "type": "char",
             "blank_value": "",
             "default_value": "",
@@ -54,8 +56,9 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "How to parse the probe-map file ('ndi.epoch.epochprobemap_daqsystem').",
-            "constraints": {}
+            "documentation": "How to parse the probe-map file ('ndi.epoch.epochprobemap_daqsystem'). Renamed from `epoch_map_format`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "constraints": {},
+            "text_kind": "code_class"
         }
     ]
 }

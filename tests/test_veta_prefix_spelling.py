@@ -184,7 +184,7 @@ def test_every_node_in_the_built_schema_uses_its_spelling():
 
 def test_global_identifier_examples_use_the_spelling():
     ent = _load(os.path.join(VETA, "entity.json"))
-    doc = next(f for f in ent["fields"] if f["name"] == "global_identifier")
+    doc = next(f for f in ent["fields"] if f["name"] == "global_identifiers")
     text = json.dumps(doc)
     assert "'ORCID:0000-0002-1825-0097'" in text
     assert "'WormBase:WBStrain00000001'" in text

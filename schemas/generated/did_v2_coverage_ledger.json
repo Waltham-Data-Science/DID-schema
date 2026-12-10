@@ -370,8 +370,7 @@
     "by_disposition": {
       "consumed by migrator (no tombstone)": 95,
       "dissolved \u2192 subject": 1,
-      "no V_eta home, no migrator -- UNVERIFIED": 16,
-      "persist": 1,
+      "no V_eta home, no migrator -- UNVERIFIED": 17,
       "test/demo fixture (non-production)": 2,
       "UNMAPPED (needs a V_eta home)": 5
     },
@@ -454,14 +453,14 @@
           "no": 18
         },
         "2": {
-          "not measured": 31,
-          "yes": 81,
+          "not measured": 30,
+          "yes": 82,
           "n/a": 8
         },
         "3": {
-          "not measured": 31,
+          "not measured": 30,
           "yes": 63,
-          "no": 18,
+          "no": 19,
           "n/a": 8
         },
         "4": {
@@ -470,27 +469,27 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 81,
+        "2": 82,
         "3": 63,
         "4": 0
       },
       "capped": {
         "denominator": 120,
-        "rows": 1,
+        "rows": 2,
         "row_names": [
+          "base",
           "ensemble"
         ],
         "highest_rung_satisfied_independently_histogram": {
-          "0": 17,
+          "0": 16,
           "1": 22,
-          "2": 18,
+          "2": 19,
           "3": 63,
           "4": 0
         },
-        "genuinely_untouched": 11,
+        "genuinely_untouched": 10,
         "genuinely_untouched_rows": [
           "animalsubject",
-          "base",
           "calculator",
           "demoNDISeries",
           "demoNDISeriesMixed",
@@ -506,12 +505,6 @@
             "v1_class": "animalsubject",
             "disposition": "dissolved \u2192 subject",
             "target_source": "unknown",
-            "governance": "proposed (not decided)"
-          },
-          {
-            "v1_class": "base",
-            "disposition": "persist",
-            "target_source": "passthrough",
             "governance": "proposed (not decided)"
           },
           {
@@ -569,7 +562,7 @@
             "governance": "proposed (not decided)"
           }
         ],
-        "genuinely_untouched_recorded_passthrough": 1,
+        "genuinely_untouched_recorded_passthrough": 0,
         "nothing_built_but_excused_by_a_signed_dissolution": 6,
         "nothing_built_but_excused_rows": [
           "imageCollection",
@@ -582,11 +575,10 @@
       },
       "no_target_recorded": {
         "denominator": 120,
-        "rows": 39,
+        "rows": 38,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
-          "base",
           "binnedspikeratevm",
           "calculator",
           "control_stimulus_ids",
@@ -633,18 +625,26 @@
         "why_the_join_moves_none_of_them": "a decision citation names a decision LINE, not a per-class target list. The join can say a class is decided; it cannot say WHAT it becomes. Naming a target from it would be inventing one"
       },
       "anomalies": {
-        "total": 1,
-        "classes": 1,
+        "total": 2,
+        "classes": 2,
         "by_kind": {
-          "over_failed": 1
+          "over_failed": 2
         },
         "by_stage": {
           "1": 0,
-          "2": 1,
+          "2": 2,
           "3": 0,
           "4": 0
         },
         "rows": [
+          {
+            "stage": 2,
+            "stage_name": "its decided target classes EXIST in the build",
+            "satisfied_over": 1,
+            "satisfied_over_name": "a migrator CONSUMES it",
+            "kind": "over_failed",
+            "v1_class": "base"
+          },
           {
             "stage": 2,
             "stage_name": "its decided target classes EXIST in the build",
@@ -10932,6 +10932,7 @@
         }
       },
       "decision_claimed_but_unchecked": [
+        "base",
         "contrast_sensitivity_calc",
         "contrast_tuning",
         "contrast_tuning_calc",
@@ -11267,27 +11268,29 @@
     },
     {
       "v1_class": "base",
-      "veta_class": "base",
-      "disposition": "persist",
+      "veta_class": null,
+      "disposition": "no V_eta home, no migrator -- UNVERIFIED",
       "migrator": false,
       "source": "ndi",
       "nonprod": false,
       "gap": false,
-      "targets": [
-        "base"
+      "targets": [],
+      "decided_targets": [
+        "document"
       ],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
-      "target_source": "passthrough",
+      "target_source": "decided",
       "no_target_reason": null,
       "no_target_reason_label": null,
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 1,
+        "schema_targets_built": [
+          "document"
+        ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
         "has_per_class_migrator": false,
@@ -11303,15 +11306,15 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "",
-      "target_flags": "",
+      "how": "The root class. Its fields `id` and `creation_timestamp` sit at the top level of every flat v2 document as `id` and `document_creation_timestamp`; it has no block and no `session_id` edge.",
+      "target_flags": "Recorded with the flat schema switch (did-schema #414). The decisions are did_v2_go_forward_class_audit.md [flat document layout is the target] (the root class is `document`) and [document_creation_timestamp]. A v1 `base` is the root of every v1 document, not a document class written on its own.",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
       "governance": {
         "state": "proposed (not decided)",
         "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py; did_v2_migration_targets.json DOES claim a signed decision for this class (`decided_targets`), but that claim is authored and UNCHECKED"
       },
       "stage": {
         "unclassifiable": false,
@@ -11330,14 +11333,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "no",
+            "why": "the decided target(s) `document` are not all among what the migrator emits today (nothing). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -11346,11 +11349,19 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [],
-        "highest_rung_satisfied_independently": 0,
-        "capped": false,
-        "nothing_built": true,
-        "nothing_satisfied": true,
+        "anomalies": [
+          {
+            "stage": 2,
+            "stage_name": "its decided target classes EXIST in the build",
+            "satisfied_over": 1,
+            "satisfied_over_name": "a migrator CONSUMES it",
+            "kind": "over_failed"
+          }
+        ],
+        "highest_rung_satisfied_independently": 2,
+        "capped": true,
+        "nothing_built": false,
+        "nothing_satisfied": false,
         "only_excused": false,
         "corpus_rung_state": "not measured"
       }

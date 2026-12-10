@@ -293,16 +293,27 @@ def test_the_live_registry_records_targets_only_where_a_resolving_decision_names
             r["uncited"], r["unknown_aspects"], r["status_mismatch"]) == ([],) * 6
 
 
-def test_recorded_targets_are_not_built_into_the_class_files():
-    """Step 2 records target names only: the renames land siblings first, so no
-    class file may declare a target name a row records for another name."""
+def test_the_decided_renames_are_built_into_the_class_files():
+    """On the flat-switch branch (did-schema #414) the decided renames are built
+    ([field renames for consistency], [timestamps, entity_type and text_kind],
+    [document_creation_timestamp], Jess Haley, 2026-12-01): each row keyed by
+    its new name lists the old names in `renamed_from`, the tree declares the
+    new name and no class file declares an old one."""
     with open(os.path.join(REPO, "schemas", "registry", FNC.REGISTRY_NAME)) as fh:
         rows = json.load(fh)["names"]
     c, _ = _census(REPO)
-    targets = {t for n, r in rows.items() for t in [r.get("target_name")] if t}
-    new_names = targets - set(rows)
-    assert new_names, "no recorded target names were read"
-    assert sorted(new_names & set(c["decls"])) == []
+    renamed = {n: r["renamed_from"] for n, r in rows.items() if r.get("renamed_from")}
+    assert renamed, "no renamed row was read"
+    # One rename is held, by name: `acquisition_reader.reader_string -> format`
+    # waits on the open file-format question (format only, or format plus the NDR
+    # reader; Jess Haley, 2026-12-10), so its row keeps `target_name`. Any other
+    # row with a `target_name` is a rename recorded and not built.
+    held = {"reader_string"}
+    assert sorted(n for n, r in rows.items() if r.get("target_name")) == sorted(held), \
+        "a rename is recorded, not built"
+    old = {o for olds in renamed.values() for o in olds}
+    assert sorted(old & set(c["decls"])) == []
+    assert sorted(set(renamed) - set(c["decls"])) == []
 
 
 # --------------------------------------------------------------------------

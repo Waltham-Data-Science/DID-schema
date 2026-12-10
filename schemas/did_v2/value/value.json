@@ -87,6 +87,13 @@
                 "value_id"
             ],
             "statement": "A value is inline (its kind cell filled: the field named for its value kind, `mass`, `voltage`, ..., Jess Haley, 2026-12-02 [a quantity cell is named for its kind]) or in data bodies (`external` true, Jess Haley, 2026-12-01 [data_body flag is external]; declared on `value`, beside the cell, 2026-12-03 [external is declared on value, not in the kind cell]), never neither; a statement may instead take its value from a shared value document through a non-empty `value_id` edge (statement.json), which is itself inline or in bodies. This one rule replaces a per-class required value (Jess Haley, 2026-10-21, signed: did_v2_data_body_model_plan.md AMENDMENT 5 and its clarification). A blank cell is also accepted when the run's migration report lists it, or a field within it (`<kind cell>...`), as a gap of the document: a fact the source never stated, such as a formulation in which no ingredient states an amount (Jess Haley, 2026-10-31, did_v2_go_forward_class_audit.md [formulation amount needs info]; listed in the report, not the document, since [gap accepted when the report lists it], 2026-11-01)."
+        },
+        {
+            "name": "one_kind_cell",
+            "fields": [
+                "<kind cell>"
+            ],
+            "statement": "A statement holds at most one kind cell, and it is the cell named for its value kind (the kind its superclasses list): no field named for another value kind and no second cell. Whether a value exists at all is `value_inline_or_body`'s question: a value in data bodies (`external` true) or behind `value_id` writes no cell. Declared on `value`, so every value kind inherits it (Jess Haley, 2026-12-03 [the one-kind-cell rule], did_v2_go_forward_class_audit.md; the rule of 2026-12-02 [a quantity cell is named for its kind]). Checked by DID-matlab's did2.build (checkRules.m, VH-Lab/DID-matlab#596)."
         }
     ]
 }
