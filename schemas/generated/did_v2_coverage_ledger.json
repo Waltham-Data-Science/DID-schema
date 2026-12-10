@@ -786,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1313,
+          "accepted_lines": 1314,
           "accepted_lines_by_kind": {
-            "Decided by": 1193,
+            "Decided by": 1194,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9391,6 +9391,14 @@
               "tag": "probe map class name",
               "date": "2026-12-10",
               "anchor": "Decided by Jess Haley, 2026-12-10 [probe map class name]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3003,
+              "kind": "Decided by",
+              "tag": "DAQ setup is statements about the rig",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [DAQ setup is statements"
             },
             {
               "document": "did_v2_image_model_plan.md",
