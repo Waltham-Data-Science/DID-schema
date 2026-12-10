@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-10T14:34:47Z",
+    "fetched_at": "2026-12-10T15:44:53Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -133,6 +133,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Dab: 26 documents carried as v1 cite no carry-register row"
+        },
+        "vh-lab/ndi-matlab#1385": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Reading subjects from a migrated Dab session takes about 4x v1; testReadPhasesAreNoSlowerThanV1 fails with runner speed"
         },
         "vh-lab/ndi-matlab#1388": {
             "author": "jesshaley",
