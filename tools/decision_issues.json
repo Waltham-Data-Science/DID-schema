@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-10T03:47:13Z",
+    "fetched_at": "2026-12-10T14:34:47Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -133,6 +133,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Dab: 26 documents carried as v1 cite no carry-register row"
+        },
+        "vh-lab/ndi-matlab#1388": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Dab tetanus method parameters: register frequency and duration terms (did-schema #89)"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
@@ -283,9 +290,9 @@
         },
         "waltham-data-science/did-schema#527": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-10T06:27:00Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Carry daqreader_image_epochdata_ingested whole as v1 under carry-205"
         },
         "waltham-data-science/did-schema#89": {
