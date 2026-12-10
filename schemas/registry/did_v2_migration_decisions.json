@@ -40,7 +40,13 @@
       ],
       "second_pass": [],
       "how": "aggregate calculator OUTPUT (flat matrices on its own block) -> contrast_sensitivity_calculation (HAS element_id -> single-doc; sourceBlock is the concrete *_calc block; input_parameters -> method) + session anchor",
-      "flags": "calculator composite-leaf fold (Lepsky et al.); un-defers with 0 orphans (id-preserved)"
+      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). | calculator composite-leaf fold (Lepsky et al.); un-defers with 0 orphans (id-preserved)",
+      "decided_targets": [
+        "contrast_sensitivity_calculation",
+        "assertion + text",
+        "entity",
+        "time_reference"
+      ]
     },
     "contrast_tuning": {
       "carried": [
@@ -166,7 +172,11 @@
       "carried": [],
       "second_pass": [],
       "how": "remote copy -> a web_resource entity + a dataset -stored_at-> web_resource relation (+ organization + hosted_by relation when a remote org namespace is given)",
-      "flags": "web_resource/organization conditional on cloudId/orgName"
+      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The `how` text and the text below predate did-schema #88, which retired `web_resource` and `stored_at`: DID-matlab V2 `+migrators_j/dataset_remote.m` writes the cloud dataset id to the dataset entity's `global_identifier`, and the remote organization as an `organization` entity (`global_identifier` `ndicloud:<org id>`, [cloud organization id is a global identifier]) with a dataset -hosted_by-> organization relation. | web_resource/organization conditional on cloudId/orgName",
+      "decided_targets": [
+        "directed_relation",
+        "entity"
+      ]
     },
     "dataset_session_info": {
       "carried": [],
@@ -501,13 +511,24 @@
       ],
       "second_pass": [],
       "how": "a term value (a CURIE-shaped `string_value`) becomes an observation + term, anchored (1 -> 2). A finite number is carried whole as v1, noted needs_mapping (carry-175): the measurement states no quantity kind or unit, and the generic stage no longer types it from label words ([generic stage does not guess from words], DID-matlab #528). A date or text is carried, citing carry-120",
-      "flags": "GUARDED: only the term branch emits; every other document is carried whole as v1 and counted. The keyword table (private/jQuantityLeaf.m) that chose a mass/temperature/length/time leaf from the label is deleted (DID-matlab #528)"
+      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). | GUARDED: only the term branch emits; every other document is carried whole as v1 and counted. The keyword table (private/jQuantityLeaf.m) that chose a mass/temperature/length/time leaf from the label is deleted (DID-matlab #528)",
+      "decided_targets": [
+        "observation + term",
+        "time_reference"
+      ]
     },
     "metadata_editor": {
       "carried": [],
       "second_pass": [],
       "how": "opaque metadata_structure blob decomposes into first-class entities connected by directed_relations (has_author, affiliated_with, funded_by, issued_by, cites, documented_by)",
-      "flags": "per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design"
+      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]); the generated `assertion + date` reads a site the derivation cannot resolve. | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
+      "decided_targets": [
+        "directed_relation",
+        "assertion + datetime",
+        "assertion + term",
+        "assertion + text",
+        "entity"
+      ]
     },
     "neuron_extracellular": {
       "carried": [
@@ -594,7 +615,7 @@
         "purpose"
       ],
       "how": "DEFERRED to the NDI second pass; PASSES THROUGH UNCHANGED. Was a 1->1 assertion + term on the stimulus-subject; that was wrong twice over. It read the referent as `stimulus_id`, a name no did_v1 document has (NDI's template, schema and writer all say `stimulus_element_id`), so all ~635 documents migrated with an EMPTY subject_id. And the assertion tier is TIMELESS -- time_reference_# lives on interaction, the other branch -- so it could not carry the epoch the writer sets, and it asserted that the STIMULATOR is-a spatial-frequency-tuning. The document is an approach term + a stimulator + an epoch; its destination is `purpose` (named `interaction_purpose` until [purpose renamed now], 2026-10-31), which needs the migrated graph to resolve which interactions the purpose covers.",
-      "flags": "guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name"
+      "flags": "The `how` text below predates [purpose written by the dataset map] (Jess Haley, 2026-11-09, did_v2_go_forward_class_audit.md): no generic step, the NDI second pass included, writes `purpose`; the generic migration carries `openminds_stimulus` as v1 ([v1 passthroughs accepted], 2026-10-23), and the Dabrowska v2 import writes `purpose` (VH-Lab/NDI-matlab#1041). | guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name"
     },
     "openminds_subject": {
       "carried": [
@@ -734,7 +755,11 @@
       "carried": [],
       "second_pass": [],
       "how": "session membership -> a bare dataset + a session -part_of-> dataset directed_relation",
-      "flags": "directed_relation best-effort (dropped if member session doesn't resolve in-batch)"
+      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The `how` text and the text below predate later decisions: the relation is `included_in` (schema:isPartOf), not `part_of` (T5, amended 2026-10-20; [membership is included_in on every schema], 2026-12-10), with the joining method of [session membership records linked or ingested]; a membership whose session is not in the batch is carried, not dropped (carry-069, [linked session not in the batch]). | directed_relation best-effort (dropped if member session doesn't resolve in-batch)",
+      "decided_targets": [
+        "directed_relation",
+        "entity"
+      ]
     },
     "simple_calc": {
       "carried": [],
