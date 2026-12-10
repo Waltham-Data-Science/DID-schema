@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-09T17:41:49Z",
+    "fetched_at": "2026-12-10T03:47:13Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -273,6 +273,20 @@
             "state": "open",
             "state_reason": null,
             "title": "NDIcalc-vis-matlab lock move: targets for speed_tuning_bootstrap and speedtuning_bootstrap_calc"
+        },
+        "waltham-data-science/did-schema#522": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Generic migration: classes below stage 3 not yet shown done (check of 2026-12-09)"
+        },
+        "waltham-data-science/did-schema#527": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Carry daqreader_image_epochdata_ingested whole as v1 under carry-205"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",

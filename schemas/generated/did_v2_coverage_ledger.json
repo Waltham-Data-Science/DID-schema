@@ -439,9 +439,9 @@
       },
       "by_stage_reached": {
         "0": 18,
-        "1": 25,
-        "2": 16,
-        "3": 61,
+        "1": 20,
+        "2": 17,
+        "3": 65,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -454,14 +454,14 @@
           "no": 18
         },
         "2": {
-          "not measured": 36,
-          "yes": 76,
+          "not measured": 31,
+          "yes": 81,
           "n/a": 8
         },
         "3": {
-          "not measured": 36,
-          "yes": 59,
-          "no": 17,
+          "not measured": 31,
+          "yes": 63,
+          "no": 18,
           "n/a": 8
         },
         "4": {
@@ -470,8 +470,8 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 76,
-        "3": 59,
+        "2": 81,
+        "3": 63,
         "4": 0
       },
       "capped": {
@@ -482,9 +482,9 @@
         ],
         "highest_rung_satisfied_independently_histogram": {
           "0": 17,
-          "1": 27,
-          "2": 17,
-          "3": 59,
+          "1": 22,
+          "2": 18,
+          "3": 63,
           "4": 0
         },
         "genuinely_untouched": 11,
@@ -582,16 +582,14 @@
       },
       "no_target_recorded": {
         "denominator": 120,
-        "rows": 44,
+        "rows": 39,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
           "base",
           "binnedspikeratevm",
           "calculator",
-          "contrast_sensitivity_calc",
           "control_stimulus_ids",
-          "dataset_remote",
           "dataset_session_info",
           "demoNDISeries",
           "demoNDISeriesMixed",
@@ -602,8 +600,6 @@
           "hartley_reverse_correlation",
           "imageCollection",
           "imageStack_parameters",
-          "measurement",
-          "metadata_editor",
           "mock",
           "ngrid",
           "oneepoch",
@@ -613,7 +609,6 @@
           "openminds_stimulus",
           "projectvar",
           "reverse_correlation",
-          "session_in_a_dataset",
           "simple_calc",
           "site2channelmap",
           "speed_tuning_bootstrap",
@@ -791,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1301,
+          "accepted_lines": 1304,
           "accepted_lines_by_kind": {
-            "Decided by": 1181,
+            "Decided by": 1184,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9302,6 +9297,30 @@
               "anchor": "Decided by Jess Haley, 2026-12-09 [presentation and control"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2979,
+              "kind": "Decided by",
+              "tag": "camera recordings carried until a dataset holds them",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [camera recordings"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2981,
+              "kind": "Decided by",
+              "tag": "five emitted sets confirmed",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [five emitted sets"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2983,
+              "kind": "Decided by",
+              "tag": "membership is included_in on every schema",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [membership is"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -10873,9 +10892,14 @@
         }
       },
       "decision_claimed_but_unchecked": [
+        "contrast_sensitivity_calc",
         "contrast_tuning",
         "contrast_tuning_calc",
+        "dataset_remote",
+        "measurement",
+        "metadata_editor",
         "orientation_direction_tuning",
+        "session_in_a_dataset",
         "spatial_frequency_tuning",
         "spatial_frequency_tuning_calc",
         "speed_tuning",
@@ -11785,8 +11809,13 @@
         "entity",
         "time_reference"
       ],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "contrast_sensitivity_calculation",
+        "assertion + text",
+        "entity",
+        "time_reference"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -11795,10 +11824,15 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 4,
+        "schema_targets_built": [
+          "assertion + text",
+          "contrast_sensitivity_calculation",
+          "entity",
+          "time_reference"
+        ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -11815,21 +11849,21 @@
       ],
       "second_pass": [],
       "how": "aggregate calculator OUTPUT (flat matrices on its own block) -> contrast_sensitivity_calculation (HAS element_id -> single-doc; sourceBlock is the concrete *_calc block; input_parameters -> method) + session anchor",
-      "target_flags": "calculator composite-leaf fold (Lepsky et al.); un-defers with 0 orphans (id-preserved)",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). | calculator composite-leaf fold (Lepsky et al.); un-defers with 0 orphans (id-preserved)",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
       "governance": {
         "state": "proposed (not decided)",
         "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py; did_v2_migration_targets.json DOES claim a signed decision for this class (`decided_targets`), but that claim is authored and UNCHECKED"
       },
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -11841,14 +11875,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 4 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -11858,7 +11892,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -13308,8 +13342,11 @@
         "directed_relation",
         "entity"
       ],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "directed_relation",
+        "entity"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -13318,10 +13355,13 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 2,
+        "schema_targets_built": [
+          "directed_relation",
+          "entity"
+        ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -13336,21 +13376,21 @@
       "carried": [],
       "second_pass": [],
       "how": "remote copy -> a web_resource entity + a dataset -stored_at-> web_resource relation (+ organization + hosted_by relation when a remote org namespace is given)",
-      "target_flags": "web_resource/organization conditional on cloudId/orgName",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The `how` text and the text below predate did-schema #88, which retired `web_resource` and `stored_at`: DID-matlab V2 `+migrators_j/dataset_remote.m` writes the cloud dataset id to the dataset entity's `global_identifier`, and the remote organization as an `organization` entity (`global_identifier` `ndicloud:<org id>`, [cloud organization id is a global identifier]) with a dataset -hosted_by-> organization relation. | web_resource/organization conditional on cloudId/orgName",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
       "governance": {
         "state": "proposed (not decided)",
         "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py; did_v2_migration_targets.json DOES claim a signed decision for this class (`decided_targets`), but that claim is authored and UNCHECKED"
       },
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -13362,14 +13402,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 2 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -13379,7 +13419,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -17501,8 +17541,11 @@
         "observation + term",
         "time_reference"
       ],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "observation + term",
+        "time_reference"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -17511,10 +17554,13 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 2,
+        "schema_targets_built": [
+          "observation + term",
+          "time_reference"
+        ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -17531,21 +17577,21 @@
       ],
       "second_pass": [],
       "how": "a term value (a CURIE-shaped `string_value`) becomes an observation + term, anchored (1 -> 2). A finite number is carried whole as v1, noted needs_mapping (carry-175): the measurement states no quantity kind or unit, and the generic stage no longer types it from label words ([generic stage does not guess from words], DID-matlab #528). A date or text is carried, citing carry-120",
-      "target_flags": "GUARDED: only the term branch emits; every other document is carried whole as v1 and counted. The keyword table (private/jQuantityLeaf.m) that chose a mass/temperature/length/time leaf from the label is deleted (DID-matlab #528)",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). | GUARDED: only the term branch emits; every other document is carried whole as v1 and counted. The keyword table (private/jQuantityLeaf.m) that chose a mass/temperature/length/time leaf from the label is deleted (DID-matlab #528)",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
       "governance": {
         "state": "proposed (not decided)",
         "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py; did_v2_migration_targets.json DOES claim a signed decision for this class (`decided_targets`), but that claim is authored and UNCHECKED"
       },
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -17557,14 +17603,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 2 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -17574,7 +17620,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -17597,8 +17643,14 @@
         "assertion + text",
         "entity"
       ],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "directed_relation",
+        "assertion + datetime",
+        "assertion + term",
+        "assertion + text",
+        "entity"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -17607,8 +17659,14 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 5,
+        "schema_targets_built": [
+          "assertion + datetime",
+          "assertion + term",
+          "assertion + text",
+          "directed_relation",
+          "entity"
+        ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
@@ -17625,22 +17683,22 @@
       "carried": [],
       "second_pass": [],
       "how": "opaque metadata_structure blob decomposes into first-class entities connected by directed_relations (has_author, affiliated_with, funded_by, issued_by, cites, documented_by)",
-      "target_flags": "per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]); the generated `assertion + date` reads a site the derivation cannot resolve. | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
       "governance": {
         "state": "proposed (not decided)",
         "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py; did_v2_migration_targets.json DOES claim a signed decision for this class (`decided_targets`), but that claim is authored and UNCHECKED"
       },
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
-        "blocked_by_state": "not measured",
+        "reached": 2,
+        "reached_name": "its decided target classes EXIST in the build",
+        "blocked_by": 3,
+        "blocked_by_state": "no",
         "ladder": [
           {
             "stage": 1,
@@ -17651,14 +17709,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 5 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "no",
+            "why": "the decided target(s) `directed_relation`, `assertion + datetime`, `assertion + term`, `assertion + text`, `entity` are not all among what the migrator emits today (`directed_relation`, `assertion + date`, `assertion + term`, `assertion + text`, `entity`). 1 of 88 shared helper(s) declare; 15 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jSoftware, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -17668,7 +17726,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 2,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -18717,7 +18775,7 @@
         "purpose"
       ],
       "how": "DEFERRED to the NDI second pass; PASSES THROUGH UNCHANGED. Was a 1->1 assertion + term on the stimulus-subject; that was wrong twice over. It read the referent as `stimulus_id`, a name no did_v1 document has (NDI's template, schema and writer all say `stimulus_element_id`), so all ~635 documents migrated with an EMPTY subject_id. And the assertion tier is TIMELESS -- time_reference_# lives on interaction, the other branch -- so it could not carry the epoch the writer sets, and it asserted that the STIMULATOR is-a spatial-frequency-tuning. The document is an approach term + a stimulator + an epoch; its destination is `purpose` (named `interaction_purpose` until [purpose renamed now], 2026-10-31), which needs the migrated graph to resolve which interactions the purpose covers.",
-      "target_flags": "guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name",
+      "target_flags": "The `how` text below predates [purpose written by the dataset map] (Jess Haley, 2026-11-09, did_v2_go_forward_class_audit.md): no generic step, the NDI second pass included, writes `purpose`; the generic migration carries `openminds_stimulus` as v1 ([v1 passthroughs accepted], 2026-10-23), and the Dabrowska v2 import writes `purpose` (VH-Lab/NDI-matlab#1041). | guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
@@ -20002,8 +20060,11 @@
         "directed_relation",
         "entity"
       ],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "directed_relation",
+        "entity"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -20012,10 +20073,13 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 2,
+        "schema_targets_built": [
+          "directed_relation",
+          "entity"
+        ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -20030,21 +20094,21 @@
       "carried": [],
       "second_pass": [],
       "how": "session membership -> a bare dataset + a session -part_of-> dataset directed_relation",
-      "target_flags": "directed_relation best-effort (dropped if member session doesn't resolve in-batch)",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The `how` text and the text below predate later decisions: the relation is `included_in` (schema:isPartOf), not `part_of` (T5, amended 2026-10-20; [membership is included_in on every schema], 2026-12-10), with the joining method of [session membership records linked or ingested]; a membership whose session is not in the batch is carried, not dropped (carry-069, [linked session not in the batch]). | directed_relation best-effort (dropped if member session doesn't resolve in-batch)",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
       "governance": {
         "state": "proposed (not decided)",
         "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py; did_v2_migration_targets.json DOES claim a signed decision for this class (`decided_targets`), but that claim is authored and UNCHECKED"
       },
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -20056,14 +20120,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 2 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -20073,7 +20137,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,

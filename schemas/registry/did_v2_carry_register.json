@@ -3305,6 +3305,25 @@
       "decides": "the V_eta target of the class",
       "resolved_by": "a decided target for the class (Waltham-Data-Science/did-schema#503)",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-205",
+      "v1_class": "daqreader_image_epochdata_ingested",
+      "fields": [
+        "the whole document (its conversion waits for a dataset that holds camera recordings)"
+      ],
+      "when": "always: a v1 `daqreader_image_epochdata_ingested` (a camera recording's ingested epoch data) is handed on unchanged by its migrator and, when no batch pass converts it, stored as its v1 source at the end of the batch; it is counted under this row until a dataset with camera recordings is migrated (Waltham-Data-Science/did-schema#527)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "camera recordings carried until a dataset holds them"
+      },
+      "homes": [
+        "the epoch sign-off's frame times, sampled body and intensity observation (did_v2_epoch_plan.md, TEAM-SIGN-OFF [epoch], 2026-08-08), with whose subject a camera frame is settled against that dataset"
+      ],
+      "decides": "the subject of a camera frame and the V_eta documents the class becomes",
+      "resolved_by": "a dataset with camera recordings, migrated with a decided conversion (Waltham-Data-Science/did-schema#527)",
+      "kind_basis": "decided"
     }
   ]
 }
