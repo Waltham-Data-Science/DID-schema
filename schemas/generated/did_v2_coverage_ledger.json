@@ -786,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1307,
+          "accepted_lines": 1309,
           "accepted_lines_by_kind": {
-            "Decided by": 1187,
+            "Decided by": 1189,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9343,6 +9343,22 @@
               "tag": "v1 reads cache part_of parents and group members",
               "date": "2026-12-10",
               "anchor": "Decided by Jess Haley, 2026-12-10 [v1 reads cache part_of"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2991,
+              "kind": "Decided by",
+              "tag": "v2fr fit table waits for a dataset",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [v2fr fit table waits for"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2993,
+              "kind": "Decided by",
+              "tag": "bootstrap speed tuning waits for a dataset",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning"
             },
             {
               "document": "did_v2_image_model_plan.md",

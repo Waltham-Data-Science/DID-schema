@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-10T15:44:53Z",
+    "fetched_at": "2026-12-10T17:07:20Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -143,9 +143,9 @@
         },
         "vh-lab/ndi-matlab#1388": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-10T15:46:34Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Dab tetanus method parameters: register frequency and duration terms (did-schema #89)"
         },
         "waltham-data-science/did-schema#212": {
