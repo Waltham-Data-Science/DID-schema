@@ -674,24 +674,24 @@
       "governance": {
         "denominator": 120,
         "by_state": {
-          "decided": 72,
+          "decided": 87,
           "DISPUTED": 0,
           "citation UNRESOLVED": 0,
-          "proposed (not decided)": 48
+          "proposed (not decided)": 33
         },
         "signed_by": {
-          "cited by the class": 59,
+          "cited by the class": 74,
           "checked transcription on the row": 13
         },
         "join": {
           "rows_inspected": 120,
-          "rows_with_a_resolved_citation": 72,
+          "rows_with_a_resolved_citation": 87,
           "matched_on": {
-            "v1_class": 72
+            "v1_class": 87
           },
           "decided_by_document": {
+            "did_v2_go_forward_class_audit.md": 28,
             "did_v2_tenet_audit.md": 1,
-            "did_v2_go_forward_class_audit.md": 13,
             "did_v2_subject_calculation_plan.md": 1,
             "did_v2_spatial_transcriptomics_plan.md": 16,
             "did_v2_stimulus_response_model_plan.md": 5,
@@ -716,33 +716,19 @@
           "unmoved_by_cause": {
             "the class cites a decision line that does not resolve": 0,
             "no citation names this class; a class it EMITS cites a decision": 0,
-            "no citation names this class, and the row has no V_eta class and no target either": 22,
-            "no decision citation names this class": 26
+            "no citation names this class, and the row has no V_eta class and no target either": 8,
+            "no decision citation names this class": 25
           },
           "unmoved_rows_by_cause": {
             "no citation names this class, and the row has no V_eta class and no target either": [
-              "SpikeInterfaceSortingOutputs",
               "animalsubject",
-              "binnedspikeratevm",
-              "dataset_session_info",
               "demoNDISeries",
               "demoNDISeriesMixed",
-              "distance_metadata",
               "hartley_reverse_correlation",
               "mock",
-              "oneepoch",
-              "ontologyLabel",
-              "ontologyTableRow",
-              "openminds_stimulus",
               "reverse_correlation",
-              "simple_calc",
-              "site2channelmap",
               "speed_tuning_bootstrap",
-              "speedtuning_bootstrap_calc",
-              "spike_clusters",
-              "treatment_transfer",
-              "vmneuralresponseresiduals",
-              "vmspikesummary"
+              "speedtuning_bootstrap_calc"
             ],
             "no decision citation names this class": [
               "base",
@@ -764,7 +750,6 @@
               "spatial_frequency_tuning_calc",
               "speed_tuning",
               "speed_tuning_calc",
-              "spikewaves",
               "stimulus_tuningcurve",
               "subject_group",
               "temporal_frequency_tuning",
@@ -811,10 +796,10 @@
               "cited_by_classes": []
             }
           ],
-          "classes_citing": 73,
-          "citations_total": 86,
+          "classes_citing": 88,
+          "citations_total": 114,
           "citations_unresolved": [],
-          "lines_cited": 45,
+          "lines_cited": 67,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -1807,14 +1792,6 @@
               "tag": "generic_file emitted set",
               "date": "2026-10-23",
               "anchor": "Decided by Jess Haley, 2026-10-23 [generic_file emitted"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1088,
-              "kind": "Decided by",
-              "tag": "v1 passthroughs accepted",
-              "date": "2026-10-23",
-              "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -3114,14 +3091,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 1416,
-              "kind": "Decided by",
-              "tag": "treatment transfer stays v1",
-              "date": "2026-10-27",
-              "anchor": "Decided by Jess Haley, 2026-10-27 [treatment transfer stays"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 1418,
               "kind": "Decided by",
               "tag": "bath ph and osmolarity are formulation fields",
@@ -3143,14 +3112,6 @@
               "tag": "unreadable responses are malformed",
               "date": "2026-10-27",
               "anchor": "Decided by Jess Haley, 2026-10-27 [unreadable responses are"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1424,
-              "kind": "Decided by",
-              "tag": "unbuilt spike classes carry as needs home",
-              "date": "2026-10-27",
-              "anchor": "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -3199,14 +3160,6 @@
               "tag": "carried documents may point at converted ones",
               "date": "2026-10-27",
               "anchor": "Decided by Jess Haley, 2026-10-27 [carried documents may"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1438,
-              "kind": "Decided by",
-              "tag": "simple_calc carries as needs home",
-              "date": "2026-10-27",
-              "anchor": "Decided by Jess Haley, 2026-10-27 [simple_calc carries as"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -3482,35 +3435,11 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 1510,
-              "kind": "Decided by",
-              "tag": "fit classes kept; session list rebuilt",
-              "date": "2026-10-27",
-              "anchor": "Decided by Jess Haley, 2026-10-27 [fit classes kept"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 1512,
               "kind": "Decided by",
               "tag": "event lines are event channels",
               "date": "2026-10-27",
               "anchor": "Decided by Jess Haley, 2026-10-27 [event lines are event"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1514,
-              "kind": "Decided by",
-              "tag": "labels are a field on what they label",
-              "date": "2026-10-27",
-              "anchor": "Decided by Jess Haley, 2026-10-27 [labels are a field on"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1516,
-              "kind": "Decided by",
-              "tag": "ontologyLabel row split",
-              "date": "2026-10-27",
-              "anchor": "Decided by Jess Haley, 2026-10-27 [ontologyLabel row"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -3602,14 +3531,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 1540,
-              "kind": "Decided by",
-              "tag": "spike interface sorting carried as v1",
-              "date": "2026-11-19",
-              "anchor": "Decided by Jess Haley, 2026-11-19 [spike interface sorting"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 1542,
               "kind": "Decided by",
               "tag": "image label goes to notes",
@@ -3695,14 +3616,6 @@
               "tag": "documents without base carry",
               "date": "2026-10-27",
               "anchor": "Decided by Jess Haley, 2026-10-27 [documents without base"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1564,
-              "kind": "Decided by",
-              "tag": "oneepoch is a redundant calculation",
-              "date": "2026-10-27",
-              "anchor": "Decided by Jess Haley, 2026-10-27 [oneepoch is a redundant"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -3898,14 +3811,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 1616,
-              "kind": "Decided by",
-              "tag": "oneepoch method is data combination",
-              "date": "2026-10-29",
-              "anchor": "Decided by Jess Haley, 2026-10-29 [oneepoch method is data"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 1618,
               "kind": "Decided by",
               "tag": "redeclarations merge when base.name goes",
@@ -4034,14 +3939,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 1650,
-              "kind": "Decided by",
-              "tag": "reshaped retire classes carried",
-              "date": "2026-10-29",
-              "anchor": "Decided by Jess Haley, 2026-10-29 [reshaped retire classes"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 1652,
               "kind": "Decided by",
               "tag": "linked session pathname",
@@ -4135,14 +4032,6 @@
               "tag": "unit with no probe in the batch carried",
               "date": "2026-10-29",
               "anchor": "Decided by Jess Haley, 2026-10-29 [unit with no probe in"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1676,
-              "kind": "Decided by",
-              "tag": "table rows carried as v1",
-              "date": "2026-10-30",
-              "anchor": "Decided by Jess Haley, 2026-10-30 [table rows carried as"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -4455,14 +4344,6 @@
               "tag": "stimulator is SNOMED CT Stimulator",
               "date": "2026-10-30",
               "anchor": "Decided by Jess Haley, 2026-10-30 [stimulator is SNOMED CT"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 1756,
-              "kind": "Decided by",
-              "tag": "global-clock oneepoch carried with its element",
-              "date": "2026-10-30",
-              "anchor": "Decided by Jess Haley, 2026-10-30 [global-clock oneepoch"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -5658,14 +5539,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2069,
-              "kind": "Decided by",
-              "tag": "purpose written by the dataset map",
-              "date": "2026-11-09",
-              "anchor": "Decided by Jess Haley, 2026-11-09 [purpose written by the"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 2071,
               "kind": "Decided by",
               "tag": "element recognised by its links",
@@ -5802,14 +5675,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2105,
-              "kind": "Decided by",
-              "tag": "spike clusters wait for a dataset",
-              "date": "2026-11-19",
-              "anchor": "Decided by Jess Haley, 2026-11-19 [spike clusters wait for"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 2107,
               "kind": "Decided by",
               "tag": "strain leftovers wait for a dataset",
@@ -5858,22 +5723,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2119,
-              "kind": "Decided by",
-              "tag": "spike waveforms are two calculations",
-              "date": "2026-11-10",
-              "anchor": "Decided by Jess Haley, 2026-11-10 [spike waveforms are two"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 2121,
-              "kind": "Decided by",
-              "tag": "spike waveforms built now",
-              "date": "2026-11-10",
-              "anchor": "Decided by Jess Haley, 2026-11-10 [spike waveforms built"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 2123,
               "kind": "Decided by",
               "tag": "no-migrator classes: build one, count six",
@@ -5890,35 +5739,11 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2127,
-              "kind": "Decided by",
-              "tag": "voltage-to-firing-rate writers found",
-              "date": "2026-11-10",
-              "anchor": "Decided by Jess Haley, 2026-11-10 [voltage-to-firing-rate"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 2129,
-              "kind": "Decided by",
-              "tag": "site map waits with contact geometry",
-              "date": "2026-11-10",
-              "anchor": "Decided by Jess Haley, 2026-11-10 [site map waits with"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 2131,
               "kind": "Decided by",
               "tag": "unnamed measurement kind needs a map",
               "date": "2026-11-10",
               "anchor": "Decided by Jess Haley, 2026-11-10 [unnamed measurement kind"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 2133,
-              "kind": "Decided by",
-              "tag": "distance and its metadata are one statement",
-              "date": "2026-11-10",
-              "anchor": "Decided by Jess Haley, 2026-11-10 [distance and its"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -7543,14 +7368,6 @@
               "tag": "composite stimuli wait for a dataset",
               "date": "2026-12-01",
               "anchor": "Decided by Jess Haley, 2026-12-01 [composite stimuli wait"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 2542,
-              "kind": "Decided by",
-              "tag": "oneepoch waits for a dataset",
-              "date": "2026-12-01",
-              "anchor": "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -9306,14 +9123,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2981,
-              "kind": "Decided by",
-              "tag": "five emitted sets confirmed",
-              "date": "2026-12-10",
-              "anchor": "Decided by Jess Haley, 2026-12-10 [five emitted sets"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 2983,
               "kind": "Decided by",
               "tag": "membership is included_in on every schema",
@@ -10991,13 +10800,51 @@
       "second_pass": [],
       "how": "GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class (NDI spells it `SpikeInterfaceSortingOutputs`) is {sorter_name, sample_rate, unit}.",
       "target_flags": "WAS an inline count_observation of `num_units` about the subject reached via element_id; BOTH HALVES ARE WRONG (migrators_j/spike_interface_sorting_outputs.m). Pass 1 now returns {preBody} at :61.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "spike interface sorting carried as v1",
+        "resolved": true,
+        "line": 1540,
+        "kind": "Decided by",
+        "decision": "(\"3. Yes\", to Claude's proposal for NDI-matlab #1185: `spike_interface_sorting_outputs` has no carry row, no second pass and no decision, and is in 0 of the six corpora) it is carried as v1 with a carry row and waits for a dataset that holds it, in did-schema #286; no NDI second pass is built for it now. Built: DID-matlab 2ddb9583 (#495: a v1 `SpikeInterfaceSortingOutputs` is carried whole as v1 with a `carried_as_v1` note naming this decision; test `testTheSortingOutputsAreCarriedWholeAsV1WithANote`). Built: did-schema (this commit: its carry row, carry-173, an `awaiting_home` row citing Waltham-Data-Science/did-schema#286 under [awaiting carry rows cite an issue]). Tracked in: Waltham-Data-Science/did-schema#286. NDI-matlab #1185 closed as decided.",
+        "anchor": "Decided by Jess Haley, 2026-11-19 [spike interface sorting",
+        "matches": 1,
+        "why": null,
+        "matched_name": "SpikeInterfaceSortingOutputs",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "spike interface sorting carried as v1",
+          "resolved": true,
+          "line": 1540,
+          "kind": "Decided by",
+          "decision": "(\"3. Yes\", to Claude's proposal for NDI-matlab #1185: `spike_interface_sorting_outputs` has no carry row, no second pass and no decision, and is in 0 of the six corpora) it is carried as v1 with a carry row and waits for a dataset that holds it, in did-schema #286; no NDI second pass is built for it now. Built: DID-matlab 2ddb9583 (#495: a v1 `SpikeInterfaceSortingOutputs` is carried whole as v1 with a `carried_as_v1` note naming this decision; test `testTheSortingOutputsAreCarriedWholeAsV1WithANote`). Built: did-schema (this commit: its carry row, carry-173, an `awaiting_home` row citing Waltham-Data-Science/did-schema#286 under [awaiting carry rows cite an issue]). Tracked in: Waltham-Data-Science/did-schema#286. NDI-matlab #1185 closed as decided.",
+          "anchor": "Decided by Jess Haley, 2026-11-19 [spike interface sorting",
+          "matches": 1,
+          "why": null,
+          "matched_name": "SpikeInterfaceSortingOutputs",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "spike interface sorting carried as v1",
+          "resolved": true,
+          "line": 1540,
+          "kind": "Decided by",
+          "decision": "(\"3. Yes\", to Claude's proposal for NDI-matlab #1185: `spike_interface_sorting_outputs` has no carry row, no second pass and no decision, and is in 0 of the six corpora) it is carried as v1 with a carry row and waits for a dataset that holds it, in did-schema #286; no NDI second pass is built for it now. Built: DID-matlab 2ddb9583 (#495: a v1 `SpikeInterfaceSortingOutputs` is carried whole as v1 with a `carried_as_v1` note naming this decision; test `testTheSortingOutputsAreCarriedWholeAsV1WithANote`). Built: did-schema (this commit: its carry row, carry-173, an `awaiting_home` row citing Waltham-Data-Science/did-schema#286 under [awaiting carry rows cite an issue]). Tracked in: Waltham-Data-Science/did-schema#286. NDI-matlab #1185 closed as decided.",
+          "anchor": "Decided by Jess Haley, 2026-11-19 [spike interface sorting",
+          "matches": 1,
+          "why": null,
+          "matched_name": "SpikeInterfaceSortingOutputs",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [spike interface sorting carried as v1] (as `SpikeInterfaceSortingOutputs`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1540. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -11523,13 +11370,64 @@
       "second_pass": [],
       "how": "GUARDED PASSTHROUGH, deferred to the NDI second pass. Its Hz-vs-spikes-per-bin question is still open -- the `vhlab_voltage2firingrate` writer is in no repository we have, so the unit cannot be read from the source.",
       "target_flags": "WAS a body-backed frequency_observation + sampled_body + anchor declaring a REGULAR timeline of n = `num_bins` at dt = `bin_size`, unit 'Hz'. NEITHER `num_bins` NOR `bin_size` EXISTS (migrators_j/binnedspikeratevm.m). Pass 1 now returns {preBody} at :78.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "unbuilt spike classes carry as needs home",
+        "resolved": true,
+        "line": 1424,
+        "kind": "Decided by",
+        "decision": "(\"2 why not carry through and site needs home?\", then \"2. Yes\" to Claude's proposal: \"carry spike waves, spike clusters and binned spike rates as v1 under a \\\"needs home\\\" row\") v1 `spikewaves`, `spike_clusters` and `binnedspikeratevm` (kept v1 by [v1 passthroughs accepted]) are carried whole as v1 through the carry path, each citing a needs-home register row, rather than passed through unchanged on the old path; their dependents carry under [dependents of a carried document carry] (how many is not measured). Their `app` block is not the blocker: it has a V2 home ([run environment on interactions], [software_id is what produced the statement]). `vmspikefilteringparameters` stays under [small unread settings]. Built: did-schema 3a1b316 (the needs-home register rows carry-101, carry-102, carry-103; OPEN_WORK #153). Built (DID-matlab part): DID-matlab a5379fc (#264).",
+        "anchor": "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes",
+        "matches": 1,
+        "why": null,
+        "matched_name": "binnedspikeratevm",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "unbuilt spike classes carry as needs home",
+          "resolved": true,
+          "line": 1424,
+          "kind": "Decided by",
+          "decision": "(\"2 why not carry through and site needs home?\", then \"2. Yes\" to Claude's proposal: \"carry spike waves, spike clusters and binned spike rates as v1 under a \\\"needs home\\\" row\") v1 `spikewaves`, `spike_clusters` and `binnedspikeratevm` (kept v1 by [v1 passthroughs accepted]) are carried whole as v1 through the carry path, each citing a needs-home register row, rather than passed through unchanged on the old path; their dependents carry under [dependents of a carried document carry] (how many is not measured). Their `app` block is not the blocker: it has a V2 home ([run environment on interactions], [software_id is what produced the statement]). `vmspikefilteringparameters` stays under [small unread settings]. Built: did-schema 3a1b316 (the needs-home register rows carry-101, carry-102, carry-103; OPEN_WORK #153). Built (DID-matlab part): DID-matlab a5379fc (#264).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "binnedspikeratevm",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "voltage-to-firing-rate writers found",
+          "resolved": true,
+          "line": 2127,
+          "kind": "Decided by",
+          "decision": "(\"A but can you look at other vhlab repos for this code instead of asking Steve?\", then \"Yes\") the four `vhlab_voltage2firingrate` classes (carry-103, carry-141, carry-142, carry-143) are counted per corpus, and their homes are designed from their writers, which are in VH-Lab/vhlab-v2fr-matlab (a4e89f8): `binnedspikeratevm` and `vmspikefilteringparameters` by `Intracell/intracell_strf_binnedspikeratevm.m` (and `_new`), `vmspikesummary` by `Intracell/intracell_strf_analyzespikewaves.m`, `vmneuralresponseresiduals` by `Intracell/intracell_strf_residualanalysis.m` (three per cell: \"Preferred response\", \"Nonpreferred response\", \"Control response\"). Measured from the code: `binnedspikeratevm.firingrate_observations` is in spikes per second (Hz): vhlab-toolbox-matlab 36b90224 `+vlt/+neuro/+membrane/voltage_firingrate_observations.m` and vhlab-v2fr-matlab `phys/voltage_firingrate_observations_new.m` both bin `conv(spikes/dt, ones(1,bin_samples)/bin_samples)` (and the smoothed branch `spikes/dt`). Built: the counts (DID-matlab branch `claude/corpus-counts-1110`, with [two corpus counts]): 0 v1 `binnedspikeratevm`, `vmspikefilteringparameters`, `vmspikesummary` or `vmneuralresponseresiduals` in every corpus (documents read as in [no-migrator classes: build one, count six]), so under [focus on classes in the corpora] their homes wait in #286.",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [voltage-to-firing-rate",
+          "matches": 1,
+          "why": null,
+          "matched_name": "binnedspikeratevm",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "unbuilt spike classes carry as needs home",
+          "resolved": true,
+          "line": 1424,
+          "kind": "Decided by",
+          "decision": "(\"2 why not carry through and site needs home?\", then \"2. Yes\" to Claude's proposal: \"carry spike waves, spike clusters and binned spike rates as v1 under a \\\"needs home\\\" row\") v1 `spikewaves`, `spike_clusters` and `binnedspikeratevm` (kept v1 by [v1 passthroughs accepted]) are carried whole as v1 through the carry path, each citing a needs-home register row, rather than passed through unchanged on the old path; their dependents carry under [dependents of a carried document carry] (how many is not measured). Their `app` block is not the blocker: it has a V2 home ([run environment on interactions], [software_id is what produced the statement]). `vmspikefilteringparameters` stays under [small unread settings]. Built: did-schema 3a1b316 (the needs-home register rows carry-101, carry-102, carry-103; OPEN_WORK #153). Built (DID-matlab part): DID-matlab a5379fc (#264).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "binnedspikeratevm",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [unbuilt spike classes carry as needs home] (as `binnedspikeratevm`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1424. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -13505,13 +13403,51 @@
       "second_pass": [],
       "how": "WRITES NO v2 DOCUMENT at DID-matlab V2 3c6c4d70 ([fit classes kept; session list rebuilt], Jess Haley, 2026-10-27): the round trip rebuilds the list from the session entities' `included_in` relations to the dataset; v1_to_v2 (carryUnrebuiltSessionLists) carries a list that does not rebuild exactly whole as v1.",
       "target_flags": "SUPERSEDED how (before the carry): legacy aggregate membership: a bare dataset + one session -part_of-> dataset edge per member session | directed_relation best-effort (dropped when a member session is not in-batch)",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "fit classes kept; session list rebuilt",
+        "resolved": true,
+        "line": 1510,
+        "kind": "Decided by",
+        "decision": "(\"45 yes\", to Claude's re-proposal of 24c) `fitcurve` and `vmspikefit` are not retired and keep their decided target `calculation` + `model_fit`; `dataset_session_info` (still written by NDI-matlab main `+dataset/dir.m`, `+session/dir.m`) is not retired and writes no V2 document: the round trip rebuilds it from the session entities' `included_in` relations to the dataset, and one that does not rebuild exactly is carried whole as v1. Built (DID-matlab part): DID-matlab c49efa7 (#265).",
+        "anchor": "Decided by Jess Haley, 2026-10-27 [fit classes kept",
+        "matches": 1,
+        "why": null,
+        "matched_name": "dataset_session_info",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "fit classes kept; session list rebuilt",
+          "resolved": true,
+          "line": 1510,
+          "kind": "Decided by",
+          "decision": "(\"45 yes\", to Claude's re-proposal of 24c) `fitcurve` and `vmspikefit` are not retired and keep their decided target `calculation` + `model_fit`; `dataset_session_info` (still written by NDI-matlab main `+dataset/dir.m`, `+session/dir.m`) is not retired and writes no V2 document: the round trip rebuilds it from the session entities' `included_in` relations to the dataset, and one that does not rebuild exactly is carried whole as v1. Built (DID-matlab part): DID-matlab c49efa7 (#265).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [fit classes kept",
+          "matches": 1,
+          "why": null,
+          "matched_name": "dataset_session_info",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "fit classes kept; session list rebuilt",
+          "resolved": true,
+          "line": 1510,
+          "kind": "Decided by",
+          "decision": "(\"45 yes\", to Claude's re-proposal of 24c) `fitcurve` and `vmspikefit` are not retired and keep their decided target `calculation` + `model_fit`; `dataset_session_info` (still written by NDI-matlab main `+dataset/dir.m`, `+session/dir.m`) is not retired and writes no V2 document: the round trip rebuilds it from the session entities' `included_in` relations to the dataset, and one that does not rebuild exactly is carried whole as v1. Built (DID-matlab part): DID-matlab c49efa7 (#265).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [fit classes kept",
+          "matches": 1,
+          "why": null,
+          "matched_name": "dataset_session_info",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [fit classes kept; session list rebuilt] (as `dataset_session_info`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1510. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -13957,13 +13893,64 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-147 ([reshaped retire classes carried]). The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): RESHAPE ONLY, 1 -> 1: the flat v1 A/B endpoint fields collapse into the nested `endpoints` array + an `units` ontology_term, by delegating to the proven V_delta migrator (did2.convert.migrators.distance_metadata) and wrapping its single body. The distance itself is NOT here -- it lives in the linked `distance` timeseries element. | Emits NO new document class, and both omissions are deliberate and recorded in the migrator header: no `length_observation` (there is no scalar distance in the metadata doc -- do not fabricate a values-less observation) and no endpoint relation (both endpoint ids are PRE-migration ids that dangle in a single-doc pass; Part A was tried and reverted at 946faf95 -- 4,156 JH orphans, a gating failure). The reshape cleared the ~2,078 JH quarantines; the observation and the spatial relation need the second pass, which sees the migrated-id graph.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "distance and its metadata are one statement",
+        "resolved": true,
+        "line": 2133,
+        "kind": "Decided by",
+        "decision": "(\"A\", to Claude's question on `distance_metadata`, carry-147, did-schema #234; it is written only by NDI-matlab's v1 Haley import, `+setup/+conv/+haley/doImport.m`: ends A (the subject) and B (patch table rows), units NCIT:C48367 pixels, edge `element_id` to the distance element) as [position and its metadata are one statement] does for position: carry-147 is `needs_mapping` with carry-063, and the distance and its metadata become one statement where the dataset map names the distance element (A and B as its two ends, the unit from `units`); the generic migration does not guess. Built: did-schema (carry-147 re-kinded); DID-matlab e6ce6b30 (#440, the note cites `needs_mapping`).",
+        "anchor": "Decided by Jess Haley, 2026-11-10 [distance and its",
+        "matches": 1,
+        "why": null,
+        "matched_name": "distance_metadata",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "distance and its metadata are one statement",
+          "resolved": true,
+          "line": 2133,
+          "kind": "Decided by",
+          "decision": "(\"A\", to Claude's question on `distance_metadata`, carry-147, did-schema #234; it is written only by NDI-matlab's v1 Haley import, `+setup/+conv/+haley/doImport.m`: ends A (the subject) and B (patch table rows), units NCIT:C48367 pixels, edge `element_id` to the distance element) as [position and its metadata are one statement] does for position: carry-147 is `needs_mapping` with carry-063, and the distance and its metadata become one statement where the dataset map names the distance element (A and B as its two ends, the unit from `units`); the generic migration does not guess. Built: did-schema (carry-147 re-kinded); DID-matlab e6ce6b30 (#440, the note cites `needs_mapping`).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [distance and its",
+          "matches": 1,
+          "why": null,
+          "matched_name": "distance_metadata",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "reshaped retire classes carried",
+          "resolved": true,
+          "line": 1650,
+          "kind": "Decided by",
+          "decision": "(\"B\") v1 `distance_metadata` and `oneepoch` are carried whole as v1 for now, not reshaped into their retire classes; the reshape waits for their V2 homes (`oneepoch`: docs/V2_PLAN.md G44; `distance_metadata`: a decision still to make). Answers docs/V2_PLAN.md G50. Built: did-schema 4e68a6cc (carry-147, carry-148); DID-matlab 42d454e4 (#296, both carried whole as v1). Built: did-schema 3026c1e (the two retire files deleted, #242).",
+          "anchor": "Decided by Jess Haley, 2026-10-29 [reshaped retire classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "distance_metadata",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "distance and its metadata are one statement",
+          "resolved": true,
+          "line": 2133,
+          "kind": "Decided by",
+          "decision": "(\"A\", to Claude's question on `distance_metadata`, carry-147, did-schema #234; it is written only by NDI-matlab's v1 Haley import, `+setup/+conv/+haley/doImport.m`: ends A (the subject) and B (patch table rows), units NCIT:C48367 pixels, edge `element_id` to the distance element) as [position and its metadata are one statement] does for position: carry-147 is `needs_mapping` with carry-063, and the distance and its metadata become one statement where the dataset map names the distance element (A and B as its two ends, the unit from `units`); the generic migration does not guess. Built: did-schema (carry-147 re-kinded); DID-matlab e6ce6b30 (#440, the note cites `needs_mapping`).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [distance and its",
+          "matches": 1,
+          "why": null,
+          "matched_name": "distance_metadata",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [distance and its metadata are one statement] (as `distance_metadata`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2133. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -18167,13 +18154,90 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70: on device-local time, carry-126 ([oneepoch method is data combination]); on a global clock, carried with its output element, citing that element's carry row ([global-clock oneepoch carried with its element], DID-matlab a78299d8). The v2 `oneepoch` class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): KEEPS ITS CLASS -- a block FOLD, not a dissolution. `oneepoch` is the record of a CONCATENATION (ndi.element.oneepoch glues an element's N epochs into one); its only own field, `epoch_ids`, is the comma-joined list of the sources. Everything else arrives by inheritance from `element_epoch`, which V_eta renames to `acquisition_epoch` -- so no class of that name exists to inherit from and the inherited block would trip the strict top-level check (did2:validation:undeclaredBlock). The migrator moves that block's contents onto the `oneepoch` block and drops the shell. Field-by-field, so an unrecognised v1 field surfaces as undeclaredField rather than riding along unvalidated. | PASSTHROUGH REPAIR, NOT THE MODEL. Before this the class had NO V_eta schema at all -- coverage.py tagged it non-production, which suppressed the gap -- and a real document quarantined on `No schema file for class \"oneepoch\"` (measured: DID-matlab scratch probe 8, run 31423494433). The go-forward model is fork A1, chosen by the team 2026-08-10 and recorded in did_v2_epoch_plan.md: the concatenation becomes a typed observation whose `derived_from_#` edges point at the N per-epoch observations, and NO `epoch` entity is minted for the synthetic `whole_session_<ref>` id. That build is gated on the raw-recording plan being signed. NOTE the tombstone declares `clocks`, NOT the did_v1 `epoch_clock`/`t0_t1`: the base element_epoch superclass migrator collapses the pair before validation sees the document, so the did_v1 names never arrive.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "oneepoch is a redundant calculation",
+        "resolved": true,
+        "line": 1564,
+        "kind": "Decided by",
+        "decision": "(\"Q23 I think b makes sense. Should we do that? Or does it require more thought why was one epoch made in the first place?\", then \"Q23 b\" after Claude read NDI-matlab main `+element/oneepoch.m`) a v1 `oneepoch` placed on a global clock becomes a `calculation` with `input_id` links to the per-epoch recordings, method \"concatenation\", `redundant: true`; one stitched on device-local time (times that exist in no input) is carried `needs_mapping`; the counts are reported in the next corpus run. Answers did-schema #102. The calculation is built in each dataset's import ([global-clock oneepoch carried with its element]; the generic stage carries a global-clock `oneepoch` with its element, DID-matlab a78299d8). Built for the Haley import: nothing to build, as no Haley writer makes a `oneepoch` (`git grep oneepoch` in NDI-matlab V2 0b0fe9c69 `src/ndi/+ndi/+setup/+conv/+haley`: no match; no file under `+setup` calls `ndi.element.oneepoch`). Build pending: NDI-matlab (the calculation, in the import of each dataset that holds a global-clock `oneepoch`; no Dabrowska V2 import exists; which corpora hold one is not measured). Tracked in: VH-Lab/NDI-matlab#1267.",
+        "anchor": "Decided by Jess Haley, 2026-10-27 [oneepoch is a redundant",
+        "matches": 1,
+        "why": null,
+        "matched_name": "oneepoch",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "oneepoch is a redundant calculation",
+          "resolved": true,
+          "line": 1564,
+          "kind": "Decided by",
+          "decision": "(\"Q23 I think b makes sense. Should we do that? Or does it require more thought why was one epoch made in the first place?\", then \"Q23 b\" after Claude read NDI-matlab main `+element/oneepoch.m`) a v1 `oneepoch` placed on a global clock becomes a `calculation` with `input_id` links to the per-epoch recordings, method \"concatenation\", `redundant: true`; one stitched on device-local time (times that exist in no input) is carried `needs_mapping`; the counts are reported in the next corpus run. Answers did-schema #102. The calculation is built in each dataset's import ([global-clock oneepoch carried with its element]; the generic stage carries a global-clock `oneepoch` with its element, DID-matlab a78299d8). Built for the Haley import: nothing to build, as no Haley writer makes a `oneepoch` (`git grep oneepoch` in NDI-matlab V2 0b0fe9c69 `src/ndi/+ndi/+setup/+conv/+haley`: no match; no file under `+setup` calls `ndi.element.oneepoch`). Build pending: NDI-matlab (the calculation, in the import of each dataset that holds a global-clock `oneepoch`; no Dabrowska V2 import exists; which corpora hold one is not measured). Tracked in: VH-Lab/NDI-matlab#1267.",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [oneepoch is a redundant",
+          "matches": 1,
+          "why": null,
+          "matched_name": "oneepoch",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "oneepoch method is data combination",
+          "resolved": true,
+          "line": 1616,
+          "kind": "Decided by",
+          "decision": "(\"Surely concatenation must be in an existing ontology? Is this the method term? Agree on value but explain the devices local case\", then \"Yes\") the [oneepoch is a redundant calculation] calculation's `method.term` is OBI:0200125 \"data combination\"; its value is the stitched series as a `sampled_body` with `redundant: true`; a `oneepoch` NDI stitched on device-local time (NDI-matlab main `+element/oneepoch.m`: \"as though the recordings occurred one immediately after the other\") is carried whole as v1 `needs_mapping`. Answers docs/V2_PLAN.md G30 (did-schema #102). Built: did-schema ffc82c8 (OBI:0200125's registry row; carry-126); DID-matlab 22cb51d2 (#289, the device-local oneepoch carried, `+migrators_j/oneepoch.m` cites carry-126). The global-clock calculation and its per-epoch `input_id` links are built in each dataset's import ([global-clock oneepoch carried with its element]; DID-matlab a78299d8 carries it with its element meanwhile). Built for the Haley import: nothing to build, as no Haley writer makes a `oneepoch` (`git grep oneepoch` in NDI-matlab V2 0b0fe9c69 `src/ndi/+ndi/+setup/+conv/+haley`: no match; no file under `+setup` calls `ndi.element.oneepoch`). Build pending: NDI-matlab (the global-clock calculation with method OBI:0200125, in the import of each dataset that holds one; no Dabrowska V2 import exists; which corpora hold one is not measured). Tracked in: VH-Lab/NDI-matlab#1267.",
+          "anchor": "Decided by Jess Haley, 2026-10-29 [oneepoch method is data",
+          "matches": 1,
+          "why": null,
+          "matched_name": "oneepoch",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "global-clock oneepoch carried with its element",
+          "resolved": true,
+          "line": 1756,
+          "kind": "Decided by",
+          "decision": "(\"Q5 a\") in the generic stage a global-clock `oneepoch` is carried with its output element (carry-062 / carry-063 / carry-064, which already carry every such element), so carry-148 is dropped as redundant; the decided data-combination calculation ([oneepoch is a redundant calculation], [oneepoch method is data combination], [global-clock oneepoch details]) is built in each dataset's import. Built: DID-matlab a78299d8 (#325) (a global-clock oneepoch is carried citing its element's carry row), did-schema (carry-148 retired: nothing in DID-matlab V2 or NDI-matlab V2 cites it).",
+          "anchor": "Decided by Jess Haley, 2026-10-30 [global-clock oneepoch",
+          "matches": 1,
+          "why": null,
+          "matched_name": "oneepoch",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "oneepoch waits for a dataset",
+          "resolved": true,
+          "line": 2542,
+          "kind": "Decided by",
+          "decision": "(\"11. A\") the build of the three `oneepoch` lines waits for a dataset that holds a v1 `oneepoch` document; none of the six corpora does (0 of 221,827 documents, VH-Lab/NDI-matlab#1267 comment of 2026-12-01). VH-Lab/NDI-matlab#1267 stays the tracker for per-dataset imports. Build pending: NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#286.",
+          "anchor": "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a",
+          "matches": 1,
+          "why": null,
+          "matched_name": "oneepoch",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "oneepoch is a redundant calculation",
+          "resolved": true,
+          "line": 1564,
+          "kind": "Decided by",
+          "decision": "(\"Q23 I think b makes sense. Should we do that? Or does it require more thought why was one epoch made in the first place?\", then \"Q23 b\" after Claude read NDI-matlab main `+element/oneepoch.m`) a v1 `oneepoch` placed on a global clock becomes a `calculation` with `input_id` links to the per-epoch recordings, method \"concatenation\", `redundant: true`; one stitched on device-local time (times that exist in no input) is carried `needs_mapping`; the counts are reported in the next corpus run. Answers did-schema #102. The calculation is built in each dataset's import ([global-clock oneepoch carried with its element]; the generic stage carries a global-clock `oneepoch` with its element, DID-matlab a78299d8). Built for the Haley import: nothing to build, as no Haley writer makes a `oneepoch` (`git grep oneepoch` in NDI-matlab V2 0b0fe9c69 `src/ndi/+ndi/+setup/+conv/+haley`: no match; no file under `+setup` calls `ndi.element.oneepoch`). Build pending: NDI-matlab (the calculation, in the import of each dataset that holds a global-clock `oneepoch`; no Dabrowska V2 import exists; which corpora hold one is not measured). Tracked in: VH-Lab/NDI-matlab#1267.",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [oneepoch is a redundant",
+          "matches": 1,
+          "why": null,
+          "matched_name": "oneepoch",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [oneepoch is a redundant calculation] (as `oneepoch`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1564. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -18402,13 +18466,77 @@
       "second_pass": [],
       "how": "PASSES THROUGH UNCHANGED at DID-matlab V2 3c6c4d70 under NDI's own class name `ontologyLabel`, which has no v2 file (counted `passthrough_unvalidated_no_schema`); a label outside its template is carried, carry-100. NDI-matlab's second pass folds it into an observation (`ontologyLabelSubjects`). The v2 `ontology_label` class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class is ONE field (`ontology_node`) and ONE edge (`document_id`), and `document_id` points at the document being labelled -- typically an image stack, which is NOT a subject. The subject is one hop further on, through the migrated-id graph, which only the second pass can see. | WAS a term_observation + anchor. That fold asked for {element_id, subject_id, probe_id} -- none of which the class has -- so `subject_id` came out EMPTY and `document_id` was DISCARDED on roughly 7,000 documents, validating cleanly at every gate. Pass 1 now returns {preBody} at :70 and REJECTS BY NAME any body carrying `ontology_name`/`label_id`/`label` (V_alpha inventions). The second-pass target named in the migrator header is a term_observation about the resolved subject with `derived_from` to the migrated data statement -- decided there, not recorded here. REGION PARTS (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md: a statement about an anatomical region of a subject targets that region's part entity, one per subject and region, `part_of` the subject; replaces D3's located-by-default): a resolved label whose node is an UBERON region becomes an observation of the subject's part for that region (NDI pathSPromotion, mode 'located'). No corpus label is anatomical today (JH's 7,007 are EMPTY:0000129-133), so this is exercised only by unit test.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "v1 passthroughs accepted",
+        "resolved": true,
+        "line": 1088,
+        "kind": "Decided by",
+        "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+        "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+        "matches": 1,
+        "why": null,
+        "matched_name": "ontologyLabel",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "ontologyLabel",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "labels are a field on what they label",
+          "resolved": true,
+          "line": 1514,
+          "kind": "Decided by",
+          "decision": "(\"Q1 an ontologyLabel is almost certainly meant to be a field on the document it references. The method, variable, condition, method parameter, etc. I think that makes a correct?\", to Claude's option (a)) a v1 `ontologyLabel` on a document with no subject or no time reference is carried whole as v1, `needs_mapping`; each dataset's map names which slot of the labelled document (its method, a variable, a condition, a method parameter) the label fills. Answers did-schema #160. Built: did-schema 1378fca (carry-096 kind). Built (NDI-matlab part): NDI-matlab 71a06439 (#1095: the two carry-096 sites in `ontologyLabelSubjects.m` carry such a label whole as v1 and cite the decision; no DID-matlab site cites carry-096, checked 2026-10-29 on DID-matlab V2).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [labels are a field on",
+          "matches": 1,
+          "why": null,
+          "matched_name": "ontologyLabel",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "ontologyLabel row split",
+          "resolved": true,
+          "line": 1516,
+          "kind": "Decided by",
+          "decision": "(\"Q2 yes\") carry-095 splits as the tuning rows did ([tuning stray fields are malformed]): a field outside NDI's `ontologyLabel` template, or an edge other than `document_id`, is carried under carry-100 (malformed); carry-095 keeps only template fields with no home, listed by name. Answers did-schema #159. Built (did-schema part): did-schema f02a251 (carry-095). Built (DID-matlab part): DID-matlab 96f86526 (#283: `+migrators_j/ontology_label.m` checks a raw v1 label against its NDI template and carries one with anything outside it under carry-100). Built (NDI-matlab part): NDI-matlab 71a06439 (#1095, `ontologyLabelSubjects` records a label outside the template as carry-100; carry-095 has no site in the second pass).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [ontologyLabel row",
+          "matches": 1,
+          "why": null,
+          "matched_name": "ontologyLabel",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "ontologyLabel",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [v1 passthroughs accepted] (as `ontologyLabel`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1088. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -18492,13 +18620,51 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70: every v1 ontologyTableRow, carry-026 ([table rows carried as v1]). The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): each column of the legacy key/value table becomes its own statement: timeless facts -> term/assertion + date; timed numeric measures -> a data-type <dim>_observation chosen by value shape; recognised table signatures dispatch to a per-table map (JH encounter) minting a shared window + relations + subject | DYNAMIC emit: leaf chosen per-column; nested read row.numeric_value deferred with D10/D11",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "table rows carried as v1",
+        "resolved": true,
+        "line": 1676,
+        "kind": "Decided by",
+        "decision": "(\"B\", after \"An ontology table row is a fairly poorly defined class for v2 conversion. There is no way to know without reading the semantic meaning whether each column refers to a v1 subject or an undefined entity like the patches or plates in Haley dataset\") the generic migration carries every v1 `ontologyTableRow` whole as v1; it resolves no subject and fans out no statements, because a row does not state which entity each column is about. Each dataset's import maps its own tables ([migration not generalizable]). Supersedes the generic subject resolution of NDI's second pass (`+migrate/+internal/ontologyRowSubjects.m`) and makes [old table rows counted and carried] / [old table rows carried by NDI] moot (every row is carried, pre-repair or not; docs/V2_PLAN.md G45 moot). Built (did-schema part): carry-026's `when` widened to every row. Built: DID-matlab 888f1415 (`+migrators_j/ontology_table_row.m` carries every row, citing carry-026; the encounter map left the generic stage), NDI-matlab 8a193422f (the second pass stops resolving table-row subjects), did-schema d906767 (the `ontology_table_row` retire file deleted) and the fold of carry-098 and carry-125 into carry-026 (`git grep` on both siblings' V2 finds no site citing either).",
+        "anchor": "Decided by Jess Haley, 2026-10-30 [table rows carried as",
+        "matches": 1,
+        "why": null,
+        "matched_name": "ontologyTableRow",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "table rows carried as v1",
+          "resolved": true,
+          "line": 1676,
+          "kind": "Decided by",
+          "decision": "(\"B\", after \"An ontology table row is a fairly poorly defined class for v2 conversion. There is no way to know without reading the semantic meaning whether each column refers to a v1 subject or an undefined entity like the patches or plates in Haley dataset\") the generic migration carries every v1 `ontologyTableRow` whole as v1; it resolves no subject and fans out no statements, because a row does not state which entity each column is about. Each dataset's import maps its own tables ([migration not generalizable]). Supersedes the generic subject resolution of NDI's second pass (`+migrate/+internal/ontologyRowSubjects.m`) and makes [old table rows counted and carried] / [old table rows carried by NDI] moot (every row is carried, pre-repair or not; docs/V2_PLAN.md G45 moot). Built (did-schema part): carry-026's `when` widened to every row. Built: DID-matlab 888f1415 (`+migrators_j/ontology_table_row.m` carries every row, citing carry-026; the encounter map left the generic stage), NDI-matlab 8a193422f (the second pass stops resolving table-row subjects), did-schema d906767 (the `ontology_table_row` retire file deleted) and the fold of carry-098 and carry-125 into carry-026 (`git grep` on both siblings' V2 finds no site citing either).",
+          "anchor": "Decided by Jess Haley, 2026-10-30 [table rows carried as",
+          "matches": 1,
+          "why": null,
+          "matched_name": "ontologyTableRow",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "table rows carried as v1",
+          "resolved": true,
+          "line": 1676,
+          "kind": "Decided by",
+          "decision": "(\"B\", after \"An ontology table row is a fairly poorly defined class for v2 conversion. There is no way to know without reading the semantic meaning whether each column refers to a v1 subject or an undefined entity like the patches or plates in Haley dataset\") the generic migration carries every v1 `ontologyTableRow` whole as v1; it resolves no subject and fans out no statements, because a row does not state which entity each column is about. Each dataset's import maps its own tables ([migration not generalizable]). Supersedes the generic subject resolution of NDI's second pass (`+migrate/+internal/ontologyRowSubjects.m`) and makes [old table rows counted and carried] / [old table rows carried by NDI] moot (every row is carried, pre-repair or not; docs/V2_PLAN.md G45 moot). Built (did-schema part): carry-026's `when` widened to every row. Built: DID-matlab 888f1415 (`+migrators_j/ontology_table_row.m` carries every row, citing carry-026; the encounter map left the generic stage), NDI-matlab 8a193422f (the second pass stops resolving table-row subjects), did-schema d906767 (the `ontology_table_row` retire file deleted) and the fold of carry-098 and carry-125 into carry-026 (`git grep` on both siblings' V2 finds no site citing either).",
+          "anchor": "Decided by Jess Haley, 2026-10-30 [table rows carried as",
+          "matches": 1,
+          "why": null,
+          "matched_name": "ontologyTableRow",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [table rows carried as v1] (as `ontologyTableRow`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1676. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -18816,13 +18982,77 @@
       ],
       "how": "DEFERRED to the NDI second pass; PASSES THROUGH UNCHANGED. Was a 1->1 assertion + term on the stimulus-subject; that was wrong twice over. It read the referent as `stimulus_id`, a name no did_v1 document has (NDI's template, schema and writer all say `stimulus_element_id`), so all ~635 documents migrated with an EMPTY subject_id. And the assertion tier is TIMELESS -- time_reference_# lives on interaction, the other branch -- so it could not carry the epoch the writer sets, and it asserted that the STIMULATOR is-a spatial-frequency-tuning. The document is an approach term + a stimulator + an epoch; its destination is `purpose` (named `interaction_purpose` until [purpose renamed now], 2026-10-31), which needs the migrated graph to resolve which interactions the purpose covers.",
       "target_flags": "The `how` text below predates [purpose written by the dataset map] (Jess Haley, 2026-11-09, did_v2_go_forward_class_audit.md): no generic step, the NDI second pass included, writes `purpose`; the generic migration carries `openminds_stimulus` as v1 ([v1 passthroughs accepted], 2026-10-23), and the Dabrowska v2 import writes `purpose` (VH-Lab/NDI-matlab#1041). | guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "v1 passthroughs accepted",
+        "resolved": true,
+        "line": 1088,
+        "kind": "Decided by",
+        "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+        "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+        "matches": 1,
+        "why": null,
+        "matched_name": "openminds_stimulus",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "openminds_stimulus",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "purpose written by the dataset map",
+          "resolved": true,
+          "line": 2069,
+          "kind": "Decided by",
+          "decision": "(\"A\", to Claude's question of where the `purpose` documents of [purpose class] come from, after the NDI-matlab build agent found no decided source: in NDI-matlab V2 905d5055 no code writes `purpose`, and the only proposed source, the v1 `openminds_stimulus` StimulationApproach documents, are all Dabrowska before/after-tetanus labels that `+setup/+conv/+dabrowska/sliceTetanus.m` already reads) nothing generic writes `purpose`: a `purpose` is written only by a dataset's own map or import, where the meaning is known. For Dabrowska, the dataset map writes it, pointing at its tetanus manipulations. The generic migration keeps carrying `openminds_stimulus` as v1 ([v1 passthroughs accepted], [dataset-specific logic leaves the generic migration]). Build pending: NDI-matlab (the Dabrowska v2 import writes `purpose` on its tetanus manipulations, under [Dab gets a v2 import], which stops the Dab map). Tracked in: VH-Lab/NDI-matlab#1041.",
+          "anchor": "Decided by Jess Haley, 2026-11-09 [purpose written by the",
+          "matches": 1,
+          "why": null,
+          "matched_name": "openminds_stimulus",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "five emitted sets confirmed",
+          "resolved": true,
+          "line": 2981,
+          "kind": "Decided by",
+          "decision": "\"Yes to all of this\" (to Claude's question \"Do you confirm 1, 2, 3, 4 and 6 as their end state, and may I correct the registry text and fix the `included_in` fallback in DID-matlab?\", after Claude checked each against the tenets and against DID-matlab V2 fe3991b6's migrators: `contrast_sensitivity_calc` one id-preserved calculation with its fits as entries (T10), its software one entity per name and version (`jSoftware.m`, `local_identifier` `name@version`) with the version a text assertion (IAO:0000129); `dataset_remote` the cloud id on the dataset's `global_identifier` and an `organization` entity with a `hosted_by` relation (T9); `measurement` an `observation + term` for a term value, every other document carried (T2); `metadata_editor` entities, ordered `has_author` and the other T9 relations, and term, date and text assertions about the dataset (T9, T20); `session_in_a_dataset` an `included_in` relation to a bare dataset entity merged by `resolveDatasetEntities` (T5); and `openminds_stimulus`, item 5, withdrawn as already decided by [v1 passthroughs accepted] and [purpose written by the dataset map]): (1) the emitted sets of `contrast_sensitivity_calc`, `dataset_remote`, `measurement`, `metadata_editor` and `session_in_a_dataset` are their end state, written as each one's `decided_targets` in `did_v2_migration_decisions.json`; (2) the registry text of `dataset_remote`, `session_in_a_dataset` and `openminds_stimulus`, which predates later decisions, gets a note at the head of its `flags` citing them, and the earlier text stays. Built: did-schema (`schemas/registry/did_v2_migration_decisions.json`).",
+          "anchor": "Decided by Jess Haley, 2026-12-10 [five emitted sets",
+          "matches": 1,
+          "why": null,
+          "matched_name": "openminds_stimulus",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "openminds_stimulus",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [v1 passthroughs accepted] (as `openminds_stimulus`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1088. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -20225,13 +20455,51 @@
       ],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-104. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): DEFERRED to the NDI second pass; PASSES THROUGH UNCHANGED. The real NDI template is {input_parameters, answer} with a single document_id edge pointing at the INPUT DOCUMENT and an `app` parent -- there is NO subject-bearing edge and NO units field at all. The previous migrator read result_value/result_units (V_alpha inventions), so the unit-dispatch had nothing to dispatch on and, both reads failing, it emitted only a bare session anchor -- the result was dropped | guarded: errors on the invented result_value/result_units shape rather than emitting a subjectless observation; passthrough requires the simple_calc tombstone to declare base+app, document_id, answer, input_parameters",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "simple_calc carries as needs home",
+        "resolved": true,
+        "line": 1438,
+        "kind": "Decided by",
+        "decision": "(\"12 yes\", to Claude's proposal 20f after its check that NDI-matlab main writes it, `+ndi/+calc/+example/simple.m`, run by `tests/+ndi/+unittest/+calc/+example/testSimple.m`: \"carry it as v1 under a \\\"needs home\\\" row, and design it only if a real dataset ever holds one\") v1 `simple_calc` is not retired; it is carried whole as v1 citing a needs-home register row. Built: did-schema 3a1b316 (the needs-home register row carry-104; OPEN_WORK #154). Built (DID-matlab part): DID-matlab a5379fc (#264).",
+        "anchor": "Decided by Jess Haley, 2026-10-27 [simple_calc carries as",
+        "matches": 1,
+        "why": null,
+        "matched_name": "simple_calc",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "simple_calc carries as needs home",
+          "resolved": true,
+          "line": 1438,
+          "kind": "Decided by",
+          "decision": "(\"12 yes\", to Claude's proposal 20f after its check that NDI-matlab main writes it, `+ndi/+calc/+example/simple.m`, run by `tests/+ndi/+unittest/+calc/+example/testSimple.m`: \"carry it as v1 under a \\\"needs home\\\" row, and design it only if a real dataset ever holds one\") v1 `simple_calc` is not retired; it is carried whole as v1 citing a needs-home register row. Built: did-schema 3a1b316 (the needs-home register row carry-104; OPEN_WORK #154). Built (DID-matlab part): DID-matlab a5379fc (#264).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [simple_calc carries as",
+          "matches": 1,
+          "why": null,
+          "matched_name": "simple_calc",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "simple_calc carries as needs home",
+          "resolved": true,
+          "line": 1438,
+          "kind": "Decided by",
+          "decision": "(\"12 yes\", to Claude's proposal 20f after its check that NDI-matlab main writes it, `+ndi/+calc/+example/simple.m`, run by `tests/+ndi/+unittest/+calc/+example/testSimple.m`: \"carry it as v1 under a \\\"needs home\\\" row, and design it only if a real dataset ever holds one\") v1 `simple_calc` is not retired; it is carried whole as v1 citing a needs-home register row. Built: did-schema 3a1b316 (the needs-home register row carry-104; OPEN_WORK #154). Built (DID-matlab part): DID-matlab a5379fc (#264).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [simple_calc carries as",
+          "matches": 1,
+          "why": null,
+          "matched_name": "simple_calc",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [simple_calc carries as needs home] (as `simple_calc`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1438. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -20313,13 +20581,51 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-139. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class has one property field, `map` (a column of channel indices), plus probe_id and probe_geometry_id. | WAS an inline count_observation of `num_sites` about the probe-subject; `num_sites` DOES NOT EXIST (migrators_j/site2channelmap.m). Pass 1 now returns {preBody} at :58.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "site map waits with contact geometry",
+        "resolved": true,
+        "line": 2129,
+        "kind": "Decided by",
+        "decision": "(\"A\", to Claude's question on `site2channelmap`, carry-139, did-schema #234) a v1 `site2channelmap` (which recording channel each probe site is; written by NDI-matlab `+fun/+probe/+geometry/fromKilosortMap.m`, `fromLibrary.m`, `fromStruct.m`; edges `probe_id`, `probe_geometry_id`) is designed together with the probe contact-geometry model, when a dataset needs contact detail; carry-139 is tracked with carry-001 in the standing issue #286 under [closing issues 2026-11-10] (6).",
+        "anchor": "Decided by Jess Haley, 2026-11-10 [site map waits with",
+        "matches": 1,
+        "why": null,
+        "matched_name": "site2channelmap",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "site map waits with contact geometry",
+          "resolved": true,
+          "line": 2129,
+          "kind": "Decided by",
+          "decision": "(\"A\", to Claude's question on `site2channelmap`, carry-139, did-schema #234) a v1 `site2channelmap` (which recording channel each probe site is; written by NDI-matlab `+fun/+probe/+geometry/fromKilosortMap.m`, `fromLibrary.m`, `fromStruct.m`; edges `probe_id`, `probe_geometry_id`) is designed together with the probe contact-geometry model, when a dataset needs contact detail; carry-139 is tracked with carry-001 in the standing issue #286 under [closing issues 2026-11-10] (6).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [site map waits with",
+          "matches": 1,
+          "why": null,
+          "matched_name": "site2channelmap",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "site map waits with contact geometry",
+          "resolved": true,
+          "line": 2129,
+          "kind": "Decided by",
+          "decision": "(\"A\", to Claude's question on `site2channelmap`, carry-139, did-schema #234) a v1 `site2channelmap` (which recording channel each probe site is; written by NDI-matlab `+fun/+probe/+geometry/fromKilosortMap.m`, `fromLibrary.m`, `fromStruct.m`; edges `probe_id`, `probe_geometry_id`) is designed together with the probe contact-geometry model, when a dataset needs contact detail; carry-139 is tracked with carry-001 in the standing issue #286 under [closing issues 2026-11-10] (6).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [site map waits with",
+          "matches": 1,
+          "why": null,
+          "matched_name": "site2channelmap",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [site map waits with contact geometry] (as `site2channelmap`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2129. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -21661,13 +21967,64 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-102. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class is {epoch_info, clusterinfo, waveform_sample_times} + spike_cluster.bin, with sorting_parameters_id / element_id / extraction_parameters_id / spikewaves_doc_id. | WAS a body-backed count_observation + sampled_body + anchor whose body declared n = `num_spikes` -- a field that DOES NOT EXIST, and not one of the three real property fields was read (migrators_j/spike_clusters.m). Pass 1 now returns {preBody} at :61.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "spike clusters wait for a dataset",
+        "resolved": true,
+        "line": 2105,
+        "kind": "Decided by",
+        "decision": "(\"yes, wait for a dataset\", to Claude's proposal for did-schema #197: v1 `spike_clusters`, written by NDI's spike sorter app, is in none of the six corpora, DID-matlab `tools/corpus_class_census.json` of 2026-10-21, 221,827 documents) `spike_clusters` stays carried whole as v1 until a dataset holds one, and its home is designed from that example; carry-102 becomes a wait for a dataset. Built: did-schema (carry-102 in the carry register). Tracked in: Waltham-Data-Science/did-schema#286.",
+        "anchor": "Decided by Jess Haley, 2026-11-19 [spike clusters wait for",
+        "matches": 1,
+        "why": null,
+        "matched_name": "spike_clusters",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "spike clusters wait for a dataset",
+          "resolved": true,
+          "line": 2105,
+          "kind": "Decided by",
+          "decision": "(\"yes, wait for a dataset\", to Claude's proposal for did-schema #197: v1 `spike_clusters`, written by NDI's spike sorter app, is in none of the six corpora, DID-matlab `tools/corpus_class_census.json` of 2026-10-21, 221,827 documents) `spike_clusters` stays carried whole as v1 until a dataset holds one, and its home is designed from that example; carry-102 becomes a wait for a dataset. Built: did-schema (carry-102 in the carry register). Tracked in: Waltham-Data-Science/did-schema#286.",
+          "anchor": "Decided by Jess Haley, 2026-11-19 [spike clusters wait for",
+          "matches": 1,
+          "why": null,
+          "matched_name": "spike_clusters",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "unbuilt spike classes carry as needs home",
+          "resolved": true,
+          "line": 1424,
+          "kind": "Decided by",
+          "decision": "(\"2 why not carry through and site needs home?\", then \"2. Yes\" to Claude's proposal: \"carry spike waves, spike clusters and binned spike rates as v1 under a \\\"needs home\\\" row\") v1 `spikewaves`, `spike_clusters` and `binnedspikeratevm` (kept v1 by [v1 passthroughs accepted]) are carried whole as v1 through the carry path, each citing a needs-home register row, rather than passed through unchanged on the old path; their dependents carry under [dependents of a carried document carry] (how many is not measured). Their `app` block is not the blocker: it has a V2 home ([run environment on interactions], [software_id is what produced the statement]). `vmspikefilteringparameters` stays under [small unread settings]. Built: did-schema 3a1b316 (the needs-home register rows carry-101, carry-102, carry-103; OPEN_WORK #153). Built (DID-matlab part): DID-matlab a5379fc (#264).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "spike_clusters",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "spike clusters wait for a dataset",
+          "resolved": true,
+          "line": 2105,
+          "kind": "Decided by",
+          "decision": "(\"yes, wait for a dataset\", to Claude's proposal for did-schema #197: v1 `spike_clusters`, written by NDI's spike sorter app, is in none of the six corpora, DID-matlab `tools/corpus_class_census.json` of 2026-10-21, 221,827 documents) `spike_clusters` stays carried whole as v1 until a dataset holds one, and its home is designed from that example; carry-102 becomes a wait for a dataset. Built: did-schema (carry-102 in the carry register). Tracked in: Waltham-Data-Science/did-schema#286.",
+          "anchor": "Decided by Jess Haley, 2026-11-19 [spike clusters wait for",
+          "matches": 1,
+          "why": null,
+          "matched_name": "spike_clusters",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [spike clusters wait for a dataset] (as `spike_clusters`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2105. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -22030,13 +22387,64 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-101. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class has ONE property field (`extraction_name`), the edges element_id and extraction_parameters_id, and the files spikewaves.vsw + spiketimes.bin. The spike count and the waveform extent live in the .vsw BINARY HEADER, and a single-document migrator carries files without reading their bytes (the pyraview precedent) -- so the shape of this series is not knowable in pass 1 by any means; the field names were never the obstacle. | WAS a body-backed voltage_observation + sampled_body + anchor; that fold read `num_spikes` and `samples_per_spike`, NEITHER OF WHICH EXISTS, so both defaulted to 0 and every document produced a sampled_body declaring ZERO SPIKES OF ZERO SAMPLES EACH -- a cleanly-validating description of an empty extraction that NEITHER Phase 1 counter can see (the values are the number 0, not blanks, and output WAS produced). Pass 1 now returns {preBody} at :58.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no decision citation names this class",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "spike waveforms are two calculations",
+        "resolved": true,
+        "line": 2119,
+        "kind": "Decided by",
+        "decision": "(\"B\", after asking \"Is b the right way? What kind of value does it get? Do calculations require a value?\" and Claude's answer: every statement has one value kind (T3) and a value inline, in bodies or through `value_id` ([data_body amendment 5]), so two unparsed files have no natural value kind) a v1 `spikewaves` (NDI-matlab `+app/spikeextractor.m`: one per element per epoch, files `spikewaves.vsw` and `spiketimes.bin`, edges `element_id` and `extraction_parameters_id`) becomes two `calculation`s on the element, both with the extraction settings as their `method`: (1) the spike times, value kind `time`, one entry per spike, in a `sampled_body` ([spike train leaf]); (2) the waveforms, value kind `voltage`, a `sampled_body` with dimensions spike x sample x channel, its spike dimension keyed to (1) ([key covariate index]). Calculations, not observations, because their input is another statement (T2). The epoch tie follows the time model (#306). carry-101 is retired once built; `spike_clusters` (carry-102) is designed next on this shape. Built: DID-matlab 7787e27b (#438). Built: DID-matlab cd0c4212 (#443, the carry reasons cite carry-171, carry-120 and carry-106; the last carry-101 citation dropped); did-schema (carry-101 retired; carry-171 added in bafc65b, #317).",
+        "anchor": "Decided by Jess Haley, 2026-11-10 [spike waveforms are two",
+        "matches": 1,
+        "why": null,
+        "matched_name": "spikewaves",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "spike waveforms are two calculations",
+          "resolved": true,
+          "line": 2119,
+          "kind": "Decided by",
+          "decision": "(\"B\", after asking \"Is b the right way? What kind of value does it get? Do calculations require a value?\" and Claude's answer: every statement has one value kind (T3) and a value inline, in bodies or through `value_id` ([data_body amendment 5]), so two unparsed files have no natural value kind) a v1 `spikewaves` (NDI-matlab `+app/spikeextractor.m`: one per element per epoch, files `spikewaves.vsw` and `spiketimes.bin`, edges `element_id` and `extraction_parameters_id`) becomes two `calculation`s on the element, both with the extraction settings as their `method`: (1) the spike times, value kind `time`, one entry per spike, in a `sampled_body` ([spike train leaf]); (2) the waveforms, value kind `voltage`, a `sampled_body` with dimensions spike x sample x channel, its spike dimension keyed to (1) ([key covariate index]). Calculations, not observations, because their input is another statement (T2). The epoch tie follows the time model (#306). carry-101 is retired once built; `spike_clusters` (carry-102) is designed next on this shape. Built: DID-matlab 7787e27b (#438). Built: DID-matlab cd0c4212 (#443, the carry reasons cite carry-171, carry-120 and carry-106; the last carry-101 citation dropped); did-schema (carry-101 retired; carry-171 added in bafc65b, #317).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [spike waveforms are two",
+          "matches": 1,
+          "why": null,
+          "matched_name": "spikewaves",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "spike waveforms built now",
+          "resolved": true,
+          "line": 2121,
+          "kind": "Decided by",
+          "decision": "(\"B\", to Claude's question whether to build [spike waveforms are two calculations] now or wait for a dataset, after the DID-matlab build agent found that 0 of 6 corpora (20211116, B, Dab, JH, PRED, Soph) hold a v1 `spikewaves`) it is built now, on a fixture from NDI-matlab's writer; then (\"1. A ... 6. A\", to Claude's six build questions): (D1) both calculations take the element's per-epoch recording observation as input, as [sorter input] does, and the waveform calculation also takes the spike-times calculation; (D2) the spike-times calculation keeps the v1 `spikewaves` id, which `spike_clusters.spikewaves_doc_id` points at; (D3) `epochMint.m` gains a `spikewaves` arming step, after the other DID-matlab change to that file merges; (D4) the migrator writes new body files (the `.vsw` header removed, samples reordered to spike x sample x channel) and the round trip rebuilds the v1 files; NDI-matlab's v1 file reader gains a raw-bytes mode first; (D5) the header's facts go to a time covariate on the sample axis (origin = S0 / sampling rate, spacing = 1 / sampling rate), with GO:0001508 action potential for the variable and the spike axis, om:Time for the sample axis and NCIT:C44170 Channel for the channel axis (all three registered); (D6) an epoch with no spikes is two calculations with an `n = 0` spike axis, not carried. Built: NDI-matlab 0f0777df (#1217, `v1FileReader.m` raw bytes). Built: DID-matlab 7787e27b (#438: `v1Files` byte mode, `+migrators_j/spikewaves.m`, its round trip, `epochMint.m`); did-schema (carry-101 retired).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [spike waveforms built",
+          "matches": 1,
+          "why": null,
+          "matched_name": "spikewaves",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "spike waveforms are two calculations",
+          "resolved": true,
+          "line": 2119,
+          "kind": "Decided by",
+          "decision": "(\"B\", after asking \"Is b the right way? What kind of value does it get? Do calculations require a value?\" and Claude's answer: every statement has one value kind (T3) and a value inline, in bodies or through `value_id` ([data_body amendment 5]), so two unparsed files have no natural value kind) a v1 `spikewaves` (NDI-matlab `+app/spikeextractor.m`: one per element per epoch, files `spikewaves.vsw` and `spiketimes.bin`, edges `element_id` and `extraction_parameters_id`) becomes two `calculation`s on the element, both with the extraction settings as their `method`: (1) the spike times, value kind `time`, one entry per spike, in a `sampled_body` ([spike train leaf]); (2) the waveforms, value kind `voltage`, a `sampled_body` with dimensions spike x sample x channel, its spike dimension keyed to (1) ([key covariate index]). Calculations, not observations, because their input is another statement (T2). The epoch tie follows the time model (#306). carry-101 is retired once built; `spike_clusters` (carry-102) is designed next on this shape. Built: DID-matlab 7787e27b (#438). Built: DID-matlab cd0c4212 (#443, the carry reasons cite carry-171, carry-120 and carry-106; the last carry-101 citation dropped); did-schema (carry-101 retired; carry-171 added in bafc65b, #317).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [spike waveforms are two",
+          "matches": 1,
+          "why": null,
+          "matched_name": "spikewaves",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [spike waveforms are two calculations] (as `spikewaves`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2119. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -24529,13 +24937,51 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-107.",
       "target_flags": "SUPERSEDED how (before the carry): transfer act -> a manipulation + term on the recipient + a derived_from directed_relation (recipient <- donor) + anchor | precise transferred-material part-subject reserved for a Path-S refinement (not implemented)",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "treatment transfer stays v1",
+        "resolved": true,
+        "line": 1416,
+        "kind": "Decided by",
+        "decision": "(\"To be honest, this is all dataset specific. The only dataset that used treatment transfer was baby [Babu] and we'll do a full reimport for it. I think treatment transfer should just stay v1 passthrough as needs more info\", after Claude's check that the only writer is NDI-matlab `+setup/+conv/+babu/TreatmentCreator.m`) a v1 `treatment_transfer` is carried whole as v1 with a needs-mapping register row, for the Babu reimport; the generic stage converts none. Supersedes, for the generic stage, [transfer method keeps its node] and the transfer cases of [broken transfer values are malformed]. Built: did-schema 3a1b316 (the needs-mapping register row, carry-107). Built (DID-matlab part): DID-matlab 283a0b9 (#262).",
+        "anchor": "Decided by Jess Haley, 2026-10-27 [treatment transfer stays",
+        "matches": 1,
+        "why": null,
+        "matched_name": "treatment_transfer",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "treatment transfer stays v1",
+          "resolved": true,
+          "line": 1416,
+          "kind": "Decided by",
+          "decision": "(\"To be honest, this is all dataset specific. The only dataset that used treatment transfer was baby [Babu] and we'll do a full reimport for it. I think treatment transfer should just stay v1 passthrough as needs more info\", after Claude's check that the only writer is NDI-matlab `+setup/+conv/+babu/TreatmentCreator.m`) a v1 `treatment_transfer` is carried whole as v1 with a needs-mapping register row, for the Babu reimport; the generic stage converts none. Supersedes, for the generic stage, [transfer method keeps its node] and the transfer cases of [broken transfer values are malformed]. Built: did-schema 3a1b316 (the needs-mapping register row, carry-107). Built (DID-matlab part): DID-matlab 283a0b9 (#262).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [treatment transfer stays",
+          "matches": 1,
+          "why": null,
+          "matched_name": "treatment_transfer",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "treatment transfer stays v1",
+          "resolved": true,
+          "line": 1416,
+          "kind": "Decided by",
+          "decision": "(\"To be honest, this is all dataset specific. The only dataset that used treatment transfer was baby [Babu] and we'll do a full reimport for it. I think treatment transfer should just stay v1 passthrough as needs more info\", after Claude's check that the only writer is NDI-matlab `+setup/+conv/+babu/TreatmentCreator.m`) a v1 `treatment_transfer` is carried whole as v1 with a needs-mapping register row, for the Babu reimport; the generic stage converts none. Supersedes, for the generic stage, [transfer method keeps its node] and the transfer cases of [broken transfer values are malformed]. Built: did-schema 3a1b316 (the needs-mapping register row, carry-107). Built (DID-matlab part): DID-matlab 283a0b9 (#262).",
+          "anchor": "Decided by Jess Haley, 2026-10-27 [treatment transfer stays",
+          "matches": 1,
+          "why": null,
+          "matched_name": "treatment_transfer",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [treatment transfer stays v1] (as `treatment_transfer`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1416. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -25025,13 +25471,64 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-141. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class is {element_epochid, parameters:{...}} -- a per-epoch residual record, not a scalar. | WAS an inline voltage_observation of `mean_residual` in mV plus a derived_from directed_relation to a `vmspikefit_id`; NEITHER THE FIELD NOR THE EDGE EXISTS (migrators_j/vmneuralresponseresiduals.m). Pass 1 now returns {preBody} at :74.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "v1 passthroughs accepted",
+        "resolved": true,
+        "line": 1088,
+        "kind": "Decided by",
+        "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+        "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+        "matches": 1,
+        "why": null,
+        "matched_name": "vmneuralresponseresiduals",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "vmneuralresponseresiduals",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "voltage-to-firing-rate writers found",
+          "resolved": true,
+          "line": 2127,
+          "kind": "Decided by",
+          "decision": "(\"A but can you look at other vhlab repos for this code instead of asking Steve?\", then \"Yes\") the four `vhlab_voltage2firingrate` classes (carry-103, carry-141, carry-142, carry-143) are counted per corpus, and their homes are designed from their writers, which are in VH-Lab/vhlab-v2fr-matlab (a4e89f8): `binnedspikeratevm` and `vmspikefilteringparameters` by `Intracell/intracell_strf_binnedspikeratevm.m` (and `_new`), `vmspikesummary` by `Intracell/intracell_strf_analyzespikewaves.m`, `vmneuralresponseresiduals` by `Intracell/intracell_strf_residualanalysis.m` (three per cell: \"Preferred response\", \"Nonpreferred response\", \"Control response\"). Measured from the code: `binnedspikeratevm.firingrate_observations` is in spikes per second (Hz): vhlab-toolbox-matlab 36b90224 `+vlt/+neuro/+membrane/voltage_firingrate_observations.m` and vhlab-v2fr-matlab `phys/voltage_firingrate_observations_new.m` both bin `conv(spikes/dt, ones(1,bin_samples)/bin_samples)` (and the smoothed branch `spikes/dt`). Built: the counts (DID-matlab branch `claude/corpus-counts-1110`, with [two corpus counts]): 0 v1 `binnedspikeratevm`, `vmspikefilteringparameters`, `vmspikesummary` or `vmneuralresponseresiduals` in every corpus (documents read as in [no-migrator classes: build one, count six]), so under [focus on classes in the corpora] their homes wait in #286.",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [voltage-to-firing-rate",
+          "matches": 1,
+          "why": null,
+          "matched_name": "vmneuralresponseresiduals",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "vmneuralresponseresiduals",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [v1 passthroughs accepted] (as `vmneuralresponseresiduals`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1088. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -25382,13 +25879,64 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-142. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real class is a mean spike WAVEFORM plus eight shape medians, which is a different document from the four summary scalars the old fold modelled. | WAS a decomposition into one inline scalar observation per statistic (mean_vm -> voltage, mean_firing_rate -> frequency, num_spikes -> count, recording_duration -> duration); it modelled a document that does not exist (migrators_j/vmspikesummary.m -- one of the two offenders found by re-checking the detector's \"mentions only\" bucket). Pass 1 now returns {preBody} at :83.",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "v1 passthroughs accepted",
+        "resolved": true,
+        "line": 1088,
+        "kind": "Decided by",
+        "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+        "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+        "matches": 1,
+        "why": null,
+        "matched_name": "vmspikesummary",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "vmspikesummary",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "voltage-to-firing-rate writers found",
+          "resolved": true,
+          "line": 2127,
+          "kind": "Decided by",
+          "decision": "(\"A but can you look at other vhlab repos for this code instead of asking Steve?\", then \"Yes\") the four `vhlab_voltage2firingrate` classes (carry-103, carry-141, carry-142, carry-143) are counted per corpus, and their homes are designed from their writers, which are in VH-Lab/vhlab-v2fr-matlab (a4e89f8): `binnedspikeratevm` and `vmspikefilteringparameters` by `Intracell/intracell_strf_binnedspikeratevm.m` (and `_new`), `vmspikesummary` by `Intracell/intracell_strf_analyzespikewaves.m`, `vmneuralresponseresiduals` by `Intracell/intracell_strf_residualanalysis.m` (three per cell: \"Preferred response\", \"Nonpreferred response\", \"Control response\"). Measured from the code: `binnedspikeratevm.firingrate_observations` is in spikes per second (Hz): vhlab-toolbox-matlab 36b90224 `+vlt/+neuro/+membrane/voltage_firingrate_observations.m` and vhlab-v2fr-matlab `phys/voltage_firingrate_observations_new.m` both bin `conv(spikes/dt, ones(1,bin_samples)/bin_samples)` (and the smoothed branch `spikes/dt`). Built: the counts (DID-matlab branch `claude/corpus-counts-1110`, with [two corpus counts]): 0 v1 `binnedspikeratevm`, `vmspikefilteringparameters`, `vmspikesummary` or `vmneuralresponseresiduals` in every corpus (documents read as in [no-migrator classes: build one, count six]), so under [focus on classes in the corpora] their homes wait in #286.",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [voltage-to-firing-rate",
+          "matches": 1,
+          "why": null,
+          "matched_name": "vmspikesummary",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "vmspikesummary",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [v1 passthroughs accepted] (as `vmspikesummary`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1088. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
