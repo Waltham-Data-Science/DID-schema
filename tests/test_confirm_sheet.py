@@ -76,6 +76,54 @@ class Classification(unittest.TestCase):
         self.assertEqual(cs.classify("ontologyImage", None), cs.B_UNMAPPED)
 
 
+class ADecidedWholeCarryIsNotAQuestion(unittest.TestCase):
+    """did-schema#522: classes carried whole by a decided carry row were put to
+    the team as questions. Only an ALWAYS, WHOLE-document, DECISION-citing row
+    moves a class; anything less leaves it where the emission evidence puts it."""
+
+    def reg(self, **over):
+        r = {"id": "carry-9", "v1_class": "foo", "fields": ["the whole document"],
+             "when": "always: no target", "decision": {"document": "d.md", "tag": "t"}}
+        r.update(over)
+        return {"rows": [r]}
+
+    def test_a_decided_always_whole_carry_is_CARRIED(self):
+        cw = cs.decided_whole_carries(self.reg())
+        self.assertEqual(cw, {"foo": ["carry-9"]})
+        self.assertEqual(cs.classify("foo", {"targets": ["x"]}, cw), cs.B_CARRIED)
+        self.assertEqual(cs.classify("foo", None, cw), cs.B_CARRIED)
+
+    def test_a_conditional_carry_does_not_move_the_class(self):
+        cw = cs.decided_whole_carries(self.reg(when="when the unit is unknown"))
+        self.assertEqual(cw, {})
+        self.assertEqual(cs.classify("foo", {"targets": ["x"]}, cw), cs.B_CONFIRM)
+
+    def test_a_field_scoped_carry_does_not_move_the_class(self):
+        self.assertEqual(cs.decided_whole_carries(self.reg(fields=["foo.bar"])), {})
+
+    def test_a_carry_citing_no_decision_does_not_move_the_class(self):
+        self.assertEqual(cs.decided_whole_carries(self.reg(decision={})), {})
+
+    def test_the_carried_bucket_is_answered_by_nobody_and_has_no_options(self):
+        led = ledger([row("foo")])
+        rows, unsorted_ = cs.build(led, {"foo": {"targets": ["x"]}},
+                                   carried_whole=cs.decided_whole_carries(self.reg()))
+        self.assertEqual(unsorted_, [])
+        self.assertEqual(rows[0]["bucket"], cs.B_CARRIED)
+        self.assertEqual(rows[0]["answer_from"], "nobody (decided)")
+        self.assertEqual(rows[0]["options"], [])
+        self.assertEqual(rows[0]["carry_rows"], ["carry-9"])
+
+    def test_the_live_register_carries_some_stage_one_class(self):
+        # against the committed register and ledger: a non-vacuous check that
+        # the reading finds the rows it was written for
+        cw = cs.decided_whole_carries(cs.load(cs.CARRY_REGISTER))
+        self.assertGreater(len(cw), 0)
+        rows, _ = cs.build(cs.load(cs.LEDGER),
+                           cs.load(cs.TARGETS)["classes"], carried_whole=cw)
+        self.assertTrue(any(r["bucket"] == cs.B_CARRIED for r in rows))
+
+
 class TheMapIsKeyedDifferentlyFromTheLedger(unittest.TestCase):
     """The third instance of one trap in a day, so it gets a test of its own.
 
@@ -295,6 +343,11 @@ class EveryRowAsksAQuestion(unittest.TestCase):
         """A missing entry here would make a row silently answerable-by-nobody."""
         for b in cs.BUCKETS:
             self.assertIn(b, cs.ANSWER_FROM)
+            if b == cs.B_CARRIED:
+                # the one bucket with no owed answer, and it says so in words:
+                # a decided carry row already answered it (did-schema#522)
+                self.assertEqual(cs.ANSWER_FROM[b], "nobody (decided)")
+                continue
             self.assertIn(cs.ANSWER_FROM[b], ("team", "migrator reader"))
 
     def test_the_rendered_sheet_puts_the_question_ABOVE_the_evidence(self):
