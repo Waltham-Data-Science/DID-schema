@@ -415,6 +415,30 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "file_paths": {
+            "type": "string",
+            "meaning": "The files' original paths at ingestion, as an ordered list (one epoch's files; the v1 leading `epochid://<epoch_id>` entry is dropped).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "text_kind": "file_path",
+            "decided": {
+                "name": {
+                    "tag": "manifest file list is file_paths",
+                    "what": "ingestion_manifest stores its file list as `file_paths`"
+                },
+                "meaning": {
+                    "tag": "manifest file list is file_paths",
+                    "what": "an ordered list of the files' original paths at ingestion; the v1 leading `epochid://<epoch_id>` entry is dropped (it repeats `epoch_id`); the build refuses, rather than drops, a non-path entry"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
         "file_pattern": {
             "type": "string",
             "meaning": "Which files make up one epoch, as declared patterns.",
@@ -470,31 +494,6 @@
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
-            ]
-        },
-        "files": {
-            "type": "string",
-            "meaning": "The files' original paths at ingestion, as an ordered list (one epoch's files; the v1 leading `epochid://<epoch_id>` entry is dropped).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "file_paths",
-            "text_kind": "file_path",
-            "decided": {
-                "name": {
-                    "tag": "manifest file list is file_paths",
-                    "what": "ingestion_manifest stores its file list as `file_paths`"
-                },
-                "meaning": {
-                    "tag": "manifest file list is file_paths",
-                    "what": "an ordered list of the files' original paths at ingestion; the v1 leading `epochid://<epoch_id>` entry is dropped (it repeats `epoch_id`); the build refuses, rather than drops, a non-path entry"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "fill_value": {
