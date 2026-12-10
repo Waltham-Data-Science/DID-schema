@@ -31,7 +31,6 @@ Tracked in this repository (label `V2`, milestone "V2 -> main"):
 |---|---|
 | 32 | binding governance (T8): the remaining clause is #129 -> https://github.com/Waltham-Data-Science/DID-schema/issues/89 |
 | 124 | corpus proof for the spatial-transcriptomics family, deferred -> https://github.com/Waltham-Data-Science/DID-schema/issues/106 |
-| 125 | spatial-transcriptomics tiles and cells onto the data_body fields -> https://github.com/Waltham-Data-Science/DID-schema/issues/91 |
 | 126 | controlled-term bindings for the spatial-transcriptomics fields -> https://github.com/Waltham-Data-Science/DID-schema/issues/308 (#107 closed 2026-11-09 as superseded; its two remaining fields, taxonomy_level and assignment_method, moved to #308) |
 | 129 | bindings become `required`: `variable`, and a node on every term -> https://github.com/Waltham-Data-Science/DID-schema/issues/89 |
 | 130 | a v2 contact-geometry model; until then `probe_geometry` with contact detail is carried (carry-001) -> https://github.com/Waltham-Data-Science/DID-schema/issues/286 (carry-001, with carry-015 and carry-075: a home is designed only when a dataset holds the field; #135 closed 2026-10-27 on that decision) |
@@ -156,6 +155,7 @@ Open items without a row number: none (the last two, #108 and #104, are under CO
 | 120 | `NCIT:C16608` "Gene Expression" registered |
 | 121 | spatial-transcriptomics tombstones and ledger rows |
 | 123 | `testMigratorsJSpatialTranscriptomics.m` |
+| 125 | spatial-transcriptomics tiles and cells onto the data_body fields: superseded, not built; the v2 classes it would have changed no longer exist (item 18 of [spatial_transcriptomics_family] dissolves the v1 classes into `sampled_body` and calculations, as [spatial field bindings superseded] found for #107), and the conversion waits for a dataset under [spatial transcriptomics waits for a dataset] (#286) ([#91 superseded], Jess Haley, 2026-12-09); #91 closed 2026-12-09 |
 
 Items from the 2026-08-10 list "DECISIONS WAITING ON THE TEAM" (A2 `element_epochid` destroyed by the
 stimulus-response fold; A6 `is_cache` in no schema; B2 `patch`/`sharp` emit two observations;

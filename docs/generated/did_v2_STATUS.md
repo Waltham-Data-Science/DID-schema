@@ -305,7 +305,7 @@ DENOMINATOR: 73 class(es) cite 86 decision line(s); 0 citation(s) do not resolve
 | `ontologyImage` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `openminds` | consumed by migrator (no tombstone) | no target recorded | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
 | `oridirtuning_calc` | consumed by migrator (no tombstone) | 3 of 3 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
-| `probe_geometry` | consumed by migrator (no tombstone) | 3 of 3 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
+| `probe_geometry` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `projectvar` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [carried v1 validates against NDI templates]. "Decided by Jess Haley, 2026-10-27 [carried v1 validates" (did_v2_go_forward_class_audit.md:1504). |
 | `purpose` | persist | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [purpose class]. "Decided by Jess Haley, 2026-10-27 [purpose class]: (" (did_v2_go_forward_class_audit.md:1566). |
@@ -342,7 +342,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1292 decision line(s) accepted, 2 rejected; 45 cited by a class, 1247 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1301 decision line(s) accepted, 2 rejected; 45 cited by a class, 1256 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1399,6 +1399,15 @@ field). If one decides a class's disposition, that class should cite it.
 - how to cite is a bibliographic citation. "Decided by Jess Haley, 2026-12-08 [how to cite is a" (did_v2_go_forward_class_audit.md:2955).
 - version innovation is release notes. "Decided by Jess Haley, 2026-12-08 [version innovation is" (did_v2_go_forward_class_audit.md:2957).
 - support channel is a contact point. "Decided by Jess Haley, 2026-12-08 [support channel is a" (did_v2_go_forward_class_audit.md:2959).
+- session query is member_of_session. "Decided by Jess Haley, 2026-12-09 [session query is" (did_v2_go_forward_class_audit.md:2961).
+- fit registry rows corrected. "Decided by Jess Haley, 2026-12-09 [fit registry rows" (did_v2_go_forward_class_audit.md:2963).
+- body weight term. "Decided by Jess Haley, 2026-12-09 [body weight term]" (did_v2_go_forward_class_audit.md:2965).
+- builder test terms substituted. "Decided by Jess Haley, 2026-12-09 [builder test terms" (did_v2_go_forward_class_audit.md:2967).
+- #91 superseded. "Decided by Jess Haley, 2026-12-09 [#91 superseded]" (did_v2_go_forward_class_audit.md:2969).
+- control rule fields carried. "Decided by Jess Haley, 2026-12-09 [control rule fields" (did_v2_go_forward_class_audit.md:2971).
+- bootstrap classes carried for now. "Decided by Jess Haley, 2026-12-09 [bootstrap classes" (did_v2_go_forward_class_audit.md:2973).
+- probe_geometry row corrected. "Decided by Jess Haley, 2026-12-09 [probe_geometry row" (did_v2_go_forward_class_audit.md:2975).
+- presentation and control pairing variables. "Decided by Jess Haley, 2026-12-09 [presentation and control" (did_v2_go_forward_class_audit.md:2977).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
@@ -1601,8 +1610,8 @@ field). If one decides a class's disposition, that class should cite it.
 | disposition | count |
 |---|---|
 | consumed by migrator (no tombstone) | 95 |
-| no V_eta home, no migrator -- UNVERIFIED | 14 |
-| UNMAPPED (needs a V_eta home) | 3 |
+| no V_eta home, no migrator -- UNVERIFIED | 16 |
+| UNMAPPED (needs a V_eta home) | 5 |
 | test/demo fixture (non-production) | 2 |
 | dissolved → subject | 1 |
 | persist | 1 |
@@ -1615,10 +1624,12 @@ field). If one decides a class's disposition, that class should cite it.
 - `epochid`
 - `filter`
 - `generic_file`
+- `hartley_reverse_correlation`
 - `imageCollection`
 - `imageStack_parameters`
 - `ngrid`
 - `projectvar`
+- `reverse_correlation`
 - `stimulus_parameter_table`
 - `stimulus_response`
 - `stimulus_response_scalar_parameters`
