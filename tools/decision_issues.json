@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-10T17:07:20Z",
+    "fetched_at": "2026-12-10T21:35:48Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -42,6 +42,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Remove the old-shape time writers now that did-schema main declares the time model"
+        },
+        "vh-lab/did-matlab#637": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Dab corpus test reads only the Dabrowska dataset (Dab.zip also holds corpus B)"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -136,9 +143,9 @@
         },
         "vh-lab/ndi-matlab#1385": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-10T19:56:51Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Reading subjects from a migrated Dab session takes about 4x v1; testReadPhasesAreNoSlowerThanV1 fails with runner speed"
         },
         "vh-lab/ndi-matlab#1388": {
