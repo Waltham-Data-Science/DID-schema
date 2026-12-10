@@ -63,7 +63,8 @@ B_CONFIRM = "CONFIRM THE EMITTED SET"
 B_PASSTHROUGH = "CONFIRM A PASSTHROUGH"
 B_NO_EMISSION = "NO EMISSION RECORDED -- INVESTIGATE FIRST"
 B_UNMAPPED = "ABSENT FROM THE TARGET MAP"
-BUCKETS = [B_CONFIRM, B_PASSTHROUGH, B_NO_EMISSION, B_UNMAPPED]
+B_CARRIED = "CARRIED WHOLE BY A DECIDED CARRY ROW"
+BUCKETS = [B_CONFIRM, B_PASSTHROUGH, B_NO_EMISSION, B_UNMAPPED, B_CARRIED]
 
 BUCKET_ASK = {
     B_CONFIRM: ("The migrator emits a NEW target set and the intent is written "
@@ -77,6 +78,10 @@ BUCKET_ASK = {
                     "-- it may be a batch post-pass the graph cannot see."),
     B_UNMAPPED: ("Not in the curated target map at all. Nothing is recorded to "
                  "confirm; this needs a first pass before it can be reviewed."),
+    B_CARRIED: ("A carry register row, citing a decision, carries EVERY "
+                "document of the class whole as v1 (or hands it whole to a "
+                "later pass). What happens to it is already decided; there is "
+                "no question to put. Listed so the count stays whole."),
 }
 
 # WHO OWES THE ANSWER. Two of the four buckets are not the team's to answer, and
@@ -84,7 +89,8 @@ BUCKET_ASK = {
 # pieces of homework". A reviewer handed all 68 undifferentiated cannot tell
 # which ones they are BLOCKED on versus merely uninformed about.
 ANSWER_FROM = {B_CONFIRM: "team", B_PASSTHROUGH: "team",
-               B_NO_EMISSION: "migrator reader", B_UNMAPPED: "migrator reader"}
+               B_NO_EMISSION: "migrator reader", B_UNMAPPED: "migrator reader",
+               B_CARRIED: "nobody (decided)"}
 
 # THE OPTIONS ARE NAMED, NOT IMPLIED. The sheet's first version printed the
 # emitted set in the declarative and expected a reviewer to infer that a
@@ -153,6 +159,9 @@ def question_for(bucket, v1_class, emits, second_pass=(), final=None,
         return ("`%s` has an authored intent but the call graph resolved no "
                 "emitted class. Someone must read the migrator before this can "
                 "be put to the team." % v1_class)
+    if bucket == B_CARRIED:
+        return ("`%s` is carried whole by a decided carry row; nothing to "
+                "answer." % v1_class)
     return ("`%s` is absent from the curated target map. There is nothing "
             "recorded to confirm yet." % v1_class)
 
@@ -188,8 +197,41 @@ def lookup(targets_map, v1_class):
     return targets_map.get(v1_class) or targets_map.get(snake(v1_class))
 
 
-def classify(v1_class, entry):
+CARRY_REGISTER = os.path.join(SCHEMA_ROOT, "schemas", "registry",
+                              "did_v2_carry_register.json")
+
+
+def decided_whole_carries(register):
+    """{v1_class: [carry row id, ...]} for the rows that carry EVERY document.
+
+    WHY. This sheet asked the team about classes whose fate was already decided
+    (did-schema#522, 2026-12-09): 17 of 25 stage-1 classes sat in "investigate
+    first", and a reading of each found most of them carried whole as v1 by a
+    decided carry row, which the call graph cannot see. A row counts here only
+    when all three hold, read from the register itself:
+      * its `when` starts "always" (not a conditional carry);
+      * one of its `fields` is the whole document;
+      * it cites a decision (`decision.document` and `decision.tag`), which
+        tools/check_carry_register.py checks resolves to a decision line.
+    A conditional or field-scoped carry leaves the class where it was: the
+    documents that are not carried still need their question answered.
+    """
+    out = collections.defaultdict(list)
+    for r in (register or {}).get("rows", []):
+        dec = r.get("decision") or {}
+        if not (str(r.get("when", "")).startswith("always")
+                and any("whole document" in str(f) for f in r.get("fields", []))
+                and dec.get("document") and dec.get("tag")):
+            continue
+        out[r["v1_class"]].append(r["id"])
+    return dict(out)
+
+
+def classify(v1_class, entry, carried_whole=None):
     """Exactly one bucket per class, decided from recorded evidence only."""
+    if carried_whole and (carried_whole.get(v1_class)
+                          or carried_whole.get(snake(v1_class))):
+        return B_CARRIED
     if entry is None:
         return B_UNMAPPED
     targets = entry.get("targets") or []
@@ -288,7 +330,7 @@ def destinations(emits, disp):
     return final, intermediate, unknown
 
 
-def build(ledger, targets_map, stage=1):
+def build(ledger, targets_map, stage=1, carried_whole=None):
     rows, unclassified = [], []
     disp, disp_why = load_dispositions()
     if disp_why:
@@ -304,7 +346,7 @@ def build(ledger, targets_map, stage=1):
             continue
         cls = r["v1_class"]
         entry = lookup(targets_map, cls)
-        bucket = classify(cls, entry)
+        bucket = classify(cls, entry, carried_whole)
         if bucket not in BUCKETS:
             unclassified.append(cls)
             continue
@@ -340,6 +382,8 @@ def build(ledger, targets_map, stage=1):
             "caveat": e.get("flags") or "",
             "governance": r["governance"]["state"],
             "corpus": r["stage"]["ladder"][3]["state"],
+            "carry_rows": (carried_whole or {}).get(cls)
+                          or (carried_whole or {}).get(snake(cls)) or [],
         })
     return rows, unclassified
 
@@ -425,6 +469,8 @@ def render(rows, unclassified, total_rows, stage, out=sys.stdout):
                 p("      intent     : %s" % r["intent"])
             if r["caveat"]:
                 p("      caveat     : %s" % r["caveat"])
+            if r.get("carry_rows"):
+                p("      carried by : %s" % ", ".join(r["carry_rows"]))
             p("      governance : %s        corpus: %s"
               % (r["governance"], r["corpus"]))
             p()
@@ -471,7 +517,9 @@ def main(argv=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import schema_paths
     targets_map = schema_paths.load_migration_targets(SCHEMA_ROOT)["classes"]
-    rows, unclassified = build(ledger, targets_map, stage=args.stage)
+    carried_whole = decided_whole_carries(load(CARRY_REGISTER))
+    rows, unclassified = build(ledger, targets_map, stage=args.stage,
+                               carried_whole=carried_whole)
     render(rows, unclassified, len(ledger["rows"]), args.stage)
 
     for out in (args.json_out, args.md_out):
