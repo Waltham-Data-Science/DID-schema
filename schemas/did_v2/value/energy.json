@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "energy",
             "type": "energy",
             "blank_value": [],
             "default_value": [

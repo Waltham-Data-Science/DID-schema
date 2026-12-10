@@ -19,7 +19,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "position",
             "type": "structure",
             "blank_value": {},
             "default_value": {},

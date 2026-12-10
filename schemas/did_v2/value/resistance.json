@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "resistance",
             "type": "resistance",
             "blank_value": [],
             "default_value": [

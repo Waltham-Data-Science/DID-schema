@@ -101,6 +101,11 @@ ENVELOPE = ("document_class", "depends_on", "files")
 # field, typed by the document's value kind").
 ROLE_FIELD = "value"
 VALUE_ROOT = "value"
+# A value kind's cell is the field named for the kind (Decided by Jess Haley,
+# 2026-12-02 [a quantity cell is named for its kind], which supersedes the role
+# field `value`); slot paths below a cell are compared across kinds from this
+# prefix ([one type per value slot path]).
+KIND_CELL = "<kind cell>"
 
 TYPE, SHAPE, CONSTRAINT = "TYPE", "SHAPE", "CONSTRAINT"
 
@@ -329,12 +334,23 @@ def census(classes, registry=None, edge_registry=None):
     role_outside = [d["class"] for d in role
                     if d["class"] not in kind_set and VALUE_ROOT not in chain(classes, d["class"])]
     slot_types = collections.defaultdict(lambda: collections.defaultdict(list))
+    kind_cells, kinds_without_cell = [], []
     for k in kinds:
+        own = [f for f in fields_of(classes, k) if f["name"] == k]
+        if own:
+            kind_cells.append(k)
+            for p, t in slot_leaves(shape(own[0]), KIND_CELL).items():
+                slot_types[p][str(t)].append(k)
+            continue
+        found = False
         for c in chain(classes, k):
             for f in fields_of(classes, c):
                 if f["name"] == ROLE_FIELD:
+                    found = True
                     for p, t in slot_leaves(shape(f), ROLE_FIELD).items():
                         slot_types[p][str(t)].append(k)
+        if not found:
+            kinds_without_cell.append(k)
     shared_slots = {p: {t: sorted(ks) for t, ks in by.items()}
                     for p, by in sorted(slot_types.items())
                     if sum(len(ks) for ks in by.values()) > 1}
@@ -383,6 +399,7 @@ def census(classes, registry=None, edge_registry=None):
         "kinds": kinds, "role_declarations": len(role),
         "role_types": len({str(d["type"]) for d in role}),
         "role_outside_kinds": role_outside,
+        "kind_cells": kind_cells, "kinds_without_cell": kinds_without_cell,
         "shared_slots": shared_slots, "slot_type_conflicts": slot_type_conflicts,
         "directions": dirs, "overlaps": overlaps,
         "edge_names": len(edge_names), "edge_field_names": edge_field,
@@ -566,6 +583,10 @@ def report(c, files_read, reg_why, show_classes=False, out=print, edge_reg_why=N
         f"{c['role_types']} type(s), {len(c['kinds'])} value kind(s)")
     out(f"  declared outside a value kind: {len(c['role_outside_kinds'])}"
         + (f" ({', '.join(c['role_outside_kinds'])})" if c["role_outside_kinds"] else ""))
+    out(f"KIND CELLS (a field named for its kind): {len(c['kind_cells'])} of "
+        f"{len(c['kinds'])} value kind(s); with neither a kind cell nor `{ROLE_FIELD}`: "
+        f"{len(c['kinds_without_cell'])}"
+        + (f" ({', '.join(c['kinds_without_cell'])})" if c["kinds_without_cell"] else ""))
     out(f"  value slot paths shared by two or more kinds: {len(c['shared_slots'])}; "
         f"with more than one type: {len(c['slot_type_conflicts'])}")
     for p, by_t in c["slot_type_conflicts"].items():

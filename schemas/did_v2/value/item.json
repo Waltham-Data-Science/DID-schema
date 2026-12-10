@@ -27,7 +27,7 @@
     ],
     "fields": [
         {
-            "name": "value",
+            "name": "item",
             "type": "structure",
             "blank_value": {},
             "default_value": {},

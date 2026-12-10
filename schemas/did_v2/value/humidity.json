@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "humidity",
             "type": "humidity",
             "blank_value": [],
             "default_value": [

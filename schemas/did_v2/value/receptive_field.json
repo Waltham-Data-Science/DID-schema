@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "receptive_field",
             "type": "structure",
             "blank_value": {},
             "default_value": {},

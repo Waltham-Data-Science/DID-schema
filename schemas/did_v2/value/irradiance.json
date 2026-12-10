@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "irradiance",
             "type": "irradiance",
             "blank_value": [],
             "default_value": [

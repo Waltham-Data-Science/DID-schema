@@ -111,8 +111,9 @@ def test_harmonic_component_is_a_concrete_data_type_composite():
     assert "maturity_level" not in d["document_class"]   # [one folder, final classes only]
     assert not d["document_class"].get("abstract")
     assert [s["class_name"] for s in d["document_class"]["superclasses"]] == ["value"]
-    # T14: ONE `value` slot, structure, not a bag of loose top-level fields.
-    assert [f["name"] for f in d["fields"]] == ["value"]
+    # T14: ONE value cell, structure, not a bag of loose top-level fields; it is
+    # named for its kind ([a quantity cell is named for its kind], 2026-12-02).
+    assert [f["name"] for f in d["fields"]] == ["harmonic_component"]
     assert d["fields"][0]["type"] == "structure"
 
 
@@ -121,7 +122,7 @@ def test_the_value_cell_carries_the_five_signed_subfields():
     control_imaginary}. The CONTROL pair is the half V_eta previously had no home
     for at all -- `control_response_real[]` is meaningless without it."""
     _tier, d = BUILT["harmonic_component"]
-    subs = {s["name"]: s for s in _field(d, "value")["fields"]}
+    subs = {s["name"]: s for s in _field(d, "harmonic_component")["fields"]}
     # #73 item 69 (2026-09-29): the control pair nests as control{real, imaginary}.
     # #73 audit 2 D3: response_unit, as on tuning_curve and contrast_sensitivity.
     assert set(subs) == {"harmonic", "real", "imaginary", "control", "response_unit"}
@@ -143,7 +144,7 @@ def test_the_four_coefficient_subfields_are_matrices_and_harmonic_is_scalar():
     `harmonic` stays scalar: there is exactly one harmonic number per component,
     which is what makes the component a component."""
     _tier, d = BUILT["harmonic_component"]
-    subs = {s["name"]: s for s in _field(d, "value")["fields"]}
+    subs = {s["name"]: s for s in _field(d, "harmonic_component")["fields"]}
     ctrl = {s["name"]: s for s in subs["control"]["fields"]}
     for name, s in [("real", subs["real"]), ("imaginary", subs["imaginary"]),
                     ("control.real", ctrl["real"]), ("control.imaginary", ctrl["imaginary"])]:
@@ -334,7 +335,7 @@ def test_freq_response_is_a_harmonic_number_not_a_boolean():
     assert "stimulus_response_scalar_parameters_basic" not in BUILT
     assert "freq_response" in NDI["stimulus_response_scalar_parameters_basic"]["fields"]
     _tier, hc = BUILT["harmonic_component"]
-    harmonic = {s["name"]: s for s in _field(hc, "value")["fields"]}["harmonic"]
+    harmonic = {s["name"]: s for s in _field(hc, "harmonic_component")["fields"]}["harmonic"]
     assert harmonic["type"] == "integer"
     assert "maximum" not in (harmonic.get("constraints") or {})
 
@@ -694,7 +695,8 @@ def test_subject_statement_now_has_the_axes_stimid_needs():
         "extent and the stimid move has no target.")
     assert names == {"dimensions", "covariates", "datum_order"}  # datum_order: 2026-10-20, D-5
     assert {f["name"] for f in BUILT["value"][1]["fields"]} == {
-        "data_type", "source_data_type", "data_body"}   # datum_type renamed 2026-10-08
+        "data_type", "source_data_type", "external"}   # datum_type renamed 2026-10-08;
+    # data_body renamed external ([data_body flag is external], 2026-12-01)
     # and it is THE ONE ENTRY, not a fourth spelling -- the identity check lives
     # in test_veta.py::test_all_axes_declarations_are_the_one_entry, which picks
     # this mount up automatically because it walks every class rather than a list.

@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "frequency",
             "type": "frequency",
             "blank_value": [],
             "default_value": [

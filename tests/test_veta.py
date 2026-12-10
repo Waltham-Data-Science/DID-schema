@@ -329,7 +329,9 @@ def test_leaf_tier_named_by_data_type_no_scalar_prefix():
         assert dim in RECORDS and "value" in _chain(dim), f"missing value {dim}"
         assert f"{dim}_observation" not in RECORDS, f"{dim}_observation is back"
         assert f"scalar_{dim}_observation" not in RECORDS
-        assert _flat_field_types(dim).get("value") == dim
+        # its cell is named for its kind ([a quantity cell is named for its
+        # kind], Jess Haley, 2026-12-02)
+        assert _flat_field_types(dim).get(dim) == dim
     assert "term_observation" not in RECORDS and "categorical_observation" not in RECORDS
     assert "scalar_observation" not in RECORDS and "scalar_manipulation" not in RECORDS
 
@@ -515,17 +517,18 @@ def test_manipulation_tier_is_strict_j():
     # composites are structure-typed value mixins
     for comp in ("dose", "formulation", "chemical"):
         assert comp in RECORDS
-        assert _flat_field_types(comp).get("value") == "structure"
+        assert _flat_field_types(comp).get(comp) == "structure"
     # a payload-free act is a manipulation with a bound term value
-    assert _flat_field_types("term").get("value") == "ontology_term"
+    assert _flat_field_types("term").get("term") == "ontology_term"
 
 
 def test_storage_mode_on_statement():
     """INVERTED by #73 item 60 (2026-09-25): `storage_mode` is deleted. `reference` is
-    `value_id` present, and "my value is in bodies" is the boolean `data_body` on
-    value, with the value it describes."""
+    `value_id` present, and "my value is in bodies" is the boolean `external` on
+    value, beside the cell it describes (`data_body` until [data_body flag is
+    external], Jess Haley, 2026-12-01)."""
     assert "storage_mode" not in _flat_field_types("statement")
-    db = next(f for f in RECORDS["value"][1]["fields"] if f["name"] == "data_body")
+    db = next(f for f in RECORDS["value"][1]["fields"] if f["name"] == "external")
     assert db["type"] == "boolean" and db["mustBeNonEmpty"] is False
     assert db["blank_value"] is False
     assert "value_id" in {e["name"] for e in RECORDS["statement"][1]["depends_on"]}
@@ -925,7 +928,7 @@ def test_data_type_value_is_body_backable():
     inline value. Inline-requiredness is an ingest validator, not the meta-schema."""
     for comp in ("voltage", "frequency", "mass", "current", "temperature"):
         fields = {f["name"]: f for f in RECORDS[comp][1]["fields"]}
-        assert fields["value"]["mustBeNonEmpty"] is False, comp
+        assert fields[comp]["mustBeNonEmpty"] is False, comp   # the kind's cell
 
 
 def test_phase1_source_cleanup_and_dep_typing():
@@ -2024,11 +2027,12 @@ def test_data_type_composites_expose_one_value_slot():
         if name in _VALUE_SLOT_EXCEPTIONS:
             continue
         names = [f["name"] for f in d.get("fields", [])]
-        if names != ["value"]:
+        if names != [name]:
             offenders[name] = names
     assert not offenders, (
-        "value composites must expose exactly one payload field named "
-        f"`value` (descriptors ride INSIDE the cell, beside the payload): {offenders!r}")
+        "value composites must expose exactly one payload field, named for the "
+        "kind ([a quantity cell is named for its kind], Jess Haley, 2026-12-02; "
+        f"descriptors ride INSIDE the cell, beside the payload): {offenders!r}")
 
 
 def test_value_slot_exceptions_are_still_real():
@@ -2037,7 +2041,7 @@ def test_value_slot_exceptions_are_still_real():
     for name in _VALUE_SLOT_EXCEPTIONS:
         assert name in RECORDS, f"{name} is no longer a class; drop it from the allowlist"
         names = [f["name"] for f in RECORDS[name][1].get("fields", [])]
-        assert names != ["value"], (
+        assert names != [name], (
             f"{name} now conforms — remove it from _VALUE_SLOT_EXCEPTIONS")
 
 
@@ -2059,7 +2063,7 @@ def test_named_composite_cells_declare_their_layout():
     # validators expand that class's `value` cell, so the reference is not
     # opaque -- provided the class it names really declares a cell.
     cells = {n: v for n, (_, d) in RECORDS.items()
-             for v in [next((x for x in d.get("fields", []) if x["name"] == "value"), None)]
+             for v in [next((x for x in d.get("fields", []) if x["name"] == n), None)]
              if v is not None and v.get("fields")}
     missing = []
 
@@ -3268,10 +3272,11 @@ def test_the_ngrid_fold_targets_exist_and_can_hold_what_the_fold_emits():
         "`name` and leaves the rest defaulted, so a new requirement quarantines "
         "every folded body")
 
-    # `data_body` true is what says the pixels are in the sampled_body (#73 item 60:
-    # it replaced storage_mode 'body', and lives on value with the value)
+    # `external` true is what says the pixels are in the sampled_body (#73 item 60:
+    # it replaced storage_mode 'body', and lives on value with the value; `data_body`
+    # until [data_body flag is external], Jess Haley, 2026-12-01)
     _t, dt = RECORDS["value"]
-    assert "data_body" in {f["name"] for f in dt["fields"]}
+    assert "external" in {f["name"] for f in dt["fields"]}
 
 
 def test_the_rf_family_and_ngrid_are_retired_and_nothing_inherits_them():
@@ -3627,7 +3632,9 @@ def test_logical_is_a_boolean_valued_statement_leaf():
     # old shape, removed by section 9 step 4 (did-schema#346). The block carries
     # no provenance triple: a truth value has no unit, no source unit and cannot
     # be approximate.
-    assert [f["name"] for f in comp["fields"]] == ["value"]
+    # The cell is named for its kind since [a quantity cell is named for its
+    # kind] (Jess Haley, 2026-12-02): `logical.logical`.
+    assert [f["name"] for f in comp["fields"]] == ["logical"]
     val = comp["fields"][0]
     assert val["type"] == "structure", (
         "`logical.value` is the block {logical}; a bare boolean is the removed old shape")
@@ -3811,7 +3818,7 @@ def test_logical_does_not_carry_a_v1_array_position():
     # The leaf that carried `sequence` is itself gone (#73 item 52); the value
     # type declares only `value`, so `sequence` cannot come back through it.
     assert "logical_observation" not in RECORDS
-    assert [f["name"] for f in RECORDS["logical"][1]["fields"]] == ["value"]
+    assert [f["name"] for f in RECORDS["logical"][1]["fields"]] == ["logical"]   # its cell
     # An ordinal is NOT retired as a concept -- directed_relation's (named
     # `sequence` until the T20 rename, now `order`) is a real order over a real
     # sequence. Pinned so this deletion is not read as a licence to delete
@@ -4089,7 +4096,8 @@ def test_value_descriptors_live_with_the_value():
     statement keeps only the claim, and references a shared value through value_id."""
     dt = {f["name"] for f in RECORDS["value"][1]["fields"]}
     # `datum_type` became `data_type` 2026-10-08 (signed, composition plan sec. 2)
-    assert dt == {"data_type", "source_data_type", "data_body"}
+    # `data_body` became `external` 2026-12-01 ([data_body flag is external])
+    assert dt == {"data_type", "source_data_type", "external"}
     # #73 item 65: the array shape is declared once, on the shared parent `data`.
     # `datum_order` joined `keys` here 2026-10-20 (Haley audit D-5): it describes the
     # same array, inline or in a body
@@ -4133,9 +4141,14 @@ def test_value_bearing_classes_are_data_types():
     for name, (tier, d) in RECORDS.items():
         if tier == "deprecated" or disp.get(name) == "retire" or name in exempt:
             continue
-        if not any(f["name"] == "value" for f in d.get("fields", [])):
-            continue
+        # a value cell: `value`, or (since [a quantity cell is named for its kind],
+        # Jess Haley, 2026-12-02) a value kind's field named for the kind. A
+        # field named for its class outside the value family (`purpose.purpose`)
+        # is not a value cell.
         chain = _chain(name)
+        own = {f["name"] for f in d.get("fields", [])}
+        if "value" not in own and not (name in own and "value" in chain):
+            continue
         if exempt_roots & set(chain) or name == "value":
             continue
         checked += 1
@@ -4159,7 +4172,7 @@ def test_item_generalises_timed_sequence():
     edge = {e["name"]: e for e in d["depends_on"]}["item_id"]
     assert edge["must_refer_to_document_class"] == "base"
     assert edge["multiple"] is True and edge["ordered"] is True
-    val = next(f for f in d["fields"] if f["name"] == "value")
+    val = next(f for f in d["fields"] if f["name"] == "item")   # the kind's cell
     subs = {s["name"] for s in val["fields"]}
     # AMENDMENT 6 (2026-10-22): `offset` and `control_item` are deleted; the end of
     # each presentation is the `offset time` covariate and the control the
@@ -4499,7 +4512,7 @@ def test_a6_no_class_declares_the_removed_fields():
             continue
         walk(d.get("fields"), cls + ".")
     assert not hits, hits
-    item_value = next(f for f in RECORDS["item"][1]["fields"] if f["name"] == "value")
+    item_value = next(f for f in RECORDS["item"][1]["fields"] if f["name"] == "item")
     assert [s["name"] for s in item_value["fields"]] == ["item"]
 
 
@@ -4603,7 +4616,7 @@ def test_a6_presentation_onset_offset_terms_are_registered():
 
 
 def test_a6_tuning_curve_dimensions_follow_the_tuning_grid_decision():
-    value = next(f for f in RECORDS["tuning_curve"][1]["fields"] if f["name"] == "value")
+    value = next(f for f in RECORDS["tuning_curve"][1]["fields"] if f["name"] == "tuning_curve")
     doc = value["documentation"]
     assert "full grid" in doc and "`stimulus condition` dimension" in doc
     assert "[tuning grid]" in doc

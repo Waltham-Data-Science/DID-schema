@@ -45,7 +45,10 @@ def _places():
     cells = {}
     for f in files:
         d = _load(f)
-        v = next((x for x in d.get("fields", []) if x["name"] == "value"), None)
+        # a value kind's cell is named for its kind ([a quantity cell is named
+        # for its kind], Jess Haley, 2026-12-02)
+        cn = d["document_class"]["class_name"]
+        v = next((x for x in d.get("fields", []) if x["name"] in (cn, "value")), None)
         if v is not None and v.get("fields"):
             cells[d["document_class"]["class_name"]] = v["fields"]
 
@@ -102,7 +105,9 @@ def test_every_tolerance_is_a_non_negative_minus_plus_pair():
 def test_the_amendment_reaches_counts_scores_dates_and_the_dose_ratio():
     _files, places = _places()
     have = {p for p, t in places if t is not None}
-    for p in ("count.value", "score.value", "datetime.value",
-              "dose.value.amount_per_body_mass",
-              "dose.value.count"):
+    # each kind's cell is named for its kind ([a quantity cell is named for
+    # its kind], Jess Haley, 2026-12-02): count.count, dose.dose.count
+    for p in ("count.count", "score.score", "datetime.datetime",
+              "dose.dose.amount_per_body_mass",
+              "dose.dose.count"):
         assert p in have, p

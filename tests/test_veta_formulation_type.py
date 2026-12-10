@@ -8,7 +8,9 @@ VALUE = Path(__file__).resolve().parent.parent / "schemas/did_v2/value"
 def test_a_formulation_can_say_what_kind_of_mixture_it_is():
     with (VALUE / "formulation.json").open() as f:
         d = json.load(f)
-    assert [x["name"] for x in d["fields"]] == ["value"], "one payload field (T14)"
+    # one payload field (T14), the cell named for its kind ([a quantity cell
+    # is named for its kind], Jess Haley, 2026-12-02)
+    assert [x["name"] for x in d["fields"]] == ["formulation"], "one payload field (T14)"
     sub = {x["name"]: x for x in d["fields"][0]["fields"]}
     t = sub["type"]
     assert t["type"] == "ontology_term"

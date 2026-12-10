@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "capacitance",
             "type": "capacitance",
             "blank_value": [],
             "default_value": [
