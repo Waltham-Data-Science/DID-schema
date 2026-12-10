@@ -3016,6 +3016,54 @@
             ]
         }
     ],
+    "session_less_kinds": [
+        {
+            "entity_type": {
+                "node": "NCIT:C47824",
+                "name": "Data Set"
+            },
+            "description": "the dataset entity: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "NCIT:C25190",
+                "name": "Person"
+            },
+            "description": "a person: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "OBI:0000245",
+                "name": "organization"
+            },
+            "description": "an organization: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "NCIT:C16644",
+                "name": "Grant"
+            },
+            "description": "funding (a grant): an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "IAO:0000311",
+                "name": "publication"
+            },
+            "description": "a publication: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "IAO:0000010",
+                "name": "software"
+            },
+            "description": "software: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "class_name": "method",
+            "description": "a method document: it may have no session membership; it belongs to the dataset, and to every session whose interactions name it"
+        }
+    ],
     "unit_bindings": [
         {
             "variable": {
@@ -3198,5 +3246,5 @@
             ]
         }
     ],
-    "documentation": " Every relation_bindings row declares `passes`, what reaches the child from the parent along it (tenet T17): `assertions` (an assertion about the parent is true of the child), `distributive` (only a statement or relation marked distributive on the group is true of each member), `context` (the parent's interactions overlapping the stay, as context, never fact) or `nothing`. A subject_statement_bindings row may carry `values`, a CLOSED list of the value terms the variable admits, each a {node, name} term that must be in the term registry (schemas/registry/did_v2_term_registry.json; tools/validate_v_eta.py R15, tools/check_term_registry.py R9); did2.build refuses a value outside it. An empty `values` list is legal and admits nothing yet: a value is added through review. A row whose statement value is data rather than a term (Gene Expression: the value is a body) says so with `term_valued: false` and carries no admissible set. (Jess Haley, 2026-10-21; recorded, not signed.)"
+    "documentation": " Every relation_bindings row declares `passes`, what reaches the child from the parent along it (tenet T17): `assertions` (an assertion about the parent is true of the child), `distributive` (only a statement or relation marked distributive on the group is true of each member), `context` (the parent's interactions overlapping the stay, as context, never fact) or `nothing`. A subject_statement_bindings row may carry `values`, a CLOSED list of the value terms the variable admits, each a {node, name} term that must be in the term registry (schemas/registry/did_v2_term_registry.json; tools/validate_v_eta.py R15, tools/check_term_registry.py R9); did2.build refuses a value outside it. An empty `values` list is legal and admits nothing yet: a value is added through review. A row whose statement value is data rather than a term (Gene Expression: the value is a body) says so with `term_valued: false` and carries no admissible set. (Jess Haley, 2026-10-21; recorded, not signed.) `session_less_kinds` is the CLOSED list of the kinds of v2 document that may have no session membership (Decided by Jess Haley, 2026-12-10 [dataset-level documents have no session membership], did_v2_go_forward_class_audit.md): the dataset entity, people, organizations, funding, publications and software (rows by `entity_type`, a {node, name} term compared by node first) and method documents (a row by `class_name`). A document's sessions are those of the documents that use it or link to it; one with none belongs to the dataset only and is found by a dataset search, not a session search. Any other v2 document with no session membership is reported as an orphan by the integrity check (DID-matlab did2.database.sessionOrphans, read by sqlitedb.checkSessionMembership)."
 }

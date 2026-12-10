@@ -78,3 +78,28 @@ def test_session_membership_is_stated_not_stored():
     assert "time_reference" in {f["name"] for f in inter["fields"]}
     rules = {r["name"] for r in inter.get("rules", [])}
     assert {"interaction_has_time", "time_shared_or_inline"} <= rules
+
+
+def test_dataset_level_kinds_are_a_closed_list():
+    """Decided by Jess Haley, 2026-12-10 [dataset-level documents have no
+    session membership] (did_v2_go_forward_class_audit.md): only a closed
+    list of kinds may be session-less -- the dataset entity, people,
+    organizations, funding, publications, software and method documents.
+    The registry lists them by entity type (node, as the entity type
+    bindings register it) and by class name; DID-matlab's integrity check
+    reads the list and reports any other v2 document with no session
+    membership as an orphan."""
+    reg = json.loads(REG.read_text())
+    rows = reg["session_less_kinds"]
+    types = {r["entity_type"]["node"] for r in rows if "entity_type" in r}
+    classes = {r["class_name"] for r in rows if "class_name" in r}
+    assert types == {"NCIT:C47824", "NCIT:C25190", "OBI:0000245", "NCIT:C16644",
+                     "IAO:0000311", "IAO:0000010"}
+    assert classes == {"method"}
+    assert len(rows) == len(types) + len(classes), "one row per kind"
+    bound = {r["node"]: r["type"] for r in reg["entity_type_bindings"]}
+    for r in rows:
+        if "entity_type" in r:
+            t = r["entity_type"]
+            assert bound.get(t["node"]) == t["name"], t
+    assert (ROOT / "schemas" / "did_v2" / "method.json").is_file()

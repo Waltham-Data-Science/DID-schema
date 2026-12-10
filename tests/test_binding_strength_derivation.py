@@ -397,7 +397,9 @@ def test_the_live_derivation_reports_its_denominator_first():
     # 31 -> 33, undirected rows for the two gene mappings (a symmetric mapping).
     # 71 -> 72 on 2026-11-01 (Jess Haley [probe wiring is a relation], [wiring
     # relation term]): relation_bindings 33 -> 34, `connected to` RO:0002170.
-    assert total == 72, f'registry row count moved: {total}'
+    # 72 -> 79 on 2026-12-10 (Jess Haley [dataset-level documents have no
+    # session membership]): the new `session_less_kinds` list, seven rows.
+    assert total == 79, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
@@ -411,6 +413,7 @@ def test_the_live_derivation_reports_its_denominator_first():
     ("relation_bindings", 34),            # 31 -> 30, 2026-10-08; 30 -> 33, 2026-10-15; 33 -> 34, 2026-10-20; 34 -> 31, 2026-10-22 (-4 retired, +clock_alignment); 31 -> 33, 2026-11-01 (+2 undirected gene mappings, [undirected relation widened]); 33 -> 34, 2026-11-01 (+`connected to` RO:0002170, [probe wiring is a relation], [wiring relation term])
     ("entity_field_bindings", 1),         # 3 -> 1: only entity.type, 2026-10-08
     ("entity_type_bindings", 19),         # new 2026-10-08
+    ("session_less_kinds", 7),            # new 2026-12-10 ([dataset-level documents have no session membership])
 ])
 def test_the_live_registry_lists_have_the_sizes_the_record_claims(list_name,
                                                                   expected):
