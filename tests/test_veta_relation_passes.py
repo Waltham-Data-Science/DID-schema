@@ -61,12 +61,20 @@ def test_session_membership_is_stated_not_stored():
     """Decided by Jess Haley, 2026-11-30 [session membership is stated, not
     stored] (did_v2_go_forward_class_audit.md): the required `session_id` edge
     on every document is removed (it was the field `base.session_id` until
-    2026-10-20), and every interaction's time names its frame, so
-    `time_reference_id` is required on `interaction`."""
+    2026-10-20). Every interaction has a time that names its frame: Decided
+    by Jess Haley, 2026-12-10 [an interaction's time is shared or inline,
+    and names its frame] amends the `time_reference_id` part of that
+    decision, so the edge stays OPTIONAL (an inline time is the other way),
+    the rules `interaction_has_time` and `time_shared_or_inline` enforce it,
+    and an inline time's `frame_id` is declared on `interaction`."""
     root = json.loads(BASE.read_text())
     assert root["document_class"]["class_name"] == "document"
     assert "session_id" not in {f["name"] for f in root["fields"]}
     assert "session_id" not in {d["name"] for d in root["depends_on"]}
     inter = json.loads(INTERACTION.read_text())
-    tr = next(d for d in inter["depends_on"] if d["name"] == "time_reference_id")
-    assert tr["mustBeNonEmpty"] is True
+    deps = {d["name"]: d for d in inter["depends_on"]}
+    assert deps["time_reference_id"]["mustBeNonEmpty"] is False
+    assert "frame_id" in deps
+    assert "time_reference" in {f["name"] for f in inter["fields"]}
+    rules = {r["name"] for r in inter.get("rules", [])}
+    assert {"interaction_has_time", "time_shared_or_inline"} <= rules

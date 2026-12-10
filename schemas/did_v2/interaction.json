@@ -12,8 +12,8 @@
     "depends_on": [
         {
             "name": "time_reference_id",
-            "mustBeNonEmpty": true,
-            "documentation": "When the interaction happened: ONE shared `time_reference` (a moment in its own right: an epoch, a session, a stimulus presentation, a recording); the interaction's own moment is the inline `time_reference` instead, never both (rule time_shared_or_inline; Jess Haley 2026-11-30 [shared time for a moment in its own right]). An interaction has exactly one time and the edge's `referent_unique_by` is dropped (Jess Haley 2026-12-02 [an interaction has one time]): a reading on several clocks is one time per clock, related by `clock_alignment`. Optional because a time may be inline; an interaction with neither is refused by rule interaction_has_time ([an interaction has a time]), which replaces the edge's former `min_count` 1. Split-anchored intervals have no instance (every markvalidinterval call site passes one reference for both ends), so there are no `start_anchor`/`end_anchor` edges. REQUIRED: every interaction's time names its frame, now that the `session_id` edge is removed (Decided by Jess Haley, 2026-11-30 [session membership is stated, not stored], did_v2_go_forward_class_audit.md).",
+            "mustBeNonEmpty": false,
+            "documentation": "When the interaction happened: ONE shared `time_reference` (a moment in its own right: an epoch, a session, a stimulus presentation, a recording); the interaction's own moment is the inline `time_reference` instead, never both (rule time_shared_or_inline; Jess Haley 2026-11-30 [shared time for a moment in its own right]). An interaction has exactly one time and the edge's `referent_unique_by` is dropped (Jess Haley 2026-12-02 [an interaction has one time]): a reading on several clocks is one time per clock, related by `clock_alignment`. Optional because a time may be inline; an interaction with neither is refused by rule interaction_has_time ([an interaction has a time]), which replaces the edge's former `min_count` 1. Split-anchored intervals have no instance (every markvalidinterval call site passes one reference for both ends), so there are no `start_anchor`/`end_anchor` edges. Optional (Decided by Jess Haley, 2026-12-10 [an interaction's time is shared or inline, and names its frame], did_v2_go_forward_class_audit.md, amending the `time_reference_id` part of [session membership is stated, not stored]): what membership needs is that every interaction has a time, shared or inline, and that the time names its frame (`frame_id`, on the shared time or, for an inline time, on the interaction); a bare calendar date has no frame and belongs to its entity's sessions ([a bare-date manipulation belongs to its entity's sessions]).",
             "must_refer_to_document_class": "time_reference",
             "multiple": false
         },
@@ -56,7 +56,7 @@
         {
             "name": "frame_id",
             "mustBeNonEmpty": false,
-            "documentation": "For an inline `time_reference` only: What the time belongs to ([frame lives on the time]): an epoch, the session or the dataset, or a standing group entity of epochs, the last only for a time with no reading ([group of epochs frames a statement]; rule reading_one_epoch_frame). An epoch's times are found by this edge ([times are linked from the time, not the epoch], Jess Haley 2026-12-02). With no `origin_id` a relative reading counts from its frame ([what a time is measured from]).",
+            "documentation": "For an inline `time_reference` only: What the time belongs to ([frame lives on the time]): an epoch, the session or the dataset, or a standing group entity of epochs, the last only for a time with no reading ([group of epochs frames a statement]; rule reading_one_epoch_frame). An epoch's times are found by this edge ([times are linked from the time, not the epoch], Jess Haley 2026-12-02). With no `origin_id` a relative reading counts from its frame ([what a time is measured from]). An inline time names its frame here, as a shared time does on its own document; the session index and every frame query read it as they read a shared time's (Decided by Jess Haley, 2026-12-10 [an interaction's time is shared or inline, and names its frame], did_v2_go_forward_class_audit.md).",
             "must_refer_to_document_class": "entity",
             "multiple": true,
             "min_count": 0,
@@ -755,14 +755,14 @@
             "fields": [
                 "time_reference"
             ],
-            "statement": "An interaction's time is shared (`time_reference_id`) or inline (`time_reference`), never both (Jess Haley 2026-11-30 [shared time for a moment in its own right], [time combinations refused by rule])."
+            "statement": "An interaction's time is shared (`time_reference_id`) or inline (`time_reference`), never both (Jess Haley 2026-11-30 [shared time for a moment in its own right], [time combinations refused by rule], [an interaction's time is shared or inline, and names its frame])."
         },
         {
             "name": "interaction_has_time",
             "fields": [
                 "time_reference"
             ],
-            "statement": "An interaction has a time: a `time_reference_id` or an inline `time_reference`; without one it belongs to no session (Jess Haley 2026-12-02 [an interaction has a time])."
+            "statement": "An interaction has a time: a `time_reference_id` or an inline `time_reference`; without one it belongs to no session (Jess Haley 2026-12-02 [an interaction has a time]). The time names its frame (`frame_id`), except a bare calendar date, which belongs to its entity's sessions (Jess Haley 2026-12-10 [an interaction's time is shared or inline, and names its frame])."
         },
         {
             "name": "absolute_reading_no_origin",
