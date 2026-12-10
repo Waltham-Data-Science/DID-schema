@@ -2,17 +2,17 @@
   "title": "V_eta decisions, per class (GENERATED -- do not hand-edit)",
   "description": "Regenerate with `python3 tools/status_board.py`. The human-readable twin is docs/generated/did_v2_STATUS.md. A class is decided ONLY when it cites a decision line that exists -- a `TEAM-SIGN-OFF [tag]` line or a `Decided by <team member>, <date> [<tag>]:` line in the cited document (tools/decision_citations.py). Everything else is proposed (not decided).",
   "summary": {
-    "classes": 73,
-    "classes_citing": 73,
-    "citations": 86,
+    "classes": 77,
+    "classes_citing": 77,
+    "citations": 90,
     "citations_unresolved": 0,
-    "open_classes": 0,
+    "open_classes": 4,
     "by_state": {
-      "decided": 73,
+      "decided": 77,
       "proposed (not decided)": 0
     },
     "open_by_state": {
-      "decided": 0,
+      "decided": 4,
       "proposed (not decided)": 0
     },
     "state_labels": {
@@ -21,6 +21,54 @@
     }
   },
   "by_class": {
+    "acquisition_configuration": {
+      "class_name": "acquisition_configuration",
+      "disposition": "retire",
+      "open": true,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "DAQ setup is statements about the rig",
+        "line": 2995,
+        "kind": "Decided by"
+      },
+      "decision": "\"B\" (to Claude's three options for where a v1 acquisition system's file grouping, recording-file reading and stimulus-file parsing live in v2, after the from-scratch DAQ study (did-schema #414 comment, scratchpad daq_design_proposal.md) found that `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern` and `epoch_parameter_reader` store NDI objects (NDI rebuilds them by `feval` on software entities named by MATLAB class strings) rather than experimental facts: (A) three standalone methods in a software pipeline group, (B) statements about the rig, (C) external data bodies per epoch) a rig's acquisition setup is stated as facts about the rig's `device` entity: assertions such as its recording file pattern (text), its recording file format (a file-format term: EDAM where it exists, else a new EMPTY term), its stimulus-parameter file pattern and format, and its probe-map pattern, plus a relation to the software that reads its files (a real program, e.g. NDR-matlab, with its version, shared across the dataset); NDI chooses the reader class in code from the format and the reading software, and stores no class name as data. The four configuration classes and the class-string software entities retire. Each v1 id keeps a successor under [every v1 id survives]: the v1 `daqsystem` id goes to the rig's device entity, and the v1 `filenavigator`, `daqreader` and `daqmetadatareader` ids go to the assertions that replace them, which the ingested-epoch documents then point at. This supersedes the `format`-on-`acquisition_reader` part of [field renames for consistency] and [probe map class name]'s field on `epoch_file_pattern`. The exact field-to-statement mapping and the new terms are brought to the team before they are built. Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "DAQ setup is statements about the rig",
+          "resolved": true,
+          "line": 2995,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
+    },
+    "acquisition_reader": {
+      "class_name": "acquisition_reader",
+      "disposition": "retire",
+      "open": true,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "DAQ setup is statements about the rig",
+        "line": 2995,
+        "kind": "Decided by"
+      },
+      "decision": "\"B\" (to Claude's three options for where a v1 acquisition system's file grouping, recording-file reading and stimulus-file parsing live in v2, after the from-scratch DAQ study (did-schema #414 comment, scratchpad daq_design_proposal.md) found that `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern` and `epoch_parameter_reader` store NDI objects (NDI rebuilds them by `feval` on software entities named by MATLAB class strings) rather than experimental facts: (A) three standalone methods in a software pipeline group, (B) statements about the rig, (C) external data bodies per epoch) a rig's acquisition setup is stated as facts about the rig's `device` entity: assertions such as its recording file pattern (text), its recording file format (a file-format term: EDAM where it exists, else a new EMPTY term), its stimulus-parameter file pattern and format, and its probe-map pattern, plus a relation to the software that reads its files (a real program, e.g. NDR-matlab, with its version, shared across the dataset); NDI chooses the reader class in code from the format and the reading software, and stores no class name as data. The four configuration classes and the class-string software entities retire. Each v1 id keeps a successor under [every v1 id survives]: the v1 `daqsystem` id goes to the rig's device entity, and the v1 `filenavigator`, `daqreader` and `daqmetadatareader` ids go to the assertions that replace them, which the ingested-epoch documents then point at. This supersedes the `format`-on-`acquisition_reader` part of [field renames for consistency] and [probe map class name]'s field on `epoch_file_pattern`. The exact field-to-statement mapping and the new terms are brought to the team before they are built. Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "DAQ setup is statements about the rig",
+          "resolved": true,
+          "line": 2995,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
+    },
     "app": {
       "class_name": "app",
       "disposition": "no V_eta home, no migrator -- UNVERIFIED",
@@ -425,6 +473,54 @@
           "resolved": true,
           "line": 10,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        }
+      ]
+    },
+    "epoch_file_pattern": {
+      "class_name": "epoch_file_pattern",
+      "disposition": "retire",
+      "open": true,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "DAQ setup is statements about the rig",
+        "line": 2995,
+        "kind": "Decided by"
+      },
+      "decision": "\"B\" (to Claude's three options for where a v1 acquisition system's file grouping, recording-file reading and stimulus-file parsing live in v2, after the from-scratch DAQ study (did-schema #414 comment, scratchpad daq_design_proposal.md) found that `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern` and `epoch_parameter_reader` store NDI objects (NDI rebuilds them by `feval` on software entities named by MATLAB class strings) rather than experimental facts: (A) three standalone methods in a software pipeline group, (B) statements about the rig, (C) external data bodies per epoch) a rig's acquisition setup is stated as facts about the rig's `device` entity: assertions such as its recording file pattern (text), its recording file format (a file-format term: EDAM where it exists, else a new EMPTY term), its stimulus-parameter file pattern and format, and its probe-map pattern, plus a relation to the software that reads its files (a real program, e.g. NDR-matlab, with its version, shared across the dataset); NDI chooses the reader class in code from the format and the reading software, and stores no class name as data. The four configuration classes and the class-string software entities retire. Each v1 id keeps a successor under [every v1 id survives]: the v1 `daqsystem` id goes to the rig's device entity, and the v1 `filenavigator`, `daqreader` and `daqmetadatareader` ids go to the assertions that replace them, which the ingested-epoch documents then point at. This supersedes the `format`-on-`acquisition_reader` part of [field renames for consistency] and [probe map class name]'s field on `epoch_file_pattern`. The exact field-to-statement mapping and the new terms are brought to the team before they are built. Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "DAQ setup is statements about the rig",
+          "resolved": true,
+          "line": 2995,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
+    },
+    "epoch_parameter_reader": {
+      "class_name": "epoch_parameter_reader",
+      "disposition": "retire",
+      "open": true,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "DAQ setup is statements about the rig",
+        "line": 2995,
+        "kind": "Decided by"
+      },
+      "decision": "\"B\" (to Claude's three options for where a v1 acquisition system's file grouping, recording-file reading and stimulus-file parsing live in v2, after the from-scratch DAQ study (did-schema #414 comment, scratchpad daq_design_proposal.md) found that `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern` and `epoch_parameter_reader` store NDI objects (NDI rebuilds them by `feval` on software entities named by MATLAB class strings) rather than experimental facts: (A) three standalone methods in a software pipeline group, (B) statements about the rig, (C) external data bodies per epoch) a rig's acquisition setup is stated as facts about the rig's `device` entity: assertions such as its recording file pattern (text), its recording file format (a file-format term: EDAM where it exists, else a new EMPTY term), its stimulus-parameter file pattern and format, and its probe-map pattern, plus a relation to the software that reads its files (a real program, e.g. NDR-matlab, with its version, shared across the dataset); NDI chooses the reader class in code from the format and the reading software, and stores no class name as data. The four configuration classes and the class-string software entities retire. Each v1 id keeps a successor under [every v1 id survives]: the v1 `daqsystem` id goes to the rig's device entity, and the v1 `filenavigator`, `daqreader` and `daqmetadatareader` ids go to the assertions that replace them, which the ingested-epoch documents then point at. This supersedes the `format`-on-`acquisition_reader` part of [field renames for consistency] and [probe map class name]'s field on `epoch_file_pattern`. The exact field-to-statement mapping and the new terms are brought to the team before they are built. Build pending: did-schema, DID-matlab, NDI-matlab. Tracked in: Waltham-Data-Science/did-schema#414.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "DAQ setup is statements about the rig",
+          "resolved": true,
+          "line": 2995,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -1890,8 +1986,8 @@
         "packages_missing": [],
         "files_read": 544,
         "lines_read": 111116,
-        "classes_queried": 0,
-        "classes_emitted_as_document_class": 0,
+        "classes_queried": 4,
+        "classes_emitted_as_document_class": 4,
         "unresolved_mint_sites": [
           "DID-matlab:convert/+entities/entityDoc.m:127 (assertion + kind)",
           "DID-matlab:convert/+roundtrip/daqmetadatareader.m:40 (CLASS)",
@@ -1950,7 +2046,7 @@
           "batch_post_pass": 56409
         },
         "classes_emitted_as_document_class_by_group": {
-          "per_document_migrator": 0,
+          "per_document_migrator": 4,
           "batch_post_pass": 0
         },
         "mint_sites_by_idiom_by_group": {
@@ -2039,7 +2135,7 @@
         "reports_with_survivor_data": 0,
         "corpora": [],
         "source_documents": 0,
-        "classes_queried": 0
+        "classes_queried": 4
       }
     },
     "state_labels": {
@@ -2050,10 +2146,386 @@
     },
     "counts": {
       "a_nothing_built": 0,
-      "b_built_awaiting_corpus_proof": 0,
+      "b_built_awaiting_corpus_proof": 4,
       "c_corpus_zero_survivors": 0,
       "u_unmeasured": 0
     },
-    "classes": []
+    "classes": [
+      {
+        "class_name": "acquisition_configuration",
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:2995 [DAQ setup is statements about the rig]",
+        "state": "b_built_awaiting_corpus_proof",
+        "state_label": "(b) built, awaiting corpus proof",
+        "build_evidence": [
+          "1 consuming reference(s) (1 per-document migrator)",
+          "minted as a document class at 1 site(s) (1 per-document migrator)"
+        ],
+        "migrator_file": null,
+        "n_consuming_refs": 1,
+        "consuming_refs": [
+          "DID-matlab:migrators_j/daqsystem.m:446 (guard)"
+        ],
+        "n_emitted_class_refs": 1,
+        "emitted_class_refs": [
+          "DID-matlab:migrators_j/daqsystem.m:447 (emitted_class)"
+        ],
+        "emission_counts_as_build": true,
+        "retired_by_decision_in_favour_of": null,
+        "emission_discounted": null,
+        "n_field_write_refs": 0,
+        "field_write_refs": [],
+        "n_named_refs": 6,
+        "named_refs": [
+          "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
+          "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
+          "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
+          "DID-matlab:convert/epochMint.m:4362 (named)",
+          "DID-matlab:convert/resolveEpochProbemap.m:3794 (named)",
+          "DID-matlab:convert/resolveEpochProbemap.m:734 (named)"
+        ],
+        "n_comment_mentions": 12,
+        "comment_mentions": [
+          "DID-matlab:convert/acquisitionConfigurationClass.m:11 (comment_mention)",
+          "DID-matlab:convert/acquisitionConfigurationClass.m:5 (comment_mention)",
+          "DID-matlab:convert/acquisitionConfigurationNames.m:5 (comment_mention)",
+          "DID-matlab:convert/acquisitionConfigurationNames.m:9 (comment_mention)",
+          "DID-matlab:convert/epochMint.m:76 (comment_mention)",
+          "DID-matlab:convert/isAcquisitionConfiguration.m:5 (comment_mention)"
+        ],
+        "by_group": {
+          "per_document_migrator": {
+            "n_consuming_refs": 1,
+            "consuming_refs": [
+              "DID-matlab:migrators_j/daqsystem.m:446 (guard)"
+            ],
+            "n_emitted_class_refs": 1,
+            "emitted_class_refs": [
+              "DID-matlab:migrators_j/daqsystem.m:447 (emitted_class)"
+            ],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 0,
+            "named_refs": [],
+            "n_comment_mentions": 4,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/Contents.m:649 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:2 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:305 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:442 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 6,
+            "named_refs": [
+              "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
+              "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
+              "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
+              "DID-matlab:convert/epochMint.m:4362 (named)",
+              "DID-matlab:convert/resolveEpochProbemap.m:3794 (named)",
+              "DID-matlab:convert/resolveEpochProbemap.m:734 (named)"
+            ],
+            "n_comment_mentions": 8,
+            "comment_mentions": [
+              "DID-matlab:convert/acquisitionConfigurationClass.m:11 (comment_mention)",
+              "DID-matlab:convert/acquisitionConfigurationClass.m:5 (comment_mention)",
+              "DID-matlab:convert/acquisitionConfigurationNames.m:5 (comment_mention)",
+              "DID-matlab:convert/acquisitionConfigurationNames.m:9 (comment_mention)",
+              "DID-matlab:convert/epochMint.m:76 (comment_mention)",
+              "DID-matlab:convert/isAcquisitionConfiguration.m:5 (comment_mention)"
+            ]
+          }
+        },
+        "decided_targets": [],
+        "decided_targets_built": [],
+        "decided_targets_missing": [],
+        "survivors": null,
+        "survivors_by_corpus": {},
+        "build_evidence_measured": true,
+        "corpus_evidence_measured": false
+      },
+      {
+        "class_name": "acquisition_reader",
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:2995 [DAQ setup is statements about the rig]",
+        "state": "b_built_awaiting_corpus_proof",
+        "state_label": "(b) built, awaiting corpus proof",
+        "build_evidence": [
+          "1 consuming reference(s) (1 per-document migrator)",
+          "minted as a document class at 1 site(s) (1 per-document migrator)"
+        ],
+        "migrator_file": null,
+        "n_consuming_refs": 1,
+        "consuming_refs": [
+          "DID-matlab:migrators_j/daqreader_ndr.m:182 (guard)"
+        ],
+        "n_emitted_class_refs": 1,
+        "emitted_class_refs": [
+          "DID-matlab:migrators_j/daqreader.m:178 (emitted_class)"
+        ],
+        "emission_counts_as_build": true,
+        "retired_by_decision_in_favour_of": null,
+        "emission_discounted": null,
+        "n_field_write_refs": 0,
+        "field_write_refs": [],
+        "n_named_refs": 6,
+        "named_refs": [
+          "DID-matlab:convert/+roundtrip/daqreader.m:33 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader.m:37 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader.m:38 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:30 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:34 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:35 (named)"
+        ],
+        "n_comment_mentions": 22,
+        "comment_mentions": [
+          "DID-matlab:convert/+roundtrip/daqreader.m:12 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/daqreader.m:7 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/daqreader.m:9 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:11 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:14 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:9 (comment_mention)"
+        ],
+        "by_group": {
+          "per_document_migrator": {
+            "n_consuming_refs": 1,
+            "consuming_refs": [
+              "DID-matlab:migrators_j/daqreader_ndr.m:182 (guard)"
+            ],
+            "n_emitted_class_refs": 1,
+            "emitted_class_refs": [
+              "DID-matlab:migrators_j/daqreader.m:178 (emitted_class)"
+            ],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 0,
+            "named_refs": [],
+            "n_comment_mentions": 16,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/Contents.m:627 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:640 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:647 (comment_mention)",
+              "DID-matlab:migrators_j/daqreader.m:112 (comment_mention)",
+              "DID-matlab:migrators_j/daqreader.m:148 (comment_mention)",
+              "DID-matlab:migrators_j/daqreader.m:3 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 6,
+            "named_refs": [
+              "DID-matlab:convert/+roundtrip/daqreader.m:33 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader.m:37 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader.m:38 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:30 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:34 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:35 (named)"
+            ],
+            "n_comment_mentions": 6,
+            "comment_mentions": [
+              "DID-matlab:convert/+roundtrip/daqreader.m:12 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/daqreader.m:7 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/daqreader.m:9 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:11 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:14 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:9 (comment_mention)"
+            ]
+          }
+        },
+        "decided_targets": [],
+        "decided_targets_built": [],
+        "decided_targets_missing": [],
+        "survivors": null,
+        "survivors_by_corpus": {},
+        "build_evidence_measured": true,
+        "corpus_evidence_measured": false
+      },
+      {
+        "class_name": "epoch_file_pattern",
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:2995 [DAQ setup is statements about the rig]",
+        "state": "b_built_awaiting_corpus_proof",
+        "state_label": "(b) built, awaiting corpus proof",
+        "build_evidence": [
+          "minted as a document class at 1 site(s) (1 per-document migrator)"
+        ],
+        "migrator_file": null,
+        "n_consuming_refs": 0,
+        "consuming_refs": [],
+        "n_emitted_class_refs": 1,
+        "emitted_class_refs": [
+          "DID-matlab:migrators_j/filenavigator.m:189 (emitted_class)"
+        ],
+        "emission_counts_as_build": true,
+        "retired_by_decision_in_favour_of": null,
+        "emission_discounted": null,
+        "n_field_write_refs": 0,
+        "field_write_refs": [],
+        "n_named_refs": 5,
+        "named_refs": [
+          "DID-matlab:convert/+roundtrip/filenavigator.m:35 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:39 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:41 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:48 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:50 (named)"
+        ],
+        "n_comment_mentions": 21,
+        "comment_mentions": [
+          "DID-matlab:convert/+roundtrip/filenavigator.m:7 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:9 (comment_mention)",
+          "DID-matlab:convert/resolveEpochProbemap.m:3199 (comment_mention)",
+          "DID-matlab:migrators_j/Contents.m:177 (comment_mention)",
+          "DID-matlab:migrators_j/Contents.m:727 (comment_mention)",
+          "DID-matlab:migrators_j/daqsystem.m:169 (comment_mention)"
+        ],
+        "by_group": {
+          "per_document_migrator": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 1,
+            "emitted_class_refs": [
+              "DID-matlab:migrators_j/filenavigator.m:189 (emitted_class)"
+            ],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 0,
+            "named_refs": [],
+            "n_comment_mentions": 18,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/Contents.m:177 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:727 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:169 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:17 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:55 (comment_mention)",
+              "DID-matlab:migrators_j/epochfiles_ingested.m:204 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 5,
+            "named_refs": [
+              "DID-matlab:convert/+roundtrip/filenavigator.m:35 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:39 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:41 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:48 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:50 (named)"
+            ],
+            "n_comment_mentions": 3,
+            "comment_mentions": [
+              "DID-matlab:convert/+roundtrip/filenavigator.m:7 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:9 (comment_mention)",
+              "DID-matlab:convert/resolveEpochProbemap.m:3199 (comment_mention)"
+            ]
+          }
+        },
+        "decided_targets": [],
+        "decided_targets_built": [],
+        "decided_targets_missing": [],
+        "survivors": null,
+        "survivors_by_corpus": {},
+        "build_evidence_measured": true,
+        "corpus_evidence_measured": false
+      },
+      {
+        "class_name": "epoch_parameter_reader",
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:2995 [DAQ setup is statements about the rig]",
+        "state": "b_built_awaiting_corpus_proof",
+        "state_label": "(b) built, awaiting corpus proof",
+        "build_evidence": [
+          "minted as a document class at 1 site(s) (1 per-document migrator)"
+        ],
+        "migrator_file": null,
+        "n_consuming_refs": 0,
+        "consuming_refs": [],
+        "n_emitted_class_refs": 1,
+        "emitted_class_refs": [
+          "DID-matlab:migrators_j/daqmetadatareader.m:163 (emitted_class)"
+        ],
+        "emission_counts_as_build": true,
+        "retired_by_decision_in_favour_of": null,
+        "emission_discounted": null,
+        "n_field_write_refs": 0,
+        "field_write_refs": [],
+        "n_named_refs": 3,
+        "named_refs": [
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:33 (named)",
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:37 (named)",
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:38 (named)"
+        ],
+        "n_comment_mentions": 6,
+        "comment_mentions": [
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:11 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:8 (comment_mention)",
+          "DID-matlab:migrators_j/daqmetadatareader.m:104 (comment_mention)",
+          "DID-matlab:migrators_j/daqmetadatareader.m:156 (comment_mention)",
+          "DID-matlab:migrators_j/daqsystem.m:18 (comment_mention)",
+          "DID-matlab:migrators_j/daqsystem.m:402 (comment_mention)"
+        ],
+        "by_group": {
+          "per_document_migrator": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 1,
+            "emitted_class_refs": [
+              "DID-matlab:migrators_j/daqmetadatareader.m:163 (emitted_class)"
+            ],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 0,
+            "named_refs": [],
+            "n_comment_mentions": 4,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/daqmetadatareader.m:104 (comment_mention)",
+              "DID-matlab:migrators_j/daqmetadatareader.m:156 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:18 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:402 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 3,
+            "named_refs": [
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:33 (named)",
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:37 (named)",
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:38 (named)"
+            ],
+            "n_comment_mentions": 2,
+            "comment_mentions": [
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:11 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:8 (comment_mention)"
+            ]
+          }
+        },
+        "decided_targets": [],
+        "decided_targets_built": [],
+        "decided_targets_missing": [],
+        "survivors": null,
+        "survivors_by_corpus": {},
+        "build_evidence_measured": true,
+        "corpus_evidence_measured": false
+      }
+    ]
   }
 }

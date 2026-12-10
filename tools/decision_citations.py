@@ -171,6 +171,12 @@ CITATIONS = {
     "daqreader": [("did_v2_daq_family_decisions.md", "daq configuration")],
     "daqmetadatareader": [("did_v2_daq_family_decisions.md", "daq configuration")],
     "daqreader_ndr": [("did_v2_daq_family_decisions.md", "daq configuration")],
+    # The four V2 configuration classes retire (in retiring/ until nothing
+    # passes through them): Jess Haley, 2026-12-10, did-schema #414.
+    "acquisition_configuration": [(_GFA, "DAQ setup is statements about the rig")],
+    "acquisition_reader": [(_GFA, "DAQ setup is statements about the rig")],
+    "epoch_file_pattern": [(_GFA, "DAQ setup is statements about the rig")],
+    "epoch_parameter_reader": [(_GFA, "DAQ setup is statements about the rig")],
     "daqreader_epochdata_ingested": [("did_v2_ingested_payload_findings.md", "daq ingested payloads"),
                                      _REC_2026_10_21],
     "daqmetadatareader_epochdata_ingested": [("did_v2_ingested_payload_findings.md", "daq ingested payloads")],

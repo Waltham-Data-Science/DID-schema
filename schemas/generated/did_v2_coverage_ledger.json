@@ -774,7 +774,7 @@
             ]
           },
           "target_only_reached_via": {},
-          "cited_classes_matching_no_ledger_row": 1,
+          "cited_classes_matching_no_ledger_row": 5,
           "spelling_near_misses": []
         },
         "census": {
@@ -786,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1309,
+          "accepted_lines": 1310,
           "accepted_lines_by_kind": {
-            "Decided by": 1189,
+            "Decided by": 1190,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -811,10 +811,10 @@
               "cited_by_classes": []
             }
           ],
-          "classes_citing": 73,
-          "citations_total": 86,
+          "classes_citing": 77,
+          "citations_total": 90,
           "citations_unresolved": [],
-          "lines_cited": 45,
+          "lines_cited": 46,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",

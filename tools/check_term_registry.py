@@ -390,6 +390,10 @@ def check_bindings(terms, bindings):
     """R8. Returns (failures, report lines)."""
     by_name = {t["name"].lower(): t for t in terms if t.get("node")}
     by_node = {(t.get("node") or "").lower(): t for t in terms if t.get("node")}
+    # a `staged` term is registered by name with no node yet; a binding row
+    # naming it is a placeholder, not an unregistered variable
+    staged = {t["name"].lower() for t in terms
+              if t.get("status") == "staged" and not t.get("node")}
     failures, report = [], []
     for row in bindings.get("subject_statement_bindings", []):
         var = row.get("variable") or {}
@@ -402,6 +406,8 @@ def check_bindings(terms, bindings):
             failures.append(f"R8 binding variable {name!r} has no node, but the "
                             f"registry names it {by_name[name.lower()]['node']} "
                             f"(write that node on the row in binding_registry_meta.json)")
+        elif name.lower() in staged:
+            report.append(f"R8   {name!r}: no node, STAGED in the term registry (a placeholder)")
         else:
             report.append(f"R8   {name!r}: no node, NOT in the term registry")
     return failures, report

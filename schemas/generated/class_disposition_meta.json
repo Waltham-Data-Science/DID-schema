@@ -3,5 +3,30 @@
     "$id": "https://did-schema.example.org/meta/class_disposition_meta.json",
     "title": "Classes did2.build refuses to build (disposition: retire)",
     "description": "DERIVED by tools/validate_v_eta.py (D5) from schemas/registry/did_v2_class_dispositions.json and schemas/registry/did_v2_migration_decisions.json; do not edit. Decided by Jess Haley, 2026-10-24 [V2 builder refuses retired] (did_v2_go_forward_class_audit.md). Reading v1 and the generic migration are not affected.",
-    "retired": []
+    "retired": [
+        {
+            "class_name": "acquisition_configuration",
+            "replaced_by": [],
+            "decision": "",
+            "note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): a rig's acquisition setup is stated as assertions about the rig's `device` entity; the v1 `daqsystem` id goes to the rig's device entity. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
+        },
+        {
+            "class_name": "acquisition_reader",
+            "replaced_by": [],
+            "decision": "",
+            "note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the recording file format is an assertion about the rig's device, and the reading program a relation from the device to a real software entity; the v1 `daqreader` id goes to the assertion that replaces it. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
+        },
+        {
+            "class_name": "epoch_file_pattern",
+            "replaced_by": [],
+            "decision": "",
+            "note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the recording file pattern and the probe-map pattern are assertions about the rig's device; the v1 `filenavigator` id goes to the assertion that replaces it, which the ingested-epoch documents then point at. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
+        },
+        {
+            "class_name": "epoch_parameter_reader",
+            "replaced_by": [],
+            "decision": "",
+            "note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the stimulus-parameter file pattern and format are assertions about the rig's device; the v1 `daqmetadatareader` id goes to the assertion that replaces it. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
+        }
+    ]
 }

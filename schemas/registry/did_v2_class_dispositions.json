@@ -5,10 +5,12 @@
             "disposition": "persist"
         },
         "acquisition_configuration": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): a rig's acquisition setup is stated as assertions about the rig's `device` entity; the v1 `daqsystem` id goes to the rig's device entity. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         "acquisition_reader": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the recording file format is an assertion about the rig's device, and the reading program a relation from the device to a real software entity; the v1 `daqreader` id goes to the assertion that replaces it. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         "angle": {
             "disposition": "persist"
@@ -95,10 +97,12 @@
             "disposition": "persist"
         },
         "epoch_file_pattern": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the recording file pattern and the probe-map pattern are assertions about the rig's device; the v1 `filenavigator` id goes to the assertion that replaces it, which the ingested-epoch documents then point at. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         "epoch_parameter_reader": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the stimulus-parameter file pattern and format are assertions about the rig's device; the v1 `daqmetadatareader` id goes to the assertion that replaces it. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         "force": {
             "disposition": "persist"

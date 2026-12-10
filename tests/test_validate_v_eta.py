@@ -153,11 +153,15 @@ def test_the_tree_holds_each_family_root_in_its_folder():
 
 def test_the_acquisition_classes_are_in_acquisition():
     """[acquisition folder] (Jess Haley, 2026-10-31)."""
-    # acquisition_channels left 2026-11-01 ([probe wiring is a relation])
-    names = ("acquisition_configuration", "acquisition_reader",
-             "epoch_file_pattern", "epoch_parameter_reader", "ingestion_manifest")
-    for name in names:
+    # acquisition_channels left 2026-11-01 ([probe wiring is a relation]);
+    # the four configuration classes left for retiring/ 2026-12-10
+    # ([DAQ setup is statements about the rig], did-schema #414).
+    for name in ("ingestion_manifest",):
         assert V.SP.family(V.SP.class_path(name)) == "acquisition", name
+    retiring = ("acquisition_configuration", "acquisition_reader",
+                "epoch_file_pattern", "epoch_parameter_reader")
+    for name in retiring:
+        assert V.SP.family(V.SP.class_path(name)) == V.SP.RETIRING, name
 
 
 def test_the_clock_alignment_classes_are_in_time_reference():

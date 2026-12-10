@@ -93,23 +93,25 @@
         },
         {
             "class_name": "acquisition_configuration",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
                 "document"
             ],
-            "path": "schemas/did_v2/acquisition/acquisition_configuration.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/acquisition_configuration.json",
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): a rig's acquisition setup is stated as assertions about the rig's `device` entity; the v1 `daqsystem` id goes to the rig's device entity. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         {
             "class_name": "acquisition_reader",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
                 "document"
             ],
-            "path": "schemas/did_v2/acquisition/acquisition_reader.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/acquisition_reader.json",
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the recording file format is an assertion about the rig's device, and the reading program a relation from the device to a real software entity; the v1 `daqreader` id goes to the assertion that replaces it. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         {
             "class_name": "angle",
@@ -393,23 +395,25 @@
         },
         {
             "class_name": "epoch_file_pattern",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
                 "document"
             ],
-            "path": "schemas/did_v2/acquisition/epoch_file_pattern.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/epoch_file_pattern.json",
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the recording file pattern and the probe-map pattern are assertions about the rig's device; the v1 `filenavigator` id goes to the assertion that replaces it, which the ingested-epoch documents then point at. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         {
             "class_name": "epoch_parameter_reader",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
                 "document"
             ],
-            "path": "schemas/did_v2/acquisition/epoch_parameter_reader.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/epoch_parameter_reader.json",
+            "disposition": "retire",
+            "disposition_note": "Retiring under [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the stimulus-parameter file pattern and format are assertions about the rig's device; the v1 `daqmetadatareader` id goes to the assertion that replaces it. Still written and read by DID-matlab and NDI-matlab V2 until their builds land (siblings first)."
         },
         {
             "class_name": "force",

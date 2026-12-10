@@ -109,9 +109,17 @@ def test_in_progress_is_a_declaration_not_a_measurement():
     with open(INDEX) as fh:
         idx = {s["class_name"]: s for s in json.load(fh)["schemas"]}
     assert len(idx) > 0, "the index lists no class -- this sweep read nothing"
-    assert open_classes == [], (
+    # REOPENED 2026-12-10: the four acquisition configuration classes moved to
+    # retiring/ under [DAQ setup is statements about the rig] (Jess Haley,
+    # did-schema #414); each carries the disposition_note saying what is open.
+    retiring = ["acquisition_configuration", "acquisition_reader",
+                "epoch_file_pattern", "epoch_parameter_reader"]
+    assert open_classes == retiring, (
         f"{len(open_classes)} open class(es) {open_classes}: a reopened class "
         "needs a disposition_note, and this test its rewrite")
+    for name in open_classes:
+        assert idx[name]["disposition"] == "retire", name
+        assert "DAQ setup is statements about the rig" in idx[name].get("disposition_note", ""), name
     src = Path(os.path.join(TOOLS, "validate_v_eta.py")).read_text()
     assert 'disp = prev.get("disposition")' in src, (
         "validate_v_eta.py no longer copies `disposition` from index.json -- if it "

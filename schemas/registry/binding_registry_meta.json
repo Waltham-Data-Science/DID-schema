@@ -2171,6 +2171,60 @@
             "entity_type": "Study",
             "subject_defining": false,
             "node_form": "curie"
+        },
+        {
+            "variable": {
+                "node": "",
+                "name": "recording file pattern"
+            },
+            "class": "assertion",
+            "value_kind": "text",
+            "entity_type": "device",
+            "subject_defining": false
+        },
+        {
+            "variable": {
+                "node": "",
+                "name": "recording file format"
+            },
+            "class": "assertion",
+            "value_kind": "term",
+            "entity_type": "device",
+            "subject_defining": false,
+            "node_form": "curie",
+            "values": []
+        },
+        {
+            "variable": {
+                "node": "",
+                "name": "stimulus parameter file pattern"
+            },
+            "class": "assertion",
+            "value_kind": "text",
+            "entity_type": "device",
+            "subject_defining": false
+        },
+        {
+            "variable": {
+                "node": "",
+                "name": "stimulus parameter file format"
+            },
+            "class": "assertion",
+            "value_kind": "term",
+            "entity_type": "device",
+            "subject_defining": false,
+            "node_form": "curie",
+            "values": []
+        },
+        {
+            "variable": {
+                "node": "",
+                "name": "probe map file pattern"
+            },
+            "class": "assertion",
+            "value_kind": "text",
+            "entity_type": "device",
+            "subject_defining": false
         }
     ],
     "relation_bindings": [
@@ -2834,6 +2888,24 @@
             ],
             "parent_types": [
                 "time_reference"
+            ],
+            "timed": false,
+            "ordered": false,
+            "passes": "nothing"
+        },
+        {
+            "relation": {
+                "node": "",
+                "name": "read by"
+            },
+            "class": "directed_relation",
+            "child_role": "the device (a rig) whose recorded files are read",
+            "parent_role": "the software program that reads them (a real program with a version, e.g. NDR-matlab, shared across the dataset), never an NDI class name",
+            "child_types": [
+                "device"
+            ],
+            "parent_types": [
+                "software"
             ],
             "timed": false,
             "ordered": false,

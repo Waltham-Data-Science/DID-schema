@@ -1875,8 +1875,17 @@ def test_relation_bindings_present():
     per_class_nodes = {(r["class"], r["relation"]["node"]) for r in rows if r["relation"]["node"]}
     assert len(per_class_names) == len(rows), "two relation rows of one class share a name"
     # every relation row has a node since 2026-11-10: "temporally aligned with"
-    # took EMPTY:0000440 (Jess Haley [culture and alignment nodes]); it was the one without
-    assert len(per_class_nodes) == len(rows), "two relation rows of one class share a node, or a row has none"
+    # took EMPTY:0000440 (Jess Haley [culture and alignment nodes]); it was the one without.
+    # Except a placeholder (2026-12-10, [DAQ setup is statements about the rig]):
+    # a row whose relation is a `staged` term of the term registry (registered
+    # by name, node not yet found or minted; Proposed, not decided).
+    staged = {t["name"] for t in _load(os.path.join(os.path.dirname(VETA), "registry",
+                                                     "did_v2_term_registry.json"))["terms"]
+              if t["status"] == "staged" and not t["node"]}
+    placeholders = [r for r in rows if not r["relation"]["node"]]
+    assert all(r["relation"]["name"] in staged for r in placeholders), placeholders
+    assert len(per_class_nodes) == len(rows) - len(placeholders), \
+        "two relation rows of one class share a node, or a row has none"
     both = sorted(n for c, n in per_class_nodes if c == "undirected_relation"
                   and ("directed_relation", n) in per_class_nodes)
     assert both == ["EMPTY:0000381", "EMPTY:0000386"], both
@@ -1955,7 +1964,8 @@ def test_relation_bindings_present():
     # every relation has a node (Jess Haley 2026-10-22 [vocabulary nodes]); the
     # clock alignment kind, the last without one, took EMPTY:0000440 on 2026-11-10
     # ([culture and alignment nodes])
-    assert [n for n, r in vocab.items() if not r["relation"]["node"]] == []
+    # ([culture and alignment nodes]); a staged placeholder excepted (above)
+    assert [n for n, r in vocab.items() if not r["relation"]["node"] and n not in staged] == []
     assert vocab["temporally aligned with"]["relation"]["node"] == "EMPTY:0000440"
     for gone in ("recorded_by", "measured_distance_to", "aliquot_of", "passage_of"):
         assert gone not in vocab, f"{gone} was retired 2026-10-22"
@@ -2605,8 +2615,17 @@ def test_statement_variable_is_required_and_every_registry_row_has_a_node():
     # bound variable slot that holds entries reads 0 empty-node and 0
     # unregistered on all six corpora). The other fact still holds: every
     # registry row keeps its node, so `required` does not reject the file.
+    # CHANGED 2026-12-10 ([DAQ setup is statements about the rig], did-schema
+    # #414): a row may be a PLACEHOLDER, its variable a `staged` term of the
+    # term registry (registered by name, node not yet found or minted;
+    # Proposed, not decided). No document writes a placeholder variable yet;
+    # any other row keeps its node.
+    staged = {t["name"] for t in _load(os.path.join(os.path.dirname(VETA), "registry",
+                                                     "did_v2_term_registry.json"))["terms"]
+              if t["status"] == "staged" and not t["node"]}
     without_node = [r["variable"].get("name") for r in rows
-                    if not r["variable"].get("node")]
+                    if not r["variable"].get("node")
+                    and r["variable"].get("name") not in staged]
     assert without_node == [], (
         f"{len(without_node)} binding variable row(s) lost their node: {without_node}")
     stmt = _load(SP.class_path("statement"))

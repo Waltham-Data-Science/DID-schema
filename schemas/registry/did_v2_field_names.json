@@ -460,7 +460,7 @@
             "type": "string",
             "meaning": "Which files a component takes, as declared patterns: the files that make up one epoch (an epoch file pattern) or the epoch file a parameter reader parses.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "open": "Proposed (not decided): two rows merged by the renames of [field renames for consistency] (`file_pattern`, and `epoch_parameter_reader.file_regex` as a one-entry list); the merged meaning's wording is for the meaning review ([field meanings reviewed in batches])."
+            "open": "Superseded in part by [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the field's class is retiring (schemas/did_v2/retiring/); its content becomes an assertion about the rig's device entity, with the variables `recording file pattern` and `stimulus parameter file pattern` staged as a placeholder in the term registry (Proposed (not decided)). Proposed (not decided): two rows merged by the renames of [field renames for consistency] (`file_pattern`, and `epoch_parameter_reader.file_regex` as a one-entry list); the merged meaning's wording is for the meaning review ([field meanings reviewed in batches])."
         },
         "fill_value": {
             "type": "char",
@@ -892,7 +892,8 @@
             ],
             "renamed_from": [
                 "epoch_map_format"
-            ]
+            ],
+            "open": "Superseded in part by [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the field's class is retiring (schemas/did_v2/retiring/); its content becomes an assertion about the rig's device entity,. [probe map class name]'s field is superseded; whether the probe-map class becomes a format-term assertion or an accepted loss is open (build spec OPEN-3)."
         },
         "probe_map_patterns": {
             "type": "string",
@@ -915,7 +916,8 @@
             ],
             "renamed_from": [
                 "epoch_map_pattern"
-            ]
+            ],
+            "open": "Superseded in part by [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the field's class is retiring (schemas/did_v2/retiring/); its content becomes an assertion about the rig's device entity, with the variable `probe map file pattern` staged as a placeholder in the term registry (Proposed (not decided))."
         },
         "purpose": {
             "type": "ontology_term",
@@ -936,7 +938,7 @@
             "meaning": "An acquisition reader's reader or file-type string.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
             "target_name": "format",
-            "open": "Proposed (not decided): the target `format` is already the row of a body's container format (a file-format term). Whether that row's one meaning covers an acquisition reader's file format, and the shared row's wording, is for the meaning review ([field meanings reviewed in batches]). The type becomes `ontology_term` with the rename.",
+            "open": "Superseded in part by [DAQ setup is statements about the rig] (Jess Haley, 2026-12-10, did-schema #414): the field's class is retiring (schemas/did_v2/retiring/); its content becomes an assertion about the rig's device entity, with the variable `recording file format` staged as a placeholder in the term registry (Proposed (not decided)). That supersedes the `format` target of [field renames for consistency] for this field; `target_name` is kept as the record of that decision. Proposed (not decided): the target `format` is already the row of a body's container format (a file-format term). Whether that row's one meaning covers an acquisition reader's file format, and the shared row's wording, is for the meaning review ([field meanings reviewed in batches]). The type becomes `ontology_term` with the rename.",
             "decided": {
                 "name": {
                     "tag": "field renames for consistency",
