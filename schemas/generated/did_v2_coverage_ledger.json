@@ -786,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1309,
+          "accepted_lines": 1311,
           "accepted_lines_by_kind": {
-            "Decided by": 1189,
+            "Decided by": 1191,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9359,6 +9359,22 @@
               "tag": "bootstrap speed tuning waits for a dataset",
               "date": "2026-12-10",
               "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2995,
+              "kind": "Decided by",
+              "tag": "unnamed-entity carry runs after the second pass",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [unnamed-entity carry"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2997,
+              "kind": "Decided by",
+              "tag": "a bare-date manipulation belongs to its entity's sessions",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [a bare-date manipulation"
             },
             {
               "document": "did_v2_image_model_plan.md",
