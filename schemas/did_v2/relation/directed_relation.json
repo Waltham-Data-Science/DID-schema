@@ -348,7 +348,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional; meaningful only when the subject is a group (`entity.type` group). True: this relation holds of EACH member, as well as of the group (a cohort moved to a plate: each worm was moved). Absent or false: it holds of the group as a whole and of no member by implication (a cohort's size).",
+            "documentation": "Optional; meaningful only when the subject is a group (`entity_type` group). True: this relation holds of EACH member, as well as of the group (a cohort moved to a plate: each worm was moved). Absent or false: it holds of the group as a whole and of no member by implication (a cohort's size).",
             "constraints": {}
         },
         {

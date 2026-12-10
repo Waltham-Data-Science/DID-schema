@@ -12,7 +12,7 @@ schemas/registry/did_v2_class_dispositions.json if the class is new, then run
 
 TWO KINDS OF THING
 ------------------
-RULES (R1-R18) are checks only. A failure names the file and what is wrong;
+RULES (R1-R20) are checks only. A failure names the file and what is wrong;
 the fix is an edit to the JSON.
 
 DERIVED pieces (D1-D6) are copies of a fact held elsewhere, so they are
@@ -835,7 +835,20 @@ RULES = [
     ("R17 one fit entry", lambda c: r17_one_fit_entry(c["tree"])),
     ("R18 a nested quantity names its value class", lambda c: r18_quantity_references(c["tree"])),
     ("R19 a choice of value leaves can be told apart", lambda c: r19_leaf_choices(c["tree"])),
+    ("R20 the layout key is flat or absent", lambda c: r20_layout_key(c["meta"])),
 ]
+
+def r20_layout_key(meta):
+    """[layout key is flat or absent] (Jess Haley, 2026-12-02;
+    did_v2_go_forward_class_audit.md): the schema set's temporary `layout` key
+    in registry/did_schema_meta.json is absent (nested) or exactly "flat";
+    "nested", or any other value, is refused."""
+    if "layout" not in meta or meta["layout"] == "flat":
+        return 1, []
+    msg = (f"did_schema_meta.json: \"layout\" is {meta['layout']!r}; "
+           f"it is absent or exactly \"flat\" ([layout key is flat or absent])")
+    return 1, [msg]
+
 
 
 # ---------------------------------------------------------------------------

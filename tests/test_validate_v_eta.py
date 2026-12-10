@@ -473,3 +473,17 @@ def test_an_in_progress_row_fails(tree):
     p.write_text(json.dumps(d, indent=4, ensure_ascii=False) + "\n")
     rc, out = _run(tree)
     assert rc == 1 and "statement needs a `disposition`" in out, out
+
+
+@pytest.mark.parametrize("value", ["nested", "Flat", None])
+def test_a_layout_key_other_than_flat_is_refused(tree, value):
+    # [layout key is flat or absent] (Jess Haley, 2026-12-02)
+    _edit(_f(tree, "did_schema_meta.json"), lambda d: d.update(layout=value))
+    rc, out = _run(tree)
+    assert rc == 1 and "absent or exactly \"flat\"" in out, out
+
+
+def test_an_absent_layout_key_is_accepted(tree):
+    _edit(_f(tree, "did_schema_meta.json"), lambda d: d.pop("layout", None))
+    _, out = _run(tree)
+    assert "OK   R20 the layout key is flat or absent" in out, out

@@ -56,7 +56,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "How to parse the probe-map file ('ndi.epoch.epochprobemap_daqsystem'). Renamed from `epoch_map_format`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "documentation": "How to parse the probe-map file ('ndi.epoch.epochprobemap_daqsystem'). Renamed from `epoch_map_format`: Decided by Jess Haley, 2026-12-01 [field renames for consistency], with the name `probe_map_class` (not `probe_map_format`; the field holds a code class's name) Decided by Jess Haley, 2026-12-10 [probe map class name] (did_v2_go_forward_class_audit.md).",
             "constraints": {},
             "text_kind": "code_class"
         }

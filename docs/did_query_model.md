@@ -150,7 +150,7 @@ independent vs. correlated discussion.
 |--------------|----------------|----------------|---------|
 | `isa`        | classname      | —              | Document is of class `param1` or has `param1` somewhere in its superclass chain. `field` must be `""`. |
 | `depends_on` | dependency name| dependency value | Document has a `_depends_on` entry whose name is `param1` and whose value is `param2`. |
-| `member_of_session` | session id, or a list of them | — | Document is a member of session `param1` (or of any one in the list), by stated session membership: the `session_membership` index, which lists every session a document belongs to, supporting documents included. A carried v1 document matches through its own `base.session_id`. `field` must be `""`. Decided by Jess Haley, 2026-12-09 [session query is member_of_session] (`docs/plans/did_v2_go_forward_class_audit.md`). |
+| `member_of_session` | session id, or a list of them | — | Document is a member of session `param1` (or of any one in the list), by stated session membership: the `session_membership` index, which lists every session a document belongs to, supporting documents included. A carried v1 document matches through its own `base.session_id`. `~member_of_session` matches a document that is a member of none of them. The existing `base.session_id` field query keeps its meaning and its SQL. `field` must be `""`. Decided by Jess Haley, 2026-12-09 [session query is member_of_session] (`docs/plans/did_v2_go_forward_class_audit.md`). |
 
 ## Negation
 
