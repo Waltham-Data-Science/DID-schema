@@ -4136,6 +4136,38 @@
    "v_alpha_divergence": null,
    "writer_divergence": []
   },
+  "hartley_reverse_correlation": {
+   "consumers": {
+    "convert_package_mentions": [
+     {
+      "pass": "noMigratorCarryRows",
+      "path": "src/did/+did2/+convert/noMigratorCarryRows.m",
+      "site_count": 1,
+      "sites": [
+       {
+        "line": 54,
+        "spelling": "hartley_reverse_correlation",
+        "text": "'hartley_reverse_correlation', '[carry-168]'; ..."
+       }
+      ]
+     }
+    ],
+    "per_class_migrators": []
+   },
+   "migrator_reads": [],
+   "ndi": null,
+   "ndi_absent_reason": "vhlab app/calculator class -- NDI ships no template for it (ledger source=app), so there is no NDI declaration to show",
+   "v_alpha_divergence": null,
+   "writer_divergence": [
+    {
+     "class": "hartley_reverse_correlation",
+     "note": "The V_delta conversion doc recorded it as matrix<double>, matching the template rather than the data.",
+     "template_says": "hartley_numbers: [] (an empty matrix)",
+     "writer": "NDIcalc-vis-matlab +ndi/+calc/+vis/hartley.m:405-408",
+     "writer_emits": "a struct {S, KXV, KYV, ORDER} of parallel per-frame arrays"
+    }
+   ]
+  },
   "image": {
    "consumers": {
     "convert_package_mentions": [
@@ -6648,6 +6680,30 @@
    "v_alpha_divergence": null,
    "writer_divergence": []
   },
+  "reverse_correlation": {
+   "consumers": {
+    "convert_package_mentions": [
+     {
+      "pass": "noMigratorCarryRows",
+      "path": "src/did/+did2/+convert/noMigratorCarryRows.m",
+      "site_count": 1,
+      "sites": [
+       {
+        "line": 55,
+        "spelling": "reverse_correlation",
+        "text": "'reverse_correlation',      '[carry-169]'};"
+       }
+      ]
+     }
+    ],
+    "per_class_migrators": []
+   },
+   "migrator_reads": [],
+   "ndi": null,
+   "ndi_absent_reason": "vhlab app/calculator class -- NDI ships no template for it (ledger source=app), so there is no NDI declaration to show",
+   "v_alpha_divergence": null,
+   "writer_divergence": []
+  },
   "session": {
    "consumers": {
     "convert_package_mentions": [
@@ -7768,6 +7824,17 @@
    "v_alpha_divergence": null,
    "writer_divergence": []
   },
+  "speed_tuning_bootstrap": {
+   "consumers": {
+    "convert_package_mentions": [],
+    "per_class_migrators": []
+   },
+   "migrator_reads": [],
+   "ndi": null,
+   "ndi_absent_reason": "vhlab app/calculator class -- NDI ships no template for it (ledger source=app), so there is no NDI declaration to show",
+   "v_alpha_divergence": null,
+   "writer_divergence": []
+  },
   "speed_tuning_calc": {
    "consumers": {
     "convert_package_mentions": [
@@ -7791,6 +7858,17 @@
       "spelling": "speed_tuning_calc"
      }
     ]
+   },
+   "migrator_reads": [],
+   "ndi": null,
+   "ndi_absent_reason": "vhlab app/calculator class -- NDI ships no template for it (ledger source=app), so there is no NDI declaration to show",
+   "v_alpha_divergence": null,
+   "writer_divergence": []
+  },
+  "speedtuning_bootstrap_calc": {
+   "consumers": {
+    "convert_package_mentions": [],
+    "per_class_migrators": []
    },
    "migrator_reads": [],
    "ndi": null,
@@ -10785,7 +10863,7 @@
   "convert_package_files_scanned": 101,
   "did_matlab_available": true,
   "ledger_disagreements": [],
-  "ledger_rows_read": 116,
+  "ledger_rows_read": 120,
   "migrator_packages_searched": [
    "migrators_j",
    "migrators",
@@ -10794,7 +10872,7 @@
   "ndi_ground_truth_classes": 105,
   "rows_with_a_per_class_migrator_file": 96,
   "rows_with_an_ndi_declaration": 105,
-  "rows_without_one": 11
+  "rows_without_one": 15
  },
  "description": "For each did_v1 source class: what NDI actually declares, what consumes it in DID-matlab, and the built V_eta schemas its targets resolve to (joined in the viewer against the schema index it already loads). A projection of generated artifacts plus a file:line search of the convert package -- no new facts.",
  "generated_by": "tools/gen_class_walkthrough.py",

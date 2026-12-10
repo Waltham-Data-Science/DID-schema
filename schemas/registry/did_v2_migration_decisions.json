@@ -662,10 +662,11 @@
       ],
       "second_pass": [],
       "how": "ONE observation + length PER POPULATED SPATIAL AXIS about the probe-subject (probe_id) + an optional probe_model assertion + term + anchor. The real NDI class is three already-named parallel per-site arrays (site_locations_leftright/_frontback/_depth) with a shared `unit`, not an N-by-D matrix, so each axis keeps its own name instead of being concatenated into one anonymous array",
-      "flags": "guarded: errors on the invented channel_positions/position_units/probe_type shape. Those names never existed, so channel_positions never matched and EVERY document was carried through unconverted. STILL DROPPED: shank_id, contact_shape+width/height/radius, manufacturer, has_planar_contour, contour_x/y -- needs a contact-geometry model -- DECIDED 2026-09-25 (#73 review item 4, recorded under item 50, not yet built in the migrator): probe sites are ONE position_observation (a position in the probe's coordinate_system), not one length_observation per axis.",
+      "flags": "decided_targets follow the later decisions ([probe_geometry row corrected], Jess Haley, 2026-12-09, did_v2_go_forward_class_audit.md; did-schema#522): site positions are one `observation + length` per populated axis under NCIT X-, Y- and Z-Coordinate (C44477-C44479) ([site positions are coordinates], 2026-10-27), each linked by `coordinate_system_id` to the probe's one `coordinate_system` ([site frame is a coordinate system], 2026-10-27), and the probe model is text under NCIT:C99285 \"Model Number\" ([fixture terms F21-F26] F21, 2026-12-01); a document with contact detail is carried whole (carry-001, [probe contact geometry carried]). The `how` text and the text below predate those decisions (the 2026-09-25 #73 item 4 'ONE position_observation' is superseded by them). | guarded: errors on the invented channel_positions/position_units/probe_type shape. Those names never existed, so channel_positions never matched and EVERY document was carried through unconverted. STILL DROPPED: shank_id, contact_shape+width/height/radius, manufacturer, has_planar_contour, contour_x/y -- needs a contact-geometry model -- DECIDED 2026-09-25 (#73 review item 4, recorded under item 50, not yet built in the migrator): probe sites are ONE position_observation (a position in the probe's coordinate_system), not one length_observation per axis.",
       "decided_targets": [
-        "observation + position",
-        "assertion + term",
+        "observation + length",
+        "coordinate_system",
+        "assertion + text",
         "time_reference"
       ]
     },
