@@ -700,7 +700,7 @@
             ],
             "path": "schemas/did_v2/purpose.json",
             "disposition": "persist",
-            "disposition_note": "Kept, to be renamed `purpose` with its edge to interactions only: [purpose class], Jess Haley 2026-10-27 (the rename waits on NDI-matlab's second pass)."
+            "disposition_note": "Kept as `purpose`, with its edge to interactions only: [purpose class], Jess Haley 2026-10-27; renamed from `interaction_purpose` in did-schema 315cbfa ([purpose renamed now])."
         },
         {
             "class_name": "receptive_field",
