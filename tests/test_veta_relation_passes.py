@@ -53,8 +53,27 @@ def test_part_of_is_physical_and_records_use_included_in():
     inc = _row("schema:isPartOf")
     assert inc["relation"]["name"] == "isPartOf"
     assert inc["passes"] == "nothing"
-    assert set(inc["child_types"]) == {"Session", "Study"}
-    assert set(inc["parent_types"]) == {"Study", "Data Set"}
+    # a recording epoch is included_in its session where membership is
+    # stated (DID-matlab epochMint and NDI write it: [session membership is
+    # stated, not stored], 2026-11-30), so the row takes the epoch as a child
+    # and the Session as its parent
+    assert set(inc["child_types"]) == {"Session", "Study", "recording epoch"}
+    assert set(inc["parent_types"]) == {"Study", "Data Set", "Session"}
+
+
+def test_subjects_and_rigs_participate_in_their_sessions():
+    """Decided by Jess Haley, 2026-12-11 [every subject states its session]
+    and [every rig states its session] (did_v2_go_forward_class_audit.md):
+    one bound relation, "participates in" (RO:0000056), from a subject (an
+    organism or a cell culture) or a rig (a device) to the Session entity;
+    it passes nothing."""
+    r = _row("RO:0000056")
+    assert r["relation"]["name"] == "participates in"
+    assert r["class"] == "directed_relation"
+    assert set(r["child_types"]) == {"organism", "cell culture", "device"}
+    assert r["parent_types"] == ["Session"]
+    assert r["passes"] == "nothing"
+    assert r["timed"] is False
 
 
 def test_session_membership_is_stated_not_stored():

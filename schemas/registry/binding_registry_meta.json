@@ -2210,15 +2210,37 @@
                 "name": "isPartOf"
             },
             "class": "directed_relation",
-            "child_role": "the record (a session, a study)",
-            "parent_role": "the record it is filed under (a study, a dataset)",
+            "child_role": "the record (a session, a study), or a recording epoch filed under its session (as DID-matlab's migration and NDI write it where membership is stated: [session membership is stated, not stored], 2026-11-30)",
+            "parent_role": "the record it is filed under (a study, a dataset), or the session of a recording epoch",
             "child_types": [
                 "Session",
-                "Study"
+                "Study",
+                "recording epoch"
             ],
             "parent_types": [
                 "Study",
-                "Data Set"
+                "Data Set",
+                "Session"
+            ],
+            "timed": false,
+            "ordered": false,
+            "passes": "nothing"
+        },
+        {
+            "relation": {
+                "node": "RO:0000056",
+                "name": "participates in"
+            },
+            "class": "directed_relation",
+            "child_role": "the participant: a subject entity (an organism or a cell culture, as [getsubjects is organisms and cultures] reads subject), one relation per session it belongs to ([every subject states its session], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md), or a rig (the acquisition-system device entity), one per session it was used in ([every rig states its session], Jess Haley, 2026-12-11); probes and elements are not covered",
+            "parent_role": "the Session entity the participant takes part in; migration writes the relation from the v1 document's base.session_id, NDI whenever the subject or rig is added to a session, and the session index reads it",
+            "child_types": [
+                "organism",
+                "cell culture",
+                "device"
+            ],
+            "parent_types": [
+                "Session"
             ],
             "timed": false,
             "ordered": false,
