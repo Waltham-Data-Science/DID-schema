@@ -357,7 +357,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1387 decision line(s) accepted, 2 rejected; 67 cited by a class, 1320 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1393 decision line(s) accepted, 2 rejected; 67 cited by a class, 1326 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1487,6 +1487,12 @@ field). If one decides a class's disposition, that class should cite it.
 - wiring places a probe in its rig's sessions. "Decided by Jess Haley, 2026-12-11 [wiring places a probe in" (did_v2_go_forward_class_audit.md:3148).
 - session placement is its own column. "Decided by Jess Haley, 2026-12-11 [session placement is its" (did_v2_go_forward_class_audit.md:3150).
 - relations place by link and by containment. "Decided by Jess Haley, 2026-12-11 [relations place by link" (did_v2_go_forward_class_audit.md:3152).
+- rig v1 ids by own file; syncgraph rebuilt. "Decided by Jess Haley, 2026-12-11 [rig v1 ids by own file" (did_v2_go_forward_class_audit.md:3154).
+- grating defined; stims.mat start; four parents. "Decided by Jess Haley, 2026-12-11 [grating defined" (did_v2_go_forward_class_audit.md:3156).
+- unreadable presentation file stays attached; term check after nodes. "Decided by Jess Haley, 2026-12-11 [unreadable presentation" (did_v2_go_forward_class_audit.md:3158).
+- the walk fills in only; group-framed statements. "Decided by Jess Haley, 2026-12-11 [the walk fills in only" (did_v2_go_forward_class_audit.md:3160).
+- PRED rigs settled. "Decided by Jess Haley, 2026-12-11 [PRED rigs settled]" (did_v2_go_forward_class_audit.md:3162).
+- stimulus marker signal terms. "Decided by Jess Haley, 2026-12-11 [stimulus marker signal" (did_v2_go_forward_class_audit.md:3164).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
