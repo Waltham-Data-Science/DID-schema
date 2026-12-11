@@ -2841,7 +2841,7 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "context"
         },
         {
             "relation": {

@@ -43,7 +43,12 @@ def test_the_inheriting_relations_are_the_ones_t17_names():
     # sample_of, instance_of; member_of; contained_in.
     assert by["assertions"] == {"BFO:0000050", "ENVO:01003004", "EMPTY:0000382"}
     assert by["distributive"] == {"RO:0002350"}
-    assert by["context"] == {"RO:0001025"}
+    # connected to (RO:0002170, a probe's wiring to its rig's device) passes
+    # context so that the session index, which walks context relations
+    # ([session index walks relations], Jess Haley, 2026-12-11), places a probe
+    # named only by its wiring in its rig's sessions. Proposed (not decided):
+    # the row's change from `nothing`.
+    assert by["context"] == {"RO:0001025", "RO:0002170"}
 
 
 def test_part_of_is_physical_and_records_use_included_in():
