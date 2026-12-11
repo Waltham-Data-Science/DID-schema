@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-10T17:07:20Z",
+    "fetched_at": "2026-12-11T17:09:36Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -42,6 +42,20 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Remove the old-shape time writers now that did-schema main declares the time model"
+        },
+        "vh-lab/did-matlab#637": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Dab corpus test reads only the Dabrowska dataset (Dab.zip also holds corpus B)"
+        },
+        "vh-lab/did-matlab#642": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Relation endpoint types (child_types/parent_types) are never checked"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -136,9 +150,9 @@
         },
         "vh-lab/ndi-matlab#1385": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-10T19:56:51Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Reading subjects from a migrated Dab session takes about 4x v1; testReadPhasesAreNoSlowerThanV1 fails with runner speed"
         },
         "vh-lab/ndi-matlab#1388": {
@@ -301,6 +315,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Carry daqreader_image_epochdata_ingested whole as v1 under carry-205"
+        },
+        "waltham-data-science/did-schema#535": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Generic migration: every v1 class gets a settled v2 home, every v2 class defensible"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
