@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1370,
+          "accepted_lines": 1384,
           "accepted_lines_by_kind": {
-            "Decided by": 1250,
+            "Decided by": 1264,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9656,6 +9656,118 @@
               "tag": "rule and keyword names kept",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [rule and keyword names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3120,
+              "kind": "Decided by",
+              "tag": "fitting calculators use curve fitting",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [fitting calculators use"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3122,
+              "kind": "Decided by",
+              "tag": "Hartley is reverse correlation",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [Hartley is reverse"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3124,
+              "kind": "Decided by",
+              "tag": "clock alignment terms",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [clock alignment terms]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3126,
+              "kind": "Decided by",
+              "tag": "animation and flicker definitions",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [animation and flicker"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3128,
+              "kind": "Decided by",
+              "tag": "aperture alignment definitions",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [aperture alignment"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3130,
+              "kind": "Decided by",
+              "tag": "calculator gaps closed",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [calculator gaps closed]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3132,
+              "kind": "Decided by",
+              "tag": "offset terms minted and color range unit",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [offset terms minted and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3134,
+              "kind": "Decided by",
+              "tag": "one grating kind",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [one grating kind]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3136,
+              "kind": "Decided by",
+              "tag": "stimulus kinds defined",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [stimulus kinds defined]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3138,
+              "kind": "Decided by",
+              "tag": "Hartley gratings and spatial frequency units",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [Hartley gratings and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3140,
+              "kind": "Decided by",
+              "tag": "presentation and control method terms",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [presentation and control"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3142,
+              "kind": "Decided by",
+              "tag": "image formats are the EDAM rows; Dab MAT layout",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [image formats are the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3144,
+              "kind": "Decided by",
+              "tag": "terms owed by today's decisions",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [terms owed by today's"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3146,
+              "kind": "Decided by",
+              "tag": "six VH-Lab/DID-matlab#486 lines need no NDI build for the corpora",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [six"
             },
             {
               "document": "did_v2_image_model_plan.md",

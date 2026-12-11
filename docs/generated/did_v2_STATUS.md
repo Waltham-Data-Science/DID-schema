@@ -357,7 +357,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1370 decision line(s) accepted, 2 rejected; 67 cited by a class, 1303 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1384 decision line(s) accepted, 2 rejected; 67 cited by a class, 1317 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1470,6 +1470,20 @@ field). If one decides a class's disposition, that class should cite it.
 - rig clock alignment shape. "Decided by Jess Haley, 2026-12-11 [rig clock alignment" (did_v2_go_forward_class_audit.md:3114).
 - shuffle setting written as text. "Decided by Jess Haley, 2026-12-11 [shuffle setting written" (did_v2_go_forward_class_audit.md:3116).
 - rule and keyword names kept. "Decided by Jess Haley, 2026-12-11 [rule and keyword names" (did_v2_go_forward_class_audit.md:3118).
+- fitting calculators use curve fitting. "Decided by Jess Haley, 2026-12-11 [fitting calculators use" (did_v2_go_forward_class_audit.md:3120).
+- Hartley is reverse correlation. "Decided by Jess Haley, 2026-12-11 [Hartley is reverse" (did_v2_go_forward_class_audit.md:3122).
+- clock alignment terms. "Decided by Jess Haley, 2026-12-11 [clock alignment terms]" (did_v2_go_forward_class_audit.md:3124).
+- animation and flicker definitions. "Decided by Jess Haley, 2026-12-11 [animation and flicker" (did_v2_go_forward_class_audit.md:3126).
+- aperture alignment definitions. "Decided by Jess Haley, 2026-12-11 [aperture alignment" (did_v2_go_forward_class_audit.md:3128).
+- calculator gaps closed. "Decided by Jess Haley, 2026-12-11 [calculator gaps closed]" (did_v2_go_forward_class_audit.md:3130).
+- offset terms minted and color range unit. "Decided by Jess Haley, 2026-12-11 [offset terms minted and" (did_v2_go_forward_class_audit.md:3132).
+- one grating kind. "Decided by Jess Haley, 2026-12-11 [one grating kind]" (did_v2_go_forward_class_audit.md:3134).
+- stimulus kinds defined. "Decided by Jess Haley, 2026-12-11 [stimulus kinds defined]" (did_v2_go_forward_class_audit.md:3136).
+- Hartley gratings and spatial frequency units. "Decided by Jess Haley, 2026-12-11 [Hartley gratings and" (did_v2_go_forward_class_audit.md:3138).
+- presentation and control method terms. "Decided by Jess Haley, 2026-12-11 [presentation and control" (did_v2_go_forward_class_audit.md:3140).
+- image formats are the EDAM rows; Dab MAT layout. "Decided by Jess Haley, 2026-12-11 [image formats are the" (did_v2_go_forward_class_audit.md:3142).
+- terms owed by today's decisions. "Decided by Jess Haley, 2026-12-11 [terms owed by today's" (did_v2_go_forward_class_audit.md:3144).
+- six VH-Lab/DID-matlab#486 lines need no NDI build for the corpora. "Decided by Jess Haley, 2026-12-11 [six" (did_v2_go_forward_class_audit.md:3146).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
