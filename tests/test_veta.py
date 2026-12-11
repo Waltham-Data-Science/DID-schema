@@ -3428,7 +3428,10 @@ def test_member_of_registry_row_is_timed_and_ordered_as_the_signoff_requires():
             "software",
             # a step of a method pipeline (Jess Haley 2026-12-01 [multi-step
             # methods are pipelines])
-            "method"]
+            "method",
+            # a recording epoch in a standing group of epochs (Jess Haley
+            # 2026-12-11 [an epoch can be a group member])
+            "recording epoch"]
     # parent: a group, or a software pipeline (Jess Haley 2026-11-12 [pipeline
     # steps use member of], amending [member_of endpoints])
     assert row["child_types"] == phys and row["parent_types"] == ["Group", "software"], (
