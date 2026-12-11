@@ -1130,6 +1130,17 @@
                 "spatial_frequency_tuning.model_fit.equation"
             ],
             "statement": "When a fit's `equation` is non-empty, every coefficient and constraint entry carries a `symbol`, unique across the fit's coefficients and constraints together (the equation uses one namespace for both) (Jess Haley 2026-12-03 [a fit with an equation names every symbol] S1; 2026-12-04 [fit symbols unique across the fit], which names the rule; checked by DID-matlab did2.build.checkFitSymbolsNamed, VH-Lab/DID-matlab#602)."
+        },
+        {
+            "name": "fit_metric_unit",
+            "fields": [
+                "spatial_frequency_tuning.model_fit.metrics.preferred_value",
+                "spatial_frequency_tuning.model_fit.metrics.half_maximum_below",
+                "spatial_frequency_tuning.model_fit.metrics.half_maximum_above",
+                "spatial_frequency_tuning.model_fit.metrics.bandwidth",
+                "covariates.unit"
+            ],
+            "statement": "A fit metric read along the tuned dimension (`preferred_value`, `half_maximum_below`, `half_maximum_above`) is in the unit of the curve's covariate along that dimension, which for this calculator is cycles per degree; the fit's independent variable states that same unit (Jess Haley 2026-10-22 [calculator units], amended 2026-12-11 by [one real class per calculator]: the unit is fixed by the class). `bandwidth` is in octaves."
         }
     ]
 }
