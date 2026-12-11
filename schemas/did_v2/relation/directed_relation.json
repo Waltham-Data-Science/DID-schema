@@ -68,6 +68,10 @@
                             "name": "isPartOf"
                         },
                         {
+                            "node": "RO:0000056",
+                            "name": "participates in"
+                        },
+                        {
                             "node": "RO:0001025",
                             "name": "located in"
                         },

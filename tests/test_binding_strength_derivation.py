@@ -399,7 +399,10 @@ def test_the_live_derivation_reports_its_denominator_first():
     # relation term]): relation_bindings 33 -> 34, `connected to` RO:0002170.
     # 72 -> 79 on 2026-12-10 (Jess Haley [dataset-level documents have no
     # session membership]): the new `session_less_kinds` list, seven rows.
-    assert total == 79, f'registry row count moved: {total}'
+    # 79 -> 80 on 2026-12-11 (Jess Haley [every subject states its session],
+    # [every rig states its session]): relation_bindings 34 -> 35,
+    # `participates in` RO:0000056.
+    assert total == 80, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
@@ -410,7 +413,7 @@ def test_the_live_derivation_reports_its_denominator_first():
     ("subject_statement_bindings", 13),   # 6 -> 11, 2026-10-08 (see above); 11 -> 12, 2026-10-21: `culture type`; 12 -> 11 the same day: `study design` dropped; 11 -> 13, 2026-10-26: technique and data type ([dataset form terms])
     # 26 -> 29, #73 audit 2 D5: -observes, +2 gene mappings, +2 undirected rows.
     # 29 -> 30 on 2026-09-30 (jess): `instance_of`; 30 -> 31: `awarded_to`.
-    ("relation_bindings", 34),            # 31 -> 30, 2026-10-08; 30 -> 33, 2026-10-15; 33 -> 34, 2026-10-20; 34 -> 31, 2026-10-22 (-4 retired, +clock_alignment); 31 -> 33, 2026-11-01 (+2 undirected gene mappings, [undirected relation widened]); 33 -> 34, 2026-11-01 (+`connected to` RO:0002170, [probe wiring is a relation], [wiring relation term])
+    ("relation_bindings", 35),            # 31 -> 30, 2026-10-08; 30 -> 33, 2026-10-15; 33 -> 34, 2026-10-20; 34 -> 31, 2026-10-22 (-4 retired, +clock_alignment); 31 -> 33, 2026-11-01 (+2 undirected gene mappings, [undirected relation widened]); 33 -> 34, 2026-11-01 (+`connected to` RO:0002170, [probe wiring is a relation], [wiring relation term]); 34 -> 35, 2026-12-11 (+`participates in` RO:0000056, [every subject states its session], [every rig states its session])
     ("entity_field_bindings", 1),         # 3 -> 1: only entity.type, 2026-10-08
     ("entity_type_bindings", 19),         # new 2026-10-08
     ("session_less_kinds", 7),            # new 2026-12-10 ([dataset-level documents have no session membership])

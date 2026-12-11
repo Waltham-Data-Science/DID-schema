@@ -17318,6 +17318,20 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "participates in",
+            "node": "RO:0000056",
+            "definition": "a relation between a continuant and a process, in which the continuant is somehow involved in the process",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-11 [every subject states its session], did_v2_go_forward_class_audit.md: the relation from a subject entity (an organism or a culture) to each session it belongs to; and [every rig states its session], from a rig (the acquisition-system device entity) to each session it was used in",
+            "first_used_in": "did-schema binding_registry_meta relation_bindings (participates in: organism, cell culture or device -> Session)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }
