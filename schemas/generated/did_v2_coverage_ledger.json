@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1366,
+          "accepted_lines": 1368,
           "accepted_lines_by_kind": {
-            "Decided by": 1246,
+            "Decided by": 1248,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9624,6 +9624,22 @@
               "tag": "VH-Lab and NDI probe list formats",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [VH-Lab and NDI probe"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3112,
+              "kind": "Decided by",
+              "tag": "VH-Lab stimulus file formats",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [VH-Lab stimulus file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3114,
+              "kind": "Decided by",
+              "tag": "rig clock alignment shape",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [rig clock alignment"
             },
             {
               "document": "did_v2_image_model_plan.md",
