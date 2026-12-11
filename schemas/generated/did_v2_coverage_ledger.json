@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1361,
+          "accepted_lines": 1363,
           "accepted_lines_by_kind": {
-            "Decided by": 1241,
+            "Decided by": 1243,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9584,6 +9584,22 @@
               "tag": "patch distances are the Haley statements",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [patch distances are the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3102,
+              "kind": "Decided by",
+              "tag": "presentation setup and events placed",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [presentation setup and"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3104,
+              "kind": "Decided by",
+              "tag": "software is the program at its version",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [software is the program"
             },
             {
               "document": "did_v2_image_model_plan.md",
