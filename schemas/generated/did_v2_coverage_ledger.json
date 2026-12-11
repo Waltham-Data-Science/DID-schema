@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1347,
+          "accepted_lines": 1348,
           "accepted_lines_by_kind": {
-            "Decided by": 1227,
+            "Decided by": 1228,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9472,6 +9472,14 @@
               "tag": "one defined file pattern syntax",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [one defined file pattern"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3074,
+              "kind": "Decided by",
+              "tag": "session index walks relations",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [session index walks"
             },
             {
               "document": "did_v2_image_model_plan.md",
