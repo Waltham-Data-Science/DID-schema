@@ -786,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1321,
+          "accepted_lines": 1323,
           "accepted_lines_by_kind": {
-            "Decided by": 1201,
+            "Decided by": 1203,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9457,6 +9457,22 @@
               "anchor": "Decided by Jess Haley, 2026-12-11 [every subject states its"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3020,
+              "kind": "Decided by",
+              "tag": "every rig states its session",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [every rig states its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3022,
+              "kind": "Decided by",
+              "tag": "tenets T21 and T22",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [tenets T21 and T22]"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -10722,7 +10738,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 868,
+              "line": 881,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": null,
@@ -10730,7 +10746,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1093,
+              "line": 1180,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-20",
               "date": "2026-10-21",
@@ -10738,7 +10754,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1095,
+              "line": 1182,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": "2026-10-21",
@@ -10746,7 +10762,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1096,
+              "line": 1183,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet T20, group entities",
               "date": "2026-10-21",
@@ -10754,7 +10770,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1098,
+              "line": 1185,
               "kind": "Decided by",
               "tag": "tenet signature text",
               "date": "2026-10-22",
@@ -10762,7 +10778,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1100,
+              "line": 1187,
               "kind": "Decided by",
               "tag": "T1 and T5 signed",
               "date": "2026-10-22",
@@ -10770,7 +10786,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1102,
+              "line": 1189,
               "kind": "Decided by",
               "tag": "T2 time-varying property",
               "date": "2026-10-22",
@@ -10778,7 +10794,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1104,
+              "line": 1191,
               "kind": "Decided by",
               "tag": "ordered inputs",
               "date": "2026-10-22",
@@ -10786,7 +10802,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1106,
+              "line": 1193,
               "kind": "Decided by",
               "tag": "tenet stale names",
               "date": "2026-10-22",
