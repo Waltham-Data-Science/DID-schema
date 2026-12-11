@@ -3210,10 +3210,10 @@
         "tag": "control rule fields carried"
       },
       "homes": [
-        "the control method's term and two registered variables (Waltham-Data-Science/did-schema#500's proposal: control stimulus pairing, control marker parameter, control marker value)"
+        "the control pairing calculation's method term \"same-repetition control trial pairing\" (EMPTY:0000578) and its one parameter, `control stimulus kind` (EMPTY:0000583) = \"blank screen\" (EMPTY:0000575): [presentation and control method terms] (Jess Haley, 2026-12-11), which replaces the drafted \"control stimulus pairing\" and the two control-marker variables of Waltham-Data-Science/did-schema#500"
       ],
-      "decides": "the terms for the control pairing method and its two settings",
-      "resolved_by": "the team's decision on the terms proposed in Waltham-Data-Science/did-schema#500",
+      "decides": "nothing left: the terms are decided ([presentation and control method terms]); the fields stay carried until NDI-matlab writes them",
+      "resolved_by": "NDI-matlab's control pairing calculation writing the decided method term and `control stimulus kind` parameter in place of the three carried fields (Waltham-Data-Science/did-schema#89)",
       "kind_basis": "decided",
       "scope": "field"
     },
