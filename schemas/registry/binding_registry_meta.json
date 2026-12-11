@@ -2218,6 +2218,27 @@
                 {
                     "node": "EMPTY:0000556",
                     "name": "Dabrowska lab MAT layout"
+                },
+                {
+                    "node": "EMPTY:0000585",
+                    "name": "NewStim stimulus record MAT layout"
+                }
+            ]
+        },
+        {
+            "variable": {
+                "node": "EMPTY:0000586",
+                "name": "stimulus marker signal"
+            },
+            "class": "assertion",
+            "value_kind": "term",
+            "entity_type": "device",
+            "subject_defining": false,
+            "node_form": "curie",
+            "values": [
+                {
+                    "node": "EMPTY:0000587",
+                    "name": "active-low pulse"
                 }
             ]
         }
