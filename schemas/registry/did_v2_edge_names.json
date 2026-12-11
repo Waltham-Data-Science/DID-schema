@@ -304,21 +304,17 @@
         },
         "method_id": {
             "classes": [
-                "interaction",
-                "sampled_body"
+                "interaction"
             ],
             "must_refer_to": {
                 "interaction": [
                     "entity",
                     "method"
-                ],
-                "sampled_body": [
-                    "method"
                 ]
             },
             "meaning": "A named, shared method document that a document's run or data used.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [filter is on the statement, not the body] (2026-12-01) removes `sampled_body.method_id`; not built (siblings first)."
+            "note": "[filter is on the statement, not the body] (Jess Haley, 2026-12-01) removed `sampled_body.method_id`: a frequency filter is the owning statement's `method_id` (DID-matlab 73095e57 first, then this schema change)."
         },
         "operating_system_id": {
             "classes": [
