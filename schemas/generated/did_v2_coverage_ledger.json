@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1396,
+          "accepted_lines": 1400,
           "accepted_lines_by_kind": {
-            "Decided by": 1276,
+            "Decided by": 1280,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9864,6 +9864,38 @@
               "tag": "a calendar-dated unframed time belongs to its entity's sessions",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [a calendar-dated"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3172,
+              "kind": "Decided by",
+              "tag": "a response reaches its stimulator through its presentation",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [a response reaches its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3174,
+              "kind": "Decided by",
+              "tag": "element class not rebuilt is carried",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [element class not"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3176,
+              "kind": "Decided by",
+              "tag": "demo class retires; v1 demo deferred",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [demo class retires; v1"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3178,
+              "kind": "Decided by",
+              "tag": "a coefficient entry names its power",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [a coefficient entry"
             },
             {
               "document": "did_v2_image_model_plan.md",
