@@ -357,7 +357,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1309 decision line(s) accepted, 2 rejected; 67 cited by a class, 1242 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1347 decision line(s) accepted, 2 rejected; 67 cited by a class, 1280 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1409,6 +1409,44 @@ field). If one decides a class's disposition, that class should cite it.
 - v1 reads cache part_of parents and group members. "Decided by Jess Haley, 2026-12-10 [v1 reads cache part_of" (did_v2_go_forward_class_audit.md:2989).
 - v2fr fit table waits for a dataset. "Decided by Jess Haley, 2026-12-10 [v2fr fit table waits for" (did_v2_go_forward_class_audit.md:2991).
 - bootstrap speed tuning waits for a dataset. "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning" (did_v2_go_forward_class_audit.md:2993).
+- unnamed-entity carry runs after the second pass. "Decided by Jess Haley, 2026-12-10 [unnamed-entity carry" (did_v2_go_forward_class_audit.md:2995).
+- a bare-date manipulation belongs to its entity's sessions. "Decided by Jess Haley, 2026-12-10 [a bare-date manipulation" (did_v2_go_forward_class_audit.md:2997).
+- DID Dab test reads only Dabrowska. "Decided by Jess Haley, 2026-12-10 [DID Dab test reads only" (did_v2_go_forward_class_audit.md:2999).
+- probe map class name. "Decided by Jess Haley, 2026-12-10 [probe map class name]" (did_v2_go_forward_class_audit.md:3001).
+- DAQ setup is statements about the rig. "Decided by Jess Haley, 2026-12-10 [DAQ setup is statements" (did_v2_go_forward_class_audit.md:3003).
+- clock alignment setup is statements about the rigs. "Decided by Jess Haley, 2026-12-10 [clock alignment setup is" (did_v2_go_forward_class_audit.md:3005).
+- reader nickname spelling not kept. "Decided by Jess Haley, 2026-12-10 [reader nickname spelling" (did_v2_go_forward_class_audit.md:3007).
+- dataset-level documents have no session membership. "Decided by Jess Haley, 2026-12-10 [dataset-level documents" (did_v2_go_forward_class_audit.md:3009).
+- an interaction's time is shared or inline, and names its frame. "Decided by Jess Haley, 2026-12-10 [an interaction's time is" (did_v2_go_forward_class_audit.md:3011).
+- demo stays v1. "Decided by Jess Haley, 2026-12-10 [demo stays v1]" (did_v2_go_forward_class_audit.md:3014).
+- generic migration means every class is settled. "Decided by Jess Haley, 2026-12-10 [generic migration means" (did_v2_go_forward_class_audit.md:3016).
+- every subject states its session. "Decided by Jess Haley, 2026-12-11 [every subject states its" (did_v2_go_forward_class_audit.md:3018).
+- every rig states its session. "Decided by Jess Haley, 2026-12-11 [every rig states its" (did_v2_go_forward_class_audit.md:3020).
+- tenets T21 and T22. "Decided by Jess Haley, 2026-12-11 [tenets T21 and T22]" (did_v2_go_forward_class_audit.md:3022).
+- corpora first. "Decided by Jess Haley, 2026-12-11 [corpora first]" (did_v2_go_forward_class_audit.md:3026).
+- section-only classes fold in. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028).
+- writer spellings are read. "Decided by Jess Haley, 2026-12-11 [writer spellings are" (did_v2_go_forward_class_audit.md:3030).
+- one real class per calculator. "Decided by Jess Haley, 2026-12-11 [one real class per" (did_v2_go_forward_class_audit.md:3032).
+- calculator provenance is software and technique. "Decided by Jess Haley, 2026-12-11 [calculator provenance is" (did_v2_go_forward_class_audit.md:3034).
+- receptive field value retires. "Decided by Jess Haley, 2026-12-11 [receptive field value" (did_v2_go_forward_class_audit.md:3036).
+- contrast fits name their frequency. "Decided by Jess Haley, 2026-12-11 [contrast fits name their" (did_v2_go_forward_class_audit.md:3038).
+- model fit drops field paths. "Decided by Jess Haley, 2026-12-11 [model fit drops field" (did_v2_go_forward_class_audit.md:3040).
+- unit offsets when needed. "Decided by Jess Haley, 2026-12-11 [unit offsets when" (did_v2_go_forward_class_audit.md:3042).
+- presentation file decoded. "Decided by Jess Haley, 2026-12-11 [presentation file" (did_v2_go_forward_class_audit.md:3044).
+- notes are not storage. "Decided by Jess Haley, 2026-12-11 [notes are not storage]" (did_v2_go_forward_class_audit.md:3046).
+- migration record restored. "Decided by Jess Haley, 2026-12-11 [migration record" (did_v2_go_forward_class_audit.md:3048).
+- relation binding required. "Decided by Jess Haley, 2026-12-11 [relation binding" (did_v2_go_forward_class_audit.md:3050).
+- pipeline wording. "Decided by Jess Haley, 2026-12-11 [pipeline wording]" (did_v2_go_forward_class_audit.md:3052).
+- no performer edge yet. "Decided by Jess Haley, 2026-12-11 [no performer edge yet]" (did_v2_go_forward_class_audit.md:3054).
+- epoch searches read shared times. "Decided by Jess Haley, 2026-12-11 [epoch searches read" (did_v2_go_forward_class_audit.md:3056).
+- orphan report unchanged. "Decided by Jess Haley, 2026-12-11 [orphan report unchanged]" (did_v2_go_forward_class_audit.md:3058).
+- aligned clocks by owner and origin. "Decided by Jess Haley, 2026-12-11 [aligned clocks by owner" (did_v2_go_forward_class_audit.md:3060).
+- no rig edges on calculations. "Decided by Jess Haley, 2026-12-11 [no rig edges on" (did_v2_go_forward_class_audit.md:3062).
+- reader lookup in NDI code. "Decided by Jess Haley, 2026-12-11 [reader lookup in NDI" (did_v2_go_forward_class_audit.md:3064).
+- table rows need a dataset map. "Decided by Jess Haley, 2026-12-11 [table rows need a" (did_v2_go_forward_class_audit.md:3066).
+- element identifier keeps its reference. "Decided by Jess Haley, 2026-12-11 [element identifier keeps" (did_v2_go_forward_class_audit.md:3068).
+- purpose retires. "Decided by Jess Haley, 2026-12-11 [purpose retires]" (did_v2_go_forward_class_audit.md:3070).
+- one defined file pattern syntax. "Decided by Jess Haley, 2026-12-11 [one defined file pattern" (did_v2_go_forward_class_audit.md:3072).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
