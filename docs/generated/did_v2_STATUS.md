@@ -1633,9 +1633,8 @@ field). If one decides a class's disposition, that class should cite it.
 |---|---|
 | consumed by migrator (no tombstone) | 95 |
 | no V_eta home, no migrator -- UNVERIFIED | 17 |
-| UNMAPPED (needs a V_eta home) | 5 |
+| UNMAPPED (needs a V_eta home) | 6 |
 | test/demo fixture (non-production) | 2 |
-| dissolved → subject | 1 |
 
 **UNVERIFIED** -- no V_eta home, no migrator, fate never established. These strand today:
 

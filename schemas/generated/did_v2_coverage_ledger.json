@@ -369,27 +369,27 @@
     },
     "by_disposition": {
       "consumed by migrator (no tombstone)": 95,
-      "dissolved \u2192 subject": 1,
+      "UNMAPPED (needs a V_eta home)": 6,
       "no V_eta home, no migrator -- UNVERIFIED": 17,
-      "test/demo fixture (non-production)": 2,
-      "UNMAPPED (needs a V_eta home)": 5
+      "test/demo fixture (non-production)": 2
     },
     "by_source": {
       "ndi": 109,
       "app": 11
     },
     "with_migrator": 96,
-    "gaps": 5,
+    "gaps": 6,
     "no_target": {
       "rows_naming_no_target": 35,
       "by_reason": {
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "unrecorded": 25
+        "unrecorded": 26
       },
       "target_gaps": [
         "SpikeInterfaceSortingOutputs",
+        "animalsubject",
         "binnedspikeratevm",
         "calculator",
         "dataset_session_info",
@@ -438,9 +438,9 @@
       },
       "by_stage_reached": {
         "0": 18,
-        "1": 20,
+        "1": 19,
         "2": 17,
-        "3": 65,
+        "3": 66,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -453,13 +453,13 @@
           "no": 18
         },
         "2": {
-          "not measured": 30,
-          "yes": 82,
+          "not measured": 29,
+          "yes": 83,
           "n/a": 8
         },
         "3": {
-          "not measured": 30,
-          "yes": 63,
+          "not measured": 29,
+          "yes": 64,
           "no": 19,
           "n/a": 8
         },
@@ -469,8 +469,8 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 82,
-        "3": 63,
+        "2": 83,
+        "3": 64,
         "4": 0
       },
       "capped": {
@@ -482,9 +482,9 @@
         ],
         "highest_rung_satisfied_independently_histogram": {
           "0": 16,
-          "1": 22,
+          "1": 21,
           "2": 19,
-          "3": 63,
+          "3": 64,
           "4": 0
         },
         "genuinely_untouched": 10,
@@ -503,7 +503,7 @@
         "genuinely_untouched_detail": [
           {
             "v1_class": "animalsubject",
-            "disposition": "dissolved \u2192 subject",
+            "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "unknown",
             "governance": "proposed (not decided)"
           },
@@ -575,7 +575,7 @@
       },
       "no_target_recorded": {
         "denominator": 120,
-        "rows": 38,
+        "rows": 37,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
@@ -606,7 +606,6 @@
           "speed_tuning_bootstrap",
           "speedtuning_bootstrap_calc",
           "spike_clusters",
-          "spikewaves",
           "stimulus_parameter",
           "stimulus_parameter_table",
           "stimulus_response",
@@ -11057,6 +11056,7 @@
         "spatial_frequency_tuning_calc",
         "speed_tuning",
         "speed_tuning_calc",
+        "spikewaves",
         "stimulus_tuningcurve",
         "temporal_frequency_tuning",
         "temporal_frequency_tuning_calc",
@@ -11157,21 +11157,21 @@
     {
       "v1_class": "animalsubject",
       "veta_class": null,
-      "disposition": "dissolved \u2192 subject",
+      "disposition": "UNMAPPED (needs a V_eta home)",
       "migrator": false,
       "source": "ndi",
       "nonprod": false,
-      "gap": false,
+      "gap": true,
       "targets": [],
       "decided_targets": [],
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "unknown",
-      "no_target_reason": null,
-      "no_target_reason_label": null,
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
       "no_target_account": null,
       "no_target_signoff": null,
-      "target_gap": false,
+      "target_gap": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -16605,7 +16605,7 @@
       "target_source": "unknown",
       "no_target_reason": "passthrough",
       "no_target_reason_label": "PASSES THROUGH as itself by decision -- the target is the class",
-      "no_target_account": "CARRIED WHOLE AS v1 (its tombstone was deleted): passes through unchanged as v1: no writer in NDI, nothing establishes its content.",
+      "no_target_account": "CARRIED WHOLE AS v1 (its tombstone was deleted): passes through unchanged as v1 for now: no writer in NDI, nothing establishes its content (deferred, [corpora first]).",
       "no_target_signoff": {
         "document": "did_v2_go_forward_class_audit.md",
         "signoff_fragment": "all `schemas/did_v2/deprecated/` tombstones and V2 `base.name` are deleted"
@@ -18523,7 +18523,7 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "PASSES THROUGH UNCHANGED at DID-matlab V2 3c6c4d70 under NDI's own class name `ontologyLabel`, which has no v2 file (counted `passthrough_unvalidated_no_schema`); a label outside its template is carried, carry-100. NDI-matlab's second pass folds it into an observation (`ontologyLabelSubjects`). The v2 `ontology_label` class was deleted 2026-10-30 ([one folder, final classes only]).",
+      "how": "PASSES THROUGH UNCHANGED at DID-matlab V2 3c6c4d70 under NDI's own class name `ontologyLabel`, which has no v2 file (counted `passthrough_unvalidated_no_schema`); a label outside its template is carried, carry-100. NDI-matlab's second pass (`ontologyLabelSubjects`) no longer folds it into an observation: a label is carried whole as v1, `needs_mapping` (carry-096), until a dataset's map names the slot of the labelled document it fills ([labels are a field on what they label], Jess Haley, 2026-10-27; [second pass carries labels and unknown clocks], Jess Haley, 2026-11-26, NDI-matlab 391f7067 #1309). The v2 `ontology_label` class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class is ONE field (`ontology_node`) and ONE edge (`document_id`), and `document_id` points at the document being labelled -- typically an image stack, which is NOT a subject. The subject is one hop further on, through the migrated-id graph, which only the second pass can see. | WAS a term_observation + anchor. That fold asked for {element_id, subject_id, probe_id} -- none of which the class has -- so `subject_id` came out EMPTY and `document_id` was DISCARDED on roughly 7,000 documents, validating cleanly at every gate. Pass 1 now returns {preBody} at :70 and REJECTS BY NAME any body carrying `ontology_name`/`label_id`/`label` (V_alpha inventions). The second-pass target named in the migrator header is a term_observation about the resolved subject with `derived_from` to the migrated data statement -- decided there, not recorded here. REGION PARTS (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md: a statement about an anatomical region of a subject targets that region's part entity, one per subject and region, `part_of` the subject; replaces D3's located-by-default): a resolved label whose node is an UBERON region becomes an observation of the subject's part for that region (NDI pathSPromotion, mode 'located'). No corpus label is anatomical today (JH's 7,007 are EMPTY:0000129-133), so this is exercised only by unit test.",
       "decided_by_citation": null,
       "decision_citations": [],
@@ -19720,7 +19720,7 @@
       "target_source": "decided",
       "no_target_reason": "passthrough",
       "no_target_reason_label": "PASSES THROUGH as itself by decision -- the target is the class",
-      "no_target_account": "CARRIED WHOLE AS v1 (its tombstone was deleted): passes through unchanged as v1: no v2 class until real documents exist to model its untyped `data` field against.",
+      "no_target_account": "CARRIED WHOLE AS v1 (its tombstone was deleted): passes through unchanged as v1 for now: no v2 home until real documents exist to model its untyped `data` field against (deferred, [corpora first]; a settled home is owed by [generic migration means every class is settled]).",
       "no_target_signoff": {
         "document": "did_v2_go_forward_class_audit.md",
         "signoff_fragment": "all `schemas/did_v2/deprecated/` tombstones and V2 `base.name` are deleted"
@@ -22122,8 +22122,12 @@
         "sampled_body",
         "time_reference"
       ],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "calculation + time",
+        "calculation + voltage",
+        "sampled_body"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -22132,10 +22136,14 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 3,
+        "schema_targets_built": [
+          "calculation + time",
+          "calculation + voltage",
+          "sampled_body"
+        ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [
           "epochMint"
@@ -22151,7 +22159,7 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-101. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
+      "how": "BUILT as two `calculation`s on the element, both with the extraction settings as their `method` ([spike waveforms are two calculations], [spike waveforms built now], Jess Haley, 2026-11-10; DID-matlab 7787e27b #438 and cd0c4212 #443, +migrators_j/spikewaves.m): the spike times, value kind `time`, in a `sampled_body`, keeping the v1 id; and the waveforms, value kind `voltage`, a `sampled_body` of spike x sample x channel whose spike dimension is keyed to the times. carry-101 is retired. A document is carried whole as v1 only under carry-100 (outside its template), carry-106 (a `base.name` the writer does not write), carry-120 (an empty edge or unreadable files) or carry-171 (its files). Was: CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-101; the v2 `spikewaves` class was deleted 2026-10-30 ([one folder, final classes only]).",
       "target_flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class has ONE property field (`extraction_name`), the edges element_id and extraction_parameters_id, and the files spikewaves.vsw + spiketimes.bin. The spike count and the waveform extent live in the .vsw BINARY HEADER, and a single-document migrator carries files without reading their bytes (the pyraview precedent) -- so the shape of this series is not knowable in pass 1 by any means; the field names were never the obstacle. | WAS a body-backed voltage_observation + sampled_body + anchor; that fold read `num_spikes` and `samples_per_spike`, NEITHER OF WHICH EXISTS, so both defaulted to 0 and every document produced a sampled_body declaring ZERO SPIKES OF ZERO SAMPLES EACH -- a cleanly-validating description of an empty extraction that NEITHER Phase 1 counter can see (the values are the number 0, not blanks, and output WAS produced). Pass 1 now returns {preBody} at :58.",
       "decided_by_citation": null,
       "decision_citations": [],
@@ -22159,14 +22167,14 @@
       "governance": {
         "state": "proposed (not decided)",
         "signoff": null,
-        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "why": "no decision citation names this class. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py; did_v2_migration_targets.json DOES claim a signed decision for this class (`decided_targets`), but that claim is authored and UNCHECKED"
       },
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -22178,14 +22186,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 3 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -22195,7 +22203,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -22491,7 +22499,7 @@
       "target_source": "decided",
       "no_target_reason": "passthrough",
       "no_target_reason_label": "PASSES THROUGH as itself by decision -- the target is the class",
-      "no_target_account": "CARRIED WHOLE AS v1 (its tombstone was deleted): passes through unchanged as v1: no writer in NDI and one untyped string[] field, so nothing to model against.",
+      "no_target_account": "CARRIED WHOLE AS v1 (its tombstone was deleted): passes through unchanged as v1 for now: no writer in NDI and one untyped string[] field, so nothing to model against (deferred, [corpora first]).",
       "no_target_signoff": {
         "document": "did_v2_go_forward_class_audit.md",
         "signoff_fragment": "all `schemas/did_v2/deprecated/` tombstones and V2 `base.name` are deleted"
