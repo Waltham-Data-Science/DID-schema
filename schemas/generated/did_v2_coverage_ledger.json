@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1352,
+          "accepted_lines": 1354,
           "accepted_lines_by_kind": {
-            "Decided by": 1232,
+            "Decided by": 1234,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9512,6 +9512,22 @@
               "tag": "rig v1 ids go to their assertions",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [rig v1 ids go to their"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3084,
+              "kind": "Decided by",
+              "tag": "rig output file format assertions",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [rig output file format"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3086,
+              "kind": "Decided by",
+              "tag": "epochs are equal stems",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [epochs are equal stems]"
             },
             {
               "document": "did_v2_image_model_plan.md",
