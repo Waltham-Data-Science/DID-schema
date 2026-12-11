@@ -54,7 +54,11 @@ def test_the_inheriting_relations_are_the_ones_t17_names():
 def test_part_of_is_physical_and_records_use_included_in():
     part = _row("BFO:0000050")
     assert part["relation"]["name"] == "part of"
-    assert part["child_types"] == PHYSICAL and part["parent_types"] == PHYSICAL
+    # [software components are named as their repo calls them] (Jess Haley,
+    # 2026-12-11, did_v2_go_forward_class_audit.md): a software component is
+    # "part of" its program, so `software` joins the physical types
+    assert part["child_types"] == PHYSICAL + ["software"]
+    assert part["parent_types"] == PHYSICAL + ["software"]
     inc = _row("schema:isPartOf")
     assert inc["relation"]["name"] == "isPartOf"
     assert inc["passes"] == "nothing"
