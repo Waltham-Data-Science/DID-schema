@@ -2253,7 +2253,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "assertions"
+            "passes": "assertions",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2275,7 +2276,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2295,7 +2297,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2325,7 +2328,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "context"
+            "passes": "context",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2353,7 +2357,8 @@
             ],
             "timed": true,
             "ordered": true,
-            "passes": "distributive"
+            "passes": "distributive",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2367,7 +2372,8 @@
             "parent_types": [],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2397,7 +2403,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "assertions"
+            "passes": "assertions",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2427,7 +2434,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2445,7 +2453,8 @@
             ],
             "timed": false,
             "ordered": true,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2463,7 +2472,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2481,7 +2491,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2499,7 +2510,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2517,7 +2529,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2538,7 +2551,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2557,7 +2571,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2576,7 +2591,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2595,7 +2611,8 @@
             ],
             "timed": false,
             "ordered": true,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2613,7 +2630,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2631,7 +2649,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2649,7 +2668,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2667,7 +2687,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2692,7 +2713,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "assertions"
+            "passes": "assertions",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2711,7 +2733,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2729,7 +2752,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2747,7 +2771,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2761,7 +2786,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2775,7 +2801,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2789,7 +2816,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2803,7 +2831,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2821,7 +2850,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2839,7 +2869,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2857,7 +2888,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2875,7 +2907,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2893,7 +2926,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "context"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2911,7 +2945,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2929,7 +2964,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         }
     ],
     "controlled_vocabularies": {
@@ -3152,6 +3188,13 @@
             "description": "software: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
         },
         {
+            "entity_type": {
+                "node": "OBI:0000272",
+                "name": "protocol"
+            },
+            "description": "a protocol (a written procedure): an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it ([relations place by link and by containment], Jess Haley, 2026-12-11)"
+        },
+        {
             "class_name": "method",
             "description": "a method document: it may have no session membership; it belongs to the dataset, and to every session whose interactions name it"
         },
@@ -3342,5 +3385,5 @@
             ]
         }
     ],
-    "documentation": " Every relation_bindings row declares `passes`, what reaches the child from the parent along it (tenet T17): `assertions` (an assertion about the parent is true of the child), `distributive` (only a statement or relation marked distributive on the group is true of each member), `context` (the parent's interactions overlapping the stay, as context, never fact) or `nothing`. A subject_statement_bindings row may carry `values`, a CLOSED list of the value terms the variable admits, each a {node, name} term that must be in the term registry (schemas/registry/did_v2_term_registry.json; tools/validate_v_eta.py R15, tools/check_term_registry.py R9); did2.build refuses a value outside it. An empty `values` list is legal and admits nothing yet: a value is added through review. A row whose statement value is data rather than a term (Gene Expression: the value is a body) says so with `term_valued: false` and carries no admissible set. (Jess Haley, 2026-10-21; recorded, not signed.) `session_less_kinds` is the CLOSED list of the kinds of v2 document that may have no session membership (Decided by Jess Haley, 2026-12-10 [dataset-level documents have no session membership], did_v2_go_forward_class_audit.md): the dataset entity, people, organizations, funding, publications and software (rows by `entity_type`, a {node, name} term compared by node first) and method documents (a row by `class_name`). A document's sessions are those of the documents that use it or link to it; one with none belongs to the dataset only and is found by a dataset search, not a session search. Any other v2 document with no session membership is reported as an orphan by the integrity check (DID-matlab did2.database.sessionOrphans, read by sqlitedb.checkSessionMembership)."
+    "documentation": " Every relation_bindings row declares `passes`, what reaches the child from the parent along it (tenet T17): `assertions` (an assertion about the parent is true of the child), `distributive` (only a statement or relation marked distributive on the group is true of each member), `context` (the parent's interactions overlapping the stay, as context, never fact) or `nothing`. A subject_statement_bindings row may carry `values`, a CLOSED list of the value terms the variable admits, each a {node, name} term that must be in the term registry (schemas/registry/did_v2_term_registry.json; tools/validate_v_eta.py R15, tools/check_term_registry.py R9); did2.build refuses a value outside it. An empty `values` list is legal and admits nothing yet: a value is added through review. A row whose statement value is data rather than a term (Gene Expression: the value is a body) says so with `term_valued: false` and carries no admissible set. (Jess Haley, 2026-10-21; recorded, not signed.) `session_less_kinds` is the CLOSED list of the kinds of v2 document that may have no session membership (Decided by Jess Haley, 2026-12-10 [dataset-level documents have no session membership], did_v2_go_forward_class_audit.md): the dataset entity, people, organizations, funding, publications, software and protocols (rows by `entity_type`, a {node, name} term compared by node first) and method documents (a row by `class_name`). A document's sessions are those of the documents that use it or link to it; one with none belongs to the dataset only and is found by a dataset search, not a session search. Any other v2 document with no session membership is reported as an orphan by the integrity check (DID-matlab did2.database.sessionOrphans, read by sqlitedb.checkSessionMembership). Every relation_bindings row also declares `places_child_in_parent_sessions`, a yes/no column apart from `passes` (Decided by Jess Haley, 2026-12-11 [session placement is its own column], [relations place by link and by containment], did_v2_go_forward_class_audit.md): the session index (DID-matlab did2.database.deriveSessionMembership), for an entity that no interaction names and that states no \"participates in\" ([session index walks relations]), places the parent of every relation (each end of an undirected one) in the sessions of its child (each other end), unless the parent's kind is session-less, and, on a row whose column is true, also places the child in the parent's sessions. The rows that say true are the physical containment rows `part of`, `located in` and `connected to`, and `sameAs`. Neither direction reads `passes`."
 }
