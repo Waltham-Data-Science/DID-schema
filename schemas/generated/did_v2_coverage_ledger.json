@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1354,
+          "accepted_lines": 1357,
           "accepted_lines_by_kind": {
-            "Decided by": 1234,
+            "Decided by": 1237,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9528,6 +9528,30 @@
               "tag": "epochs are equal stems",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [epochs are equal stems]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3088,
+              "kind": "Decided by",
+              "tag": "tetanus labels are not stored",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [tetanus labels are not"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3090,
+              "kind": "Decided by",
+              "tag": "epoch file format variable",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [epoch file format"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3092,
+              "kind": "Decided by",
+              "tag": "format values are the best term from any vocabulary",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [format values are the"
             },
             {
               "document": "did_v2_image_model_plan.md",
