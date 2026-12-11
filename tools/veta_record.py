@@ -184,6 +184,11 @@ CARRIED_AS_V1 = {
 # tree today. validate_v_eta.py fails if one comes back: re-adding a retired
 # name is a decision, made by deleting it from this set in the same change.
 RETIRED_CLASSES = {
+    # persist class retired 2026-12-11 ([receptive field value retires], Jess Haley,
+    # did_v2_go_forward_class_audit.md): the empty `receptive_field` value kind retires
+    # into `receptive_field_calculation`, which holds the Hartley reverse-correlation
+    # result (in its sampled_body planes) under [one real class per calculator].
+    "receptive_field",
     # persist classes retired 2026-12-02 ([old time classes retire as the new
     # value lands], Jess Haley, did_v2_go_forward_class_audit.md; did-schema
     # #306): one change declares `time_reference.value` and retires both, so

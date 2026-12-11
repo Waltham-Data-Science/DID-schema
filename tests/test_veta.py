@@ -2015,10 +2015,25 @@ _VALUE_SLOT_EXCEPTIONS = set()
 
 
 def _data_type_composites():
+    # a value kind is a class of the `value` family folder that takes `value`
+    # directly (validate_v_eta R14); a class elsewhere that takes it is not a
+    # kind (test_only_the_receptive_field_calculation_takes_value_outside_the_kinds)
     for name, (tier, d) in RECORDS.items():
         chain = [s["class_name"] for s in d["document_class"].get("superclasses", [])]
-        if "value" in chain:
+        if "value" in chain and tier == "value":
             yield name, d
+
+
+def test_only_the_receptive_field_calculation_takes_value_outside_the_kinds():
+    # [receptive field value retires] (Jess Haley, 2026-12-11): the empty
+    # `receptive_field` kind retired into `receptive_field_calculation`, which
+    # takes `value` directly (its result is always in data bodies) and declares
+    # no cell of its own
+    outside = sorted(name for name, (tier, d) in RECORDS.items()
+                     if tier != "value" and "value" in
+                     [s["class_name"] for s in d["document_class"].get("superclasses", [])])
+    assert outside == ["receptive_field_calculation"]
+    assert RECORDS["receptive_field_calculation"][1]["fields"] == []
 
 
 def test_data_type_composites_expose_one_value_slot():

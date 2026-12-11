@@ -192,6 +192,11 @@
                 "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "contrast_tuning": {
+            "type": "structure",
+            "meaning": "The contrast tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `contrast_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
+        },
         "cost": {
             "type": "double",
             "meaning": "The path-finding edge weight of a clock alignment.",
@@ -781,6 +786,11 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "orientation_direction_tuning": {
+            "type": "structure",
+            "meaning": "The orientation/direction tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `orientation_direction_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
+        },
         "origin_relation": {
             "type": "ontology_term",
             "meaning": "How a time stands to its origin (or frame): a registered term whose definition fixes what any number on the time counts from.",
@@ -947,20 +957,6 @@
                 "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
             ]
         },
-        "receptive_field": {
-            "type": "structure",
-            "meaning": "The value cell of a document whose value kind is `receptive_field`: how much or what, in the slots `receptive_field` declares.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "name": {
-                    "tag": "a quantity cell is named for its kind",
-                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
-            ]
-        },
         "redundant": {
             "type": "boolean",
             "meaning": "True when the document adds no information beyond its sources (an exact, deterministic rebuild exists), so it is safe to delete.",
@@ -1039,6 +1035,16 @@
             "meaning": "The source's own spelling of the value's data type, when it is not canonical.",
             "status": "Proposed (not decided)"
         },
+        "spatial_frequency_tuning": {
+            "type": "structure",
+            "meaning": "The spatial frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `spatial_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
+        },
+        "speed_tuning": {
+            "type": "structure",
+            "meaning": "The speed tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `speed_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
+        },
         "substance_amount": {
             "type": "substance_amount",
             "meaning": "The value cell of a document whose value kind is `substance_amount`: how much or what, in the slots `substance_amount` declares.",
@@ -1066,6 +1072,11 @@
             "decision": [
                 "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
             ]
+        },
+        "temporal_frequency_tuning": {
+            "type": "structure",
+            "meaning": "The temporal frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `temporal_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
         },
         "term": {
             "type": "ontology_term",

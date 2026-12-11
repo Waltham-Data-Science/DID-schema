@@ -520,9 +520,15 @@ def r14_values(t):
     named for its kind], Jess Haley, 2026-12-02, which supersedes the `value`
     role field of [flat document layout is the target]); no cell carries the
     data-body flag, which `value` declares ([external is declared on value,
-    not in the kind cell], 2026-12-03)."""
+    not in the kind cell], 2026-12-03). A value kind is a class of the `value`
+    family folder: a class elsewhere that takes `value` directly is not one
+    (`receptive_field_calculation`, whose result is always in data bodies, once
+    the `receptive_field` kind retired into it: Jess Haley, 2026-12-11
+    [receptive field value retires]), as field_name_census.value_kinds reads it."""
     bad, n = [], 0
-    for cn, (_, _, d) in t.classes.items():
+    for cn, (fam, _, d) in t.classes.items():
+        if fam != "value":
+            continue
         if any(s["class_name"] == "value" for s in d["document_class"]["superclasses"]):
             n += 1
             k = sum(1 for f in d["fields"] if f["name"] == cn)
@@ -675,29 +681,10 @@ def r16_value_inline_or_body(t):
     return n, bad
 
 
-def r17_one_fit_entry(t):
-    """ONE fit entry (Jess Haley 2026-10-22 [one fit entry]): every `model_fit`
-    block (a tuning curve's, a contrast sensitivity's) begins with exactly the
-    fields of `model_fit.value`, in its order and shape; what follows them is
-    that calculator's own results. Documentation and required-ness may differ."""
-    ref = kind_cell("model_fit", t.doc("model_fit"))["fields"]
-    want = [_shape(x) for x in ref]
-    bad, n = [], 0
-    for cn, (_, _, d) in t.classes.items():
-        if cn == "model_fit":
-            continue
-        for path, f in walk_fields(d.get("fields")):
-            if f["name"] != "model_fit" or f["type"] != "structure":
-                continue
-            n += 1
-            got = [_shape(x) for x in (f.get("fields") or [])[:len(ref)]]
-            if got != want:
-                names = [x["name"] for x in (f.get("fields") or [])]
-                bad.append(f"{cn}.{path} does not begin with the fit entry "
-                           f"{[x['name'] for x in ref]}: {names}")
-    if n == 0:
-        bad.append("no `model_fit` block found besides model_fit's own cell")
-    return n, bad
+# R17 (one fit entry) is retired: Decided by Jess Haley, 2026-12-11 [model fit drops
+# field paths] (did_v2_go_forward_class_audit.md): `model_fit` drops `input_field` and
+# `output_field`, and validate_v_eta drops the rule that required every fit block to
+# begin with them. The number R17 is not reused.
 
 
 # The slots of a quantity cell that are not canonicals (T14, source_unit plan,
@@ -832,7 +819,6 @@ RULES = [
     ("R15 closed value sets are registered terms", lambda c: r15_value_sets(c["reg"], c["tree"].root)),
     ("R16 a value is inline or in bodies (value_inline_or_body)",
      lambda c: r16_value_inline_or_body(c["tree"])),
-    ("R17 one fit entry", lambda c: r17_one_fit_entry(c["tree"])),
     ("R18 a nested quantity names its value class", lambda c: r18_quantity_references(c["tree"])),
     ("R19 a choice of value leaves can be told apart", lambda c: r19_leaf_choices(c["tree"])),
     ("R20 the layout key is flat or absent", lambda c: r20_layout_key(c["meta"])),

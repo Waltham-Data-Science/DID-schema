@@ -124,8 +124,10 @@ def test_the_value_cell_carries_the_five_signed_subfields():
     _tier, d = BUILT["harmonic_component"]
     subs = {s["name"]: s for s in _field(d, "harmonic_component")["fields"]}
     # #73 item 69 (2026-09-29): the control pair nests as control{real, imaginary}.
-    # #73 audit 2 D3: response_unit, as on tuning_curve and contrast_sensitivity.
-    assert set(subs) == {"harmonic", "real", "imaginary", "control", "response_unit"}
+    # #73 audit 2 D3 added response_unit; [receptive field value retires] (Jess
+    # Haley, 2026-12-11) drops it: no writer ever set it (DID-matlab
+    # stimulus_response_scalar.m), and the control numbers stay inside.
+    assert set(subs) == {"harmonic", "real", "imaginary", "control"}
     assert {s["name"] for s in subs["control"]["fields"]} == {"real", "imaginary"}
 
 
@@ -630,7 +632,11 @@ def test_isspike_is_left_alone_and_the_inert_spelling_is_counted():
     # [old time classes retire as the new value lands] (Jess Haley):
     # relative_time_reference and absolute_time_reference retired. Neither
     # declared an inert `min`/`max`; the list stays empty.
-    assert walked == 85, f"schema count moved; re-derive the inert set ({walked})"
+    # FORTY-SIXTH MOVEMENT, re-derived not bumped: 85 -> 84 on 2026-12-11,
+    # [receptive field value retires] (Jess Haley): the empty receptive_field
+    # value kind retired into receptive_field_calculation. It declared no inert
+    # `min`/`max`; the list stays empty.
+    assert walked == 84, f"schema count moved; re-derive the inert set ({walked})"
     assert sorted(inert) == []
 
 

@@ -161,6 +161,19 @@ kind. A NAMED class remains for each v1 calculator (the eight vision calculators
 can name it. "A leaf is made when it is needed"
 below is therefore moot for the joins: no join is ever made.
 
+**AMENDED 2026-12-11 -- a named calculator is its typed output** (Decided by Jess Haley,
+2026-12-11, `did_v2_go_forward_class_audit.md` [one real class per calculator], after
+Lepsky et al. 2026, which requires each calculator to produce "a single well-defined
+output document type" whose "form is rigorously specified" and which downstream
+calculators find by type). The exception rests on that typed output, not on "the
+calculator code names them": each named calculator keeps its own class, and the class
+declares the calculator's own result fields with their units (for the tuning
+calculators one field named for the calculator, `orientation_direction_tuning` and the
+others, holding its significance, fits and the values read off the curve), while
+`tuning_curve` keeps only what every tuning curve shares. Where two v1 writers produce
+different outputs, each gets its own class. `receptive_field_calculation` holds its
+result in data bodies and takes `value` directly ([receptive field value retires]).
+
 **A relation can be a leaf the same way** (#73 review item 70, 2026-09-29): relation × a
 data type, e.g. `clock_alignment ⊂ relation, polynomial`, when the relation's own value is
 its data. Like a statement leaf it holds the value inline, or points at a shared standalone
@@ -374,8 +387,9 @@ dissolution: dissolving a calc changes its id and dangles every downstream consu
 per named calculator output], [absolute-value fits are fit entries]): several fits are
 entries, not documents.** For the v1 named calculators (the NDIcalc-vis tuning
 calculators and the other named v1 calculators), one calculator output is one v2
-calculation even when it holds several fits: each fit is an entry of the value's
-`model_fit` array, naming its own `model`, with fixed parameters in `constraints` and a
+calculation even when it holds several fits: each fit is an entry of the
+`model_fit` array (in the calculator's own result field since 2026-12-11, [one real class
+per calculator]), naming its own `model`, with fixed parameters in `constraints` and a
 `response_transform` when it was fitted to transformed responses (e.g. absolute value).
 Splitting one output into several calculations would mint ids and dissolve it, which
 this tenet forbids. The method does not repeat the fitted functions. Calculations that do
@@ -386,7 +400,8 @@ not come from a named v1 calculator are not bound by this amendment.
   `observation`/`manipulation`/`assertion`/`calculation`). *Since 2026-10-08 there are no
   leaf classes (T3): a statement's class is its direction and its value kind a mixin, so
   read a `<value>_<direction>` name as that pair; the grammar governs the names written
-  in prose and the eight named calculators.* **Composite** = the bare
+  in prose and the eight named calculators, each the name of a calculator's one typed
+  output (T3, AMENDED 2026-12-11, [one real class per calculator]).* **Composite** = the bare
   `<value>`. **time_reference** = `absolute_time_reference` / `relative_time_reference`
   (the `<origin>_<mode>_reference` family collapsed to these two, #65; the leaves say
   "time", #73).

@@ -219,8 +219,7 @@
                 "harmonic",
                 "real",
                 "imaginary",
-                "control",
-                "response_unit"
+                "control"
             ],
             "has_source_unit": false,
             "source_unit_values": null,
@@ -314,9 +313,7 @@
                 "coefficients",
                 "constraints",
                 "goodness",
-                "sampled_fit",
-                "input_field",
-                "output_field"
+                "sampled_fit"
             ],
             "has_source_unit": false,
             "source_unit_values": null,
@@ -461,11 +458,7 @@
                 "response_unit",
                 "response_type",
                 "harmonic",
-                "angle_convention",
-                "model_fit",
-                "significance",
-                "circular_statistics",
-                "interpolated_values"
+                "angle_convention"
             ],
             "has_source_unit": false,
             "source_unit_values": null,

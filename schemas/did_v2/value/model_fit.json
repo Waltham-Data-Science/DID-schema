@@ -21,7 +21,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "THE fit entry (Jess Haley 2026-10-22 [one fit entry]): which model, its equation and variables, the named coefficients and constraints, how well it fits, and optionally the fit sampled on a grid. Every fit has this one shape: a tuning curve's and a contrast sensitivity's `model_fit` entries are this entry with that calculator's own results beside it (validate_v_eta R17).",
+            "documentation": "THE fit entry (Jess Haley 2026-10-22 [one fit entry]): which model, its equation and variables, the named coefficients and constraints, how well it fits, and optionally the fit sampled on a grid. A named calculator's fits (`orientation_direction_tuning_calculation` and the others, `contrast_sensitivity`) are this entry with that calculator's own results beside it. No v1 field path is kept: `input_field` / `output_field` are dropped, nothing wrote or read them (Decided by Jess Haley, 2026-12-11 [model fit drops field paths], did_v2_go_forward_class_audit.md, which amends [one fit entry] and retires validate_v_eta R17).",
             "constraints": {},
             "fields": [
                 {
@@ -867,32 +867,6 @@
                             "constraints": {}
                         }
                     ]
-                },
-                {
-                    "name": "input_field",
-                    "type": "char",
-                    "blank_value": "",
-                    "default_value": "",
-                    "mustBeNonEmpty": false,
-                    "mustBeScalar": true,
-                    "mustNotHaveNaN": false,
-                    "queryable": true,
-                    "ontology": null,
-                    "documentation": "Field path, in the fitted document, of the independent values (\"mydocumenttype.x\"). <- v1 `fit_data.input_data_field`.",
-                    "constraints": {}
-                },
-                {
-                    "name": "output_field",
-                    "type": "char",
-                    "blank_value": "",
-                    "default_value": "",
-                    "mustBeNonEmpty": false,
-                    "mustBeScalar": true,
-                    "mustNotHaveNaN": false,
-                    "queryable": true,
-                    "ontology": null,
-                    "documentation": "Field path, in the fitted document, of the dependent values. <- v1 `fit_data.output_data_field`.",
-                    "constraints": {}
                 }
             ]
         }

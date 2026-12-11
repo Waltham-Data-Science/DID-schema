@@ -223,8 +223,10 @@ def test_a_row_that_is_not_term_valued_names_no_set(tree):
 # (top level in a flat document, beside the cell; 2026-12-03 [external is
 # declared on value, not in the kind cell]).
 
+# `receptive_field` left the nine on 2026-12-11 ([receptive field value retires],
+# Jess Haley): it retired into `receptive_field_calculation` (tested below).
 NINE = ("term", "datetime", "logical", "polynomial", "model_fit", "tuning_curve",
-        "contrast_sensitivity", "harmonic_component", "receptive_field")
+        "contrast_sensitivity", "harmonic_component")
 
 
 def _value_field(name):
@@ -257,15 +259,24 @@ def test_a_document_with_neither_inline_value_nor_external_is_refused():
 
 
 def test_a_receptive_field_in_bodies_with_no_inline_value_passes():
-    # receptive_field's cell declares no sub-fields: it can only be body-backed
-    assert not _value_field("receptive_field").get("fields")
-    doc = {"document_class": {"class_name": "receptive_field"},
-           "receptive_field": {}, "external": True}
-    assert V.value_inline_or_body(doc, cell="receptive_field") == []
+    # [receptive field value retires] (Jess Haley, 2026-12-11): the empty
+    # `receptive_field` kind is retired into `receptive_field_calculation`,
+    # which takes `value` directly (its `external` flag) and declares no cell:
+    # its result is always in data bodies
+    from veta_record import RETIRED_CLASSES
+    assert "receptive_field" in RETIRED_CLASSES
+    with pytest.raises(AssertionError):
+        _value_field("receptive_field")
+    with open(V.SP.class_path("receptive_field_calculation")) as f:
+        d = json.load(f)
+    assert [s["class_name"] for s in d["document_class"]["superclasses"]] == ["calculation", "value"]
+    assert not any(x["name"] in ("receptive_field", "receptive_field_calculation", "value")
+                   for x in d["fields"])
+    # a body-backed document with no cell passes; with the flag false it is refused
+    assert V.value_inline_or_body({"external": True}, cell="receptive_field_calculation") == []
+    assert V.value_inline_or_body({"external": False}, cell="receptive_field_calculation")
     # today's `data_body` is not the flag any more
-    old = {"document_class": {"class_name": "receptive_field"},
-           "receptive_field": {}, "data_body": True}
-    assert V.value_inline_or_body(old, cell="receptive_field")
+    assert V.value_inline_or_body({"data_body": True}, cell="receptive_field_calculation")
 
 
 def test_a_term_with_no_inline_value_and_no_external_is_refused():
