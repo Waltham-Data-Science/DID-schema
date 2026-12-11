@@ -342,7 +342,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1321 decision line(s) accepted, 2 rejected; 45 cited by a class, 1276 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1323 decision line(s) accepted, 2 rejected; 45 cited by a class, 1278 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1428,6 +1428,8 @@ field). If one decides a class's disposition, that class should cite it.
 - demo stays v1. "Decided by Jess Haley, 2026-12-10 [demo stays v1]" (did_v2_go_forward_class_audit.md:3014).
 - generic migration means every class is settled. "Decided by Jess Haley, 2026-12-10 [generic migration means" (did_v2_go_forward_class_audit.md:3016).
 - every subject states its session. "Decided by Jess Haley, 2026-12-11 [every subject states its" (did_v2_go_forward_class_audit.md:3018).
+- every rig states its session. "Decided by Jess Haley, 2026-12-11 [every rig states its" (did_v2_go_forward_class_audit.md:3020).
+- tenets T21 and T22. "Decided by Jess Haley, 2026-12-11 [tenets T21 and T22]" (did_v2_go_forward_class_audit.md:3022).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
