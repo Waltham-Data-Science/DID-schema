@@ -357,7 +357,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1384 decision line(s) accepted, 2 rejected; 67 cited by a class, 1317 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1387 decision line(s) accepted, 2 rejected; 67 cited by a class, 1320 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1484,6 +1484,9 @@ field). If one decides a class's disposition, that class should cite it.
 - image formats are the EDAM rows; Dab MAT layout. "Decided by Jess Haley, 2026-12-11 [image formats are the" (did_v2_go_forward_class_audit.md:3142).
 - terms owed by today's decisions. "Decided by Jess Haley, 2026-12-11 [terms owed by today's" (did_v2_go_forward_class_audit.md:3144).
 - six VH-Lab/DID-matlab#486 lines need no NDI build for the corpora. "Decided by Jess Haley, 2026-12-11 [six" (did_v2_go_forward_class_audit.md:3146).
+- wiring places a probe in its rig's sessions. "Decided by Jess Haley, 2026-12-11 [wiring places a probe in" (did_v2_go_forward_class_audit.md:3148).
+- session placement is its own column. "Decided by Jess Haley, 2026-12-11 [session placement is its" (did_v2_go_forward_class_audit.md:3150).
+- relations place by link and by containment. "Decided by Jess Haley, 2026-12-11 [relations place by link" (did_v2_go_forward_class_audit.md:3152).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

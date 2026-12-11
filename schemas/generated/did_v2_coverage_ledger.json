@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1384,
+          "accepted_lines": 1387,
           "accepted_lines_by_kind": {
-            "Decided by": 1264,
+            "Decided by": 1267,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9768,6 +9768,30 @@
               "tag": "six VH-Lab/DID-matlab#486 lines need no NDI build for the corpora",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [six"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3148,
+              "kind": "Decided by",
+              "tag": "wiring places a probe in its rig's sessions",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [wiring places a probe in"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3150,
+              "kind": "Decided by",
+              "tag": "session placement is its own column",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [session placement is its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3152,
+              "kind": "Decided by",
+              "tag": "relations place by link and by containment",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [relations place by link"
             },
             {
               "document": "did_v2_image_model_plan.md",
