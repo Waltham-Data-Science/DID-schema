@@ -380,12 +380,12 @@
     "with_migrator": 96,
     "gaps": 6,
     "no_target": {
-      "rows_naming_no_target": 35,
+      "rows_naming_no_target": 36,
       "by_reason": {
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "unrecorded": 26
+        "unrecorded": 27
       },
       "target_gaps": [
         "SpikeInterfaceSortingOutputs",
@@ -404,6 +404,7 @@
         "ontologyLabel",
         "ontologyTableRow",
         "openminds",
+        "openminds_stimulus",
         "reverse_correlation",
         "site2channelmap",
         "speed_tuning_bootstrap",
@@ -785,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1323,
+          "accepted_lines": 1346,
           "accepted_lines_by_kind": {
-            "Decided by": 1203,
+            "Decided by": 1226,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9472,6 +9473,190 @@
               "anchor": "Decided by Jess Haley, 2026-12-11 [tenets T21 and T22]"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3026,
+              "kind": "Decided by",
+              "tag": "corpora first",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [corpora first]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3028,
+              "kind": "Decided by",
+              "tag": "section-only classes fold in",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3030,
+              "kind": "Decided by",
+              "tag": "writer spellings are read",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [writer spellings are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3032,
+              "kind": "Decided by",
+              "tag": "one real class per calculator",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [one real class per"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3034,
+              "kind": "Decided by",
+              "tag": "calculator provenance is software and technique",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [calculator provenance is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3036,
+              "kind": "Decided by",
+              "tag": "receptive field value retires",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [receptive field value"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3038,
+              "kind": "Decided by",
+              "tag": "contrast fits name their frequency",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [contrast fits name their"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3040,
+              "kind": "Decided by",
+              "tag": "model fit drops field paths",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [model fit drops field"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3042,
+              "kind": "Decided by",
+              "tag": "unit offsets when needed",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [unit offsets when"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3044,
+              "kind": "Decided by",
+              "tag": "presentation file decoded",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [presentation file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3046,
+              "kind": "Decided by",
+              "tag": "notes are not storage",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [notes are not storage]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3048,
+              "kind": "Decided by",
+              "tag": "migration record restored",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [migration record"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3050,
+              "kind": "Decided by",
+              "tag": "relation binding required",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [relation binding"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3052,
+              "kind": "Decided by",
+              "tag": "pipeline wording",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [pipeline wording]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3054,
+              "kind": "Decided by",
+              "tag": "no performer edge yet",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [no performer edge yet]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3056,
+              "kind": "Decided by",
+              "tag": "epoch searches read shared times",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [epoch searches read"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3058,
+              "kind": "Decided by",
+              "tag": "orphan report unchanged",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [orphan report unchanged]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3060,
+              "kind": "Decided by",
+              "tag": "aligned clocks by owner and origin",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [aligned clocks by owner"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3062,
+              "kind": "Decided by",
+              "tag": "no rig edges on calculations",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [no rig edges on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3064,
+              "kind": "Decided by",
+              "tag": "reader lookup in NDI code",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [reader lookup in NDI"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3066,
+              "kind": "Decided by",
+              "tag": "table rows need a dataset map",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [table rows need a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3068,
+              "kind": "Decided by",
+              "tag": "element identifier keeps its reference",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [element identifier keeps"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3070,
+              "kind": "Decided by",
+              "tag": "purpose retires",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [purpose retires]"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -10745,7 +10930,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1180,
+              "line": 1183,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-20",
               "date": "2026-10-21",
@@ -10753,7 +10938,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1182,
+              "line": 1185,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": "2026-10-21",
@@ -10761,7 +10946,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1183,
+              "line": 1186,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet T20, group entities",
               "date": "2026-10-21",
@@ -10769,7 +10954,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1185,
+              "line": 1188,
               "kind": "Decided by",
               "tag": "tenet signature text",
               "date": "2026-10-22",
@@ -10777,7 +10962,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1187,
+              "line": 1190,
               "kind": "Decided by",
               "tag": "T1 and T5 signed",
               "date": "2026-10-22",
@@ -10785,7 +10970,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1189,
+              "line": 1192,
               "kind": "Decided by",
               "tag": "T2 time-varying property",
               "date": "2026-10-22",
@@ -10793,7 +10978,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1191,
+              "line": 1194,
               "kind": "Decided by",
               "tag": "ordered inputs",
               "date": "2026-10-22",
@@ -10801,7 +10986,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1193,
+              "line": 1196,
               "kind": "Decided by",
               "tag": "tenet stale names",
               "date": "2026-10-22",
@@ -18911,12 +19096,12 @@
       "decided_targets": [],
       "decided_targets_source": null,
       "decided_signoff": null,
-      "target_source": "emitted",
-      "no_target_reason": null,
-      "no_target_reason_label": null,
+      "target_source": "decided",
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
       "no_target_account": null,
       "no_target_signoff": null,
-      "target_gap": false,
+      "target_gap": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -18934,11 +19119,9 @@
         "emitted_by_emits_decided_targets": false
       },
       "carried": [],
-      "second_pass": [
-        "purpose"
-      ],
+      "second_pass": [],
       "how": "DEFERRED to the NDI second pass; PASSES THROUGH UNCHANGED. Was a 1->1 assertion + term on the stimulus-subject; that was wrong twice over. It read the referent as `stimulus_id`, a name no did_v1 document has (NDI's template, schema and writer all say `stimulus_element_id`), so all ~635 documents migrated with an EMPTY subject_id. And the assertion tier is TIMELESS -- time_reference_# lives on interaction, the other branch -- so it could not carry the epoch the writer sets, and it asserted that the STIMULATOR is-a spatial-frequency-tuning. The document is an approach term + a stimulator + an epoch; its destination is `purpose` (named `interaction_purpose` until [purpose renamed now], 2026-10-31), which needs the migrated graph to resolve which interactions the purpose covers.",
-      "target_flags": "The `how` text below predates [purpose written by the dataset map] (Jess Haley, 2026-11-09, did_v2_go_forward_class_audit.md): no generic step, the NDI second pass included, writes `purpose`; the generic migration carries `openminds_stimulus` as v1 ([v1 passthroughs accepted], 2026-10-23), and the Dabrowska v2 import writes `purpose` (VH-Lab/NDI-matlab#1041). | guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name",
+      "target_flags": "[purpose retires] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md) supersedes [purpose written by the dataset map]: the `purpose` class retires, and Dab's before/after tetanus labels become a condition (\"relative to optogenetic tetanus\" = before / after) on each epoch's recordings, written by Dab's map (VH-Lab/NDI-matlab#1041); no `purpose` is written for an `openminds_stimulus`, so `second_pass` is empty. The `how` text below predates [purpose written by the dataset map] (Jess Haley, 2026-11-09, did_v2_go_forward_class_audit.md): no generic step, the NDI second pass included, writes `purpose`; the generic migration carries `openminds_stimulus` as v1 ([v1 passthroughs accepted], 2026-10-23), and the Dabrowska v2 import writes `purpose` (VH-Lab/NDI-matlab#1041). | guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",

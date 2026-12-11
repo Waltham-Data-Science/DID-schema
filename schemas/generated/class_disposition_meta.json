@@ -3,5 +3,12 @@
     "$id": "https://did-schema.example.org/meta/class_disposition_meta.json",
     "title": "Classes did2.build refuses to build (disposition: retire)",
     "description": "DERIVED by tools/validate_v_eta.py (D5) from schemas/registry/did_v2_class_dispositions.json and schemas/registry/did_v2_migration_decisions.json; do not edit. Decided by Jess Haley, 2026-10-24 [V2 builder refuses retired] (did_v2_go_forward_class_audit.md). Reading v1 and the generic migration are not affected.",
-    "retired": []
+    "retired": [
+        {
+            "class_name": "purpose",
+            "replaced_by": [],
+            "decision": "",
+            "note": "Retires: [purpose retires], Jess Haley 2026-12-11 (did_v2_go_forward_class_audit.md; supersedes [purpose class] and [purpose written by the dataset map]). A study's or dataset's purpose is a term assertion on that entity; Dab's before/after tetanus labels become a condition on each epoch's recordings, written by Dab's map. No generic step and no DID-matlab or NDI-matlab V2 code writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
+        }
+    ]
 }
