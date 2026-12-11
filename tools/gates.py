@@ -368,6 +368,12 @@ STEPS = [
     Step("check_term_registry", _t("check_term_registry.py"), "gate",
          r"^term registry terms read: (\d+)", "registered terms"),
 
+    # [file patterns are I-Regexp] (Jess Haley, 2026-12-11,
+    # did_v2_go_forward_class_audit.md): "a gate that validates patterns
+    # against the RFC 9485 grammar plus the one-group rule".
+    Step("check_file_patterns", _t("check_file_patterns.py"), "gate",
+         r"^schema JSON files read: (\d+)", "schema JSON files read"),
+
     # [carry register] (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md):
     # every reason the generic migration carries a v1 document whole as v1 is a
     # row of schemas/registry/did_v2_carry_register.json; each row's decision resolves, and
@@ -787,6 +793,12 @@ EDGES = [
          "R6 compares the built copy against the authored source; check it "
          "before the validator and a source edit reads as a stale copy.",
          "tools/check_term_registry.py", r"term_registry_meta\.json"),
+
+    Edge("validate_v_eta", "check_file_patterns", "schemas/generated",
+         "P1 reads every JSON file under schemas/, the generated ones included, "
+         "for stored rig file patterns; read before the validator rewrites them "
+         "and a pattern a class example gains is not looked at.",
+         "tools/check_file_patterns.py", r'SCHEMAS\.rglob\("\*\.json"\)'),
 
     Edge("validate_v_eta", "check_carry_register", "schemas/generated/index.json",
          "C4 walks every class through index.json to find a field a not_modelled "
