@@ -3084,6 +3084,10 @@
         {
             "class_name": "method",
             "description": "a method document: it may have no session membership; it belongs to the dataset, and to every session whose interactions name it"
+        },
+        {
+            "class_name": "migration",
+            "description": "a migration record: it has no session membership; it belongs to the dataset (or session) its `entity_id` names (did_v2_go_forward_class_audit.md [migration record restored], Jess Haley, 2026-12-11)"
         }
     ],
     "unit_bindings": [
