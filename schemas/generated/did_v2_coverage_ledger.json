@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1387,
+          "accepted_lines": 1393,
           "accepted_lines_by_kind": {
-            "Decided by": 1267,
+            "Decided by": 1273,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9792,6 +9792,54 @@
               "tag": "relations place by link and by containment",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [relations place by link"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3154,
+              "kind": "Decided by",
+              "tag": "rig v1 ids by own file; syncgraph rebuilt",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [rig v1 ids by own file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3156,
+              "kind": "Decided by",
+              "tag": "grating defined; stims.mat start; four parents",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [grating defined"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3158,
+              "kind": "Decided by",
+              "tag": "unreadable presentation file stays attached; term check after nodes",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [unreadable presentation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3160,
+              "kind": "Decided by",
+              "tag": "the walk fills in only; group-framed statements",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [the walk fills in only"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3162,
+              "kind": "Decided by",
+              "tag": "PRED rigs settled",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [PRED rigs settled]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3164,
+              "kind": "Decided by",
+              "tag": "stimulus marker signal terms",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [stimulus marker signal"
             },
             {
               "document": "did_v2_image_model_plan.md",
