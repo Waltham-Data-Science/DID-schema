@@ -1162,6 +1162,11 @@ shared across the dataset), and what a thing is is an entity type and a term. Wh
 sync rule or object class to build from those facts is the software's choice, made in code,
 and is never written into a document for the software to `feval` back.
 
+- **Clarified (Jess Haley, 2026-12-11, [software components are named as their repo calls
+  them], `did_v2_go_forward_class_audit.md`):** "a document never stores a code name for
+  software to act on; the name of a software component that produced it, as provenance,
+  may be stored." A calculation's `software_id` names the component that ran, as its
+  repository names it at the version that ran, "part of" its program at that version.
 - **It generalises two redesigns.** [DAQ setup is statements about the rig] (2026-12-10)
   states a rig's acquisition setup (recording file pattern and format, stimulus-parameter
   file pattern and format, probe-map pattern, the reading software) as facts about the

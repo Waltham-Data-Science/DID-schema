@@ -2540,13 +2540,15 @@
       "node": "EDAM:format_3997",
       "definition": "A digital multimedia container format most commonly used to store video and audio.",
       "status": "decided",
-      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20",
+      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20; its NCIT equivalent recorded by [image formats are the EDAM rows; Dab MAT layout] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md): a migrated JH image body's NCIT format is written as this term",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIT:C190180"
+      ],
       "synonyms": []
     },
     {
@@ -2554,13 +2556,15 @@
       "node": "EDAM:format_3591",
       "definition": "A versatile bitmap format.",
       "status": "decided",
-      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20",
+      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20; its NCIT equivalent recorded by [image formats are the EDAM rows; Dab MAT layout] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md): a migrated JH image body's NCIT format is written as this term",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIT:C70631"
+      ],
       "synonyms": []
     },
     {
@@ -2568,13 +2572,15 @@
       "node": "EDAM:format_3603",
       "definition": "PNG is a file format for image compression.",
       "status": "decided",
-      "decided": "registered 2026-10-20 beside the other EDAM image formats",
+      "decided": "registered 2026-10-20 beside the other EDAM image formats; its NCIT equivalent recorded by [image formats are the EDAM rows; Dab MAT layout] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md): a migrated JH image body's NCIT format is written as this term",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIT:C85437"
+      ],
       "synonyms": []
     },
     {
@@ -17328,40 +17334,12 @@
       "synonyms": []
     },
     {
-      "name": "double Gaussian fit",
-      "node": "",
-      "definition": "Fitting a direction tuning curve with a double Gaussian function (two Gaussians 180 degrees apart on a baseline) to estimate preferred direction, orientation and tuning width.",
-      "status": "staged",
-      "decided": "Proposed (not decided): a technique placeholder for `method.term` under [calculator provenance is software and technique] (Decided by Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md: \"The technique terms go on the term sheet\"); the term itself, its wording and its node are NOT decided; an existing ontology term is to be searched first (T19)",
-      "first_used_in": "no dataset yet: the method.term DID-matlab's migration writes for orientation_direction_tuning_calculation (ndi.calc.vis.oridir, ndi.app.oridirtuning)",
-      "obsolete": false,
-      "number_unit": false,
-      "canonical_unit": false,
-      "factor": false,
-      "equivalent": [],
-      "synonyms": []
-    },
-    {
-      "name": "Priebe speed tuning fit",
-      "node": "",
-      "definition": "Fitting responses over spatial and temporal frequency with the Priebe et al. (2006) speed tuning function, with the speed tuning exponent free, held at 0 and held at 1, to estimate speed tuning.",
-      "status": "staged",
-      "decided": "Proposed (not decided): a technique placeholder for `method.term` under [calculator provenance is software and technique] (Decided by Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md: \"The technique terms go on the term sheet\"); the term itself, its wording and its node are NOT decided; an existing ontology term is to be searched first (T19)",
-      "first_used_in": "no dataset yet: the method.term DID-matlab's migration writes for speed_tuning_calculation (ndi.calc.vis.speed_tuning)",
-      "obsolete": false,
-      "number_unit": false,
-      "canonical_unit": false,
-      "factor": false,
-      "equivalent": [],
-      "synonyms": []
-    },
-    {
-      "name": "Hartley reverse correlation",
-      "node": "",
-      "definition": "Estimating a spatiotemporal receptive field by spike-triggered averaging of a Hartley-basis stimulus sequence, with the null cumulative probability of each point.",
-      "status": "staged",
-      "decided": "Proposed (not decided): a technique placeholder for `method.term` under [calculator provenance is software and technique] (Decided by Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md: \"The technique terms go on the term sheet\"); the term itself, its wording and its node are NOT decided; an existing ontology term is to be searched first (T19)",
-      "first_used_in": "no dataset yet: the method.term DID-matlab's migration writes for receptive_field_calculation (ndi.calc.vis.hartley)",
+      "name": "reverse correlation technique",
+      "node": "wikidata:Q104861664",
+      "definition": "method used in psychological and neurophysiological research",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-11 [Hartley is reverse correlation], did_v2_go_forward_class_audit.md: the Hartley calculation's method.term, the general technique (the definition is Wikidata's description, rechecked 2026-12-11); the calculation's class says it is Hartley",
+      "first_used_in": "DID-matlab generic migration (v1 hartley_calc, the receptive_field_calculation's method.term; +migrators_j/private/jTechniqueTerm.m): 20211116, 210 hartley_calc documents",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
