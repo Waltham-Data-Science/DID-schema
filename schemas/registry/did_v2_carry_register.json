@@ -1566,7 +1566,7 @@
       "fields": [
         "any field, block or edge the class's NDI template does not define"
       ],
-      "when": "the v1 document holds a field, block or edge outside its class's NDI template at the locked main, which the migrator therefore does not read (DID-matlab migrators on the raw v1 path; NDI-matlab second pass)",
+      "when": "the v1 document holds a field, block or edge outside its class's NDI template at the locked main, which the migrator therefore does not read (DID-matlab migrators on the raw v1 path; NDI-matlab second pass); and (Jess Haley, 2026-12-11, [section-only classes fold in]) a standalone document of a v1 class that only ever appears as a section inside another document (DID-matlab did2.convert.sectionOnlyClasses: app, calculator, epochid, stimulus_response, stimulus_response_scalar_parameters, ngrid, geneExpression, imageStack_parameters, hartley_reverse_correlation, reverse_correlation, speed_tuning_bootstrap, epochclocktimes, filter, mock), which is malformed; that decision supersedes the rows a standalone ngrid (carry-123), hartley_reverse_correlation (carry-168), reverse_correlation (carry-169) and speed_tuning_bootstrap (carry-203) were carried under, which are removed",
       "kind": "malformed",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -1890,25 +1890,6 @@
         "the axis description of the data body it describes, as [misc singletons] maps its fields"
       ],
       "decides": "which data body the parameters describe",
-      "resolved_by": "each dataset's import (not yet written)",
-      "kind_basis": "decided"
-    },
-    {
-      "id": "carry-123",
-      "v1_class": "ngrid",
-      "fields": [
-        "the whole document"
-      ],
-      "when": "a standalone `ngrid` (no NDI writer makes one): it names no statement for its sampled_body (DID-matlab +migrators/ngrid.m)",
-      "kind": "needs_mapping",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "ngrid with no statement carried"
-      },
-      "homes": [
-        "a sampled_body under the statement each dataset names"
-      ],
-      "decides": "which statement holds the grid's values",
       "resolved_by": "each dataset's import (not yet written)",
       "kind_basis": "decided"
     },
@@ -2600,38 +2581,6 @@
       "kind_basis": "decided"
     },
     {
-      "id": "carry-168",
-      "v1_class": "hartley_reverse_correlation",
-      "fields": [
-        "the whole document (the class has no v2 class and no migrator)"
-      ],
-      "when": "always: a v1 `hartley_reverse_correlation` (an NDIcalc-vis-matlab template, at the commit in tools/sibling_lock.json) has no v2 class, so it is carried whole as v1, the untouched v1 source (DID-matlab v1_to_v2.m, did2.convert.noMigratorCarryRows). A v2 class and migrator for it replace this row (did-schema #260).",
-      "kind": "awaiting_home",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "last rename-pass classes"
-      },
-      "issue": "Waltham-Data-Science/did-schema#286",
-      "home": "none decided: a v2 class and a migrator for it (did-schema #260)",
-      "kind_basis": "proposed"
-    },
-    {
-      "id": "carry-169",
-      "v1_class": "reverse_correlation",
-      "fields": [
-        "the whole document (the class has no v2 class and no migrator)"
-      ],
-      "when": "always: a v1 `reverse_correlation` (an NDIcalc-vis-matlab template, at the commit in tools/sibling_lock.json) has no v2 class, so it is carried whole as v1, the untouched v1 source (DID-matlab v1_to_v2.m, did2.convert.noMigratorCarryRows). A v2 class and migrator for it replace this row (did-schema #260).",
-      "kind": "awaiting_home",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "last rename-pass classes"
-      },
-      "issue": "Waltham-Data-Science/did-schema#286",
-      "home": "none decided: a v2 class and a migrator for it (did-schema #260)",
-      "kind_basis": "proposed"
-    },
-    {
       "id": "carry-170",
       "v1_class": "element",
       "fields": [
@@ -3269,25 +3218,6 @@
       "scope": "field"
     },
     {
-      "id": "carry-203",
-      "v1_class": "speed_tuning_bootstrap",
-      "fields": [
-        "the whole document (no v2 target is decided for it)"
-      ],
-      "when": "always: a v1 `speed_tuning_bootstrap` (NDIcalc-vis-matlab ca03e33 `ndi_common/database_documents/vision/speed_tuning_bootstrap.json`, added by VH-Lab/NDIcalc-vis-matlab#109) has no decided V_eta target; it is carried whole as v1 and counted rather than quarantined (DID-matlab +did2/+convert/noMigratorCarryRows.m)",
-      "kind": "needs_mapping",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "bootstrap classes carried for now"
-      },
-      "homes": [
-        "a calculation under the tuning model plan (did_v2_tuning_model_plan.md), to be proposed in Waltham-Data-Science/did-schema#503"
-      ],
-      "decides": "the V_eta target of the class",
-      "resolved_by": "a decided target for the class (Waltham-Data-Science/did-schema#503)",
-      "kind_basis": "decided"
-    },
-    {
       "id": "carry-204",
       "v1_class": "speedtuning_bootstrap_calc",
       "fields": [
@@ -3343,6 +3273,66 @@
       "decides": "the session membership of an entity no interaction names, and the assertions about it",
       "resolved_by": "the dataset's own import (Waltham-Data-Science/did-schema#414)",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-207",
+      "v1_class": "stimulus_tuningcurve",
+      "fields": [
+        "independent_variable_label"
+      ],
+      "when": "a migrated tuning curve whose v1 `independent_variable_label` the axis terms (named from `independent_parameter`) do not restate: the curve converts, and the label text is held in the migration report's carried fields (DID-matlab did2.convert.tuningLabelNote, from +migrators_j/private/jCalculation.m); it was the last line of the curve's notes until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage"
+      },
+      "homes": [
+        "none in the generic migration: the axis is named by its terms ([tuning axes named from the varied property]); the v1 display label is kept only in the report"
+      ],
+      "decides": "whether a dataset's display label for a tuning axis is worth a home of its own",
+      "resolved_by": "a dataset import that needs the display label",
+      "kind_basis": "decided",
+      "scope": "field"
+    },
+    {
+      "id": "carry-208",
+      "v1_class": "lightsheetZarrPyramid",
+      "fields": [
+        "pyramid_name"
+      ],
+      "when": "a migrated lightsheet pyramid that names a source file (`source_file_id`) and states its NGFF multiscales name: the observation converts, and the name is held in the migration report's carried fields until DID-matlab's batch pass did2.convert.foldGenericFiles writes it into the description of the source's store body and removes it from the report; it stays there when no store body is made (the source record is carried as v1, or the fold is refused). It rode in the observation's notes after a separator until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage"
+      },
+      "homes": [
+        "the description of the pyramid's store body (an opaque_body of the observation), written by the batch pass"
+      ],
+      "decides": "whether the store body is made, which needs the pyramid's source record in the batch",
+      "resolved_by": "did2.convert.foldGenericFiles, with the source record in the batch",
+      "kind_basis": "decided",
+      "scope": "field"
+    },
+    {
+      "id": "carry-209",
+      "v1_class": "lightsheetZarrPyramid",
+      "fields": [
+        "pyramid_type"
+      ],
+      "when": "a migrated lightsheet pyramid that names a source file (`source_file_id`) and states its NGFF multiscales type: the observation converts, and the type is held in the migration report's carried fields until DID-matlab's batch pass did2.convert.foldGenericFiles writes it into the description of the source's store body and removes it from the report; it stays there when no store body is made (the source record is carried as v1, or the fold is refused). It rode in the observation's notes after a separator until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage"
+      },
+      "homes": [
+        "the description of the pyramid's store body (an opaque_body of the observation), written by the batch pass"
+      ],
+      "decides": "whether the store body is made, which needs the pyramid's source record in the batch",
+      "resolved_by": "did2.convert.foldGenericFiles, with the source record in the batch",
+      "kind_basis": "decided",
+      "scope": "field"
     }
   ]
 }
