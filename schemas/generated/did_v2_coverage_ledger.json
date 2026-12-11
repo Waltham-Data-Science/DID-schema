@@ -786,9 +786,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1323,
+          "accepted_lines": 1346,
           "accepted_lines_by_kind": {
-            "Decided by": 1203,
+            "Decided by": 1226,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9471,6 +9471,190 @@
               "tag": "tenets T21 and T22",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [tenets T21 and T22]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3026,
+              "kind": "Decided by",
+              "tag": "corpora first",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [corpora first]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3028,
+              "kind": "Decided by",
+              "tag": "section-only classes fold in",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3030,
+              "kind": "Decided by",
+              "tag": "writer spellings are read",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [writer spellings are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3032,
+              "kind": "Decided by",
+              "tag": "one real class per calculator",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [one real class per"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3034,
+              "kind": "Decided by",
+              "tag": "calculator provenance is software and technique",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [calculator provenance is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3036,
+              "kind": "Decided by",
+              "tag": "receptive field value retires",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [receptive field value"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3038,
+              "kind": "Decided by",
+              "tag": "contrast fits name their frequency",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [contrast fits name their"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3040,
+              "kind": "Decided by",
+              "tag": "model fit drops field paths",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [model fit drops field"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3042,
+              "kind": "Decided by",
+              "tag": "unit offsets when needed",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [unit offsets when"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3044,
+              "kind": "Decided by",
+              "tag": "presentation file decoded",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [presentation file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3046,
+              "kind": "Decided by",
+              "tag": "notes are not storage",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [notes are not storage]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3048,
+              "kind": "Decided by",
+              "tag": "migration record restored",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [migration record"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3050,
+              "kind": "Decided by",
+              "tag": "relation binding required",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [relation binding"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3052,
+              "kind": "Decided by",
+              "tag": "pipeline wording",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [pipeline wording]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3054,
+              "kind": "Decided by",
+              "tag": "no performer edge yet",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [no performer edge yet]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3056,
+              "kind": "Decided by",
+              "tag": "epoch searches read shared times",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [epoch searches read"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3058,
+              "kind": "Decided by",
+              "tag": "orphan report unchanged",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [orphan report unchanged]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3060,
+              "kind": "Decided by",
+              "tag": "aligned clocks by owner and origin",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [aligned clocks by owner"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3062,
+              "kind": "Decided by",
+              "tag": "no rig edges on calculations",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [no rig edges on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3064,
+              "kind": "Decided by",
+              "tag": "reader lookup in NDI code",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [reader lookup in NDI"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3066,
+              "kind": "Decided by",
+              "tag": "table rows need a dataset map",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [table rows need a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3068,
+              "kind": "Decided by",
+              "tag": "element identifier keeps its reference",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [element identifier keeps"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3070,
+              "kind": "Decided by",
+              "tag": "purpose retires",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [purpose retires]"
             },
             {
               "document": "did_v2_image_model_plan.md",
