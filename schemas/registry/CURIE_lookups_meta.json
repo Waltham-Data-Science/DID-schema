@@ -812,8 +812,8 @@
             "uri_style": "direct",
             "approximate": false,
             "documentation": "openMINDS controlled-term instances, identified by openMINDS's own stable ids: the @id of an instance file under openMINDS_instances instances/latest/terminologies/<terminology>/ is https://openminds.om-i.org/instances/<terminology>/<name>, written openminds:<terminology>/<name> (e.g. openminds:technique/calciumImaging, openminds:semanticDataType/derivedData). Registered for the dataset technique and data type value sets (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md [census terms] T2 and [dataset form terms]); read from openMINDS_instances main 3750716 (2026-10-21). Not in Bioregistry (bioregistry.io/api/registry/openminds: 'Prefix not found', 2026-10-26). Expansion rule: 'openminds:technique/X' -> 'https://openminds.om-i.org/instances/technique/X'.",
-            "pattern": "^[A-Za-z]+/[A-Za-z0-9_-]+$",
-            "pattern_source": "ours: the path of an openMINDS instance @id after /instances/ (<terminology>/<name>); all 231 technique and semanticDataType ids at openMINDS_instances 3750716 match it",
+            "pattern": "^[A-Za-z]+/[A-Za-z0-9_.-]+$",
+            "pattern_source": "ours: the path of an openMINDS instance @id after /instances/ (<terminology>/<name>); all 231 technique and semanticDataType ids at openMINDS_instances 3750716 match it; '.' admitted in the name for content type ids such as contentTypes/application_vnd.spike2.sonpy.son (openMINDS_instances 0f00cf8; Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md [Spike2 files are the openMINDS content type])",
             "spelling": "openminds",
             "spelling_source": "the decision [census terms] (Jess Haley, 2026-10-26) names the prefix `openminds:`; openMINDS states no CURIE form of its own",
             "synonyms": []

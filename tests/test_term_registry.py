@@ -223,8 +223,13 @@ def test_the_decided_closed_value_lists():
     # [stimulator is SNOMED CT Stimulator] (2026-10-30)
     eq = nodes("Equipment Type")
     assert len(eq) == 17 and eq[0] == "wikidata:Q1952355" and "SNOMEDCT:36645008" in eq
+    # [epoch file format variable] with [format values are the best term from any
+    # vocabulary] (Jess Haley, 2026-12-11): the rig file formats decided so far
+    ef = nodes("epoch file format")
+    assert len(ef) == 9 and "openminds:contentTypes/application_vnd.spike2.sonpy.son" in ef
+    assert rows["epoch file format"]["entity_type"] == "device"
     failures, _, n = ctr.check_value_sets(ctr._load(ctr.SOURCE)["terms"], reg)
-    assert failures == [] and n == 4 + 1 + 2 + 206 + 40 + 227 + 4 + 17
+    assert failures == [] and n == 4 + 1 + 2 + 206 + 40 + 227 + 4 + 17 + 9
 
 
 def test_every_row_has_one_shape():
