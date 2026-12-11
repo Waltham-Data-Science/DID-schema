@@ -91,6 +91,9 @@ NON_ASCII = {"term_registry_meta.json", "class_disposition_meta.json",
 # in_progress"; `in_progress` is refused.
 DISPOSITIONS = {"persist", "retire"}
 PASSES = {"assertions", "distributive", "context", "nothing"}
+# [session placement is its own column] (Jess Haley, 2026-12-11): a yes/no
+# column on every relation row, apart from `passes`
+PLACES_CHILD = "places_child_in_parent_sessions"
 ENTRY_LISTS = ("conditions", "parameters")
 # the time_reference families governed by the uniqueness rule (#52, CHANGE 5)
 # unique by clock AND referent ([device clocks on one epoch], Jess Haley 2026-10-26)
@@ -375,14 +378,20 @@ def r9_bindings(t, meta):
 
 
 def r10_registry(t, reg):
-    """Every relation row says what it `passes` (12.16: no default); the
-    contributor roles are the CRediT set, each with a node."""
+    """Every relation row says what it `passes` (12.16: no default), and
+    whether it places its child in its parent's sessions
+    (`places_child_in_parent_sessions`, true or false, no default: Jess Haley,
+    2026-12-11 [session placement is its own column]); the contributor roles
+    are the CRediT set, each with a node."""
     bad, n = [], 0
     for r in reg.get("relation_bindings", []):
         n += 1
         if r.get("passes") not in PASSES:
             bad.append(f"relation `{r['relation']['name']}` passes {r.get('passes')!r}, "
                        f"not one of {sorted(PASSES)}")
+        if not isinstance(r.get(PLACES_CHILD), bool):
+            bad.append(f"relation `{r['relation']['name']}` {PLACES_CHILD} is "
+                       f"{r.get(PLACES_CHILD)!r}, not true or false")
     roles = next((f for f in t.doc("directed_relation")["fields"] if f["name"] == "roles"), None)
     if roles is None:
         bad.append("directed_relation declares no `roles`")
@@ -811,7 +820,7 @@ RULES = [
     ("R7 inherited edges (audit 2 D12)", lambda c: r7_inheritance(c["tree"])),
     ("R8 the time_reference uniqueness rule (#52)", lambda c: r8_referent_unique(c["tree"])),
     ("R9 bindings", lambda c: r9_bindings(c["tree"], c["meta"])),
-    ("R10 relation `passes` and contributor roles", lambda c: r10_registry(c["tree"], c["reg"])),
+    ("R10 relation `passes`, session placement and contributor roles", lambda c: r10_registry(c["tree"], c["reg"])),
     ("R11 CURIE prefix spelling", lambda c: r11_curies(c["tree"], c["reg"], c["curie"])),
     ("R12 source_unit and variable are bound terms", lambda c: r12_vocabulary_slots(c["tree"])),
     ("R13 one method shape, one entry", lambda c: r13_one_shape(c["tree"])),

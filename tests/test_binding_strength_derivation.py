@@ -404,10 +404,12 @@ def test_the_live_derivation_reports_its_denominator_first():
     # `participates in` RO:0000056.
     # 80 -> 81 on 2026-12-11 (Jess Haley [migration record restored]):
     # session_less_kinds 7 -> 8, class `migration`.
-    # 81 -> 83 on 2026-12-11 (Jess Haley [epoch file format variable], [clock
+    # 81 -> 82 on 2026-12-11 (Jess Haley [relations place by link and by
+    # containment]): session_less_kinds 8 -> 9, entity type protocol.
+    # 82 -> 84 on 2026-12-11 (Jess Haley [epoch file format variable], [clock
     # alignment terms]): subject_statement_bindings 13 -> 14, `epoch file
     # format`; relation_bindings 35 -> 36, `temporally aligned with` between rigs.
-    assert total == 83, f'registry row count moved: {total}'
+    assert total == 84, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
@@ -421,7 +423,7 @@ def test_the_live_derivation_reports_its_denominator_first():
     ("relation_bindings", 36),            # 31 -> 30, 2026-10-08; 30 -> 33, 2026-10-15; 33 -> 34, 2026-10-20; 34 -> 31, 2026-10-22 (-4 retired, +clock_alignment); 31 -> 33, 2026-11-01 (+2 undirected gene mappings, [undirected relation widened]); 33 -> 34, 2026-11-01 (+`connected to` RO:0002170, [probe wiring is a relation], [wiring relation term]); 34 -> 35, 2026-12-11 (+`participates in` RO:0000056, [every subject states its session], [every rig states its session]); 35 -> 36, 2026-12-11 (+`temporally aligned with` between rigs, [clock alignment terms])
     ("entity_field_bindings", 1),         # 3 -> 1: only entity.type, 2026-10-08
     ("entity_type_bindings", 19),         # new 2026-10-08
-    ("session_less_kinds", 8),            # new 2026-12-10 ([dataset-level documents have no session membership]), 7 rows; 7 -> 8, 2026-12-11: class `migration` ([migration record restored])
+    ("session_less_kinds", 9),            # new 2026-12-10 ([dataset-level documents have no session membership]), 7 rows; 7 -> 8, 2026-12-11: class `migration` ([migration record restored]); 8 -> 9, 2026-12-11: protocol ([relations place by link and by containment])
 ])
 def test_the_live_registry_lists_have_the_sizes_the_record_claims(list_name,
                                                                   expected):
