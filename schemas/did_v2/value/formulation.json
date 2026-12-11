@@ -12,7 +12,7 @@
         {
             "name": "ingredient_id",
             "mustBeNonEmpty": false,
-            "documentation": "What went in, in the order of `value.ingredients` (entry k describes edge k; the order carries no other meaning). A stock you made is a formulation; a live strain grown or suspended in it (bacteria in broth) is a `strain`.",
+            "documentation": "What went in, in the order of `formulation.ingredients` (entry k describes edge k; the order carries no other meaning). A stock you made is a formulation; a live strain grown or suspended in it (bacteria in broth) is a `strain`.",
             "must_refer_to_document_class": "chemical,formulation,entity",
             "multiple": true,
             "ordered": true,
@@ -265,7 +265,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Optional: the finished mixture's osmolarity (the `osmolar` slot).",
+                    "documentation": "Optional: the finished mixture's osmolarity, in the `osmolar` slot of its concentration cell and no other (rule `osmolarity_osmolar_slot`).",
                     "constraints": {}
                 }
             ]
@@ -275,10 +275,25 @@
         {
             "name": "ingredients_or_product",
             "fields": [
-                "value.ingredients",
+                "formulation.ingredients",
                 "product_id"
             ],
             "statement": "A formulation lists its `ingredients` or points at the `product` it was bought as (or both)."
+        },
+        {
+            "name": "one_canonical_slot",
+            "fields": [
+                "formulation.ingredients.concentration",
+                "formulation.osmolarity"
+            ],
+            "statement": "Each concentration in a formulation (an ingredient's final concentration, the osmolarity) fills exactly one canonical slot (did_v2_numeric_shape_plan.md [one shape for measured numbers]). Checked by DID-matlab did2.build (checkRules). The rule name is Proposed (not decided)."
+        },
+        {
+            "name": "osmolarity_osmolar_slot",
+            "fields": [
+                "formulation.osmolarity"
+            ],
+            "statement": "A formulation's `osmolarity` fills the `osmolar` slot of its concentration cell and no other ([bath ph and osmolarity are formulation fields]; the field's own documentation). Checked by DID-matlab did2.build (checkRules). The rule name is Proposed (not decided)."
         }
     ]
 }

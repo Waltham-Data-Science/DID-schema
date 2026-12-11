@@ -18,7 +18,7 @@
         {
             "name": "ingredient_id",
             "mustBeNonEmpty": false,
-            "documentation": "Optional: an ingredient of the formulation whose own amount this dose states, in the order of `value.ingredients` (entry k describes edge k, 0-based; the order carries no other meaning). Each one must also be an `ingredient_id` of the dose's formulation (rule `ingredient_in_formulation`). Used when the source gives the amount of one ingredient rather than of the whole mixture: 1 mg/kg of alprazolam, given in saline (Jess Haley, 2026-10-21 [dose per ingredient]).",
+            "documentation": "Optional: an ingredient of the formulation whose own amount this dose states, in the order of `dose.ingredients` (entry k describes edge k, 0-based; the order carries no other meaning). Each one must also be an `ingredient_id` of the dose's formulation (rule `ingredient_in_formulation`). Used when the source gives the amount of one ingredient rather than of the whole mixture: 1 mg/kg of alprazolam, given in saline (Jess Haley, 2026-10-21 [dose per ingredient]).",
             "must_refer_to_document_class": "chemical,formulation,entity",
             "multiple": true,
             "ordered": true,
@@ -133,7 +133,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Optional: how much per gram of the subject's body mass (mg/kg -> grams_per_gram 1e-6). Canonical slots name their full unit; fill what the source unit converts to.",
+                    "documentation": "Optional: how much per gram of the subject's body mass (mg/kg -> grams_per_gram 1e-6). Canonical slots name their full unit; exactly one is filled, the one the source unit converts to (rule `one_canonical_slot`).",
                     "constraints": {},
                     "fields": [
                         {
@@ -406,7 +406,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Optional: how much per gram of the subject's body mass (mg/kg -> grams_per_gram 1e-6). Canonical slots name their full unit; fill what the source unit converts to.",
+                            "documentation": "Optional: how much per gram of the subject's body mass (mg/kg -> grams_per_gram 1e-6). Canonical slots name their full unit; exactly one is filled, the one the source unit converts to (rule `one_canonical_slot`).",
                             "constraints": {},
                             "fields": [
                                 {
@@ -582,10 +582,10 @@
         {
             "name": "ingredients_match_edges",
             "fields": [
-                "value.ingredients",
+                "dose.ingredients",
                 "ingredient_id"
             ],
-            "statement": "`value.ingredients` has exactly one entry per `ingredient_id` edge on the dose, in the same order (entry k describes edge k, 0-based). Checkable on the dose alone."
+            "statement": "`dose.ingredients` has exactly one entry per `ingredient_id` edge on the dose, in the same order (entry k describes edge k, 0-based). Checkable on the dose alone."
         },
         {
             "name": "ingredient_in_formulation",
@@ -594,6 +594,14 @@
                 "formulation_id"
             ],
             "statement": "Each `ingredient_id` on a dose is also one of the `ingredient_id` edges of the formulation its `formulation_id` names. Not checkable on the dose alone -- it needs the formulation document -- so it is a batch (database) check, or a builder check when the formulation is at hand (Jess Haley, 2026-10-21 [dose per ingredient])."
+        },
+        {
+            "name": "one_canonical_slot",
+            "fields": [
+                "dose.amount_per_body_mass",
+                "dose.ingredients.amount_per_body_mass"
+            ],
+            "statement": "An amount per body mass, of the whole dose or of one ingredient, fills exactly one of grams_per_gram, liters_per_gram and moles_per_gram, the one its source unit converts to, as a concentration fills one canonical slot (did_v2_numeric_shape_plan.md [one shape for measured numbers]). Checked by DID-matlab did2.build (checkRules). The rule name is Proposed (not decided)."
         }
     ]
 }
