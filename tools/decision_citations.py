@@ -257,6 +257,52 @@ CITATIONS = {
     # The recording line names `daqreader_*_epochdata_ingested`; the mfdaq
     # subtype is one of them and was cited by nothing before.
     "daqreader_mfdaq_epochdata_ingested": [_REC_2026_10_21],
+
+    # -- ADDED 2026-12-10: Jess Haley's `Decided by` lines in the go-forward
+    # audit that name these classes and decide their current disposition. Each
+    # line's text names the class; a line it supersedes is not cited.
+    # [v1 passthroughs accepted] kept them v1; for spikewaves it is superseded
+    # by the two lines below (carry-101 retired, built in DID-matlab #438).
+    "spikewaves": [(_GFA, "spike waveforms are two calculations"),
+                   (_GFA, "spike waveforms built now")],
+    # "`dataset_session_info` ... is not retired and writes no V2 document".
+    "dataset_session_info": [(_GFA, "fit classes kept; session list rebuilt")],
+    # The design (global clock), its method and device-local carry (carry-126),
+    # the generic-stage carry with its element (drops carry-148), and the wait.
+    "oneepoch": [(_GFA, "oneepoch is a redundant calculation"),
+                 (_GFA, "oneepoch method is data combination"),
+                 (_GFA, "global-clock oneepoch carried with its element"),
+                 (_GFA, "oneepoch waits for a dataset")],
+    # [second pass carries labels and unknown clocks] governs the second pass
+    # too, but names only `ontologyLabelSubjects`, so it is not cited.
+    "ontologyLabel": [(_GFA, "v1 passthroughs accepted"),
+                      (_GFA, "labels are a field on what they label"),
+                      (_GFA, "ontologyLabel row split")],
+    "ontologyTableRow": [(_GFA, "table rows carried as v1")],
+    "binnedspikeratevm": [(_GFA, "unbuilt spike classes carry as needs home"),
+                          (_GFA, "voltage-to-firing-rate writers found")],
+    "distance_metadata": [(_GFA, "distance and its metadata are one statement"),
+                          (_GFA, "reshaped retire classes carried")],
+    # [five emitted sets confirmed] withdrew its item 5 "as already decided by
+    # [v1 passthroughs accepted] and [purpose written by the dataset map]".
+    "openminds_stimulus": [(_GFA, "v1 passthroughs accepted"),
+                           (_GFA, "purpose written by the dataset map"),
+                           (_GFA, "five emitted sets confirmed")],
+    "simple_calc": [(_GFA, "simple_calc carries as needs home")],
+    # carry-139 cites [one folder, final classes only], which names no class.
+    "site2channelmap": [(_GFA, "site map waits with contact geometry")],
+    "spike_clusters": [(_GFA, "spike clusters wait for a dataset"),
+                       (_GFA, "unbuilt spike classes carry as needs home")],
+    "SpikeInterfaceSortingOutputs": [(_GFA, "spike interface sorting carried as v1")],
+    # Supersedes [transfer method keeps its node] and the transfer cases of
+    # [broken transfer values are malformed] for the generic stage.
+    "treatment_transfer": [(_GFA, "treatment transfer stays v1")],
+    # carry-141 / carry-142 cite [one folder, final classes only], which names
+    # neither class; their homes wait (#286).
+    "vmneuralresponseresiduals": [(_GFA, "v1 passthroughs accepted"),
+                                  (_GFA, "voltage-to-firing-rate writers found")],
+    "vmspikesummary": [(_GFA, "v1 passthroughs accepted"),
+                       (_GFA, "voltage-to-firing-rate writers found")],
 }
 
 

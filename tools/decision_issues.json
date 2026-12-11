@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-10T22:46:58Z",
+    "fetched_at": "2026-12-11T17:09:36Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -49,6 +49,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Dab corpus test reads only the Dabrowska dataset (Dab.zip also holds corpus B)"
+        },
+        "vh-lab/did-matlab#642": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Relation endpoint types (child_types/parent_types) are never checked"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
