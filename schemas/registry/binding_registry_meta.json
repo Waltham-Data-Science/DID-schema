@@ -2184,12 +2184,12 @@
             "node_form": "curie",
             "values": [
                 {
-                    "node": "openminds:contentTypes/application_vnd.spike2.sonpy.son",
-                    "name": "application/vnd.spike2.sonpy.son"
-                },
-                {
                     "node": "EMPTY:0000549",
                     "name": "Intan RHD format"
+                },
+                {
+                    "node": "openminds:contentTypes/application_vnd.spike2.sonpy.son",
+                    "name": "application/vnd.spike2.sonpy.son"
                 },
                 {
                     "node": "EMPTY:0000550",
@@ -2219,8 +2219,7 @@
                     "node": "EMPTY:0000556",
                     "name": "Dabrowska lab MAT layout"
                 }
-            ],
-            "notes": "A rig device's epoch file format assertions: one per kind of file its epochs contain, the format as the value and the file name pattern as one condition (variable EDAM:data_1352 Regular expression). Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md [rig output file format assertions], [epoch file format variable]; the values are a closed list of the format terms decided one by one ([format values are the best term from any vocabulary]): [Spike2 files are the openMINDS content type], [Intan RHD format term], [VH-Lab and NDI probe list formats], [VH-Lab stimulus file formats] (NewStim stimulus record MAT layout not yet minted), [rig clock alignment shape], [image formats are the EDAM rows; Dab MAT layout]."
+            ]
         }
     ],
     "relation_bindings": [
@@ -2955,8 +2954,8 @@
                 "name": "temporally aligned with"
             },
             "class": "directed_relation",
-            "child_role": "the rig (the data acquisition system's device entity) whose clock is mapped from: v1 filefind's daqsystem1, whose epoch holds the synchronization file; for filematch, one of each rig pair migration finds sharing that many files in an epoch ([rig clock alignment shape])",
-            "parent_role": "the rig whose clock is mapped to: v1 filefind's daqsystem2. The relation's method.term is shared recording file clock alignment (EMPTY:0000557) or synchronization file clock alignment (EMPTY:0000558), with the parameter minimum matching file paths (EMPTY:0000431); a clock_alignment points at the rig relation it was computed under (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md [clock alignment terms])",
+            "child_role": "the rig whose clock's times are mapped (a v1 filefind rule's daqsystem1, whose epochs hold the synchronization file); the method names the technique ([rig clock alignment shape], [clock alignment terms], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)",
+            "parent_role": "the rig whose clock the times are mapped onto (a v1 filefind rule's daqsystem2)",
             "child_types": [
                 "device"
             ],

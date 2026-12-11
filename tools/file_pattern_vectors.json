@@ -1,11 +1,11 @@
 {
-    "description": "Test vectors for tools/check_file_patterns.py (rig file patterns: I-Regexp, RFC 9485, at most one pair of parentheses; Decided by Jess Haley, 2026-12-11 [file patterns are I-Regexp], amended by [epochs are equal stems]). The valid patterns are the translations of the v1 patterns in the B, Dab, 20211116, Soph and PRED corpora (DID-matlab did2.convert.rigfiles.translate); `matches` maps a relative path to the stem Python re.fullmatch gives ('' for a pattern with no parentheses); `rejects` are paths the pattern must not match. DID-matlab's testRigFilePatterns uses the same vectors.",
+    "description": "Test vectors for tools/check_file_patterns.py (rig file patterns: I-Regexp, RFC 9485, at most one pair of parentheses; Decided by Jess Haley, 2026-12-11 [file patterns are I-Regexp], amended by [epochs are equal stems]). The valid patterns are the translations of the v1 patterns in the B, Dab, 20211116, Soph and PRED corpora (DID-matlab did2.convert.rigfiles.translate); `matches` maps a relative path to the stem Python re.fullmatch gives ('' for a pattern with no parentheses); `rejects` are paths the pattern must not match, among them files in folders v1's navigator never searched (a translation keeps v1's depth and scope, [one defined file pattern syntax]). DID-matlab's testRigFilePatterns uses the same vectors.",
     "valid": [
         {"pattern": "([^/]+)/reference\\.txt", "matches": {"t00001/reference.txt": "t00001"}, "rejects": ["t00001/referenceXtxt", "reference.txt", "a/b/reference.txt", "t00001/reference.txt-old"]},
-        {"pattern": "([^/]+)/.*\\.rhd", "matches": {"t00001/x.rhd": "t00001"}, "rejects": ["t00001/x.rhd.bak", "x.rhd"]},
+        {"pattern": "([^/]+)/[^/]*\\.rhd", "matches": {"t00001/x.rhd": "t00001"}, "rejects": ["t00001/x.rhd.bak", "x.rhd", "t00001/sub/x.rhd"]},
         {"pattern": "([^/]+)/vhintan_channelgrouping\\.txt", "matches": {"t1/vhintan_channelgrouping.txt": "t1"}},
         {"pattern": "([^/]+)/vhintan_intan2spike2time\\.txt", "matches": {"t1/vhintan_intan2spike2time.txt": "t1"}},
-        {"pattern": "([^/]+)/.*\\.smr", "matches": {"t1/spike2data.smr": "t1"}},
+        {"pattern": "([^/]+)/[^/]*\\.smr", "matches": {"t1/spike2data.smr": "t1"}, "rejects": ["t1/a/b.smr"]},
         {"pattern": "([^/]+)/vhspike2_channelgrouping\\.txt", "matches": {"t1/vhspike2_channelgrouping.txt": "t1"}},
         {"pattern": "([^/]+)/stimtimes\\.txt", "matches": {"t1/stimtimes.txt": "t1"}},
         {"pattern": "([^/]+)/verticalblanking\\.txt", "matches": {"t1/verticalblanking.txt": "t1"}},
@@ -13,8 +13,8 @@
         {"pattern": "([^/]+)/spike2data\\.smr", "matches": {"t1/spike2data.smr": "t1"}},
         {"pattern": "(.+)\\.mat", "matches": {"Mar 24 2021/Pre/experiment002trial006.mat": "Mar 24 2021/Pre/experiment002trial006"}},
         {"pattern": "(.+)\\.epochprobemap\\.txt", "matches": {"a/x.epochprobemap.txt": "a/x"}},
-        {"pattern": "(.+)_[0-9]{6}_[0-9]{6}\\.rhd", "matches": {"rat1_201010_093015.rhd": "rat1"}, "rejects": ["rat1_20101_093015.rhd"]},
-        {"pattern": "(.+)_[0-9]{6}_[0-9]{6}\\._epochprobemap\\.txt", "matches": {"rat1_201010_093015._epochprobemap.txt": "rat1"}},
+        {"pattern": "([^/]+)_[0-9]{6}_[0-9]{6}\\.rhd", "matches": {"rat1_201010_093015.rhd": "rat1"}, "rejects": ["rat1_20101_093015.rhd", "sub/rat1_201010_093015.rhd"]},
+        {"pattern": "([^/]+)_[0-9]{6}_[0-9]{6}\\._epochprobemap\\.txt", "matches": {"rat1_201010_093015._epochprobemap.txt": "rat1"}},
         {"pattern": "reference\\.txt", "matches": {"reference.txt": ""}},
         {"pattern": "[#]x|a{2,3}[^_\\]-]", "matches": {"#x": "", "aab": ""}},
         {"pattern": "\\^literal[$]", "matches": {"^literal$": ""}}
