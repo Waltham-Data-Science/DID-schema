@@ -1071,7 +1071,10 @@ says when to make the group.)*
   instrument or software of statements, or as an end of a relation — the set is ONE entity
   of `type` group, with its finer kind as a term (cohort, ensemble, software pipeline,
   electrode array, …), and each member is linked to it by `member_of`. Statements point at
-  the group once; they never list its members.
+  the group once; they never list its members. A pipeline group's members may be `method`
+  documents as well as entities: a method with more than one step is a pipeline group whose
+  member methods carry their order on `member_of` (Jess Haley, 2026-12-01 [multi-step methods
+  are pipelines]; wording, 2026-12-11 [pipeline wording]).
 - **Standing, not per statement.** A group exists apart from the statements that use it and
   is reused by all of them; it is never minted per statement (T17).
 - **Order lives on the membership.** When members have an order (a pipeline's steps, an
