@@ -94,7 +94,7 @@ DEL-B = delete after fixing the pointers listed in section 4; ASK.
 | 57 | did_v2_study_plan.md | study, instance_of, awarded_to, roles | 10-22 | 25 | 24 | 21 | check_binding_governance, coverage | KEEP-P |
 | 58 | did_v2_subject_calculation_plan.md | subject_calculation family | 09-29 | 25 | 3 | 9 | decision_citations | KEEP-P |
 | 59 | did_v2_tenet_audit.md | tenet audit of the class set | 10-22 | 46 | 5 | 19 | decision_citations, tenet_map | KEEP-P |
-| 60 | did_v2_tenets.md | tenets T1-T20 | 10-22 | 81 | 9 | 36 | tenet_map, check_veta_viewer, check_signoff…, coverage; web; 2 workflows | KEEP-R |
+| 60 | did_v2_tenets.md | tenets T1-T22 | 10-22 | 81 | 9 | 36 | tenet_map, check_veta_viewer, check_signoff…, coverage; web; 2 workflows | KEEP-R |
 | 61 | did_v2_term_registry_plan.md | term registry (T19) | 10-22 | 15 | 9 | 16 | check_term_registry, gates | KEEP-P |
 | 62 | did_v2_time_reference_family_plan.md | time_reference family scoping ("nothing built") | 08-21 | 12 | 1 | 7 | decision_citations | KEEP-P (MERGE? see 4) |
 | 63 | did_v2_time_reference_model_plan.md | time_reference model | 10-02 | 48 | 6 | 24 | status_board | KEEP-P |

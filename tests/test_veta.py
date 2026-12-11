@@ -3930,8 +3930,10 @@ def test_chemical_formulation_dose_are_documents_with_one_how_much_each():
     assert di["must_refer_to_document_class"] == ing["must_refer_to_document_class"]
     assert di["multiple"] and di["ordered"] and di["min_count"] == 0
     assert di["mustBeNonEmpty"] is False
+    # one_canonical_slot since 2026-12-11 ([one shape for measured numbers]:
+    # an amount per body mass fills one slot; DID-matlab checkRules first)
     assert {r["name"] for r in RECORDS["dose"][1]["rules"]} == {
-        "ingredients_match_edges", "ingredient_in_formulation"}
+        "ingredients_match_edges", "ingredient_in_formulation", "one_canonical_slot"}
     assert "route" not in d and "formulation" not in d
     assert {s["name"] for s in d["amount_per_body_mass"]["fields"]} >= {
         "grams_per_gram", "liters_per_gram", "moles_per_gram"}

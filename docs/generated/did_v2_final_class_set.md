@@ -6,11 +6,11 @@
 |---|--:|
 | ① Statement spine & genus | 12 |
 | ② Entities | 1 |
-| ③ Quantity & substance composites (value) | 46 |
+| ③ Quantity & substance composites (value) | 47 |
 | ④ Data-type leaf tier | 8 |
 | ⑤ time_reference family | 1 |
 | ⑥ data_body family | 2 |
-| ⑦ Acquisition & infra (keep) | 14 |
+| ⑦ Acquisition & infra (keep) | 13 |
 | **Persist total** | **84** |
 
 ## ① Statement spine & genus (12)
@@ -21,8 +21,8 @@
 
 Kinds of entity (19, the values of entity.type in entity_type_bindings): organism, cell culture, tissue, cell, Group, device, material entity, Organism Strain, Product, software, Person, organization, Grant, Data Set, Study, publication, protocol, Session, recording epoch.
 
-## ③ Quantity & substance composites (value) (46)
-`acceleration`, `angle`, `angular_velocity`, `area`, `capacitance`, `charge`, `chemical`, `concentration`, `conductance`, `contrast_sensitivity`, `count`, `current`, `datetime`, `dose`, `energy`, `force`, `formulation`, `fraction`, `frequency`, `gain`, `harmonic_component`, `humidity`, `intensity`, `irradiance`, `item`, `label`, `length`, `logical`, `mass`, `model_fit`, `ph`, `polynomial`, `position`, `power`, `pressure`, `resistance`, `score`, `substance_amount`, `temperature`, `term`, `text`, `time`, `tuning_curve`, `velocity`, `voltage`, `volume`
+## ③ Quantity & substance composites (value) (47)
+`acceleration`, `angle`, `angular_velocity`, `area`, `capacitance`, `charge`, `chemical`, `concentration`, `conductance`, `contrast_sensitivity`, `count`, `current`, `datetime`, `dose`, `energy`, `force`, `formulation`, `fraction`, `frequency`, `gain`, `harmonic_component`, `humidity`, `intensity`, `irradiance`, `item`, `label`, `length`, `logical`, `mass`, `model_fit`, `ph`, `polynomial`, `position`, `power`, `pressure`, `receptive_field`, `resistance`, `score`, `substance_amount`, `temperature`, `term`, `text`, `time`, `tuning_curve`, `velocity`, `voltage`, `volume`
 
 ## ④ Data-type leaf tier (8)
 `contrast_sensitivity_calculation`, `contrast_tuning_calculation`, `orientation_direction_tuning_calculation`, `receptive_field_calculation`, `spatial_frequency_tuning_calculation`, `speed_tuning_calculation`, `temporal_frequency_tuning_calculation`, `tuning_curve_calculation`
@@ -33,9 +33,12 @@ Kinds of entity (19, the values of entity.type in entity_type_bindings): organis
 ## ⑥ data_body family (2)
 `opaque_body`, `sampled_body`
 
-## ⑦ Acquisition & infra (keep) (14)
-`acquisition_configuration`, `acquisition_reader`, `clock_alignment`, `clock_alignment_configuration`, `clock_alignment_policy`, `coordinate_system`, `demo`, `document`, `epoch_file_pattern`, `epoch_parameter_reader`, `ingestion_manifest`, `method`, `migration`, `purpose`
+## ⑦ Acquisition & infra (keep) (13)
+`acquisition_configuration`, `acquisition_reader`, `clock_alignment`, `clock_alignment_configuration`, `clock_alignment_policy`, `coordinate_system`, `demo`, `document`, `epoch_file_pattern`, `epoch_parameter_reader`, `ingestion_manifest`, `method`, `migration`
 
 ---
 
 ## NOT in the final set (by disposition)
+
+**retire (1):**
+`purpose`

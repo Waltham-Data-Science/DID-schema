@@ -108,17 +108,21 @@
         "entity_id": {
             "classes": [
                 "method",
+                "migration",
                 "statement"
             ],
             "must_refer_to": {
                 "method": [
                     "entity"
                 ],
+                "migration": [
+                    "entity"
+                ],
                 "statement": [
                     "entity"
                 ]
             },
-            "meaning": "The entity a document is about or scoped to: the entity a statement describes, or the one entity a method's settings apply to.",
+            "meaning": "The entity a document is about or scoped to: the entity a statement describes, the one entity a method's settings apply to, or the dataset (else session) a migration record migrated.",
             "status": "Proposed (not decided)"
         },
         "epoch_file_pattern_id": {
@@ -481,7 +485,8 @@
                 "epoch_file_pattern",
                 "epoch_parameter_reader",
                 "interaction",
-                "method"
+                "method",
+                "migration"
             ],
             "must_refer_to": {
                 "acquisition_configuration": [
@@ -506,6 +511,9 @@
                     "entity"
                 ],
                 "method": [
+                    "entity"
+                ],
+                "migration": [
                     "entity"
                 ]
             },

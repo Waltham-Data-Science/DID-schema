@@ -417,7 +417,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a term, or a label naming the coefficient (its symbol in the model's equation). (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`.",
+                            "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a registered term ([fit symbols need term nodes]); the coefficient's symbol in the model's equation is `symbol`. (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`.",
                             "constraints": {},
                             "fields": [
                                 {

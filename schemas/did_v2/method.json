@@ -30,7 +30,7 @@
         {
             "name": "parent_id",
             "mustBeNonEmpty": false,
-            "documentation": "The named protocol this one is a variant of. LINEAGE ONLY -- it records origin, not precedence, and the variant carries a COMPLETE copy of every setting rather than a diff. Named for its role (T15: `parent_id`, the generic lineage edge). It may name a PIPELINE: an `entity` of type Group whose steps are `method` documents `member of` it ([a method's parent may be a pipeline] (Jess Haley, 2026-12-02, did_v2_go_forward_class_audit.md): `method.parent_id` refers to `method,entity`), as a v1 modification of a multi-step settings document is a variant of its pipeline.",
+            "documentation": "The named method (procedure and settings) this one is a variant of. LINEAGE ONLY -- it records origin, not precedence, and the variant carries a COMPLETE copy of every setting rather than a diff. Named for its role (T15: `parent_id`, the generic lineage edge). It may name a PIPELINE: an `entity` of type Group whose steps are `method` documents `member of` it ([a method's parent may be a pipeline] (Jess Haley, 2026-12-02, did_v2_go_forward_class_audit.md): `method.parent_id` refers to `method,entity`), as a v1 modification of a multi-step settings document is a variant of its pipeline.",
             "must_refer_to_document_class": "method,entity"
         }
     ],
@@ -46,7 +46,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The protocol's name, e.g. \"default\". OPTIONAL: a scoped variant need not be named. Decided by #73 item 54: this field, not `base.name` (did_v1 only), holds the name. NDI's readers that query `base.name` (spikeextractor.m:372, spikesorter.m:373) must read this field for V_eta documents -- a PR #76 checklist item.",
+            "documentation": "The method's name, e.g. \"default\". OPTIONAL: a scoped variant need not be named. Decided by #73 item 54: this field, not `base.name` (did_v1 only), holds the name. NDI's readers that query `base.name` for v1 settings documents read this field on a migrated database (NDI-matlab +app/spikeextractor.m and spikesorter.m: \"a migrated database: a `method` named by method.name\").",
             "constraints": {}
         },
         {
