@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1364,
+          "accepted_lines": 1366,
           "accepted_lines_by_kind": {
-            "Decided by": 1244,
+            "Decided by": 1246,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9608,6 +9608,22 @@
               "tag": "software components are named as their repo calls them",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [software components are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3108,
+              "kind": "Decided by",
+              "tag": "rig file questions settled",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [rig file questions"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3110,
+              "kind": "Decided by",
+              "tag": "VH-Lab and NDI probe list formats",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [VH-Lab and NDI probe"
             },
             {
               "document": "did_v2_image_model_plan.md",
