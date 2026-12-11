@@ -2180,8 +2180,8 @@
                 "name": "part of"
             },
             "class": "directed_relation",
-            "child_role": "the part (a portion of the whole's own material)",
-            "parent_role": "the whole",
+            "child_role": "the part (a portion of the whole's own material; or a software component, part of its program: [software components are named as their repo calls them], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)",
+            "parent_role": "the whole (or the program, a software entity at its version)",
             "child_types": [
                 "organism",
                 "cell culture",
@@ -2189,7 +2189,8 @@
                 "cell",
                 "Group",
                 "device",
-                "material entity"
+                "material entity",
+                "software"
             ],
             "parent_types": [
                 "organism",
@@ -2198,7 +2199,8 @@
                 "cell",
                 "Group",
                 "device",
-                "material entity"
+                "material entity",
+                "software"
             ],
             "timed": false,
             "ordered": false,
