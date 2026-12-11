@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-10T21:35:48Z",
+    "fetched_at": "2026-12-10T22:46:58Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -308,6 +308,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Carry daqreader_image_epochdata_ingested whole as v1 under carry-205"
+        },
+        "waltham-data-science/did-schema#535": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Generic migration: every v1 class gets a settled v2 home, every v2 class defensible"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
