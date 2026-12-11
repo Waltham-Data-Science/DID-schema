@@ -1286,7 +1286,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Fit-less interpolated summaries — typed, queryable. A LIST of entries (Jess Haley 2026-10-30 [interpolated values are a list]): one per reading of the curve, the one read from |response| marked by `response_transform`.",
+                    "documentation": "Fit-less interpolated summaries \u2014 typed, queryable. A LIST of entries (Jess Haley 2026-10-30 [interpolated values are a list]): one per reading of the curve, the one read from |response| marked by `response_transform`.",
                     "constraints": {},
                     "fields": [
                         {
@@ -1331,7 +1331,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Statistical significance sub-block — typed, queryable.",
+                    "documentation": "Statistical significance sub-block \u2014 typed, queryable.",
                     "constraints": {},
                     "fields": [
                         {

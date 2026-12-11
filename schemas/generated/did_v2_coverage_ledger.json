@@ -10922,7 +10922,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 881,
+              "line": 896,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": null,
@@ -10930,7 +10930,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1183,
+              "line": 1198,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-20",
               "date": "2026-10-21",
@@ -10938,7 +10938,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1185,
+              "line": 1200,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": "2026-10-21",
@@ -10946,7 +10946,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1186,
+              "line": 1201,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet T20, group entities",
               "date": "2026-10-21",
@@ -10954,7 +10954,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1188,
+              "line": 1203,
               "kind": "Decided by",
               "tag": "tenet signature text",
               "date": "2026-10-22",
@@ -10962,7 +10962,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1190,
+              "line": 1205,
               "kind": "Decided by",
               "tag": "T1 and T5 signed",
               "date": "2026-10-22",
@@ -10970,7 +10970,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1192,
+              "line": 1207,
               "kind": "Decided by",
               "tag": "T2 time-varying property",
               "date": "2026-10-22",
@@ -10978,7 +10978,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1194,
+              "line": 1209,
               "kind": "Decided by",
               "tag": "ordered inputs",
               "date": "2026-10-22",
@@ -10986,7 +10986,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1196,
+              "line": 1211,
               "kind": "Decided by",
               "tag": "tenet stale names",
               "date": "2026-10-22",
