@@ -43,12 +43,28 @@ def test_the_inheriting_relations_are_the_ones_t17_names():
     # sample_of, instance_of; member_of; contained_in.
     assert by["assertions"] == {"BFO:0000050", "ENVO:01003004", "EMPTY:0000382"}
     assert by["distributive"] == {"RO:0002350"}
-    # connected to (RO:0002170, a probe's wiring to its rig's device) passes
-    # context so that the session index, which walks context relations
-    # ([session index walks relations], Jess Haley, 2026-12-11), places a probe
-    # named only by its wiring in its rig's sessions. Proposed (not decided):
-    # the row's change from `nothing`.
-    assert by["context"] == {"RO:0001025", "RO:0002170"}
+    # connected to (RO:0002170) passes nothing again: the session index no
+    # longer reads `passes` ([session placement is its own column], Jess
+    # Haley, 2026-12-11); it places a wired probe in its rig's sessions
+    # through `places_child_in_parent_sessions` (test below)
+    assert by["context"] == {"RO:0001025"}
+
+
+def test_session_placement_is_its_own_column():
+    """Decided by Jess Haley, 2026-12-11 [session placement is its own
+    column], [relations place by link and by containment]
+    (did_v2_go_forward_class_audit.md): every relation_bindings row carries a
+    yes/no `places_child_in_parent_sessions`, apart from `passes`; the rows
+    that say yes are the physical containment rows `part of`, `located in`,
+    `connected to`, and `sameAs`. [wiring places a probe in its rig's
+    sessions]: `connected to` is one of them."""
+    rows = _rows()
+    assert rows, "no relation_bindings rows read"
+    col = "places_child_in_parent_sessions"
+    bad = [r["relation"]["name"] for r in rows if not isinstance(r.get(col), bool)]
+    assert not bad, f"{len(bad)} of {len(rows)} row(s) without a true/false `{col}`: {bad}"
+    yes = {r["relation"]["node"] for r in rows if r[col]}
+    assert yes == {"BFO:0000050", "RO:0001025", "RO:0002170", "owl:sameAs"}
 
 
 def test_part_of_is_physical_and_records_use_included_in():
@@ -109,6 +125,9 @@ def test_dataset_level_kinds_are_a_closed_list():
     session membership] (did_v2_go_forward_class_audit.md): only a closed
     list of kinds may be session-less -- the dataset entity, people,
     organizations, funding, publications, software and method documents.
+    Decided by Jess Haley, 2026-12-11 [relations place by link and by
+    containment] (3): protocols join the list; strains, products and studies
+    stay off it.
     The registry lists them by entity type (node, as the entity type
     bindings register it) and by class name; DID-matlab's integrity check
     reads the list and reports any other v2 document with no session
@@ -120,7 +139,9 @@ def test_dataset_level_kinds_are_a_closed_list():
     types = {r["entity_type"]["node"] for r in rows if "entity_type" in r}
     classes = {r["class_name"] for r in rows if "class_name" in r}
     assert types == {"NCIT:C47824", "NCIT:C25190", "OBI:0000245", "NCIT:C16644",
-                     "IAO:0000311", "IAO:0000010"}
+                     "IAO:0000311", "IAO:0000010", "OBI:0000272"}
+    # strain, product, study
+    assert not types & {"NCIT:C14419", "schema:Product", "NCIT:C63536"}
     assert classes == {"method", "migration"}
     assert len(rows) == len(types) + len(classes), "one row per kind"
     bound = {r["node"]: r["type"] for r in reg["entity_type_bindings"]}

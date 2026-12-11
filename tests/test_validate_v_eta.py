@@ -100,6 +100,21 @@ def test_a_relation_without_passes_is_refused(tree):
     assert rc == 1 and "passes None" in out, out
 
 
+def test_a_relation_without_the_session_placement_column_is_refused(tree):
+    # [session placement is its own column] (Jess Haley, 2026-12-11): every
+    # relation row says true or false, apart from `passes`
+    for bad in (None, "yes"):
+        def plant(d, bad=bad):
+            r = d["relation_bindings"][0]
+            if bad is None:
+                r.pop("places_child_in_parent_sessions")
+            else:
+                r["places_child_in_parent_sessions"] = bad
+        _edit(_f(tree, "binding_registry_meta.json"), plant)
+        rc, out = _run(tree)
+        assert rc == 1 and f"places_child_in_parent_sessions is {bad!r}" in out, out
+
+
 def test_a_numbered_edge_is_refused(tree):
     def fn(d):
         d["depends_on"][0]["name"] = "thing_id_#"
