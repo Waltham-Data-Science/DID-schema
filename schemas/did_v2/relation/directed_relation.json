@@ -178,6 +178,10 @@
                         {
                             "node": "RO:0002170",
                             "name": "connected to"
+                        },
+                        {
+                            "node": "EMPTY:0000440",
+                            "name": "temporally aligned with"
                         }
                     ],
                     "strength": "preferred",

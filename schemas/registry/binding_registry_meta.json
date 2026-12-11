@@ -2171,6 +2171,55 @@
             "entity_type": "Study",
             "subject_defining": false,
             "node_form": "curie"
+        },
+        {
+            "variable": {
+                "node": "EMPTY:0000548",
+                "name": "epoch file format"
+            },
+            "class": "assertion",
+            "value_kind": "term",
+            "entity_type": "device",
+            "subject_defining": false,
+            "node_form": "curie",
+            "values": [
+                {
+                    "node": "EMPTY:0000549",
+                    "name": "Intan RHD format"
+                },
+                {
+                    "node": "openminds:contentTypes/application_vnd.spike2.sonpy.son",
+                    "name": "application/vnd.spike2.sonpy.son"
+                },
+                {
+                    "node": "EMPTY:0000550",
+                    "name": "VH-Lab reference list format"
+                },
+                {
+                    "node": "EMPTY:0000551",
+                    "name": "VH-Lab channel grouping format"
+                },
+                {
+                    "node": "EMPTY:0000552",
+                    "name": "NDI epoch probe map format"
+                },
+                {
+                    "node": "EMPTY:0000553",
+                    "name": "VH-Lab stimulus trigger times format"
+                },
+                {
+                    "node": "EMPTY:0000554",
+                    "name": "VH-Lab vertical blanking times format"
+                },
+                {
+                    "node": "EMPTY:0000555",
+                    "name": "linear clock mapping text format"
+                },
+                {
+                    "node": "EMPTY:0000556",
+                    "name": "Dabrowska lab MAT layout"
+                }
+            ]
         }
     ],
     "relation_bindings": [
@@ -2859,6 +2908,24 @@
             ],
             "parent_types": [
                 "time_reference"
+            ],
+            "timed": false,
+            "ordered": false,
+            "passes": "nothing"
+        },
+        {
+            "relation": {
+                "node": "EMPTY:0000440",
+                "name": "temporally aligned with"
+            },
+            "class": "directed_relation",
+            "child_role": "the rig whose clock's times are mapped (a v1 filefind rule's daqsystem1, whose epochs hold the synchronization file); the method names the technique ([rig clock alignment shape], [clock alignment terms], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)",
+            "parent_role": "the rig whose clock the times are mapped onto (a v1 filefind rule's daqsystem2)",
+            "child_types": [
+                "device"
+            ],
+            "parent_types": [
+                "device"
             ],
             "timed": false,
             "ordered": false,
