@@ -6,13 +6,13 @@
     "classes_citing": 73,
     "citations": 86,
     "citations_unresolved": 0,
-    "open_classes": 0,
+    "open_classes": 1,
     "by_state": {
       "decided": 73,
       "proposed (not decided)": 0
     },
     "open_by_state": {
-      "decided": 0,
+      "decided": 1,
       "proposed (not decided)": 0
     },
     "state_labels": {
@@ -1175,8 +1175,8 @@
     },
     "purpose": {
       "class_name": "purpose",
-      "disposition": "persist",
-      "open": false,
+      "disposition": "retire",
+      "open": true,
       "state": "decided",
       "state_label": "decided: cites a decision line that exists",
       "decided_in": {
@@ -1890,7 +1890,7 @@
         "packages_missing": [],
         "files_read": 544,
         "lines_read": 111116,
-        "classes_queried": 0,
+        "classes_queried": 1,
         "classes_emitted_as_document_class": 0,
         "unresolved_mint_sites": [
           "DID-matlab:convert/+entities/entityDoc.m:127 (assertion + kind)",
@@ -2039,7 +2039,7 @@
         "reports_with_survivor_data": 0,
         "corpora": [],
         "source_documents": 0,
-        "classes_queried": 0
+        "classes_queried": 1
       }
     },
     "state_labels": {
@@ -2049,11 +2049,92 @@
       "u_unmeasured": "(?) UNMEASURED -- no build evidence was ever taken"
     },
     "counts": {
-      "a_nothing_built": 0,
+      "a_nothing_built": 1,
       "b_built_awaiting_corpus_proof": 0,
       "c_corpus_zero_survivors": 0,
       "u_unmeasured": 0
     },
-    "classes": []
+    "classes": [
+      {
+        "class_name": "purpose",
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:9 [misc singletons]",
+        "state": "a_nothing_built",
+        "state_label": "(a) nothing built (the decision state is a separate column)",
+        "build_evidence": [],
+        "migrator_file": null,
+        "n_consuming_refs": 0,
+        "consuming_refs": [],
+        "n_emitted_class_refs": 0,
+        "emitted_class_refs": [],
+        "emission_counts_as_build": false,
+        "retired_by_decision_in_favour_of": null,
+        "emission_discounted": null,
+        "n_field_write_refs": 0,
+        "field_write_refs": [],
+        "n_named_refs": 1,
+        "named_refs": [
+          "DID-matlab:migrators_j/session.m:131 (named)"
+        ],
+        "n_comment_mentions": 31,
+        "comment_mentions": [
+          "DID-matlab:convert/epochMint.m:336 (comment_mention)",
+          "DID-matlab:convert/epochMint.m:3669 (comment_mention)",
+          "DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)",
+          "DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)",
+          "DID-matlab:convert/resolveOpenmindsCitations.m:1069 (comment_mention)",
+          "DID-matlab:convert/v1_to_v2.m:1162 (comment_mention)"
+        ],
+        "by_group": {
+          "per_document_migrator": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 1,
+            "named_refs": [
+              "DID-matlab:migrators_j/session.m:131 (named)"
+            ],
+            "n_comment_mentions": 25,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/Contents.m:388 (comment_mention)",
+              "DID-matlab:migrators_j/daqmetadatareader.m:139 (comment_mention)",
+              "DID-matlab:migrators_j/daqreader.m:156 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:380 (comment_mention)",
+              "DID-matlab:migrators_j/electrode_offset_voltage.m:126 (comment_mention)",
+              "DID-matlab:migrators_j/filenavigator.m:108 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 0,
+            "named_refs": [],
+            "n_comment_mentions": 6,
+            "comment_mentions": [
+              "DID-matlab:convert/epochMint.m:336 (comment_mention)",
+              "DID-matlab:convert/epochMint.m:3669 (comment_mention)",
+              "DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)",
+              "DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)",
+              "DID-matlab:convert/resolveOpenmindsCitations.m:1069 (comment_mention)",
+              "DID-matlab:convert/v1_to_v2.m:1162 (comment_mention)"
+            ]
+          }
+        },
+        "decided_targets": [],
+        "decided_targets_built": [],
+        "decided_targets_missing": [],
+        "survivors": null,
+        "survivors_by_corpus": {},
+        "build_evidence_measured": true,
+        "corpus_evidence_measured": false
+      }
+    ]
   }
 }

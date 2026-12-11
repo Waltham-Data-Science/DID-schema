@@ -693,14 +693,14 @@
         },
         {
             "class_name": "purpose",
-            "family": "core",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
                 "document"
             ],
-            "path": "schemas/did_v2/purpose.json",
-            "disposition": "persist",
-            "disposition_note": "Kept, to be renamed `purpose` with its edge to interactions only: [purpose class], Jess Haley 2026-10-27 (the rename waits on NDI-matlab's second pass)."
+            "path": "schemas/did_v2/retiring/purpose.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [purpose retires], Jess Haley 2026-12-11 (did_v2_go_forward_class_audit.md; supersedes [purpose class] and [purpose written by the dataset map]). A study's or dataset's purpose is a term assertion on that entity; Dab's before/after tetanus labels become a condition on each epoch's recordings, written by Dab's map. No generic step and no DID-matlab or NDI-matlab V2 code writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "receptive_field",

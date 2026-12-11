@@ -107,14 +107,16 @@ def test_dataset_level_kinds_are_a_closed_list():
     The registry lists them by entity type (node, as the entity type
     bindings register it) and by class name; DID-matlab's integrity check
     reads the list and reports any other v2 document with no session
-    membership as an orphan."""
+    membership as an orphan. Decided by Jess Haley, 2026-12-11 [migration
+    record restored] and [orphan report unchanged]: the `migration` record is
+    a session-less kind, the only one added."""
     reg = json.loads(REG.read_text())
     rows = reg["session_less_kinds"]
     types = {r["entity_type"]["node"] for r in rows if "entity_type" in r}
     classes = {r["class_name"] for r in rows if "class_name" in r}
     assert types == {"NCIT:C47824", "NCIT:C25190", "OBI:0000245", "NCIT:C16644",
                      "IAO:0000311", "IAO:0000010"}
-    assert classes == {"method"}
+    assert classes == {"method", "migration"}
     assert len(rows) == len(types) + len(classes), "one row per kind"
     bound = {r["node"]: r["type"] for r in reg["entity_type_bindings"]}
     for r in rows:
@@ -122,3 +124,4 @@ def test_dataset_level_kinds_are_a_closed_list():
             t = r["entity_type"]
             assert bound.get(t["node"]) == t["name"], t
     assert (ROOT / "schemas" / "did_v2" / "method.json").is_file()
+    assert (ROOT / "schemas" / "did_v2" / "migration.json").is_file()

@@ -15,22 +15,22 @@ else is **Proposed (not decided)**, whatever any prose says.
 | | count |
 |---|---|
 | target classes | 92 |
-| settled (persist) | 92 |
-| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 0 |
+| settled (persist) | 91 |
+| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 1 |
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |
-| **open classes in all** | **0** |
-| &nbsp;&nbsp;decided (cites a decision line), awaiting build | 0 |
+| **open classes in all** | **1** |
+| &nbsp;&nbsp;decided (cites a decision line), awaiting build | 1 |
 | &nbsp;&nbsp;**proposed (not decided), awaiting review** | **0** |
 
 | open-class BUILD/PROOF state (derived, see below) | count |
 |---|---|
-| (a) nothing built (the decision state is a separate column) | 0 |
+| (a) nothing built (the decision state is a separate column) | 1 |
 | (b) built, awaiting corpus proof | 0 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
 
-## What is actually left on the 0 open classes
+## What is actually left on the 1 open classes
 
 `in_progress` is a HAND-WRITTEN DECLARATION: every one of these classes is
 open because its hand-written `disposition` in `schemas/registry/did_v2_class_dispositions.json` is
@@ -53,7 +53,7 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: migrator lines inspected | 111116 |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 54707 |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | 56409 |
-| build: classes queried | 0 |
+| build: classes queried | 1 |
 | build: open classes MINTED as a document class | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a batch post-pass (rows overlap) | 0 |
@@ -72,11 +72,11 @@ an `unconverted_count`, so **state (c) cannot be reached by any class in**
 key measured nothing; its silence is not a zero. Point `--census` at a
 directory of corpus reports, or run the DID-matlab corpus gate.
 
-### Where the 0 open classes sit
+### Where the 1 open classes sit
 
 | state | classes |
 |---|---|
-| (a) nothing built (the decision state is a separate column) | 0 |
+| (a) nothing built (the decision state is a separate column) | 1 |
 | (b) built, awaiting corpus proof | 0 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
@@ -246,16 +246,25 @@ post-pass -- so no cell in this table is an undifferentiated count.
 
 | class | decision | state | build evidence | minted (M+B) | field writes (M+B) | named (M+B) | comments (M+B) | survivors |
 |---|---|---|---|---|---|---|---|---|
+| `purpose` | decided | (a) | *none* | - | - | 1 (1+0) | 31 (25+6) | n/a -- not measured |
+
+#### (a) nothing built (the decision state is a separate column) -- 1
+
+- `purpose` (decided) -- NAMED as a string value at 1 site(s), per-document migrator: `DID-matlab:migrators_j/session.m:131 (named)`; mentioned in 25 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/Contents.m:388 (comment_mention)`, `DID-matlab:migrators_j/daqmetadatareader.m:139 (comment_mention)`, `DID-matlab:migrators_j/daqreader.m:156 (comment_mention)`, `DID-matlab:migrators_j/daqsystem.m:380 (comment_mention)`, `DID-matlab:migrators_j/electrode_offset_voltage.m:126 (comment_mention)`, `DID-matlab:migrators_j/filenavigator.m:108 (comment_mention)` ...; mentioned in 6 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/epochMint.m:336 (comment_mention)`, `DID-matlab:convert/epochMint.m:3669 (comment_mention)`, `DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)`, `DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)`, `DID-matlab:convert/resolveOpenmindsCitations.m:1069 (comment_mention)`, `DID-matlab:convert/v1_to_v2.m:1162 (comment_mention)`
 
 ## Proposed (not decided) -- awaiting review
 
-DENOMINATOR: 0 open class(es); 0 cite no decision line that resolves.
+DENOMINATOR: 1 open class(es); 0 cite no decision line that resolves.
 
 None -- every open class cites a decision line that exists.
 
 ## Decided, awaiting build -- the open classes
 
-DENOMINATOR: 0 open class(es); 0 cite a decision line that exists. The decision column is the line's own text, not a summary.
+DENOMINATOR: 1 open class(es); 1 cite a decision line that exists. The decision column is the line's own text, not a summary.
+
+| class | targets built | decided in | decision |
+|---|---|---|---|
+| `purpose` | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9). | jess, 2026-08-09 -- `binaryseries_parameters` folds into the data_body model and is retired (its `time_type` is the time axis's new `datum_type`, its `data_type` the statement's, `data_dim` the axis count, `samples_re...` |
 
 ## Every decision citation
 
@@ -308,7 +317,7 @@ DENOMINATOR: 73 class(es) cite 86 decision line(s); 0 citation(s) do not resolve
 | `probe_geometry` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `projectvar` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [carried v1 validates against NDI templates]. "Decided by Jess Haley, 2026-10-27 [carried v1 validates" (did_v2_go_forward_class_audit.md:1504). |
-| `purpose` | persist | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [purpose class]. "Decided by Jess Haley, 2026-10-27 [purpose class]: (" (did_v2_go_forward_class_audit.md:1566). |
+| `purpose` | retire | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [purpose class]. "Decided by Jess Haley, 2026-10-27 [purpose class]: (" (did_v2_go_forward_class_audit.md:1566). |
 | `pyraview` | consumed by migrator (no tombstone) | 1 of 1 | [raw recording observation]. "TEAM-SIGN-OFF [raw recording observation]" (did_v2_recording_observation_plan.md:99).; [pyraview levels, amends the 2026-08-13 pyraview pyramid confirmation]. "TEAM-SIGN-OFF [pyraview levels, amends the 2026-08-13" (did_v2_recording_observation_plan.md:111). |
 | `session` | consumed by migrator (no tombstone) | 1 of 1 | [session]. "TEAM-SIGN-OFF [session]: jess@walthamdatascience.com /" (did_v2_go_forward_class_audit.md:664). |
 | `sorting_parameters` | consumed by migrator (no tombstone) | 1 of 1 | [spike processing parameters]. "TEAM-SIGN-OFF [spike processing parameters]: jess" (did_v2_method_parameters_plan.md:32). |
@@ -342,7 +351,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1323 decision line(s) accepted, 2 rejected; 45 cited by a class, 1278 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1346 decision line(s) accepted, 2 rejected; 45 cited by a class, 1301 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1430,6 +1439,29 @@ field). If one decides a class's disposition, that class should cite it.
 - every subject states its session. "Decided by Jess Haley, 2026-12-11 [every subject states its" (did_v2_go_forward_class_audit.md:3018).
 - every rig states its session. "Decided by Jess Haley, 2026-12-11 [every rig states its" (did_v2_go_forward_class_audit.md:3020).
 - tenets T21 and T22. "Decided by Jess Haley, 2026-12-11 [tenets T21 and T22]" (did_v2_go_forward_class_audit.md:3022).
+- corpora first. "Decided by Jess Haley, 2026-12-11 [corpora first]" (did_v2_go_forward_class_audit.md:3026).
+- section-only classes fold in. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028).
+- writer spellings are read. "Decided by Jess Haley, 2026-12-11 [writer spellings are" (did_v2_go_forward_class_audit.md:3030).
+- one real class per calculator. "Decided by Jess Haley, 2026-12-11 [one real class per" (did_v2_go_forward_class_audit.md:3032).
+- calculator provenance is software and technique. "Decided by Jess Haley, 2026-12-11 [calculator provenance is" (did_v2_go_forward_class_audit.md:3034).
+- receptive field value retires. "Decided by Jess Haley, 2026-12-11 [receptive field value" (did_v2_go_forward_class_audit.md:3036).
+- contrast fits name their frequency. "Decided by Jess Haley, 2026-12-11 [contrast fits name their" (did_v2_go_forward_class_audit.md:3038).
+- model fit drops field paths. "Decided by Jess Haley, 2026-12-11 [model fit drops field" (did_v2_go_forward_class_audit.md:3040).
+- unit offsets when needed. "Decided by Jess Haley, 2026-12-11 [unit offsets when" (did_v2_go_forward_class_audit.md:3042).
+- presentation file decoded. "Decided by Jess Haley, 2026-12-11 [presentation file" (did_v2_go_forward_class_audit.md:3044).
+- notes are not storage. "Decided by Jess Haley, 2026-12-11 [notes are not storage]" (did_v2_go_forward_class_audit.md:3046).
+- migration record restored. "Decided by Jess Haley, 2026-12-11 [migration record" (did_v2_go_forward_class_audit.md:3048).
+- relation binding required. "Decided by Jess Haley, 2026-12-11 [relation binding" (did_v2_go_forward_class_audit.md:3050).
+- pipeline wording. "Decided by Jess Haley, 2026-12-11 [pipeline wording]" (did_v2_go_forward_class_audit.md:3052).
+- no performer edge yet. "Decided by Jess Haley, 2026-12-11 [no performer edge yet]" (did_v2_go_forward_class_audit.md:3054).
+- epoch searches read shared times. "Decided by Jess Haley, 2026-12-11 [epoch searches read" (did_v2_go_forward_class_audit.md:3056).
+- orphan report unchanged. "Decided by Jess Haley, 2026-12-11 [orphan report unchanged]" (did_v2_go_forward_class_audit.md:3058).
+- aligned clocks by owner and origin. "Decided by Jess Haley, 2026-12-11 [aligned clocks by owner" (did_v2_go_forward_class_audit.md:3060).
+- no rig edges on calculations. "Decided by Jess Haley, 2026-12-11 [no rig edges on" (did_v2_go_forward_class_audit.md:3062).
+- reader lookup in NDI code. "Decided by Jess Haley, 2026-12-11 [reader lookup in NDI" (did_v2_go_forward_class_audit.md:3064).
+- table rows need a dataset map. "Decided by Jess Haley, 2026-12-11 [table rows need a" (did_v2_go_forward_class_audit.md:3066).
+- element identifier keeps its reference. "Decided by Jess Haley, 2026-12-11 [element identifier keeps" (did_v2_go_forward_class_audit.md:3068).
+- purpose retires. "Decided by Jess Haley, 2026-12-11 [purpose retires]" (did_v2_go_forward_class_audit.md:3070).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
@@ -1589,14 +1621,14 @@ field). If one decides a class's disposition, that class should cite it.
 - base naming. "TEAM-SIGN-OFF [base naming]: jess@walthamdatascience.com /" (did_v2_tenet_audit.md:525).
 - time dtype. "TEAM-SIGN-OFF [time dtype]: jess@walthamdatascience.com /" (did_v2_tenet_audit.md:529).
 - tenet amendments 2026-10-21. "TEAM-SIGN-OFF [tenet amendments 2026-10-21], below): one" (did_v2_tenets.md:881).
-- tenet amendments 2026-10-20. "TEAM-SIGN-OFF [tenet amendments 2026-10-20]: jess /" (did_v2_tenets.md:1180).
-- tenet amendments 2026-10-21. "TEAM-SIGN-OFF [tenet amendments 2026-10-21]" (did_v2_tenets.md:1182).
-- tenet T20, group entities. "TEAM-SIGN-OFF [tenet T20, group entities]" (did_v2_tenets.md:1183).
-- tenet signature text. "Decided by Jess Haley, 2026-10-22 [tenet signature text]" (did_v2_tenets.md:1185).
-- T1 and T5 signed. "Decided by Jess Haley, 2026-10-22 [T1 and T5 signed]: the" (did_v2_tenets.md:1187).
-- T2 time-varying property. "Decided by Jess Haley, 2026-10-22 [T2 time-varying" (did_v2_tenets.md:1189).
-- ordered inputs. "Decided by Jess Haley, 2026-10-22 [ordered inputs]: T20's" (did_v2_tenets.md:1191).
-- tenet stale names. "Decided by Jess Haley, 2026-10-22 [tenet stale names]: the" (did_v2_tenets.md:1193).
+- tenet amendments 2026-10-20. "TEAM-SIGN-OFF [tenet amendments 2026-10-20]: jess /" (did_v2_tenets.md:1183).
+- tenet amendments 2026-10-21. "TEAM-SIGN-OFF [tenet amendments 2026-10-21]" (did_v2_tenets.md:1185).
+- tenet T20, group entities. "TEAM-SIGN-OFF [tenet T20, group entities]" (did_v2_tenets.md:1186).
+- tenet signature text. "Decided by Jess Haley, 2026-10-22 [tenet signature text]" (did_v2_tenets.md:1188).
+- T1 and T5 signed. "Decided by Jess Haley, 2026-10-22 [T1 and T5 signed]: the" (did_v2_tenets.md:1190).
+- T2 time-varying property. "Decided by Jess Haley, 2026-10-22 [T2 time-varying" (did_v2_tenets.md:1192).
+- ordered inputs. "Decided by Jess Haley, 2026-10-22 [ordered inputs]: T20's" (did_v2_tenets.md:1194).
+- tenet stale names. "Decided by Jess Haley, 2026-10-22 [tenet stale names]: the" (did_v2_tenets.md:1196).
 - term registry. "TEAM-SIGN-OFF [term registry]: jess@walthamdatascience.com" (did_v2_term_registry_plan.md:31).
 - term registry closed value sets. "TEAM-SIGN-OFF [term registry closed value sets]" (did_v2_term_registry_plan.md:151).
 - developmental stage. "Decided by Jess Haley, 2026-10-22 [developmental stage]" (did_v2_term_registry_plan.md:180).
