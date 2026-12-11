@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1393,
+          "accepted_lines": 1396,
           "accepted_lines_by_kind": {
-            "Decided by": 1273,
+            "Decided by": 1276,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9840,6 +9840,30 @@
               "tag": "stimulus marker signal terms",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [stimulus marker signal"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3166,
+              "kind": "Decided by",
+              "tag": "every device pair aligned",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [every device pair"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3168,
+              "kind": "Decided by",
+              "tag": "clock alignment edge names",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [clock alignment edge"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3170,
+              "kind": "Decided by",
+              "tag": "a calendar-dated unframed time belongs to its entity's sessions",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [a calendar-dated"
             },
             {
               "document": "did_v2_image_model_plan.md",

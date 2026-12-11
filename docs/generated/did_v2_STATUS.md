@@ -357,7 +357,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1393 decision line(s) accepted, 2 rejected; 67 cited by a class, 1326 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1396 decision line(s) accepted, 2 rejected; 67 cited by a class, 1329 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1493,6 +1493,9 @@ field). If one decides a class's disposition, that class should cite it.
 - the walk fills in only; group-framed statements. "Decided by Jess Haley, 2026-12-11 [the walk fills in only" (did_v2_go_forward_class_audit.md:3160).
 - PRED rigs settled. "Decided by Jess Haley, 2026-12-11 [PRED rigs settled]" (did_v2_go_forward_class_audit.md:3162).
 - stimulus marker signal terms. "Decided by Jess Haley, 2026-12-11 [stimulus marker signal" (did_v2_go_forward_class_audit.md:3164).
+- every device pair aligned. "Decided by Jess Haley, 2026-12-11 [every device pair" (did_v2_go_forward_class_audit.md:3166).
+- clock alignment edge names. "Decided by Jess Haley, 2026-12-11 [clock alignment edge" (did_v2_go_forward_class_audit.md:3168).
+- a calendar-dated unframed time belongs to its entity's sessions. "Decided by Jess Haley, 2026-12-11 [a calendar-dated" (did_v2_go_forward_class_audit.md:3170).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
