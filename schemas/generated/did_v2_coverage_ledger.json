@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1402,
+          "accepted_lines": 1404,
           "accepted_lines_by_kind": {
-            "Decided by": 1282,
+            "Decided by": 1284,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9912,6 +9912,22 @@
               "tag": "field meanings batch 2",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [field meanings batch 2]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3184,
+              "kind": "Decided by",
+              "tag": "field meanings batch 3",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [field meanings batch 3]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3186,
+              "kind": "Decided by",
+              "tag": "an epoch file kept for a malformed element is malformed",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [an epoch file kept for a"
             },
             {
               "document": "did_v2_image_model_plan.md",
