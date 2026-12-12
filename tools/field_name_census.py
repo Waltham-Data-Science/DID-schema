@@ -67,7 +67,8 @@ WHAT IT REPORTS (denominators first, unconditionally -- operating rule 5)
     tree's, an edge name equal to a field name, and each decided aspect's tag.
 
 It decides nothing. Which of two meanings keeps a name is the team's (operating
-rule 4); a row's `status` says whether it is decided.
+rule 4); a row's `status` names each aspect a decision settled, with its tag,
+and every other aspect as Proposed (not decided) (`row_status`).
 
 WITH --enforce (the gate)
 -------------------------
@@ -159,6 +160,27 @@ ASPECTS = ("name", "meaning", "text_kind", "constraints", "type")
 EDGE_ASPECTS = ("name", "meaning", "targets")
 
 PROPOSED = "Proposed (not decided)"
+
+# The aspects every field row has, whether or not a decision settled them;
+# a row with a `text_kind` has that aspect too. `constraints` is per class
+# ([one meaning per name, per-class constraints]) and is listed only where a
+# decision settled it.
+ROW_ASPECTS = ("name", "meaning", "type")
+
+
+def row_status(row):
+    """The `status` a field row's `decided` implies: each decided aspect with
+    the tag of the line that decided it, then every aspect no line decided,
+    as Proposed (not decided). A row no decision names is PROPOSED."""
+    dec = row.get("decided") or {}
+    if not dec:
+        return PROPOSED
+    have = ROW_ASPECTS + (("text_kind",) if row.get("text_kind") else ())
+    done = [f"{a} ([{dec[a].get('tag')}])" for a in ASPECTS if a in dec]
+    done += [f"{a} ([{dec[a].get('tag')}])" for a in sorted(dec) if a not in ASPECTS]
+    rest = [a for a in ASPECTS if a in have and a not in dec]
+    return "Decided: " + ", ".join(done) + (
+        f"; {PROPOSED}: " + ", ".join(rest) if rest else "")
 
 
 class CensusError(Exception):
@@ -606,8 +628,9 @@ def target_check(rows, resolve=None):
     tags = sorted({(asp.get("tag") or "") for d in decided.values() for asp in d.values()})
     uncited = sorted((n, a) for n, asp in decided.items() for a, x in asp.items()
                      if f"[{x.get('tag')}]" not in " ".join(rows[n].get("decision") or []))
-    status_mismatch = sorted(n for n, r in rows.items()
-                             if bool(r.get("decided")) == (r.get("status") == PROPOSED))
+    # the status names exactly the decided aspects and their tags, and lists
+    # every other aspect as Proposed (not decided) (operating rule 4)
+    status_mismatch = sorted(n for n, r in rows.items() if r.get("status") != row_status(r))
     if resolve is None:
         try:
             import decision_citations as DC
