@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1400,
+          "accepted_lines": 1402,
           "accepted_lines_by_kind": {
-            "Decided by": 1280,
+            "Decided by": 1282,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9896,6 +9896,22 @@
               "tag": "a coefficient entry names its power",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [a coefficient entry"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3180,
+              "kind": "Decided by",
+              "tag": "field meanings batch 1",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [field meanings batch 1]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3182,
+              "kind": "Decided by",
+              "tag": "field meanings batch 2",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [field meanings batch 2]"
             },
             {
               "document": "did_v2_image_model_plan.md",
