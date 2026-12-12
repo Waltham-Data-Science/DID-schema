@@ -228,13 +228,16 @@ def test_the_decided_closed_value_lists():
     # decided formats with a node; NewStim's MAT layout is EMPTY:0000585 since
     # [grating defined; stims.mat start; four parents] (2)
     ff = nodes("epoch file format")
-    assert len(ff) == 10 and "EMPTY:0000549" in ff and "EMPTY:0000556" in ff
+    assert len(ff) == 12 and "EMPTY:0000549" in ff and "EMPTY:0000556" in ff
     assert "EMPTY:0000585" in ff
+    # [MPEG-4 and TIFF are epoch file formats]: the Haley rig's video and image
+    # files, by their registered EDAM rows
+    assert "EDAM:format_3997" in ff and "EDAM:format_3591" in ff
     # [stimulus marker signal terms]: one value, active-low pulse
     assert nodes("stimulus marker signal") == ["EMPTY:0000587"]
     assert "openminds:contentTypes/application_vnd.spike2.sonpy.son" in ff
     failures, _, n = ctr.check_value_sets(ctr._load(ctr.SOURCE)["terms"], reg)
-    assert failures == [] and n == 4 + 1 + 2 + 206 + 40 + 227 + 4 + 17 + 10 + 1
+    assert failures == [] and n == 4 + 1 + 2 + 206 + 40 + 227 + 4 + 17 + 12 + 1   # epoch file format: 12 ([MPEG-4 and TIFF are epoch file formats])
 
 
 def test_every_row_has_one_shape():

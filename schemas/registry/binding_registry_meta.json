@@ -2222,6 +2222,14 @@
                 {
                     "node": "EMPTY:0000585",
                     "name": "NewStim stimulus record MAT layout"
+                },
+                {
+                    "node": "EDAM:format_3997",
+                    "name": "MPEG-4"
+                },
+                {
+                    "node": "EDAM:format_3591",
+                    "name": "TIFF"
                 }
             ]
         },
