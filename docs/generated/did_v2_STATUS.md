@@ -391,7 +391,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1406 decision line(s) accepted, 2 rejected; 67 cited by a class, 1339 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1410 decision line(s) accepted, 2 rejected; 67 cited by a class, 1343 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1540,6 +1540,10 @@ field). If one decides a class's disposition, that class should cite it.
 - an epoch file kept for a malformed element is malformed. "Decided by Jess Haley, 2026-12-11 [an epoch file kept for a" (did_v2_go_forward_class_audit.md:3186).
 - labelled masks migrate; maps wait for the dataset map. "Decided by Jess Haley, 2026-12-12 [labelled masks migrate" (did_v2_go_forward_class_audit.md:3188).
 - hartley frame times rebuilt once the file is readable. "Decided by Jess Haley, 2026-12-12 [hartley frame times" (did_v2_go_forward_class_audit.md:3190).
+- MPEG-4 and TIFF are epoch file formats. "Decided by Jess Haley, 2026-12-12 [MPEG-4 and TIFF are" (did_v2_go_forward_class_audit.md:3192).
+- clock shift is in om:second-Time. "Decided by Jess Haley, 2026-12-12 [clock shift is in" (did_v2_go_forward_class_audit.md:3194).
+- a clock mapping points at its own device pair. "Decided by Jess Haley, 2026-12-12 [a clock mapping points" (did_v2_go_forward_class_audit.md:3196).
+- unnamed devices carry as v1. "Decided by Jess Haley, 2026-12-12 [unnamed devices carry as" (did_v2_go_forward_class_audit.md:3198).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
