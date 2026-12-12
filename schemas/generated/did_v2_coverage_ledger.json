@@ -773,9 +773,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1387,
+          "accepted_lines": 1406,
           "accepted_lines_by_kind": {
-            "Decided by": 1267,
+            "Decided by": 1286,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9794,6 +9794,158 @@
               "tag": "relations place by link and by containment",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [relations place by link"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3154,
+              "kind": "Decided by",
+              "tag": "rig v1 ids by own file; syncgraph rebuilt",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [rig v1 ids by own file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3156,
+              "kind": "Decided by",
+              "tag": "grating defined; stims.mat start; four parents",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [grating defined"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3158,
+              "kind": "Decided by",
+              "tag": "unreadable presentation file stays attached; term check after nodes",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [unreadable presentation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3160,
+              "kind": "Decided by",
+              "tag": "the walk fills in only; group-framed statements",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [the walk fills in only"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3162,
+              "kind": "Decided by",
+              "tag": "PRED rigs settled",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [PRED rigs settled]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3164,
+              "kind": "Decided by",
+              "tag": "stimulus marker signal terms",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [stimulus marker signal"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3166,
+              "kind": "Decided by",
+              "tag": "every device pair aligned",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [every device pair"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3168,
+              "kind": "Decided by",
+              "tag": "clock alignment edge names",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [clock alignment edge"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3170,
+              "kind": "Decided by",
+              "tag": "a calendar-dated unframed time belongs to its entity's sessions",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [a calendar-dated"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3172,
+              "kind": "Decided by",
+              "tag": "a response reaches its stimulator through its presentation",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [a response reaches its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3174,
+              "kind": "Decided by",
+              "tag": "element class not rebuilt is carried",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [element class not"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3176,
+              "kind": "Decided by",
+              "tag": "demo class retires; v1 demo deferred",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [demo class retires; v1"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3178,
+              "kind": "Decided by",
+              "tag": "a coefficient entry names its power",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [a coefficient entry"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3180,
+              "kind": "Decided by",
+              "tag": "field meanings batch 1",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [field meanings batch 1]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3182,
+              "kind": "Decided by",
+              "tag": "field meanings batch 2",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [field meanings batch 2]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3184,
+              "kind": "Decided by",
+              "tag": "field meanings batch 3",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [field meanings batch 3]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3186,
+              "kind": "Decided by",
+              "tag": "an epoch file kept for a malformed element is malformed",
+              "date": "2026-12-11",
+              "anchor": "Decided by Jess Haley, 2026-12-11 [an epoch file kept for a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3188,
+              "kind": "Decided by",
+              "tag": "labelled masks migrate; maps wait for the dataset map",
+              "date": "2026-12-12",
+              "anchor": "Decided by Jess Haley, 2026-12-12 [labelled masks migrate"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3190,
+              "kind": "Decided by",
+              "tag": "hartley frame times rebuilt once the file is readable",
+              "date": "2026-12-12",
+              "anchor": "Decided by Jess Haley, 2026-12-12 [hartley frame times"
             },
             {
               "document": "did_v2_image_model_plan.md",
