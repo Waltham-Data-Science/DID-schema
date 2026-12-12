@@ -53,7 +53,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The relation, as a term. Bound (preferred) to the directed rows of binding_registry_meta.relation_bindings, from which the allowed values are generated at build time (#73 audit 2 D5).",
+            "documentation": "The relation, as a term. Bound (required: did_v2_go_forward_class_audit.md [relation binding required], Jess Haley, 2026-12-11) to the directed rows of binding_registry_meta.relation_bindings, from which the allowed values are generated at build time (#73 audit 2 D5).",
             "constraints": {
                 "binding": {
                     "root": "did_relation_directed",
@@ -184,7 +184,7 @@
                             "name": "temporally aligned with"
                         }
                     ],
-                    "strength": "preferred",
+                    "strength": "required",
                     "source": "binding_registry_meta.relation_bindings"
                 }
             },
