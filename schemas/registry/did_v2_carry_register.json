@@ -3365,6 +3365,50 @@
       "issue": "Waltham-Data-Science/did-schema#535",
       "home": "none: given when a dataset holds one ([corpora first])",
       "kind_basis": "stated"
+    },
+    {
+      "id": "carry-212",
+      "v1_class": "daqsystem",
+      "fields": [
+        "depends_on(filenavigator_id)"
+      ],
+      "when": "on a schema that retires the configuration classes, the rig's filenavigator is not in the batch, so its epoch file kinds cannot be stated about its device (DID-matlab +migrators_j/daqsystem.m statedRig); no corpus has one",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "DAQ setup is statements about the rig"
+      },
+      "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-213",
+      "v1_class": "*",
+      "fields": [
+        "the whole document (a v1 filenavigator, daqreader, daqreader_ndr or daqmetadatareader)"
+      ],
+      "when": "on a schema that retires the configuration classes, no converted rig places its id: no daqsystem of the batch names it, or no stated kind of its rig's epoch files takes its id (DID-matlab +migrators_j/private/jRigSuccessor.m, did2.convert.rigPlan); no corpus has one",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "rig v1 ids by own file; syncgraph rebuilt"
+      },
+      "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-214",
+      "v1_class": "syncrule",
+      "fields": [
+        "the whole document"
+      ],
+      "when": "on a schema that retires the configuration classes, the rule relates no two rig devices of its session: a rule class no decision gives a relation (ndi.time.syncrule.commonTriggersOverlappingEpochs, ndi.time.syncrule.randomPulses), a filefind rule naming a rig its session does not hold exactly once, or a filematch rule in a session with fewer than two rigs (DID-matlab +migrators_j/syncrule.m statedRule, did2.convert.rigAlignments); no corpus has one",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "corpora first"
+      },
+      "issue": "Waltham-Data-Science/did-schema#414",
+      "home": "none: given when a dataset holds one ([corpora first])",
+      "kind_basis": "proposed"
     }
   ]
 }
