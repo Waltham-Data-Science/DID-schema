@@ -558,13 +558,13 @@
             "v1_class": "speed_tuning_bootstrap",
             "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "unknown",
-            "governance": "proposed (not decided)"
+            "governance": "decided"
           },
           {
             "v1_class": "speedtuning_bootstrap_calc",
             "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "unknown",
-            "governance": "proposed (not decided)"
+            "governance": "decided"
           }
         ],
         "genuinely_untouched_recorded_passthrough": 0,
@@ -680,23 +680,23 @@
       "governance": {
         "denominator": 120,
         "by_state": {
-          "decided": 87,
+          "decided": 89,
           "DISPUTED": 0,
           "citation UNRESOLVED": 0,
-          "proposed (not decided)": 33
+          "proposed (not decided)": 31
         },
         "signed_by": {
-          "cited by the class": 74,
+          "cited by the class": 76,
           "checked transcription on the row": 13
         },
         "join": {
           "rows_inspected": 120,
-          "rows_with_a_resolved_citation": 87,
+          "rows_with_a_resolved_citation": 89,
           "matched_on": {
-            "v1_class": 87
+            "v1_class": 89
           },
           "decided_by_document": {
-            "did_v2_go_forward_class_audit.md": 28,
+            "did_v2_go_forward_class_audit.md": 30,
             "did_v2_tenet_audit.md": 1,
             "did_v2_subject_calculation_plan.md": 1,
             "did_v2_spatial_transcriptomics_plan.md": 16,
@@ -722,7 +722,7 @@
           "unmoved_by_cause": {
             "the class cites a decision line that does not resolve": 0,
             "no citation names this class; a class it EMITS cites a decision": 0,
-            "no citation names this class, and the row has no V_eta class and no target either": 10,
+            "no citation names this class, and the row has no V_eta class and no target either": 8,
             "no decision citation names this class": 23
           },
           "unmoved_rows_by_cause": {
@@ -734,9 +734,7 @@
               "demoNDISeriesMixed",
               "hartley_reverse_correlation",
               "mock",
-              "reverse_correlation",
-              "speed_tuning_bootstrap",
-              "speedtuning_bootstrap_calc"
+              "reverse_correlation"
             ],
             "no decision citation names this class": [
               "base",
@@ -802,10 +800,10 @@
               "cited_by_classes": []
             }
           ],
-          "classes_citing": 88,
-          "citations_total": 114,
+          "classes_citing": 90,
+          "citations_total": 118,
           "citations_unresolved": [],
-          "lines_cited": 67,
+          "lines_cited": 69,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -9097,14 +9095,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 2973,
-              "kind": "Decided by",
-              "tag": "bootstrap classes carried for now",
-              "date": "2026-12-09",
-              "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 2975,
               "kind": "Decided by",
               "tag": "probe_geometry row corrected",
@@ -9166,14 +9156,6 @@
               "tag": "v2fr fit table waits for a dataset",
               "date": "2026-12-10",
               "anchor": "Decided by Jess Haley, 2026-12-10 [v2fr fit table waits for"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 2993,
-              "kind": "Decided by",
-              "tag": "bootstrap speed tuning waits for a dataset",
-              "date": "2026-12-10",
-              "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -22521,13 +22503,64 @@
       "second_pass": [],
       "how": "",
       "target_flags": "",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "bootstrap classes carried for now",
+        "resolved": true,
+        "line": 2973,
+        "kind": "Decided by",
+        "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
+        "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
+        "matches": 1,
+        "why": null,
+        "matched_name": "speed_tuning_bootstrap",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "bootstrap classes carried for now",
+          "resolved": true,
+          "line": 2973,
+          "kind": "Decided by",
+          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
+          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speed_tuning_bootstrap",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "bootstrap speed tuning waits for a dataset",
+          "resolved": true,
+          "line": 2993,
+          "kind": "Decided by",
+          "decision": "\"C\" (to Claude's options for Waltham-Data-Science/did-schema#503's proposal for `speedtuning_bootstrap_calc` and `speed_tuning_bootstrap`: (a) one calculation, the bootstrap fits as a `sampled_body`, and `uncertainty` and `tests` lists added to `model_fit`; (b) the same with `indexes` carried as a v1 field; (c) defer until a dataset holds them; no corpus holds either class, VH-Lab/NDIcalc-vis-matlab#109) neither class gets a V_eta target now; both stay carried whole under carry-203 and carry-204 ([bootstrap classes carried for now]), which are already built, until a dataset that holds them is imported. The proposal on #503 (P1-P3) is kept as the starting point. Build pending: did-schema, DID-matlab. Tracked in: Waltham-Data-Science/did-schema#503.",
+          "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speed_tuning_bootstrap",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "bootstrap classes carried for now",
+          "resolved": true,
+          "line": 2973,
+          "kind": "Decided by",
+          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
+          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speed_tuning_bootstrap",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [bootstrap classes carried for now] (as `speed_tuning_bootstrap`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2973. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -22713,13 +22746,64 @@
       "second_pass": [],
       "how": "",
       "target_flags": "",
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "bootstrap classes carried for now",
+        "resolved": true,
+        "line": 2973,
+        "kind": "Decided by",
+        "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
+        "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
+        "matches": 1,
+        "why": null,
+        "matched_name": "speedtuning_bootstrap_calc",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "bootstrap classes carried for now",
+          "resolved": true,
+          "line": 2973,
+          "kind": "Decided by",
+          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
+          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speedtuning_bootstrap_calc",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "bootstrap speed tuning waits for a dataset",
+          "resolved": true,
+          "line": 2993,
+          "kind": "Decided by",
+          "decision": "\"C\" (to Claude's options for Waltham-Data-Science/did-schema#503's proposal for `speedtuning_bootstrap_calc` and `speed_tuning_bootstrap`: (a) one calculation, the bootstrap fits as a `sampled_body`, and `uncertainty` and `tests` lists added to `model_fit`; (b) the same with `indexes` carried as a v1 field; (c) defer until a dataset holds them; no corpus holds either class, VH-Lab/NDIcalc-vis-matlab#109) neither class gets a V_eta target now; both stay carried whole under carry-203 and carry-204 ([bootstrap classes carried for now]), which are already built, until a dataset that holds them is imported. The proposal on #503 (P1-P3) is kept as the starting point. Build pending: did-schema, DID-matlab. Tracked in: Waltham-Data-Science/did-schema#503.",
+          "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speedtuning_bootstrap_calc",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "bootstrap classes carried for now",
+          "resolved": true,
+          "line": 2973,
+          "kind": "Decided by",
+          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
+          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speedtuning_bootstrap_calc",
+          "matched_on": "v1_class"
+        },
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [bootstrap classes carried for now] (as `speedtuning_bootstrap_calc`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2973. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
