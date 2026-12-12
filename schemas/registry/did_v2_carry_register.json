@@ -3365,6 +3365,20 @@
       "issue": "Waltham-Data-Science/did-schema#535",
       "home": "none: given when a dataset holds one ([corpora first])",
       "kind_basis": "stated"
+    },
+    {
+      "id": "carry-212",
+      "v1_class": "hartley_calc",
+      "fields": [
+        "hartley_reverse_correlation.frameTimes"
+      ],
+      "when": "its presentation's presentation_time.bin was read and the frame events written, and its `frameTimes` copy does not equal that presentation's channel-1 (display frame) events, from which NDIcalc-vis-matlab ndi.calc.vis.hartley computes them (stimevents(:,2)==1); equal within 1e-9 s relative to the largest time (NDI-matlab +migrate/+internal/hartleyFrameTimes.m, the second pass)",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "hartley frame times rebuilt once the file is readable"
+      },
+      "kind_basis": "proposed"
     }
   ]
 }
