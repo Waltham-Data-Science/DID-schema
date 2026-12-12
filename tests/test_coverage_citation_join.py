@@ -55,7 +55,10 @@ LEDGER_MD = os.path.join(DOCS, "generated", "did_v2_coverage_ledger.md")
 # (did-schema #522, 2026-12-09), which adds the four calculator classes no
 # migrator names: hartley_reverse_correlation, reverse_correlation,
 # speed_tuning_bootstrap and speedtuning_bootstrap_calc.
-V1_UNIVERSE = 120
+# 122: NDI-matlab main added the v1 templates imageFieldRegistration and
+# imageROI (16989342); the lock's NDI main moved to it on 2026-12-12
+# (did-schema #546).
+V1_UNIVERSE = 122
 
 
 def _ledger():

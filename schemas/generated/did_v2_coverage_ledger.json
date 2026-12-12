@@ -2,7 +2,7 @@
   "title": "V_eta migration coverage ledger",
   "description": "One row per did_v1 SOURCE class, from BOTH v1 writers: the NDI production templates (read from NDI-matlab `origin/main`, not a lagging feature branch) AND the vhlab app/calculator classes that appear in real corpora but ship no NDI template (footprint = a bespoke migrator that consumes them). Post-v1 DID intermediate classes (zarr, directory, the `*_observation` leaves, ...) are V_eta TARGETS, not v1 sources, and are excluded.",
   "summary": {
-    "total": 120,
+    "total": 122,
     "batch_pass": {
       "measured": true,
       "why": null,
@@ -23,7 +23,7 @@
       "missing": [],
       "invalid": [],
       "accounting_disagreement": [],
-      "denominator_rows": 120,
+      "denominator_rows": 122,
       "credited_rung_1": [
         {
           "v1_class": "epochid",
@@ -372,23 +372,23 @@
     },
     "by_disposition": {
       "consumed by migrator (no tombstone)": 95,
-      "UNMAPPED (needs a V_eta home)": 6,
+      "UNMAPPED (needs a V_eta home)": 8,
       "no V_eta home, no migrator -- UNVERIFIED": 17,
       "test/demo fixture (non-production)": 2
     },
     "by_source": {
-      "ndi": 109,
+      "ndi": 111,
       "app": 11
     },
     "with_migrator": 96,
-    "gaps": 6,
+    "gaps": 8,
     "no_target": {
-      "rows_naming_no_target": 38,
+      "rows_naming_no_target": 40,
       "by_reason": {
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "unrecorded": 28
+        "unrecorded": 30
       },
       "target_gaps": [
         "SpikeInterfaceSortingOutputs",
@@ -403,6 +403,8 @@
         "element_epoch",
         "geneExpression",
         "hartley_reverse_correlation",
+        "imageFieldRegistration",
+        "imageROI",
         "imageStack_parameters",
         "oneepoch",
         "ontologyLabel",
@@ -429,20 +431,20 @@
       "stimulus_presentation"
     ],
     "stage_rollup": {
-      "classified": 120,
+      "classified": 122,
       "unclassifiable": 0,
       "unclassifiable_rows": [],
       "headline": {
         "rung": 1,
         "name": "a migrator CONSUMES it",
-        "denominator": 120,
+        "denominator": 122,
         "yes": 102,
-        "no": 18,
+        "no": 20,
         "n/a": 0,
         "not measured": 0
       },
       "by_stage_reached": {
-        "0": 18,
+        "0": 20,
         "1": 21,
         "2": 17,
         "3": 64,
@@ -455,21 +457,21 @@
       "per_stage_state_counts": {
         "1": {
           "yes": 102,
-          "no": 18
+          "no": 20
         },
         "2": {
-          "not measured": 31,
+          "not measured": 33,
           "yes": 81,
           "n/a": 8
         },
         "3": {
-          "not measured": 31,
+          "not measured": 33,
           "yes": 62,
           "no": 19,
           "n/a": 8
         },
         "4": {
-          "not measured": 120
+          "not measured": 122
         }
       },
       "per_stage_satisfied_independently": {
@@ -479,26 +481,28 @@
         "4": 0
       },
       "capped": {
-        "denominator": 120,
+        "denominator": 122,
         "rows": 2,
         "row_names": [
           "base",
           "ensemble"
         ],
         "highest_rung_satisfied_independently_histogram": {
-          "0": 16,
+          "0": 18,
           "1": 23,
           "2": 19,
           "3": 62,
           "4": 0
         },
-        "genuinely_untouched": 10,
+        "genuinely_untouched": 12,
         "genuinely_untouched_rows": [
           "animalsubject",
           "calculator",
           "demoNDISeries",
           "demoNDISeriesMixed",
           "hartley_reverse_correlation",
+          "imageFieldRegistration",
+          "imageROI",
           "imageStack_parameters",
           "mock",
           "reverse_correlation",
@@ -533,6 +537,18 @@
           {
             "v1_class": "hartley_reverse_correlation",
             "disposition": "no V_eta home, no migrator -- UNVERIFIED",
+            "target_source": "unknown",
+            "governance": "proposed (not decided)"
+          },
+          {
+            "v1_class": "imageFieldRegistration",
+            "disposition": "UNMAPPED (needs a V_eta home)",
+            "target_source": "unknown",
+            "governance": "proposed (not decided)"
+          },
+          {
+            "v1_class": "imageROI",
+            "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "unknown",
             "governance": "proposed (not decided)"
           },
@@ -579,8 +595,8 @@
         ]
       },
       "no_target_recorded": {
-        "denominator": 120,
-        "rows": 39,
+        "denominator": 122,
+        "rows": 41,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
@@ -598,6 +614,8 @@
           "geneExpression",
           "hartley_reverse_correlation",
           "imageCollection",
+          "imageFieldRegistration",
+          "imageROI",
           "imageStack_parameters",
           "mock",
           "ngrid",
@@ -678,19 +696,19 @@
         "what_would_light_it_up": "a DID-matlab corpus run's `<corpus>-summary.json` reports reachable from this repo -- pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS. Each report must carry `source_census.by_class` (per v1 SOURCE class) plus `quarantine_count`, `fragment_count`, `reference_integrity.orphan_count` and `silent_loss.empty_required_dependency`."
       },
       "governance": {
-        "denominator": 120,
+        "denominator": 122,
         "by_state": {
           "decided": 87,
           "DISPUTED": 0,
           "citation UNRESOLVED": 0,
-          "proposed (not decided)": 33
+          "proposed (not decided)": 35
         },
         "signed_by": {
           "cited by the class": 74,
           "checked transcription on the row": 13
         },
         "join": {
-          "rows_inspected": 120,
+          "rows_inspected": 122,
           "rows_with_a_resolved_citation": 87,
           "matched_on": {
             "v1_class": 87
@@ -722,7 +740,7 @@
           "unmoved_by_cause": {
             "the class cites a decision line that does not resolve": 0,
             "no citation names this class; a class it EMITS cites a decision": 0,
-            "no citation names this class, and the row has no V_eta class and no target either": 10,
+            "no citation names this class, and the row has no V_eta class and no target either": 12,
             "no decision citation names this class": 23
           },
           "unmoved_rows_by_cause": {
@@ -733,6 +751,8 @@
               "demoNDISeries",
               "demoNDISeriesMixed",
               "hartley_reverse_correlation",
+              "imageFieldRegistration",
+              "imageROI",
               "mock",
               "reverse_correlation",
               "speed_tuning_bootstrap",
@@ -17407,6 +17427,182 @@
         "nothing_built": true,
         "nothing_satisfied": false,
         "only_excused": true,
+        "corpus_rung_state": "not measured"
+      }
+    },
+    {
+      "v1_class": "imageFieldRegistration",
+      "veta_class": null,
+      "disposition": "UNMAPPED (needs a V_eta home)",
+      "migrator": false,
+      "source": "ndi",
+      "nonprod": false,
+      "gap": true,
+      "targets": [],
+      "decided_targets": [],
+      "decided_targets_source": null,
+      "decided_signoff": null,
+      "target_source": "unknown",
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_account": null,
+      "no_target_signoff": null,
+      "target_gap": true,
+      "build_state": {
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
+        "schema_targets_missing": [],
+        "migrator_emits_decided_targets": false,
+        "has_per_class_migrator": false,
+        "batch_pass_consumers": [],
+        "batch_pass_emits": {},
+        "batch_pass_emits_decided_targets": false,
+        "helper_consumers": [],
+        "helper_emits": {},
+        "helper_emits_decided_targets": false,
+        "emitted_by_migrator": null,
+        "emitted_by_targets": [],
+        "emitted_by_emits_decided_targets": false
+      },
+      "carried": [],
+      "second_pass": [],
+      "how": "",
+      "target_flags": "",
+      "decided_by_citation": null,
+      "decision_citations": [],
+      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "governance": {
+        "state": "proposed (not decided)",
+        "signoff": null,
+        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+      },
+      "stage": {
+        "unclassifiable": false,
+        "unclassifiable_why": null,
+        "reached": 0,
+        "reached_name": "source identified",
+        "blocked_by": 1,
+        "blocked_by_state": "no",
+        "ladder": [
+          {
+            "stage": 1,
+            "name": "a migrator CONSUMES it",
+            "state": "no",
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+          },
+          {
+            "stage": 2,
+            "name": "its decided target classes EXIST in the build",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+          },
+          {
+            "stage": 3,
+            "name": "the migrator emits THE DECIDED targets",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+          },
+          {
+            "stage": 4,
+            "name": "CORPUS-PROVEN",
+            "state": "not measured",
+            "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
+          }
+        ],
+        "anomalies": [],
+        "highest_rung_satisfied_independently": 0,
+        "capped": false,
+        "nothing_built": true,
+        "nothing_satisfied": true,
+        "only_excused": false,
+        "corpus_rung_state": "not measured"
+      }
+    },
+    {
+      "v1_class": "imageROI",
+      "veta_class": null,
+      "disposition": "UNMAPPED (needs a V_eta home)",
+      "migrator": false,
+      "source": "ndi",
+      "nonprod": false,
+      "gap": true,
+      "targets": [],
+      "decided_targets": [],
+      "decided_targets_source": null,
+      "decided_signoff": null,
+      "target_source": "unknown",
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_account": null,
+      "no_target_signoff": null,
+      "target_gap": true,
+      "build_state": {
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
+        "schema_targets_missing": [],
+        "migrator_emits_decided_targets": false,
+        "has_per_class_migrator": false,
+        "batch_pass_consumers": [],
+        "batch_pass_emits": {},
+        "batch_pass_emits_decided_targets": false,
+        "helper_consumers": [],
+        "helper_emits": {},
+        "helper_emits_decided_targets": false,
+        "emitted_by_migrator": null,
+        "emitted_by_targets": [],
+        "emitted_by_emits_decided_targets": false
+      },
+      "carried": [],
+      "second_pass": [],
+      "how": "",
+      "target_flags": "",
+      "decided_by_citation": null,
+      "decision_citations": [],
+      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "governance": {
+        "state": "proposed (not decided)",
+        "signoff": null,
+        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+      },
+      "stage": {
+        "unclassifiable": false,
+        "unclassifiable_why": null,
+        "reached": 0,
+        "reached_name": "source identified",
+        "blocked_by": 1,
+        "blocked_by_state": "no",
+        "ladder": [
+          {
+            "stage": 1,
+            "name": "a migrator CONSUMES it",
+            "state": "no",
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+          },
+          {
+            "stage": 2,
+            "name": "its decided target classes EXIST in the build",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+          },
+          {
+            "stage": 3,
+            "name": "the migrator emits THE DECIDED targets",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+          },
+          {
+            "stage": 4,
+            "name": "CORPUS-PROVEN",
+            "state": "not measured",
+            "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
+          }
+        ],
+        "anomalies": [],
+        "highest_rung_satisfied_independently": 0,
+        "capped": false,
+        "nothing_built": true,
+        "nothing_satisfied": true,
+        "only_excused": false,
         "corpus_rung_state": "not measured"
       }
     },
