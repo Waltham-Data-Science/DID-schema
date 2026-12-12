@@ -15,22 +15,22 @@ else is **Proposed (not decided)**, whatever any prose says.
 | | count |
 |---|---|
 | target classes | 91 |
-| settled (persist) | 90 |
-| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 1 |
+| settled (persist) | 89 |
+| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 2 |
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |
-| **open classes in all** | **1** |
+| **open classes in all** | **2** |
 | &nbsp;&nbsp;decided (cites a decision line), awaiting build | 1 |
-| &nbsp;&nbsp;**proposed (not decided), awaiting review** | **0** |
+| &nbsp;&nbsp;**proposed (not decided), awaiting review** | **1** |
 
 | open-class BUILD/PROOF state (derived, see below) | count |
 |---|---|
 | (a) nothing built (the decision state is a separate column) | 1 |
-| (b) built, awaiting corpus proof | 0 |
+| (b) built, awaiting corpus proof | 1 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
 
-## What is actually left on the 1 open classes
+## What is actually left on the 2 open classes
 
 `in_progress` is a HAND-WRITTEN DECLARATION: every one of these classes is
 open because its hand-written `disposition` in `schemas/registry/did_v2_class_dispositions.json` is
@@ -53,9 +53,9 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: migrator lines inspected | 111116 |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 54707 |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | 56409 |
-| build: classes queried | 1 |
-| build: open classes MINTED as a document class | 0 |
-| build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
+| build: classes queried | 2 |
+| build: open classes MINTED as a document class | 1 |
+| build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 1 |
 | build: &nbsp;&nbsp;-- open classes minted in a batch post-pass (rows overlap) | 0 |
 | build: of those, discounted (decision retires the class) | 0 |
 | build: `document_class` writes whose class name is a VARIABLE | 23 |
@@ -72,12 +72,12 @@ an `unconverted_count`, so **state (c) cannot be reached by any class in**
 key measured nothing; its silence is not a zero. Point `--census` at a
 directory of corpus reports, or run the DID-matlab corpus gate.
 
-### Where the 1 open classes sit
+### Where the 2 open classes sit
 
 | state | classes |
 |---|---|
 | (a) nothing built (the decision state is a separate column) | 1 |
-| (b) built, awaiting corpus proof | 0 |
+| (b) built, awaiting corpus proof | 1 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
 
@@ -246,21 +246,28 @@ post-pass -- so no cell in this table is an undifferentiated count.
 
 | class | decision | state | build evidence | minted (M+B) | field writes (M+B) | named (M+B) | comments (M+B) | survivors |
 |---|---|---|---|---|---|---|---|---|
+| `demo` | proposed (not decided) | (b) | 2 consuming reference(s) (2 batch post-pass); minted as a document class at 1 site(s) (1 per-document migrator) | 1 (1+0) | 1 (1+0) | 1 (1+0) | 42 (32+10) | n/a -- not measured |
 | `purpose` | decided | (a) | *none* | - | - | 1 (1+0) | 31 (25+6) | n/a -- not measured |
 
 #### (a) nothing built (the decision state is a separate column) -- 1
 
 - `purpose` (decided) -- NAMED as a string value at 1 site(s), per-document migrator: `DID-matlab:migrators_j/session.m:131 (named)`; mentioned in 25 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/Contents.m:388 (comment_mention)`, `DID-matlab:migrators_j/daqmetadatareader.m:139 (comment_mention)`, `DID-matlab:migrators_j/daqreader.m:156 (comment_mention)`, `DID-matlab:migrators_j/daqsystem.m:380 (comment_mention)`, `DID-matlab:migrators_j/electrode_offset_voltage.m:126 (comment_mention)`, `DID-matlab:migrators_j/filenavigator.m:108 (comment_mention)` ...; mentioned in 6 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/epochMint.m:336 (comment_mention)`, `DID-matlab:convert/epochMint.m:3669 (comment_mention)`, `DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)`, `DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)`, `DID-matlab:convert/resolveOpenmindsCitations.m:1069 (comment_mention)`, `DID-matlab:convert/v1_to_v2.m:1162 (comment_mention)`
 
+#### (b) built, awaiting corpus proof -- 1
+
+- `demo` (proposed (not decided)) -- consumed at 2 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:16 (guard)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:23 (guard)`; MINTED as a document class at 1 site(s), per-document migrator: `DID-matlab:migrators_j/private/jDemoFold.m:160 (emitted_class)`; a block of this name is WRITTEN at 1 site(s), per-document migrator: `DID-matlab:migrators_j/private/jDemoFold.m:165 (field_write)`; NAMED as a string value at 1 site(s), per-document migrator: `DID-matlab:migrators_j/private/jDemoFold.m:164 (named)`; mentioned in 32 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/Contents.m:677 (comment_mention)`, `DID-matlab:migrators_j/Contents.m:679 (comment_mention)`, `DID-matlab:migrators_j/Contents.m:681 (comment_mention)`, `DID-matlab:migrators_j/Contents.m:683 (comment_mention)`, `DID-matlab:migrators_j/Contents.m:685 (comment_mention)`, `DID-matlab:migrators_j/Contents.m:687 (comment_mention)` ...; mentioned in 10 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:25 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:26 (comment_mention)` ...
+
 ## Proposed (not decided) -- awaiting review
 
-DENOMINATOR: 1 open class(es); 0 cite no decision line that resolves.
+DENOMINATOR: 2 open class(es); 1 cite no decision line that resolves.
 
-None -- every open class cites a decision line that exists.
+| class | citations that did not resolve |
+|---|---|
+| `demo` | none recorded |
 
 ## Decided, awaiting build -- the open classes
 
-DENOMINATOR: 1 open class(es); 1 cite a decision line that exists. The decision column is the line's own text, not a summary.
+DENOMINATOR: 2 open class(es); 1 cite a decision line that exists. The decision column is the line's own text, not a summary.
 
 | class | targets built | decided in | decision |
 |---|---|---|---|
