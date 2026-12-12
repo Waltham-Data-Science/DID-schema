@@ -243,11 +243,14 @@ def test_the_live_run_prints_its_denominator_first(flag):
 # recorded targets (did-schema #414 step 2): report-only
 # --------------------------------------------------------------------------
 
-def _decided(aspects):
-    return {"status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {a: {"tag": t, "what": "x"} for a, t in aspects.items()},
-            "decision": [f"Decided by Jess Haley, 2026-12-01 [{t}] (doc)"
-                         for t in sorted(set(aspects.values()))]}
+def _decided(aspects, text_kind=None):
+    row = {"decided": {a: {"tag": t, "what": "x"} for a, t in aspects.items()},
+           "decision": [f"Decided by Jess Haley, 2026-12-01 [{t}] (doc)"
+                        for t in sorted(set(aspects.values()))]}
+    if text_kind:
+        row["text_kind"] = text_kind
+    row["status"] = FNC.row_status(row)
+    return row
 
 
 def _never_resolves(document, tag):
@@ -256,8 +259,8 @@ def _never_resolves(document, tag):
 
 def test_targets_and_text_kinds_are_reported_with_what_they_rest_on():
     rows = {
-        "a": {"type": "char", "target_name": "ab", "text_kind": "file_pattern",
-              **_decided({"name": "t1", "text_kind": "t2"})},
+        "a": {"type": "char", "target_name": "ab",
+              **_decided({"name": "t1", "text_kind": "t2"}, text_kind="file_pattern")},
         "b": {"type": "char", "target_name": "ab", **_decided({"name": "t1"})},
         "c": {"type": "char", "target_name": "d", "text_kind": "regex",
               "status": "Proposed (not decided)"},
@@ -284,6 +287,40 @@ def test_a_decided_aspect_not_cited_or_a_status_that_disagrees_is_reported():
     assert r["unknown_aspects"] == [("b", "colour")]
     assert r["status_mismatch"] == ["b"]
     assert r["tags_resolved"] == 0
+
+
+def test_a_status_names_the_decided_aspects_and_lists_the_rest_as_proposed():
+    """Operating rule 4: a status says which aspects a line decided, with its tag,
+    and which no line decided; it never reads as more decided than `decided`."""
+    assert FNC.row_status({"type": "char"}) == "Proposed (not decided)"
+    row = _decided({"meaning": "field meanings batch 2"})
+    assert row["status"] == ("Decided: meaning ([field meanings batch 2]); "
+                             "Proposed (not decided): name, type")
+    both = _decided({"name": "b3", "meaning": "b3"})
+    assert both["status"] == "Decided: name ([b3]), meaning ([b3]); Proposed (not decided): type"
+    kinded = _decided({"name": "r"}, text_kind="hash")
+    assert kinded["status"] == ("Decided: name ([r]); "
+                                "Proposed (not decided): meaning, text_kind, type")
+    full = _decided({"name": "a", "meaning": "b", "type": "c"})
+    assert full["status"] == "Decided: name ([a]), meaning ([b]), type ([c])"
+    # a status that claims an aspect `decided` does not hold, or the old
+    # summary form, is reported
+    over = dict(row, status="Decided: name ([field meanings batch 2]), meaning "
+                            "([field meanings batch 2]); Proposed (not decided): type")
+    old = dict(row, status="Decided in part (see `decided`); the rest Proposed (not decided)")
+    r = FNC.target_check({"over": over, "old": old, "ok": row}, resolve=_never_resolves)
+    assert r["status_mismatch"] == ["old", "over"]
+
+
+def test_the_live_registry_holds_no_row_for_mock_once_demo_retires():
+    """[field meanings batch 3] (2): the `mock` row leaves the field-name registry
+    when `demo` retires; `demo` is in retiring/ ([demo class retires; v1 demo
+    deferred]) and is the only class declaring `mock`."""
+    with open(os.path.join(REPO, "schemas", "registry", FNC.REGISTRY_NAME)) as fh:
+        rows = json.load(fh)["names"]
+    assert "mock" not in rows
+    c, _ = _census(REPO)
+    assert "mock" in c["registry"]["retiring_only_without_row"]
 
 
 def test_the_live_registry_records_targets_only_where_a_resolving_decision_names_them():
