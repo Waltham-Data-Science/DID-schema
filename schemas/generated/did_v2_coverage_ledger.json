@@ -439,9 +439,9 @@
       },
       "by_stage_reached": {
         "0": 18,
-        "1": 19,
+        "1": 21,
         "2": 17,
-        "3": 66,
+        "3": 64,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -454,13 +454,13 @@
           "no": 18
         },
         "2": {
-          "not measured": 29,
-          "yes": 83,
+          "not measured": 31,
+          "yes": 81,
           "n/a": 8
         },
         "3": {
-          "not measured": 29,
-          "yes": 64,
+          "not measured": 31,
+          "yes": 62,
           "no": 19,
           "n/a": 8
         },
@@ -470,8 +470,8 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 83,
-        "3": 64,
+        "2": 81,
+        "3": 62,
         "4": 0
       },
       "capped": {
@@ -483,9 +483,9 @@
         ],
         "highest_rung_satisfied_independently_histogram": {
           "0": 16,
-          "1": 21,
+          "1": 23,
           "2": 19,
-          "3": 64,
+          "3": 62,
           "4": 0
         },
         "genuinely_untouched": 10,
@@ -576,7 +576,7 @@
       },
       "no_target_recorded": {
         "denominator": 120,
-        "rows": 37,
+        "rows": 39,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
@@ -584,6 +584,8 @@
           "calculator",
           "control_stimulus_ids",
           "dataset_session_info",
+          "demoNDI",
+          "demoNDIMock",
           "demoNDISeries",
           "demoNDISeriesMixed",
           "distance_metadata",
@@ -14137,10 +14139,8 @@
       "targets": [
         "demo"
       ],
-      "decided_targets": [
-        "demo"
-      ],
-      "decided_targets_source": "confirmed_emission",
+      "decided_targets": [],
+      "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -14149,12 +14149,10 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 1,
-        "schema_targets_built": [
-          "demo"
-        ],
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -14168,8 +14166,8 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` FALSE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m.",
-      "target_flags": "the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query.",
+      "how": "CARRIED WHOLE AS v1, carry-210, reported by id as deferred: [demo class retires; v1 demo deferred] (Jess Haley, 2026-12-11) retires the v2 `demo` class; a v1 `demoNDI` has no v2 home yet under [corpora first] (DID-matlab +migrators_j/demo_ndi.m).",
+      "target_flags": "SUPERSEDED how (before the retirement): 1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` FALSE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m. | the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query. | SUPERSEDED confirmed_targets [demo]: the emitted set confirmed 2026-10-23 under [confirm sheet matches], before [demo class retires; v1 demo deferred].",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
@@ -14181,9 +14179,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -14195,14 +14193,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
           },
           {
             "stage": 4,
@@ -14212,7 +14210,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 1,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -14231,10 +14229,8 @@
       "targets": [
         "demo"
       ],
-      "decided_targets": [
-        "demo"
-      ],
-      "decided_targets_source": "confirmed_emission",
+      "decided_targets": [],
+      "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -14243,12 +14239,10 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 1,
-        "schema_targets_built": [
-          "demo"
-        ],
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -14262,8 +14256,8 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` TRUE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m.",
-      "target_flags": "the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query.",
+      "how": "CARRIED WHOLE AS v1, carry-211, reported by id as deferred: [demo class retires; v1 demo deferred] (Jess Haley, 2026-12-11) retires the v2 `demo` class; a v1 `demoNDIMock` has no v2 home yet under [corpora first] (DID-matlab +migrators_j/demo_ndi_mock.m).",
+      "target_flags": "SUPERSEDED how (before the retirement): 1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` TRUE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m. | the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query. | SUPERSEDED confirmed_targets [demo]: the emitted set confirmed 2026-10-23 under [confirm sheet matches], before [demo class retires; v1 demo deferred].",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
@@ -14275,9 +14269,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -14289,14 +14283,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
           },
           {
             "stage": 4,
@@ -14306,7 +14300,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 1,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,

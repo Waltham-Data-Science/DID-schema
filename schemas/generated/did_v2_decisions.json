@@ -2,18 +2,18 @@
   "title": "V_eta decisions, per class (GENERATED -- do not hand-edit)",
   "description": "Regenerate with `python3 tools/status_board.py`. The human-readable twin is docs/generated/did_v2_STATUS.md. A class is decided ONLY when it cites a decision line that exists -- a `TEAM-SIGN-OFF [tag]` line or a `Decided by <team member>, <date> [<tag>]:` line in the cited document (tools/decision_citations.py). Everything else is proposed (not decided).",
   "summary": {
-    "classes": 94,
+    "classes": 95,
     "classes_citing": 88,
     "citations": 114,
     "citations_unresolved": 0,
-    "open_classes": 7,
+    "open_classes": 8,
     "by_state": {
       "decided": 88,
-      "proposed (not decided)": 6
+      "proposed (not decided)": 7
     },
     "open_by_state": {
       "decided": 1,
-      "proposed (not decided)": 6
+      "proposed (not decided)": 7
     },
     "state_labels": {
       "decided": "decided: cites a decision line that exists",
@@ -468,6 +468,16 @@
           "why": null
         }
       ]
+    },
+    "demo": {
+      "class_name": "demo",
+      "disposition": "retire",
+      "open": true,
+      "state": "proposed (not decided)",
+      "state_label": "Proposed (not decided): awaiting review",
+      "decided_in": null,
+      "decision": null,
+      "citations": []
     },
     "distance_metadata": {
       "class_name": "distance_metadata",
@@ -2414,8 +2424,8 @@
         "packages_missing": [],
         "files_read": 544,
         "lines_read": 111116,
-        "classes_queried": 7,
-        "classes_emitted_as_document_class": 6,
+        "classes_queried": 8,
+        "classes_emitted_as_document_class": 7,
         "unresolved_mint_sites": [
           "DID-matlab:convert/+entities/entityDoc.m:127 (assertion + kind)",
           "DID-matlab:convert/+roundtrip/daqmetadatareader.m:40 (CLASS)",
@@ -2474,7 +2484,7 @@
           "batch_post_pass": 56409
         },
         "classes_emitted_as_document_class_by_group": {
-          "per_document_migrator": 6,
+          "per_document_migrator": 7,
           "batch_post_pass": 0
         },
         "mint_sites_by_idiom_by_group": {
@@ -2563,7 +2573,7 @@
         "reports_with_survivor_data": 0,
         "corpora": [],
         "source_documents": 0,
-        "classes_queried": 7
+        "classes_queried": 8
       }
     },
     "state_labels": {
@@ -2574,7 +2584,7 @@
     },
     "counts": {
       "a_nothing_built": 1,
-      "b_built_awaiting_corpus_proof": 6,
+      "b_built_awaiting_corpus_proof": 7,
       "c_corpus_zero_survivors": 0,
       "u_unmeasured": 0
     },
@@ -2954,6 +2964,103 @@
               "DID-matlab:convert/resolveClockAlignment.m:29 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:584 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:7 (comment_mention)"
+            ]
+          }
+        },
+        "decided_targets": [],
+        "decided_targets_built": [],
+        "decided_targets_missing": [],
+        "survivors": null,
+        "survivors_by_corpus": {},
+        "build_evidence_measured": true,
+        "corpus_evidence_measured": false
+      },
+      {
+        "class_name": "demo",
+        "decision": "proposed (not decided)",
+        "decided_in": null,
+        "state": "b_built_awaiting_corpus_proof",
+        "state_label": "(b) built, awaiting corpus proof",
+        "build_evidence": [
+          "2 consuming reference(s) (2 batch post-pass)",
+          "minted as a document class at 1 site(s) (1 per-document migrator)"
+        ],
+        "migrator_file": null,
+        "n_consuming_refs": 2,
+        "consuming_refs": [
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:16 (guard)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:23 (guard)"
+        ],
+        "n_emitted_class_refs": 1,
+        "emitted_class_refs": [
+          "DID-matlab:migrators_j/private/jDemoFold.m:160 (emitted_class)"
+        ],
+        "emission_counts_as_build": true,
+        "retired_by_decision_in_favour_of": null,
+        "emission_discounted": null,
+        "n_field_write_refs": 1,
+        "field_write_refs": [
+          "DID-matlab:migrators_j/private/jDemoFold.m:165 (field_write)"
+        ],
+        "n_named_refs": 1,
+        "named_refs": [
+          "DID-matlab:migrators_j/private/jDemoFold.m:164 (named)"
+        ],
+        "n_comment_mentions": 42,
+        "comment_mentions": [
+          "DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:25 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:26 (comment_mention)"
+        ],
+        "by_group": {
+          "per_document_migrator": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 1,
+            "emitted_class_refs": [
+              "DID-matlab:migrators_j/private/jDemoFold.m:160 (emitted_class)"
+            ],
+            "n_field_write_refs": 1,
+            "field_write_refs": [
+              "DID-matlab:migrators_j/private/jDemoFold.m:165 (field_write)"
+            ],
+            "n_named_refs": 1,
+            "named_refs": [
+              "DID-matlab:migrators_j/private/jDemoFold.m:164 (named)"
+            ],
+            "n_comment_mentions": 32,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/Contents.m:677 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:679 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:681 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:683 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:685 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:687 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 2,
+            "consuming_refs": [
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:16 (guard)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:23 (guard)"
+            ],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 0,
+            "named_refs": [],
+            "n_comment_mentions": 10,
+            "comment_mentions": [
+              "DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:25 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:26 (comment_mention)"
             ]
           }
         },

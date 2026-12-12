@@ -432,11 +432,14 @@ def test_data_type_is_required_only_for_plain_array_bytes():
 # holds for the next class the team retires.
 
 def test_a_retire_class_outside_retiring_is_refused(tree):
-    def retire_demo(d):
-        d["classes"]["demo"]["disposition"] = "retire"
-    _edit(_f(tree, "did_v2_class_dispositions.json"), retire_demo)
+    # the stand-in class is `entity`, not `demo`: [demo class retires; v1 demo
+    # deferred] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)
+    # moved demo.json into retiring/, so it no longer sits outside it
+    def retire_entity(d):
+        d["classes"]["entity"]["disposition"] = "retire"
+    _edit(_f(tree, "did_v2_class_dispositions.json"), retire_entity)
     rc, out = _run(tree)
-    assert rc == 1 and "demo: disposition 'retire' but its file is in" in out, out
+    assert rc == 1 and "entity: disposition 'retire' but its file is in" in out, out
 
 
 def test_a_persist_class_in_retiring_is_refused(tree):
