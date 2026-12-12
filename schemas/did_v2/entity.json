@@ -166,7 +166,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A handle: unique within its dataset for an organism, a Session or a recording epoch, and unique within its session for every other entity type (Jess Haley 2026-12-11 [field meanings batch 1], did_v2_go_forward_class_audit.md). Required for the types that `entity_type_bindings` says require it.",
+            "documentation": "A handle, unique within its dataset among entities of its type. Required for the types that `entity_type_bindings` says require it.",
             "constraints": {}
         },
         {

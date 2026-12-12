@@ -66,34 +66,12 @@
         "axes": {
             "type": "structure",
             "meaning": "One entry per coordinate axis of a coordinate system, in coordinate order.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed as written"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "byte_order": {
             "type": "char",
             "meaning": "The order of bytes within one datum of a sampled body: 'little' or 'big'.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "capacitance": {
             "type": "capacitance",
@@ -145,30 +123,12 @@
         "clock_tolerance": {
             "type": "time",
             "meaning": "The stated precision of the timeline a time is expressed on.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "compression": {
             "type": "structure",
             "meaning": "How a body's stored bytes are compressed: a {term, parameters} block.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "concentration": {
             "type": "concentration",
@@ -187,16 +147,7 @@
         "conditions": {
             "type": "structure",
             "meaning": "One-value facts true of every value of the document (a statement, a relation, or one data body), each entry {variable, unit, source_unit, approximate} plus one value form.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "conductance": {
             "type": "conductance",
@@ -243,21 +194,8 @@
         },
         "contrast_tuning": {
             "type": "structure",
-            "meaning": "The contrast tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `contrast_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "The contrast tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `contrast_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
         },
         "cost": {
             "type": "double",
@@ -281,16 +219,7 @@
         "covariates": {
             "type": "structure",
             "meaning": "What is known about a value's positions along one or more of its dimensions.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "current": {
             "type": "current",
@@ -337,16 +266,7 @@
         "datum_order": {
             "type": "char",
             "meaning": "'C' or 'F': the order of the values of the array its dimensions describe.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "dimensions": {
             "type": "structure",
@@ -364,17 +284,8 @@
         },
         "distributive": {
             "type": "boolean",
-            "meaning": "For a statement whose subject, or a relation whose child, is a group: true when it holds of each member as well as of the group.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning reads \"For a statement whose subject, or a relation whose child, is a group: true when it holds of each member as well as of the group.\""
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "For a statement or relation whose subject is a group: true when it holds of each member as well as of the group.",
+            "status": "Proposed (not decided)"
         },
         "document_creation_timestamp": {
             "type": "timestamp",
@@ -559,16 +470,7 @@
         "fill_value": {
             "type": "char",
             "meaning": "What every position of a missing chunk of a sampled body holds.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "force": {
             "type": "force",
@@ -587,16 +489,7 @@
         "format": {
             "type": "ontology_term",
             "meaning": "The container format of a body's carried bytes, as a file-format term.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "formulation": {
             "type": "structure",
@@ -694,16 +587,7 @@
         "hash_algorithm": {
             "type": "char",
             "meaning": "The algorithm `content_hash` was computed with.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "humidity": {
             "type": "humidity",
@@ -722,16 +606,7 @@
         "id": {
             "type": "did_uid",
             "meaning": "The document's unique identifier.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "intensity": {
             "type": "intensity",
@@ -805,17 +680,8 @@
         },
         "local_identifier": {
             "type": "char",
-            "meaning": "An entity's handle: unique within its dataset for an organism, a Session or a recording epoch, and unique within its session for every other entity type.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "unique within its dataset for organism, Session and recording epoch, and unique within its session for every other entity type"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "An entity's handle, unique within its dataset among entities of its type.",
+            "status": "Proposed (not decided)"
         },
         "logical": {
             "type": "structure",
@@ -922,36 +788,14 @@
         },
         "orientation_direction_tuning": {
             "type": "structure",
-            "meaning": "The orientation/direction tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `orientation_direction_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "The orientation/direction tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `orientation_direction_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
         },
         "origin_relation": {
             "type": "ontology_term",
             "meaning": "How a time stands to its origin (or frame): a registered term whose definition fixes what any number on the time counts from.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) close it to RO:0002092, BFO:0000062 and BFO:0000063; [a bare date-time has no frame and no origin relation] (2026-12-02) makes it required only on a time with a frame or an origin (rule origin_relation_with_frame_or_origin).",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) close it to RO:0002092, BFO:0000062 and BFO:0000063; [a bare date-time has no frame and no origin relation] (2026-12-02) makes it required only on a time with a frame or an origin (rule origin_relation_with_frame_or_origin)."
         },
         "parameters": {
             "type": "structure",
@@ -1116,34 +960,12 @@
         "redundant": {
             "type": "boolean",
             "meaning": "True when the document adds no information beyond its sources (an exact, deterministic rebuild exists), so it is safe to delete.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "reference_point": {
             "type": "ontology_term",
             "meaning": "Which point of a coordinate system's referent is zero, as a term.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed as written"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "relation": {
             "type": "ontology_term",
@@ -1166,18 +988,9 @@
         },
         "repeat": {
             "type": "structure",
-            "meaning": "A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them; the time's start and end describe its first occurrence.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [repeat on a time] (2026-11-09) and [regular repeats stay on the time] (2026-12-01) decide the shape; [inline times declare repeat and clock tolerance] (2026-12-02) puts it on the inline time too.",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning reads \"A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them; the time's start and end describe its first occurrence.\""
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [repeat on a time] (2026-11-09) and [regular repeats stay on the time] (2026-12-01) decide the shape; [inline times declare repeat and clock tolerance] (2026-12-02) puts it on the inline time too."
         },
         "resistance": {
             "type": "resistance",
@@ -1196,20 +1009,7 @@
         "roles": {
             "type": "ontology_term",
             "meaning": "A child's contributor roles in a contribution relation.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed as written"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "score": {
             "type": "score",
@@ -1228,66 +1028,22 @@
         "size_bytes": {
             "type": "integer",
             "meaning": "The size of a body's stored bytes.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "source_data_type": {
             "type": "char",
             "meaning": "The source's own spelling of the value's data type, when it is not canonical.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning is confirmed as written"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "spatial_frequency_tuning": {
             "type": "structure",
-            "meaning": "The spatial frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `spatial_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "The spatial frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `spatial_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
         },
         "speed_tuning": {
             "type": "structure",
-            "meaning": "The speed tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `speed_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "The speed tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `speed_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
         },
         "substance_amount": {
             "type": "substance_amount",
@@ -1319,21 +1075,8 @@
         },
         "temporal_frequency_tuning": {
             "type": "structure",
-            "meaning": "The temporal frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `temporal_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 3",
-                    "what": "the meaning is confirmed"
-                },
-                "name": {
-                    "tag": "field meanings batch 3",
-                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "The temporal frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `temporal_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
+            "status": "Proposed (not decided)"
         },
         "term": {
             "type": "ontology_term",
@@ -1386,16 +1129,7 @@
         "time_reference": {
             "type": "structure",
             "meaning": "An interaction's own moment, an inline time: its `value` holds `start` and `end` as a shared `time_reference` does; never beside a `time_reference_id` (did-schema #306).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "name": {
-                    "tag": "field meanings batch 1",
-                    "what": "the field keeps its name: a seventh field named like a class, beside the six [naming review limited to flagged names] keeps (data_body, now `external`; method, purpose, relation, term, value)"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "status": "Proposed (not decided)"
         },
         "tuning_curve": {
             "type": "structure",
@@ -1434,17 +1168,8 @@
         },
         "variable": {
             "type": "ontology_term",
-            "meaning": "The property of the subject a statement is about, a noun phrase that could be observed as well as set, never the act (T16).",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "decided": {
-                "meaning": {
-                    "tag": "field meanings batch 1",
-                    "what": "the meaning reads \"The property of the subject a statement is about, a noun phrase that could be observed as well as set, never the act (T16).\""
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
-            ]
+            "meaning": "The property of the subject a statement is about (T16).",
+            "status": "Proposed (not decided)"
         },
         "velocity": {
             "type": "velocity",
