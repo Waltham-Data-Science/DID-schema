@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1404,
+          "accepted_lines": 1406,
           "accepted_lines_by_kind": {
-            "Decided by": 1284,
+            "Decided by": 1286,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9928,6 +9928,22 @@
               "tag": "an epoch file kept for a malformed element is malformed",
               "date": "2026-12-11",
               "anchor": "Decided by Jess Haley, 2026-12-11 [an epoch file kept for a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3188,
+              "kind": "Decided by",
+              "tag": "labelled masks migrate; maps wait for the dataset map",
+              "date": "2026-12-12",
+              "anchor": "Decided by Jess Haley, 2026-12-12 [labelled masks migrate"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3190,
+              "kind": "Decided by",
+              "tag": "hartley frame times rebuilt once the file is readable",
+              "date": "2026-12-12",
+              "anchor": "Decided by Jess Haley, 2026-12-12 [hartley frame times"
             },
             {
               "document": "did_v2_image_model_plan.md",
