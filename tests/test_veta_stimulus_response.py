@@ -177,7 +177,7 @@ def test_harmonic_component_calculation_is_restored():
 
 
 def test_the_leaf_inherits_every_edge_the_fold_writes():
-    """The migrator writes the entity edge, time_reference_1, instrument_id,
+    """The migrator writes the entity edge, time_reference_1,
     derived_from_1, derived_from_2 and method_parameters_id (named `method_id`
     since 2026-10-21, did_v2_method_plan.md; the pinned migrator still writes the
     old name until it moves with #73). Each must be
@@ -189,8 +189,13 @@ def test_the_leaf_inherits_every_edge_the_fold_writes():
     declared = set()
     for cls in chain:
         declared |= _dep_names(BUILT[cls][1])
-    assert {"entity_id", "time_reference_id", "instrument_id",
+    assert {"entity_id", "time_reference_id",
             "method_id", "input_id"} <= declared
+    # the response writes no instrument: a calculation reaches its stimulator
+    # through its input presentation (Jess Haley, 2026-12-11 [no rig edges on
+    # calculations], [a response reaches its stimulator through its
+    # presentation]), so no class of the chain declares it
+    assert "instrument_id" not in declared
     # input_id REPEATS (T15), so the fold may write two input_id entries.
     # #63 has not put a maximum on it; assert there is none, so a future cap
     # cannot land silently under a fold that emits two.

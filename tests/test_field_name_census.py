@@ -210,7 +210,10 @@ def test_the_live_registry_has_one_row_per_tree_name():
     c, _ = _census(REPO)
     r = c["registry"]
     assert r is not None, "schemas/registry/did_v2_field_names.json was not read"
-    assert r["rows"] == c["names"]
+    # a name only retiring classes declare needs no row (Jess Haley, 2026-12-11
+    # [field meanings batch 3] (2): the `clock` row leaves with
+    # clock_alignment_configuration)
+    assert r["rows"] + len(r["retiring_only_without_row"]) == c["names"]
     assert (r["missing"], r["stale"], r["mismatched"]) == ([], [], [])
 
 

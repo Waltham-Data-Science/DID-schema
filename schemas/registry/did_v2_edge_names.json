@@ -8,14 +8,22 @@
     "names": {
         "acquisition_system_id": {
             "classes": [
-                "interaction"
+                "ingestion_manifest",
+                "manipulation",
+                "observation"
             ],
             "must_refer_to": {
-                "interaction": [
-                    "acquisition_configuration"
+                "ingestion_manifest": [
+                    "entity"
+                ],
+                "manipulation": [
+                    "entity"
+                ],
+                "observation": [
+                    "entity"
                 ]
             },
-            "meaning": "The acquisition system (a rig's acquisition configuration) an interaction was recorded on or delivered through.",
+            "meaning": "The acquisition device (a rig's `device` entity) an observation or manipulation was recorded on or delivered through, or whose epoch files an ingestion manifest lists ([clock alignment edge names] (2), (3); [no rig edges on calculations]).",
             "status": "Proposed (not decided)"
         },
         "child_id": {
@@ -35,30 +43,14 @@
         },
         "clock_alignment_configuration_id": {
             "classes": [
-                "clock_alignment",
                 "clock_alignment_policy"
             ],
             "must_refer_to": {
-                "clock_alignment": [
-                    "clock_alignment_configuration"
-                ],
                 "clock_alignment_policy": [
                     "clock_alignment_configuration"
                 ]
             },
-            "meaning": "A clock alignment rule: the rule that produced an alignment, or a rule a policy applies.",
-            "status": "Proposed (not decided)"
-        },
-        "clock_alignment_policy_id": {
-            "classes": [
-                "clock_alignment"
-            ],
-            "must_refer_to": {
-                "clock_alignment": [
-                    "clock_alignment_policy"
-                ]
-            },
-            "meaning": "The clock alignment policy an alignment belongs to.",
+            "meaning": "A clock alignment rule a policy applies (retiring with both classes, [clock alignment setup is statements about the rigs]).",
             "status": "Proposed (not decided)"
         },
         "clock_owner_id": {
@@ -105,6 +97,18 @@
             "meaning": "The device entity (the rig itself) whose files an acquisition configuration reads.",
             "status": "Proposed (not decided)"
         },
+        "device_alignment_id": {
+            "classes": [
+                "clock_alignment"
+            ],
+            "must_refer_to": {
+                "clock_alignment": [
+                    "directed_relation"
+                ]
+            },
+            "meaning": "The \"temporally aligned with\" (EMPTY:0000440) relation between two devices a clock alignment was computed under ([clock alignment edge names] (1)).",
+            "status": "Proposed (not decided)"
+        },
         "entity_id": {
             "classes": [
                 "method",
@@ -127,18 +131,14 @@
         },
         "epoch_file_pattern_id": {
             "classes": [
-                "acquisition_configuration",
-                "ingestion_manifest"
+                "acquisition_configuration"
             ],
             "must_refer_to": {
                 "acquisition_configuration": [
                     "epoch_file_pattern"
-                ],
-                "ingestion_manifest": [
-                    "epoch_file_pattern"
                 ]
             },
-            "meaning": "The epoch file pattern (the rule that decides which files form one epoch) a document uses or was produced by.",
+            "meaning": "The epoch file pattern an acquisition configuration uses (retiring with both classes, [DAQ setup is statements about the rig]).",
             "status": "Proposed (not decided)"
         },
         "epoch_id": {
@@ -244,14 +244,18 @@
         },
         "instrument_id": {
             "classes": [
-                "interaction"
+                "manipulation",
+                "observation"
             ],
             "must_refer_to": {
-                "interaction": [
+                "manipulation": [
+                    "entity"
+                ],
+                "observation": [
                     "entity"
                 ]
             },
-            "meaning": "The device entity that sensed or acted on the subject of an interaction (the agent role; `entity_id` is the patient).",
+            "meaning": "The device entity that sensed or acted on the subject of an observation or manipulation (the agent role; `entity_id` is the patient).",
             "status": "Proposed (not decided)"
         },
         "interaction_id": {
@@ -382,7 +386,6 @@
             ],
             "must_refer_to": {
                 "directed_relation": [
-                    "acquisition_configuration",
                     "entity",
                     "statement",
                     "value"

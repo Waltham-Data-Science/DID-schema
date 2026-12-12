@@ -75,15 +75,20 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     assert "channels" not in {f["name"] for f in si["fields"]}
     si_edges = {e["name"]: e for e in si["depends_on"]}
     assert "acquisition_channels_id" not in si_edges
-    # the edge keeps its name; the class it names is `acquisition_configuration`
-    # (Jess Haley 2026-11-19 [acquisition configuration renamed])
-    assert si_edges["acquisition_system_id"]["must_refer_to_document_class"] == \
-        "acquisition_configuration"
-    assert si_edges["acquisition_system_id"]["mustBeNonEmpty"] is False
+    # the edge keeps its name and now points at the rig's device, declared on
+    # observation and manipulation, not on every interaction (Jess Haley
+    # 2026-12-11 [clock alignment edge names] (3), [no rig edges on
+    # calculations]; it named `acquisition_configuration` until [DAQ setup is
+    # statements about the rig] retired that class)
+    assert "acquisition_system_id" not in si_edges
+    for direction in ("observation", "manipulation"):
+        de = {e["name"]: e for e in _load(SP.class_path(direction))["depends_on"]}
+        assert de["acquisition_system_id"]["must_refer_to_document_class"] == "entity", direction
+        assert de["acquisition_system_id"]["mustBeNonEmpty"] is False, direction
     dr = _load(SP.class_path("directed_relation"))
     assert "conditions" in {f["name"] for f in dr["fields"]}
     parent = next(e for e in dr["depends_on"] if e["name"] == "parent_id")
-    assert "acquisition_configuration" in parent["must_refer_to_document_class"].split(",")
+    assert "acquisition_configuration" not in parent["must_refer_to_document_class"].split(",")
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     rows = [r for r in reg["relation_bindings"] if r["relation"]["node"] == "RO:0002170"]
     assert len(rows) == 1 and rows[0]["class"] == "directed_relation", rows
@@ -96,6 +101,12 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     assert "device" in {t["type"] for t in reg["entity_type_bindings"]}
     # [acquisition configuration renamed] (Jess Haley 2026-11-19): a move, not a copy
     assert SP.class_path("acquisition_system") is None
+    # [DAQ setup is statements about the rig] and [clock alignment setup is
+    # statements about the rigs] (Jess Haley 2026-12-10): the configuration
+    # classes retire; their files stay loadable in retiring/ until the
+    # siblings' readers no longer name them, and what follows reads them there
+    for retired in ("acquisition_configuration", "clock_alignment_configuration"):
+        assert SP.family(SP.class_path(retired)) == "retiring", retired
     rig = _load(SP.class_path("acquisition_configuration"))
     # Jess Haley 2026-10-22 [required acquisition edges]: ndi.daq.system cannot be
     # built without its reader and file pattern, so those two are required; the
@@ -278,10 +289,18 @@ def test_path_t_removed_and_element_id_retired():
 
 
 def test_instrument_id_is_optional_device_edge():
-    deps = {d["name"]: d for d in RECORDS["interaction"][1]["depends_on"]}
-    assert "instrument_id" in deps
-    assert deps["instrument_id"]["mustBeNonEmpty"] is False
-    assert deps["instrument_id"]["must_refer_to_document_class"] == "entity"
+    # declared on observation and manipulation, not on every interaction: a
+    # calculation reaches its instrument through its inputs (Jess Haley,
+    # 2026-12-11 [no rig edges on calculations], [a response reaches its
+    # stimulator through its presentation])
+    assert "instrument_id" not in {d["name"] for d in RECORDS["interaction"][1]["depends_on"]}
+    for direction in ("observation", "manipulation"):
+        deps = {d["name"]: d for d in RECORDS[direction][1]["depends_on"]}
+        assert "instrument_id" in deps, direction
+        assert deps["instrument_id"]["mustBeNonEmpty"] is False
+        assert deps["instrument_id"]["must_refer_to_document_class"] == "entity"
+    assert "instrument_id" not in _flat_dep_names("calculation")
+    assert "acquisition_system_id" not in _flat_dep_names("calculation")
 
 
 def test_derived_from_is_statement_typed_provenance():
@@ -390,10 +409,12 @@ def test_entity_genus():
     dr = {d["name"]: d for d in RECORDS["directed_relation"][1]["depends_on"]}
     assert dr["child_id"]["must_refer_to_document_class"].split(",") == [
         "entity", "statement", "value", "method"], dr["child_id"]
-    # ... and, as a parent only, the acquisition system a probe is wired to
-    # (Jess Haley 2026-11-01 [probe wiring is a relation], `connected to`)
+    # ... and no longer, as a parent, the acquisition configuration a probe was
+    # wired to (Jess Haley 2026-11-01 [probe wiring is a relation]): the rig is
+    # its device entity and the configuration retires (Jess Haley 2026-12-10
+    # [DAQ setup is statements about the rig])
     assert dr["parent_id"]["must_refer_to_document_class"].split(",") == [
-        "entity", "statement", "value", "acquisition_configuration"], dr["parent_id"]
+        "entity", "statement", "value"], dr["parent_id"]
     # acquisition_configuration (acquisition_system until [acquisition
     # configuration renamed]) is configuration, not an entity (sec. 8)
     assert "entity" not in _chain("acquisition_configuration")
@@ -1002,9 +1023,14 @@ def test_phase1_source_cleanup_and_dep_typing():
     # #73 review item 40 (2026-09-25): the restored navigator edge carries the
     # V_eta name, pointing at `epoch_file_pattern` (the navigator's signed
     # successor, id preserved). The v1 tombstone keeps `filenavigator_id`.
-    _efp = _dep("ingestion_manifest", "epoch_file_pattern_id")
+    # the manifest points at its rig's device, which replaces the edge to the
+    # retired `epoch_file_pattern` (Jess Haley, 2026-12-11 [clock alignment
+    # edge names] (2), [rig v1 ids by own file; syncgraph rebuilt] (1))
+    assert not any(d["name"] == "epoch_file_pattern_id"
+                   for d in RECORDS["ingestion_manifest"][1]["depends_on"])
+    _efp = _dep("ingestion_manifest", "acquisition_system_id")
     assert _efp["mustBeNonEmpty"] is True
-    assert _efp["must_refer_to_document_class"] == "epoch_file_pattern"
+    assert _efp["must_refer_to_document_class"] == "entity"
     assert not any(d["name"] == "filenavigator_id"
                    for d in RECORDS["ingestion_manifest"][1]["depends_on"])
     assert _dep("ingestion_manifest", "epoch_id")["must_refer_to_document_class"] == "entity"

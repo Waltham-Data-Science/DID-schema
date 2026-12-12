@@ -115,11 +115,6 @@
                 "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
-        "clock": {
-            "type": "ontology_term",
-            "meaning": "The clock an alignment rule aligns, as a clock-type term.",
-            "status": "Proposed (not decided)"
-        },
         "clock_tolerance": {
             "type": "time",
             "meaning": "The stated precision of the timeline a time is expressed on.",
@@ -195,11 +190,6 @@
         "contrast_tuning": {
             "type": "structure",
             "meaning": "The contrast tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `contrast_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field name is Proposed (not decided).",
-            "status": "Proposed (not decided)"
-        },
-        "cost": {
-            "type": "double",
-            "meaning": "The path-finding edge weight of a clock alignment.",
             "status": "Proposed (not decided)"
         },
         "count": {

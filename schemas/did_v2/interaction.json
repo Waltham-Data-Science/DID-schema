@@ -18,12 +18,6 @@
             "multiple": false
         },
         {
-            "name": "instrument_id",
-            "mustBeNonEmpty": false,
-            "documentation": "Optional: the device that sensed or acted on the subject (an electrode, a stimulator, a camera, a thermometer), an entity of type device; its finer kind is an `Equipment Type` assertion. The agent role; entity_id is the patient. Empty for hand measurements (D2). Kept beside `acquisition_system.device_id` (the device that produced the files), with no rule tying the two; one device that does both is the same entity in both (Jess Haley 2026-10-22 [instrument and device]).",
-            "must_refer_to_document_class": "entity"
-        },
-        {
             "name": "software_id",
             "mustBeNonEmpty": false,
             "documentation": "Optional: the software that PRODUCED this statement, an entity of type software (name + version + citation id) (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md [software_id is what produced the statement]): for a calculation the program that computed it; for an acquired observation the program that acquired it; for a decoded stimulus presentation the decoder that produced the playlist from the stimulus files (NDI `decoder.m` stamps its `app`), not the program that presented the stimulus. One meaning everywhere; no separate 'recorded by' link. `operating_system_id` and `interpreter_id` describe the same run ([run environment on interactions]). Distinct from instrument_id (a measuring device) and from input_id (the input data, on calculations). Optional on calculations too (Jess Haley 2026-10-22 [calculation-software-optional decided], did_v2_spatial_transcriptomics_plan.md; calculation.require_inherited is empty): a migrated calculation whose source records no software has none.",
@@ -46,12 +40,6 @@
             "mustBeNonEmpty": false,
             "documentation": "OPTIONAL: a named, shared `method` document this run used -- a procedure, a spike sorter's settings, a stimulus given as a recipe. The statement may ALSO carry an inline `method` whose `parameters` add settings only this run had: no variable in both, and the inline `term` empty (rule `method_shared_and_own`; Jess Haley 2026-10-22 [method shared plus own], replacing \"never both\", team 2026-08-09). A changed SHARED setting still makes a variant `method` document with `parent_id`. (`method_parameters_id` -> `method_parameters` until 2026-10-21.) A run of more than one step names its PIPELINE instead: an `entity` of type Group whose steps are `method` documents `member of` it, ordered from 0 on the relation, as a software pipeline's programs are; the shared settings are then every step's ([multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md): \"an interaction's `method_id` may name the pipeline\"). DID-matlab did2.build.checkPipelineMembers and checkMethodSharedAndOwn check that shape.",
             "must_refer_to_document_class": "method,entity"
-        },
-        {
-            "name": "acquisition_system_id",
-            "mustBeNonEmpty": false,
-            "documentation": "Optional: the acquisition system (rig) this interaction was recorded on or delivered through, pointed at directly (Jess Haley 2026-11-01 [probe wiring is a relation], did_v2_go_forward_class_audit.md: \"a recording's system point[s] straight at the `acquisition_system`\"). Which of the system's channels carried it is not here: the instrument (the probe) is `connected to` (RO:0002170, [wiring relation term]) the system by a `directed_relation` timed by the epoch, whose conditions name the channels per channel type. Distinct from `instrument_id` (the device, an entity) and `acquisition_system.device_id`. Replaces `acquisition_channels_id` and its shared `acquisition_channels` document (#73 item 56), both retired by the same decision.",
-            "must_refer_to_document_class": "acquisition_configuration"
         },
         {
             "name": "frame_id",

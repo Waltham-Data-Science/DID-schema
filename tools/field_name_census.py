@@ -136,14 +136,13 @@ TYPE, SHAPE, CONSTRAINT = "TYPE", "SHAPE", "CONSTRAINT"
 # are decided separately". Until they are, these two paths are reported, not
 # failed.
 SLOT_TYPES_DECIDED_SEPARATELY = ("<kind cell>.count", "<kind cell>.ph")
-# [one type per value slot path] V3 is decided ("`polynomial.value.coefficients`
-# takes model_fit's named-entry list, each entry naming its power") but not
-# built: how an entry names its power (model_fit's entry has `variable`, a
-# required registered term, `symbol` and `numeric`; a `power` field would
-# change model_fit's entries too) is an open question to the team (asked on
-# did-schema #414, 2026-12-10). Reported, not failed, until it is answered and
-# built; then this list is emptied.
-SLOT_TYPES_PENDING_BUILD = ("<kind cell>.coefficients",)
+# [one type per value slot path] V3 ("`polynomial.value.coefficients` takes
+# model_fit's named-entry list, each entry naming its power") is built: the
+# entry gains an optional integer `power`, left empty by model fits (Jess Haley,
+# 2026-12-11 [a coefficient entry names its power]: "the census's pending list
+# empties"). A slot path decided but not yet built is listed here, reported
+# and not failed, until it is built.
+SLOT_TYPES_PENDING_BUILD = ()
 
 # The decided closed set of `text_kind` markers (Decided by Jess Haley,
 # 2026-12-01 [timestamps, entity_type and text_kind],
@@ -444,7 +443,7 @@ def census(classes, registry=None, edge_registry=None):
                     text_kind_mismatch.append({"class": cn, "name": name,
                                                "text_kind": f["text_kind"], "registry": want})
 
-    reg = registry_check(decls, registry) if registry is not None else None
+    reg = registry_check(decls, registry, classes) if registry is not None else None
     edecls = edge_decls(classes)
     ereg = (edge_registry_check(edecls, set(decls), edge_registry)
             if edge_registry is not None else None)
@@ -493,9 +492,22 @@ def violations(c):
     return v
 
 
-def registry_check(decls, registry):
+def registry_check(decls, registry, classes=None):
+    """The registry's rows against the tree's names. A name only classes in
+    retiring/ declare needs no row: a retire class's field names leave the
+    registry with it (Jess Haley, 2026-12-11 [field meanings batch 3] (2): "the
+    `mock` and `clock` rows leave the field-name registry when `demo` and
+    `clock_alignment_configuration` retire"); such a name is listed
+    (`retiring_only`, and `retiring_only_without_row` for the ones with no
+    row), never missing."""
     rows = registry.get("names") or {}
-    missing = sorted(n for n in decls if n not in rows)
+    retiring_only = []
+    if classes:
+        retiring_only = sorted(
+            n for n, ds in decls.items()
+            if ds and all((classes.get(d["class"]) or {}).get("family") == "retiring"
+                          for d in ds))
+    missing = sorted(n for n in decls if n not in rows and n not in retiring_only)
     stale = sorted(n for n in rows if n not in decls)
     mismatched = []
     for n, row in sorted(rows.items()):
@@ -507,6 +519,8 @@ def registry_check(decls, registry):
     statuses = collections.Counter(str(r.get("status")) for r in rows.values())
     open_rows = sorted(n for n, r in rows.items() if r.get("open"))
     out = {"rows": len(rows), "missing": missing, "stale": stale,
+           "retiring_only": retiring_only,
+           "retiring_only_without_row": [n for n in retiring_only if n not in rows],
            "mismatched": mismatched, "statuses": dict(statuses), "open": open_rows,
            "open_text": {n: rows[n]["open"] for n in open_rows}}
     out.update(target_check(rows))
@@ -692,6 +706,10 @@ def report(c, files_read, reg_why, show_classes=False, out=print, edge_reg_why=N
         out(f"REGISTRY AGAINST THE TREE: {r['rows']} row(s), {c['names']} tree name(s)")
         out(f"  tree names with no row: {len(r['missing'])}"
             + (f" ({', '.join(r['missing'])})" if r["missing"] else ""))
+        out(f"  names only retiring classes declare: {len(r.get('retiring_only', []))}, "
+            f"of them with no row: {len(r.get('retiring_only_without_row', []))}"
+            + (f" ({', '.join(r['retiring_only_without_row'])})"
+               if r.get("retiring_only_without_row") else ""))
         out(f"  rows naming no tree name: {len(r['stale'])}"
             + (f" ({', '.join(r['stale'])})" if r["stale"] else ""))
         out(f"  rows whose type is not the tree's: {len(r['mismatched'])}")

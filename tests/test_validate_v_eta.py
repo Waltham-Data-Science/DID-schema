@@ -168,17 +168,24 @@ def test_the_tree_holds_each_family_root_in_its_folder():
 
 def test_the_acquisition_classes_are_in_acquisition():
     """[acquisition folder] (Jess Haley, 2026-10-31)."""
-    # acquisition_channels left 2026-11-01 ([probe wiring is a relation])
-    names = ("acquisition_configuration", "acquisition_reader",
-             "epoch_file_pattern", "epoch_parameter_reader", "ingestion_manifest")
-    for name in names:
-        assert V.SP.family(V.SP.class_path(name)) == "acquisition", name
+    # acquisition_channels left 2026-11-01 ([probe wiring is a relation]);
+    # acquisition_configuration, acquisition_reader, epoch_file_pattern and
+    # epoch_parameter_reader retire ([DAQ setup is statements about the rig],
+    # Jess Haley, 2026-12-10), and a retire class lives in retiring/
+    assert V.SP.family(V.SP.class_path("ingestion_manifest")) == "acquisition"
+    for name in ("acquisition_configuration", "acquisition_reader",
+                 "epoch_file_pattern", "epoch_parameter_reader"):
+        assert V.SP.family(V.SP.class_path(name)) == "retiring", name
 
 
 def test_the_clock_alignment_classes_are_in_time_reference():
     """[clock alignment in time_reference] (Jess Haley, 2026-10-31)."""
-    for name in ("clock_alignment", "clock_alignment_configuration", "clock_alignment_policy"):
-        assert V.SP.family(V.SP.class_path(name)) == "time_reference", name
+    assert V.SP.family(V.SP.class_path("clock_alignment")) == "time_reference"
+    # the configuration and policy retire ([clock alignment setup is statements
+    # about the rigs], Jess Haley, 2026-12-10), and a retire class lives in
+    # retiring/
+    for name in ("clock_alignment_configuration", "clock_alignment_policy"):
+        assert V.SP.family(V.SP.class_path(name)) == "retiring", name
 
 
 @pytest.mark.parametrize("fam", ["value", "relation", "data_body"])
