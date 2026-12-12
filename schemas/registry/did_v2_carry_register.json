@@ -3368,6 +3368,20 @@
     },
     {
       "id": "carry-212",
+      "v1_class": "hartley_calc",
+      "fields": [
+        "hartley_reverse_correlation.frameTimes"
+      ],
+      "when": "its presentation's presentation_time.bin was read and the frame events written, and its `frameTimes` copy does not equal that presentation's channel-1 (display frame) events, from which NDIcalc-vis-matlab ndi.calc.vis.hartley computes them (stimevents(:,2)==1); equal within 1e-9 s relative to the largest time (NDI-matlab +migrate/+internal/hartleyFrameTimes.m, the second pass)",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "hartley frame times rebuilt once the file is readable"
+      },
+      "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-213",
       "v1_class": "daqsystem",
       "fields": [
         "depends_on(filenavigator_id)"
@@ -3381,7 +3395,7 @@
       "kind_basis": "proposed"
     },
     {
-      "id": "carry-213",
+      "id": "carry-214",
       "v1_class": "*",
       "fields": [
         "the whole document (a v1 filenavigator, daqreader, daqreader_ndr or daqmetadatareader)"
@@ -3395,7 +3409,7 @@
       "kind_basis": "proposed"
     },
     {
-      "id": "carry-214",
+      "id": "carry-215",
       "v1_class": "syncrule",
       "fields": [
         "the whole document"
