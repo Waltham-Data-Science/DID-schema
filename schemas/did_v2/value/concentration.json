@@ -10,9 +10,18 @@
     },
     "depends_on": [],
     "file": [],
+    "rules": [
+        {
+            "name": "one_canonical_slot",
+            "fields": [
+                "concentration"
+            ],
+            "statement": "A concentration cell fills exactly one canonical slot, the one its source unit converts to: at most one is filled (DID-matlab did2.build checkRules), and none only when the run's migration report lists the gap (the canonical check). did_v2_numeric_shape_plan.md [one shape for measured numbers] (Jess Haley, 2026-11-17): \"Kept: concentration: exactly one canonical field filled\". The rule name is Proposed (not decided)."
+        }
+    ],
     "fields": [
         {
-            "name": "value",
+            "name": "concentration",
             "type": "concentration",
             "blank_value": [],
             "default_value": [
@@ -38,7 +47,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A typed concentration value. Statement leaves that observe, assert or impose a concentration inherit this `value`. Series-as-cardinality (Brainstorm I): an ARRAY of the composite; a single reading is the length-1 case. Per-sample timing is a time covariate along a time dimension: in the statement's `dimensions` and `covariates` when inline, on each body's when stored in a body (#73 item 21; keys until 2026-10-22, data_body plan AMENDMENT 6). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4): a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance`; the old shape (an array of cells of one number each, with `source_value`) is removed (section 9, step 4; did-schema#346).",
+            "documentation": "A typed concentration value. Statement leaves that observe, assert or impose a concentration inherit this `value`. Per-sample timing is a time covariate along a time dimension: in the statement's `dimensions` and `covariates` when inline, on each body's when stored in a body (#73 item 21; keys until 2026-10-22, data_body plan AMENDMENT 6). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4): a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance`; the old shape (an array of cells of one number each, with `source_value`) is removed (section 9, step 4; did-schema#346).",
             "constraints": {},
             "fields": [
                 {
@@ -48,10 +57,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical concentration value (OPTIONAL -- filled when the source unit is computable into it; concentration has no single canonical). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical concentration value (exactly one of concentration's canonical slots is filled: the one the source unit converts to; rule `one_canonical_slot`, did_v2_numeric_shape_plan.md [one shape for measured numbers]: \"Kept: concentration: exactly one canonical field filled\"). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -61,10 +71,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical concentration value (OPTIONAL -- filled when the source unit is computable into it; concentration has no single canonical). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical concentration value (exactly one of concentration's canonical slots is filled: the one the source unit converts to; rule `one_canonical_slot`, did_v2_numeric_shape_plan.md [one shape for measured numbers]: \"Kept: concentration: exactly one canonical field filled\"). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -74,10 +85,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical concentration as a mass fraction, in grams per gram (OPTIONAL; `mass_fraction` until 2026-10-22, Jess Haley [ratio slots named by unit]). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical concentration as a mass fraction, in grams per gram (OPTIONAL: one of the canonical slots, filled only when it is the one the source unit converts to; rule `one_canonical_slot`; `mass_fraction` until 2026-10-22, Jess Haley [ratio slots named by unit]). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -87,10 +99,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical concentration as a volume fraction, in liters per liter (OPTIONAL; `volume_fraction` until 2026-10-22, Jess Haley [ratio slots named by unit]). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical concentration as a volume fraction, in liters per liter (OPTIONAL: one of the canonical slots, filled only when it is the one the source unit converts to; rule `one_canonical_slot`; `volume_fraction` until 2026-10-22, Jess Haley [ratio slots named by unit]). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -100,10 +113,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical concentration value (OPTIONAL -- filled when the source unit is computable into it; concentration has no single canonical). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical concentration value (exactly one of concentration's canonical slots is filled: the one the source unit converts to; rule `one_canonical_slot`, did_v2_numeric_shape_plan.md [one shape for measured numbers]: \"Kept: concentration: exactly one canonical field filled\"). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -113,10 +127,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical concentration value (OPTIONAL -- filled when the source unit is computable into it; concentration has no single canonical). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical concentration value (exactly one of concentration's canonical slots is filled: the one the source unit converts to; rule `one_canonical_slot`, did_v2_numeric_shape_plan.md [one shape for measured numbers]: \"Kept: concentration: exactly one canonical field filled\"). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -126,10 +141,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical optical density (absorbance, dimensionless; OPTIONAL). The wavelength (600 nm for OD600) is a condition of the statement, or is said by the source unit \"OD600\" (`source_unit`); `od600` until 2026-10-22, Jess Haley [ratio slots named by unit]. Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical optical density (absorbance, dimensionless; OPTIONAL: one of the canonical slots, filled only when it is the one the source unit converts to; rule `one_canonical_slot`). The wavelength (600 nm for OD600) is a condition of the statement, or is said by the source unit \"OD600\" (`source_unit`); `od600` until 2026-10-22, Jess Haley [ratio slots named by unit]. Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -191,10 +207,11 @@
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
+                    "series": true,
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The number as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 2). One number, as the canonical field is, except in a statement's own `value`: there a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` (section 8 answer 4; [series readings share a source record]). A nested reference to this class (a time reference's `start`, a dose's `mass`) holds one number. The field is declared scalar because the two uses share this declaration; DID-matlab did2.schema.numericShapeFields marks the statement value's series.",
+                    "documentation": "The number as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 2). One number, as the canonical field is, except in a statement's own `value`: there a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` (section 8 answer 4; [series readings share a source record]). A nested reference to this class (a time reference's `start`, a dose's `mass`) holds one number. The field is declared scalar because the two uses share this declaration; `series: true` marks it, with the canonical field(s), as an array in a statement's own value only ([one shape for measured numbers] section 8 answer 4, declared in the class file; DID-matlab did2.schema.numericShapeFields reads the mark and infers it for a class that does not declare it).",
                     "constraints": {}
                 },
                 {

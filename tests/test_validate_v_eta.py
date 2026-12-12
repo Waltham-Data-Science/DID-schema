@@ -100,6 +100,21 @@ def test_a_relation_without_passes_is_refused(tree):
     assert rc == 1 and "passes None" in out, out
 
 
+def test_a_relation_without_the_session_placement_column_is_refused(tree):
+    # [session placement is its own column] (Jess Haley, 2026-12-11): every
+    # relation row says true or false, apart from `passes`
+    for bad in (None, "yes"):
+        def plant(d, bad=bad):
+            r = d["relation_bindings"][0]
+            if bad is None:
+                r.pop("places_child_in_parent_sessions")
+            else:
+                r["places_child_in_parent_sessions"] = bad
+        _edit(_f(tree, "binding_registry_meta.json"), plant)
+        rc, out = _run(tree)
+        assert rc == 1 and f"places_child_in_parent_sessions is {bad!r}" in out, out
+
+
 def test_a_numbered_edge_is_refused(tree):
     def fn(d):
         d["depends_on"][0]["name"] = "thing_id_#"
@@ -153,17 +168,24 @@ def test_the_tree_holds_each_family_root_in_its_folder():
 
 def test_the_acquisition_classes_are_in_acquisition():
     """[acquisition folder] (Jess Haley, 2026-10-31)."""
-    # acquisition_channels left 2026-11-01 ([probe wiring is a relation])
-    names = ("acquisition_configuration", "acquisition_reader",
-             "epoch_file_pattern", "epoch_parameter_reader", "ingestion_manifest")
-    for name in names:
-        assert V.SP.family(V.SP.class_path(name)) == "acquisition", name
+    # acquisition_channels left 2026-11-01 ([probe wiring is a relation]);
+    # acquisition_configuration, acquisition_reader, epoch_file_pattern and
+    # epoch_parameter_reader retire ([DAQ setup is statements about the rig],
+    # Jess Haley, 2026-12-10), and a retire class lives in retiring/
+    assert V.SP.family(V.SP.class_path("ingestion_manifest")) == "acquisition"
+    for name in ("acquisition_configuration", "acquisition_reader",
+                 "epoch_file_pattern", "epoch_parameter_reader"):
+        assert V.SP.family(V.SP.class_path(name)) == "retiring", name
 
 
 def test_the_clock_alignment_classes_are_in_time_reference():
     """[clock alignment in time_reference] (Jess Haley, 2026-10-31)."""
-    for name in ("clock_alignment", "clock_alignment_configuration", "clock_alignment_policy"):
-        assert V.SP.family(V.SP.class_path(name)) == "time_reference", name
+    assert V.SP.family(V.SP.class_path("clock_alignment")) == "time_reference"
+    # the configuration and policy retire ([clock alignment setup is statements
+    # about the rigs], Jess Haley, 2026-12-10), and a retire class lives in
+    # retiring/
+    for name in ("clock_alignment_configuration", "clock_alignment_policy"):
+        assert V.SP.family(V.SP.class_path(name)) == "retiring", name
 
 
 @pytest.mark.parametrize("fam", ["value", "relation", "data_body"])
@@ -214,56 +236,80 @@ def test_a_row_that_is_not_term_valued_names_no_set(tree):
 
 # ------------------------------------------- rule value_inline_or_body (R16)
 # data_body AMENDMENT 5 (Jess Haley, 2026-10-21, signed): a value is inline
-# (`value` filled) or in data bodies (`data_body: true`), never neither; by its
+# (its cell filled) or in data bodies (the flag true), never neither; by its
 # clarification a statement may instead name a shared value document through
-# `value_id`. One rule on `value` replaces the per-class required `value` of
-# the nine classes that set it.
+# `value_id`. One rule on `value` replaces the per-class required value of the
+# nine classes that set it. Since 2026-12-02 [a quantity cell is named for its
+# kind] the cell is the field named for the value kind, and since 2026-12-01
+# [data_body flag is external] the flag is `external`, declared on `value`
+# (top level in a flat document, beside the cell; 2026-12-03 [external is
+# declared on value, not in the kind cell]).
 
+# `receptive_field` left the nine on 2026-12-11 ([receptive field value retires],
+# Jess Haley): it retired into `receptive_field_calculation` (tested below).
 NINE = ("term", "datetime", "logical", "polynomial", "model_fit", "tuning_curve",
-        "contrast_sensitivity", "harmonic_component", "receptive_field")
+        "contrast_sensitivity", "harmonic_component")
 
 
 def _value_field(name):
+    """The value kind NAME's own cell: its field named for the kind."""
     for dirpath, _dirs, files in os.walk(VETA):
         if name + ".json" in files:
             with open(os.path.join(dirpath, name + ".json")) as f:
                 d = json.load(f)
-            return next(x for x in d["fields"] if x["name"] == "value")
+            return next(x for x in d["fields"] if x["name"] == name)
     raise AssertionError(name)
 
 
 def test_value_declares_the_rule_and_the_nine_no_longer_require_value():
     with open(V.SP.class_path("value")) as f:
-        rules = {r["name"]: r for r in json.load(f)["rules"]}
-    assert set(rules["value_inline_or_body"]["fields"]) == {"value", "data_body", "value_id"}
+        d = json.load(f)
+    rules = {r["name"]: r for r in d["rules"]}
+    assert set(rules["value_inline_or_body"]["fields"]) == {V.KIND_CELL, "external", "value_id"}
     assert "data_type_when_bytes" in rules
+    assert "external" in {x["name"] for x in d["fields"]}
+    assert "data_body" not in {x["name"] for x in d["fields"]}
     for name in NINE:
         assert _value_field(name)["mustBeNonEmpty"] is False, name
 
 
-def test_a_document_with_neither_inline_value_nor_data_body_is_refused():
-    for doc in ({}, {"value": {}, "data_body": False}, {"value": [], "data_body": False},
-                {"value": {"node": "", "name": ""}}):
-        assert V.value_inline_or_body(doc), doc
+def test_a_document_with_neither_inline_value_nor_external_is_refused():
+    for doc in ({}, {"mass": {}, "external": False}, {"mass": [], "external": False},
+                {"mass": {"grams": None}}):
+        assert V.value_inline_or_body(doc, cell="mass"), doc
+    assert V.value_inline_or_body({"term": {"node": "", "name": ""}}, cell="term")
 
 
 def test_a_receptive_field_in_bodies_with_no_inline_value_passes():
-    # receptive_field.value declares no sub-fields: it can only be body-backed
-    assert not _value_field("receptive_field").get("fields")
-    doc = {"document_class": {"class_name": "receptive_field"},
-           "value": {}, "data_body": True}
-    assert V.value_inline_or_body(doc) == []
+    # [receptive field value retires] (Jess Haley, 2026-12-11): the empty
+    # `receptive_field` kind is retired into `receptive_field_calculation`,
+    # which takes `value` directly (its `external` flag) and declares no cell:
+    # its result is always in data bodies
+    from veta_record import RETIRED_CLASSES
+    assert "receptive_field" in RETIRED_CLASSES
+    with pytest.raises(AssertionError):
+        _value_field("receptive_field")
+    with open(V.SP.class_path("receptive_field_calculation")) as f:
+        d = json.load(f)
+    assert [s["class_name"] for s in d["document_class"]["superclasses"]] == ["calculation", "value"]
+    assert not any(x["name"] in ("receptive_field", "receptive_field_calculation", "value")
+                   for x in d["fields"])
+    # a body-backed document with no cell passes; with the flag false it is refused
+    assert V.value_inline_or_body({"external": True}, cell="receptive_field_calculation") == []
+    assert V.value_inline_or_body({"external": False}, cell="receptive_field_calculation")
+    # today's `data_body` is not the flag any more
+    assert V.value_inline_or_body({"data_body": True}, cell="receptive_field_calculation")
 
 
-def test_a_term_with_no_inline_value_and_no_data_body_is_refused():
+def test_a_term_with_no_inline_value_and_no_external_is_refused():
     doc = {"document_class": {"class_name": "term"},
-           "value": {"node": "", "name": ""}}
-    out = V.value_inline_or_body(doc)
+           "term": {"node": "", "name": ""}}
+    out = V.value_inline_or_body(doc, cell="term")
     assert out and "value_inline_or_body" in out[0], out
     # and the inline-filled term passes, as does a false boolean (a value, not a blank)
-    assert V.value_inline_or_body(dict(doc, value={"node": "NCBITaxon:10090",
-                                                   "name": "Mus musculus"})) == []
-    assert V.value_inline_or_body({"value": [False]}) == []
+    assert V.value_inline_or_body(dict(doc, term={"node": "NCBITaxon:10090",
+                                                  "name": "Mus musculus"}), cell="term") == []
+    assert V.value_inline_or_body({"logical": [False]}, cell="logical") == []
 
 
 def test_an_unrecorded_amount_written_as_nan_counts_as_stated():
@@ -272,14 +318,14 @@ def test_an_unrecorded_amount_written_as_nan_counts_as_stated():
     # NaN is a number, not a blank, so the value is stated. The text V2 writes
     # (the literal NaN, as V1 writes it) parses here to float('nan').
     doc = json.loads('{"document_class": {"class_name": "dose"}, '
-                     '"value": {"volume": {"liters": NaN, '
+                     '"dose": {"volume": {"liters": NaN, '
                      '"source_unit": {"node": "", "name": ""}}}}')
-    assert math.isnan(doc["value"]["volume"]["liters"])
-    assert V.value_inline_or_body(doc) == []
+    assert math.isnan(doc["dose"]["volume"]["liters"])
+    assert V.value_inline_or_body(doc, cell="dose") == []
     # the same document with the amount written as null (plain jsonencode)
     # would be refused: that is why V2 must keep the literal
     lost = json.loads(json.dumps(doc).replace("NaN", "null"))
-    assert V.value_inline_or_body(lost)
+    assert V.value_inline_or_body(lost, cell="dose")
 
 
 def test_a_blank_value_that_a_reported_gap_names_passes():
@@ -287,39 +333,62 @@ def test_a_blank_value_that_a_reported_gap_names_passes():
     # when the report lists it] (2026-11-01, did_v2_go_forward_class_audit.md):
     # a blank value is accepted when the run's migration report lists it, or a
     # field within it, as a gap of the document -- a formulation in which no
-    # ingredient states an amount.
+    # ingredient states an amount. In a flat document the gap path starts at
+    # the cell.
     doc = {"document_class": {"class_name": "formulation"},
-           "value": {"ingredients": [{}, {}]}}
-    gaps = [{"field": "formulation.value.ingredients(1).concentration",
+           "formulation": {"ingredients": [{}, {}]}}
+    gaps = [{"field": "formulation.ingredients(1).concentration",
              "reason": "the source lists this ingredient but states no amount"},
-            {"field": "formulation.value.ingredients(2).concentration",
+            {"field": "formulation.ingredients(2).concentration",
              "reason": "the source lists this ingredient but states no amount"}]
-    assert V.value_inline_or_body(doc, gaps) == []
-    # the value itself, listed whole, passes too
-    assert V.value_inline_or_body(doc, [{"field": "formulation.value",
-                                         "reason": "not stated"}]) == []
+    assert V.value_inline_or_body(doc, gaps, cell="formulation") == []
+    # the cell itself, listed whole, passes too
+    assert V.value_inline_or_body(doc, [{"field": "formulation",
+                                         "reason": "not stated"}], cell="formulation") == []
     # the document no longer says it: a base.needs_info entry is not read
     doc["base"] = {"needs_info": gaps}
-    assert V.value_inline_or_body(doc)
+    assert V.value_inline_or_body(doc, cell="formulation")
 
 
 def test_a_blank_value_that_no_reported_gap_names_is_refused():
     doc = {"document_class": {"class_name": "formulation"},
-           "value": {"ingredients": [{}]}}
+           "formulation": {"ingredients": [{}]}}
     for gaps in (None, [],
-                 [{"field": "formulation.notes", "reason": "not stated"}],
-                 [{"field": "formulation.values", "reason": "not stated"}],
-                 [{"field": "formulation.value.ingredients(1).concentration",
+                 [{"field": "notes", "reason": "not stated"}],
+                 [{"field": "formulations", "reason": "not stated"}],
+                 [{"field": "formulation.ingredients(1).concentration",
                    "reason": ""}]):
-        assert V.value_inline_or_body(doc, gaps), gaps
+        assert V.value_inline_or_body(doc, gaps, cell="formulation"), gaps
 
 
 def test_a_required_inline_value_is_refused(tree):
     def fn(d):
-        next(x for x in d["fields"] if x["name"] == "value")["mustBeNonEmpty"] = True
+        next(x for x in d["fields"] if x["name"] == "term")["mustBeNonEmpty"] = True
     _edit(_f(tree, "term.json"), fn)
     rc, out = _run(tree)
-    assert rc == 1 and "term.value is mustBeNonEmpty" in out, out
+    assert rc == 1 and "term.term is mustBeNonEmpty" in out, out
+
+
+def test_a_kind_cell_not_named_for_its_kind_is_refused(tree):
+    # [a quantity cell is named for its kind] (Jess Haley, 2026-12-02): the
+    # role field `value` on a value kind is refused, as is a missing cell
+    def fn(d):
+        next(x for x in d["fields"] if x["name"] == "mass")["name"] = "value"
+    _edit(_f(tree, "mass.json"), fn)
+    rc, out = _run(tree)
+    assert rc == 1 and "mass declares 0 cell(s) named `mass`" in out, out
+    assert "mass declares the role field `value`" in out, out
+
+
+def test_a_kind_cell_carrying_the_flag_is_refused(tree):
+    # [external is declared on value, not in the kind cell] (Jess Haley,
+    # 2026-12-03): every kind cell has one shape, with no data-body flag in it
+    def fn(d):
+        cell = next(x for x in d["fields"] if x["name"] == "mass")
+        cell["fields"].append(dict(cell["fields"][-1], name="external", type="boolean"))
+    _edit(_f(tree, "mass.json"), fn)
+    rc, out = _run(tree)
+    assert rc == 1 and "mass.mass carries the data-body flag" in out, out
 
 
 def test_the_rule_missing_from_value_is_refused(tree):
@@ -331,14 +400,15 @@ def test_the_rule_missing_from_value_is_refused(tree):
 
 
 def test_a_statement_with_a_shared_value_document_passes():
-    doc = {"document_class": {"class_name": "voltage_observation"}, "value": {},
+    doc = {"document_class": {"class_name": "observation"}, "voltage": {},
            "depends_on": [{"name": "value_id", "document_id": "4126f0b8c2a1d3e5_c0ffee"}]}
-    assert V.value_inline_or_body(doc) == []
+    assert V.value_inline_or_body(doc, cell="voltage") == []
     # an EMPTY value_id edge is no value at all
     doc["depends_on"][0]["document_id"] = ""
-    assert V.value_inline_or_body(doc)
+    assert V.value_inline_or_body(doc, cell="voltage")
     # the v1-shaped edge {name, value} reads the same
-    assert V.value_inline_or_body({"depends_on": [{"name": "value_id", "value": "x"}]}) == []
+    assert V.value_inline_or_body({"depends_on": [{"name": "value_id", "value": "x"}]},
+                                  cell="voltage") == []
 
 
 def test_data_type_is_required_only_for_plain_array_bytes():
@@ -362,11 +432,14 @@ def test_data_type_is_required_only_for_plain_array_bytes():
 # holds for the next class the team retires.
 
 def test_a_retire_class_outside_retiring_is_refused(tree):
-    def retire_demo(d):
-        d["classes"]["demo"]["disposition"] = "retire"
-    _edit(_f(tree, "did_v2_class_dispositions.json"), retire_demo)
+    # the stand-in class is `entity`, not `demo`: [demo class retires; v1 demo
+    # deferred] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)
+    # moved demo.json into retiring/, so it no longer sits outside it
+    def retire_entity(d):
+        d["classes"]["entity"]["disposition"] = "retire"
+    _edit(_f(tree, "did_v2_class_dispositions.json"), retire_entity)
     rc, out = _run(tree)
-    assert rc == 1 and "demo: disposition 'retire' but its file is in" in out, out
+    assert rc == 1 and "entity: disposition 'retire' but its file is in" in out, out
 
 
 def test_a_persist_class_in_retiring_is_refused(tree):
@@ -436,3 +509,17 @@ def test_an_in_progress_row_fails(tree):
     p.write_text(json.dumps(d, indent=4, ensure_ascii=False) + "\n")
     rc, out = _run(tree)
     assert rc == 1 and "statement needs a `disposition`" in out, out
+
+
+@pytest.mark.parametrize("value", ["nested", "Flat", None])
+def test_a_layout_key_other_than_flat_is_refused(tree, value):
+    # [layout key is flat or absent] (Jess Haley, 2026-12-02)
+    _edit(_f(tree, "did_schema_meta.json"), lambda d: d.update(layout=value))
+    rc, out = _run(tree)
+    assert rc == 1 and "absent or exactly \"flat\"" in out, out
+
+
+def test_an_absent_layout_key_is_accepted(tree):
+    _edit(_f(tree, "did_schema_meta.json"), lambda d: d.pop("layout", None))
+    _, out = _run(tree)
+    assert "OK   R20 the layout key is flat or absent" in out, out

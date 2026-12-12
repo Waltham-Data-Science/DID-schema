@@ -101,17 +101,42 @@ def test_in_progress_is_a_declaration_not_a_measurement():
     rewrites every other index field from the class files and keeps this one,
     so it is still a declaration and never a measurement.
     """
-    # The open set is EMPTY since 2026-11-19 ([retired classes leave V2] step
-    # 3): no class is `in_progress` and the last retire classes are deleted.
-    # Pinned as the state, so a class reopened by hand shows here and must
-    # carry the disposition_note saying what is open.
+    # The open set was EMPTY from 2026-11-19 ([retired classes leave V2] step
+    # 3) to 2026-12-11, when `purpose` retired ([purpose retires], Jess Haley,
+    # did_v2_go_forward_class_audit.md): it is a retire class in retiring/,
+    # kept loadable until the siblings' readers stop naming it, so it is open
+    # by declaration. Pinned as the state, so any other class reopened by hand
+    # shows here and must carry the disposition_note saying what is open.
+    # `demo` joined it on 2026-12-11 ([demo class retires; v1 demo deferred],
+    # Jess Haley, did_v2_go_forward_class_audit.md): retired into retiring/,
+    # loadable for documents migrated before, with its disposition_note.
+    # 2026-12-12: the four DAQ configuration classes and the two clock
+    # alignment configuration classes retire the same way ([DAQ setup is
+    # statements about the rig], [clock alignment setup is statements about the
+    # rigs], Jess Haley, 2026-12-10), each note citing its decision.
     open_classes = _open_classes()
     with open(INDEX) as fh:
         idx = {s["class_name"]: s for s in json.load(fh)["schemas"]}
     assert len(idx) > 0, "the index lists no class -- this sweep read nothing"
-    assert open_classes == [], (
+    # each open class's note names the decision that retired it
+    retired_by = {"purpose": "[purpose retires]",
+                  "demo": "[demo class retires; v1 demo deferred]",
+                  "acquisition_configuration": "[DAQ setup is statements about the rig]",
+                  "acquisition_reader": "[DAQ setup is statements about the rig]",
+                  "epoch_file_pattern": "[DAQ setup is statements about the rig]",
+                  "epoch_parameter_reader": "[DAQ setup is statements about the rig]",
+                  "clock_alignment_configuration": "[clock alignment setup is statements about the rigs]",
+                  "clock_alignment_policy": "[clock alignment setup is statements about the rigs]"}
+    assert open_classes == sorted(retired_by), (
         f"{len(open_classes)} open class(es) {open_classes}: a reopened class "
         "needs a disposition_note, and this test its rewrite")
+    with open(os.path.join(os.path.dirname(INDEX), "..", "registry",
+                           "did_v2_class_dispositions.json")) as fh:
+        disp = json.load(fh)
+    disp = disp.get("classes", disp)
+    for name in open_classes:
+        assert disp[name]["disposition"] == "retire", name
+        assert retired_by[name] in disp[name].get("disposition_note", ""), name
     src = Path(os.path.join(TOOLS, "validate_v_eta.py")).read_text()
     assert 'disp = prev.get("disposition")' in src, (
         "validate_v_eta.py no longer copies `disposition` from index.json -- if it "

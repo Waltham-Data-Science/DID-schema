@@ -58,10 +58,13 @@ sentences above no longer describe it:*
   material, session, dataset, …). Its **finer kind** (a species, a cell type, a plate kind,
   a bacterial patch) is one `term` assertion (Sample Type for samples and materials,
   species for organisms, and the like): never a new class, never a free-text field.
-- **Edges.** An entity's own edges are the optional `time_reference_id` (when it existed)
-  and, like every document since 2026-10-20, the required `session_id` it inherits from
-  `base` (where it is stored, never what it is part of). Everything ABOUT it is still a
-  statement or a relation pointing in.
+- **Edges.** An entity's own edges are the optional `time_reference_id` (when it existed).
+  It stores no session: which sessions it belongs to is stated, never stored as a field
+  (T21). (From 2026-10-20 until the flat layout, every document carried a required
+  `session_id` inherited from the root class, then named `base`; [session membership is
+  stated, not stored] removed it, Jess Haley 2026-11-30,
+  `did_v2_go_forward_class_audit.md`.) Everything ABOUT it is still a statement or a
+  relation pointing in.
 
 ### T2 — Everything you can say about a subject is one `statement` family.
 A statement binds a **`variable`** (what — an ontology term) to a **`value`**, about a
@@ -101,7 +104,8 @@ of the value kinds, `data_type`, becomes `value`: a parent names what each child
 **One entity class; statements by composition** (2026-10-08, built ahead of signature and signed the same day,
 , `did_v2_entity_composition_plan.md`). An entity is something the science
 describes, the named periods of an experiment included; configuration (what the software
-needs to read the data) is its own class off `base`. So every entity is one `entity` class
+needs to read the data) is its own class off the root class `document` (`base` until the
+flat layout, [flat document layout is the target]). So every entity is one `entity` class
 with a bound `type` (organism ... session, epoch, protocol): its fields are identity only
 (`name`, `local_identifier`, `description`, `global_identifier`, and when it existed as a
 `time_reference`), and what is true of it is a statement. A statement's class is its
@@ -156,6 +160,19 @@ kind. A NAMED class remains for each v1 calculator (the eight vision calculators
 `tuning_curve_calculation` ... `receptive_field_calculation`), so the calculator code
 can name it. "A leaf is made when it is needed"
 below is therefore moot for the joins: no join is ever made.
+
+**AMENDED 2026-12-11 -- a named calculator is its typed output** (Decided by Jess Haley,
+2026-12-11, `did_v2_go_forward_class_audit.md` [one real class per calculator], after
+Lepsky et al. 2026, which requires each calculator to produce "a single well-defined
+output document type" whose "form is rigorously specified" and which downstream
+calculators find by type). The exception rests on that typed output, not on "the
+calculator code names them": each named calculator keeps its own class, and the class
+declares the calculator's own result fields with their units (for the tuning
+calculators one field named for the calculator, `orientation_direction_tuning` and the
+others, holding its significance, fits and the values read off the curve), while
+`tuning_curve` keeps only what every tuning curve shares. Where two v1 writers produce
+different outputs, each gets its own class. `receptive_field_calculation` holds its
+result in data bodies and takes `value` directly ([receptive field value retires]).
 
 **A relation can be a leaf the same way** (#73 review item 70, 2026-09-29): relation × a
 data type, e.g. `clock_alignment ⊂ relation, polynomial`, when the relation's own value is
@@ -362,16 +379,17 @@ strains are its expected later users (#73 item 59).
 ### T10 — The calculator motif: analysis outputs are calculations, migrated id-preserving.
 (Lepsky et al.) A calculator produces **one** output document type — a
 `calculation` leaf (direction × a result composite). Migration is **1→1 with
-`base.id` and `depends_on` preserved**, never a dissolution: dissolving a calc changes
-its id and dangles every downstream consumer (the 11,448-orphan lesson). Because
+the v1 `base.id` (the `document`'s `id` in v2) and `depends_on` preserved**, never a
+dissolution: dissolving a calc changes its id and dangles every downstream consumer (the 11,448-orphan lesson). Because
 `must_refer` is existence-only, id-preservation keeps the provenance graph intact.
 
 **Amendment (Jess Haley, 2026-10-28, `did_v2_go_forward_class_audit.md` [one calculation
 per named calculator output], [absolute-value fits are fit entries]): several fits are
 entries, not documents.** For the v1 named calculators (the NDIcalc-vis tuning
 calculators and the other named v1 calculators), one calculator output is one v2
-calculation even when it holds several fits: each fit is an entry of the value's
-`model_fit` array, naming its own `model`, with fixed parameters in `constraints` and a
+calculation even when it holds several fits: each fit is an entry of the
+`model_fit` array (in the calculator's own result field since 2026-12-11, [one real class
+per calculator]), naming its own `model`, with fixed parameters in `constraints` and a
 `response_transform` when it was fitted to transformed responses (e.g. absolute value).
 Splitting one output into several calculations would mint ids and dissolve it, which
 this tenet forbids. The method does not repeat the fitted functions. Calculations that do
@@ -382,7 +400,8 @@ not come from a named v1 calculator are not bound by this amendment.
   `observation`/`manipulation`/`assertion`/`calculation`). *Since 2026-10-08 there are no
   leaf classes (T3): a statement's class is its direction and its value kind a mixin, so
   read a `<value>_<direction>` name as that pair; the grammar governs the names written
-  in prose and the eight named calculators.* **Composite** = the bare
+  in prose and the eight named calculators, each the name of a calculator's one typed
+  output (T3, AMENDED 2026-12-11, [one real class per calculator]).* **Composite** = the bare
   `<value>`. **time_reference** = `absolute_time_reference` / `relative_time_reference`
   (the `<origin>_<mode>_reference` family collapsed to these two, #65; the leaves say
   "time", #73).
@@ -695,7 +714,8 @@ V_eta edge carries its T15 name. Repeated names cannot be STORED until DID-matla
   `key_labels_id` /
   `labels_from` until 2026-10-05), and
   `clock_alignment_policy.clock_alignment_configuration_id` (NDI keeps the cheapest rule and
-  breaks ties by rule order — `syncgraph.m`, `if c<lowcost`). `ordered: false` means the
+  breaks ties by rule order — `syncgraph.m`, `if c<lowcost`; the class is retiring, [clock
+  alignment setup is statements about the rigs], 2026-12-10). `ordered: false` means the
   entries are a set and their order must not be read.
 - **An ordered repeated edge lists a document's OWN inputs** (Jess Haley, 2026-10-22
   [ordered inputs]): a formulation's or a dose's ingredients, a calculation's inputs, a
@@ -730,6 +750,14 @@ from) and `output_id` (the timeline it maps to), both `relative_time_reference`s
 because the mapping is directed; `clock_alignment_configuration_id` (the rule that produced
 it); and `clock_alignment_policy_id` (the policy it belongs to). Its `relation` is bound to
 the `clock_alignment` rows of the binding registry and passes nothing (T17).
+*(Retiring, Jess Haley 2026-12-10 [clock alignment setup is statements about the rigs],
+`did_v2_go_forward_class_audit.md`: which rigs' clocks are aligned, and by what technique
+and settings, become statements about the rig `device` entities, and `clock_alignment_configuration` and
+`clock_alignment_policy` retire with their class-string software entities, so
+`clock_alignment` keeps `input_id` and `output_id` and loses the two edges that named the
+rule and the policy. `clock_alignment` stays the fact of an alignment. The exact mapping is
+brought to the team before it is built; until then the classes and both edges are still in
+the schema. The four-edge text above is kept as the 2026-10-22 record.)*
 
 **The vocabulary** (every V_eta edge on a persist or V_eta-designed class; v1 tombstones
 excluded). 14 names were unchanged by T15: `subject_id`, `software_id`, `epoch_id`,
@@ -741,7 +769,7 @@ excluded). 14 names were unchanged by T15: `subject_id`, `software_id`, `epoch_i
 `interpreter_id` and `operating_system_id` → `software`; item 59 added `ingredient_id`
 (repeated, **ordered**), `formulation_id`, `product_id` and `vendor_id`; audit 2 D9 added
 `strain.product_id`; 2026-10-21 [dose per ingredient] added `dose.ingredient_id` (repeated,
-**ordered**, paired with `value.ingredients` like the formulation's). Later changes (2026-11-10, tenet audit, did-schema #309; Jess Haley [T15 inventory corrected], `did_v2_go_forward_class_audit.md`): `session_id` returned as a required edge on `base` on 2026-10-20 (`did_v2_relation_inheritance_plan.md`, "`session_id` is an edge"; T17), so every document carries it; `subject_id` and `strain_id` went with the 2026-10-08 entity merge (T1: a statement points at its entity by `entity_id`; strain is an `instance_of` relation); `method_parameters_id` went when `method_parameters` became `method` (2026-10-21); `filter_id` went when `frequency_filter` was deleted (`did_v2_frequency_filter_model_plan.md` [filters are methods]); `vendor_id` became the relation `sold_by` (`did_v2_entity_composition_plan.md`). None of these five is an edge of a persist class today.
+**ordered**, paired with `value.ingredients` like the formulation's). Later changes (2026-11-10, tenet audit, did-schema #309; Jess Haley [T15 inventory corrected], `did_v2_go_forward_class_audit.md`): `session_id` returned as a required edge on `base` on 2026-10-20 (`did_v2_relation_inheritance_plan.md`, "`session_id` is an edge"; T17), so every document carried it until [session membership is stated, not stored] (2026-11-30) removed it (see T21); `subject_id` and `strain_id` went with the 2026-10-08 entity merge (T1: a statement points at its entity by `entity_id`; strain is an `instance_of` relation); `method_parameters_id` went when `method_parameters` became `method` (2026-10-21); `filter_id` went when `frequency_filter` was deleted (`did_v2_frequency_filter_model_plan.md` [filters are methods]); `vendor_id` became the relation `sold_by` (`did_v2_entity_composition_plan.md`). None of these five is an edge of a persist class today. Later changes (2026-12-11, Jess Haley [tenets T21 and T22], `did_v2_go_forward_class_audit.md`): `session_id` is not an edge of any v2 class: [session membership is stated, not stored] (2026-11-30) removed it, and a document's sessions are stated as T21 says. The DAQ edges of `acquisition_configuration` (`reader_id`, `epoch_file_pattern_id`, `epoch_parameter_reader_id`) and the clock edges `clock_alignment_configuration_id` and `clock_alignment_policy_id` are **retiring**: [DAQ setup is statements about the rig] (2026-12-10) retires `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern` and `epoch_parameter_reader` and their class-string software entities, and [clock alignment setup is statements about the rigs] (2026-12-10) retires `clock_alignment_configuration` and `clock_alignment_policy`, each stated instead as facts about the rig `device` entity (T22). Both mappings are brought to the team before they are built, so the classes and edges are still in the schema until then. `ingestion_manifest.epoch_file_pattern_id` holds the v1 `filenavigator` id, which [DAQ setup is statements about the rig] gives to the assertion that replaces the file pattern; that edge's new target is part of the same mapping. `time_reference_id` is **optional** on `interaction`: an interaction has a time, shared by that edge or inline, and the time names its frame (rules `interaction_has_time`, `time_shared_or_inline`; [an interaction's time is shared or inline, and names its frame], 2026-12-10, which undid the required edge of [session membership is stated, not stored]).
 
 | class | today | T15 | repeats | ordered |
 |---|---|---|:-:|:-:|
@@ -749,19 +777,19 @@ excluded). 14 names were unchanged by T15: `subject_id`, `software_id`, `epoch_i
 | `directed_relation` | `parent`, `child` | `parent_id`, `child_id` | | |
 | `relative_time_reference` | `relative_to` | `referent_id` | | |
 | `coordinate_system` | `relative_to` | `referent_id` | | |
-| `clock_alignment` | `from_reference`, `to_reference` | `input_id`, `output_id` | | |
+| `clock_alignment` | `from_reference`, `to_reference` | `input_id`, `output_id` (its `clock_alignment_configuration_id` and `clock_alignment_policy_id` are retiring, [clock alignment setup is statements about the rigs], 2026-12-10) | | |
 | `method` (`method_parameters` until 2026-10-21) | `derived_from_id` | `parent_id` | | |
 | ~~`control_designation`~~ | `timed_sequence_id` | *(class deleted, #73 item 67)* | | |
 | `calculation` | `derived_from_#` | `input_id` | yes | no |
 | ~~`control_designation`~~ | `derived_from_#` | *(class deleted, #73 item 67)* | yes | no |
-| `interaction`, `directed_relation` (and `epoch`, now the entity type "recording epoch", EMPTY:0000383) | `time_reference_#` | `time_reference_id` | yes | no |
+| `interaction`, `directed_relation` (and `epoch`, now the entity type "recording epoch", EMPTY:0000383) | `time_reference_#` | `time_reference_id` (optional on `interaction`: its time is shared by this edge or inline, and names its frame, [an interaction's time is shared or inline, and names its frame], 2026-12-10) | yes | no |
 | `undirected_relation` | `entities_#` | `relatum_id` (`entity_id` until 2026-11-01, `did_v2_go_forward_class_audit.md` [undirected ends are relata]) | yes (exactly 2) | no |
 | `item` (`timed_sequence` until 2026-10-04) | `presented_id_#` | `item_id` | yes | **yes** |
 | `data` (items 60, 65; was `statement`, `data_body`) | `axis_labels_#` | `key_id` (`key_labels_id` until 2026-10-05) | yes | **yes** |
 | ~~`strain`~~ | `background_strain_#` | *(no edge: a strain is an entity since 2026-10-08 and its pedigree a `derived_from` relation)* | | |
-| `clock_alignment_configuration` (also `interaction`, item 56) | `acquisition_channels_#` | `acquisition_channels_id` (on `clock_alignment_configuration` until 2026-10-29: it now links its rigs by `from_acquisition_system_id` / `to_acquisition_system_id`, `did_v2_go_forward_class_audit.md` [sync configuration links its rigs]; on `interaction` until 2026-11-01, when [probe wiring is a relation] retired `acquisition_channels`: a recording names its rig by `acquisition_system_id`) | yes (0 or 2) | no |
-| `acquisition_system` | `acquisition_metadata_reader_#` | `epoch_parameter_reader_id` (item 65) | yes | no |
-| `clock_alignment_policy` | `clock_alignment_configuration_#` | `clock_alignment_configuration_id` | yes | **yes** |
+| `clock_alignment_configuration` (also `interaction`, item 56; the class is retiring, [clock alignment setup is statements about the rigs], 2026-12-10) | `acquisition_channels_#` | `acquisition_channels_id` (on `clock_alignment_configuration` until 2026-10-29: it now links its rigs by `from_acquisition_system_id` / `to_acquisition_system_id`, `did_v2_go_forward_class_audit.md` [sync configuration links its rigs]; on `interaction` until 2026-11-01, when [probe wiring is a relation] retired `acquisition_channels`: a recording names its rig by `acquisition_system_id`) | yes (0 or 2) | no |
+| `acquisition_system` (`acquisition_configuration` today; retiring, [DAQ setup is statements about the rig], 2026-12-10) | `acquisition_metadata_reader_#` | `epoch_parameter_reader_id` (item 65; retiring with its class) | yes | no |
+| `clock_alignment_policy` (retiring, [clock alignment setup is statements about the rigs], 2026-12-10) | `clock_alignment_configuration_#` | `clock_alignment_configuration_id` | yes | **yes** |
 | `interaction_purpose` | `interaction_id_#` | `interaction_id` | yes | no |
 
 `referent_id` is the time plan's and NDI's own word for this edge (`ndi.time.timereference`
@@ -1058,7 +1086,10 @@ says when to make the group.)*
   instrument or software of statements, or as an end of a relation — the set is ONE entity
   of `type` group, with its finer kind as a term (cohort, ensemble, software pipeline,
   electrode array, …), and each member is linked to it by `member_of`. Statements point at
-  the group once; they never list its members.
+  the group once; they never list its members. A pipeline group's members may be `method`
+  documents as well as entities: a method with more than one step is a pipeline group whose
+  member methods carry their order on `member_of` (Jess Haley, 2026-12-01 [multi-step methods
+  are pipelines]; wording, 2026-12-11 [pipeline wording]).
 - **Standing, not per statement.** A group exists apart from the statements that use it and
   is reused by all of them; it is never minted per statement (T17).
 - **Order lives on the membership.** When members have an order (a pipeline's steps, an
@@ -1075,6 +1106,85 @@ says when to make the group.)*
   inputs, a policy's rules) is not a group either: those are repeated edges under T15,
   ordered when a position pairs an edge with a value entry or is an algorithm's order
   (Jess Haley, 2026-10-22 [ordered inputs]).
+
+### T21 — A session holds what a fact places in it; membership is stated, never stored as a field.
+*(Decided by Jess Haley 2026-12-11, [tenets T21 and T22],
+`did_v2_go_forward_class_audit.md`. It gathers the session decisions of the flat layout: [session membership is stated, not
+stored] (2026-11-30), [a relation's sessions] (2026-12-01), [dataset-level documents have no
+session membership] (2026-12-10), [an interaction's time is shared or inline, and names its
+frame] (2026-12-10), [every subject states its session] and [every rig states its session]
+(2026-12-11).)*
+
+A session is not a folder a document is filed in. A document is in a session because a
+fact places it there, and that fact is a document or a link the database already holds:
+
+- **An epoch is part of its session.**
+- **An interaction is in a session through its time frame.** Its time, shared
+  (`time_reference_id`) or inline, names its frame (`frame_id`): one or more epochs, the
+  session, or the dataset ([an interaction's time is shared or inline, and names its
+  frame]). A bare calendar date has no frame; such a manipulation belongs to its entity's
+  sessions ([a bare-date manipulation belongs to its entity's sessions]).
+- **A subject or a rig states it.** A subject (an organism or a culture) or a rig (the
+  acquisition-system `device` entity) takes part from outside the session's data, so
+  nothing in that data implies its session. It has one `participates in` (RO:0000056)
+  relation document per session, from it to the session entity ([every subject states its
+  session], [every rig states its session]). Migration writes it from the v1
+  `base.session_id`; NDI writes it when a subject or a rig is added to a session.
+- **Probes, elements, recordings and calculations are placed by the documents that name
+  them.**
+- **Assertions and data bodies follow what they are about.** An assertion has no time; it
+  belongs where its entity belongs, through the relations' `passes` (T17). A data body
+  belongs with its owner. A relation with a time belongs to the sessions of its ends whose
+  time overlaps it; with no time, to every session of its ends ([a relation's sessions]).
+- **Dataset-level things belong to no session** ([dataset-level documents have no session
+  membership]). Only a closed list of kinds may be session-less (the dataset entity,
+  people, organizations, funding, publications, software and method documents;
+  `session_less_kinds` in the binding registry); any other v2 document with no session
+  membership is an orphan, reported by the integrity check. A document used by several
+  sessions is one document, in every session that uses it, and is never copied or moved.
+- **The session index is a cache, not a field.** The database keeps an index of every
+  membership for speed. It is rebuilt from the facts above, and is never a stored field on
+  a document: a field would bring back the `session_id` that the flat layout removed (T1).
+
+Membership is always stated, never inferred by nearness: overlap in time is an ordinary
+search, not membership. A session's delete or export acts only on documents whose stated
+memberships are all in it ([session membership is stated, not stored]).
+
+**Litmus:** can you name the document or link that puts this document in the session? If
+the only answer is a field on the document itself, the membership is stored, not stated.
+
+### T22 — A document never stores a code class name.
+*(Decided by Jess Haley 2026-12-11, [tenets T21 and T22], `did_v2_go_forward_class_audit.md`.)*
+
+The database states facts; software chooses its own classes from them. A file's format is a
+format term, the program that reads it is a software entity (a real program with a version,
+shared across the dataset), and what a thing is is an entity type and a term. Which reader,
+sync rule or object class to build from those facts is the software's choice, made in code,
+and is never written into a document for the software to `feval` back.
+
+- **Clarified (Jess Haley, 2026-12-11, [software components are named as their repo calls
+  them], `did_v2_go_forward_class_audit.md`):** "a document never stores a code name for
+  software to act on; the name of a software component that produced it, as provenance,
+  may be stored." A calculation's `software_id` names the component that ran, as its
+  repository names it at the version that ran, "part of" its program at that version.
+- **It generalises two redesigns.** [DAQ setup is statements about the rig] (2026-12-10)
+  states a rig's acquisition setup (recording file pattern and format, stimulus-parameter
+  file pattern and format, probe-map pattern, the reading software) as facts about the
+  rig's `device` entity, and NDI chooses the reader class from the format and the reading
+  software; `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern`,
+  `epoch_parameter_reader` and their class-string software entities retire. [clock alignment
+  setup is statements about the rigs] (2026-12-10) does the same for clock alignment:
+  `clock_alignment_configuration` and `clock_alignment_policy` retire, and NDI chooses its
+  sync classes from the statements about the rigs.
+- **Up for change.** Two stored class names remain, and this tenet puts them up for
+  change without changing them: the element "software class" assertion, and the field of
+  [probe map class name] (`probe_map_class` on `epoch_file_pattern`, which holds a code
+  class's name; [DAQ setup is statements about the rig] already supersedes that field on
+  `epoch_file_pattern`). What replaces each is Proposed (not decided), and is brought to the
+  team before anything is built.
+
+**Litmus:** if the software were rewritten in another language with other class names,
+would this document still be true? If not, it stores the software, not the science.
 
 ## The meta-principle
 

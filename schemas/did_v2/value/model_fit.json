@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "model_fit",
             "type": "structure",
             "blank_value": {},
             "default_value": {},
@@ -21,7 +21,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "THE fit entry (Jess Haley 2026-10-22 [one fit entry]): which model, its equation and variables, the named coefficients and constraints, how well it fits, and optionally the fit sampled on a grid. Every fit has this one shape: a tuning curve's and a contrast sensitivity's `model_fit` entries are this entry with that calculator's own results beside it (validate_v_eta R17).",
+            "documentation": "THE fit entry (Jess Haley 2026-10-22 [one fit entry]): which model, its equation and variables, the named coefficients and constraints, how well it fits, and optionally the fit sampled on a grid. A named calculator's fits (`orientation_direction_tuning_calculation` and the others, `contrast_sensitivity`) are this entry with that calculator's own results beside it. No v1 field path is kept: `input_field` / `output_field` are dropped, nothing wrote or read them (Decided by Jess Haley, 2026-12-11 [model fit drops field paths], did_v2_go_forward_class_audit.md, which amends [one fit entry] and retires validate_v_eta R17).",
             "constraints": {},
             "fields": [
                 {
@@ -363,7 +363,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a term, or a label naming the coefficient (its symbol in the model's equation). (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`.",
+                    "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a registered term ([fit symbols need term nodes]); the coefficient's symbol in the model's equation is `symbol`. (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`.",
                     "constraints": {},
                     "fields": [
                         {
@@ -560,6 +560,19 @@
                                     "constraints": {}
                                 }
                             ]
+                        },
+                        {
+                            "name": "power",
+                            "type": "integer",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Optional: the power of the independent variable this coefficient multiplies (1 for a slope, 0 for an intercept). Written by a polynomial (a clock alignment writes slope, STATO:0000656, with power 1 and intercept, STATO:0000657, with power 0); left empty by model fits (Jess Haley, 2026-12-11 [a coefficient entry names its power], did_v2_go_forward_class_audit.md, building [one type per value slot path] V3).",
+                            "constraints": {}
                         }
                     ]
                 },
@@ -867,32 +880,6 @@
                             "constraints": {}
                         }
                     ]
-                },
-                {
-                    "name": "input_field",
-                    "type": "char",
-                    "blank_value": "",
-                    "default_value": "",
-                    "mustBeNonEmpty": false,
-                    "mustBeScalar": true,
-                    "mustNotHaveNaN": false,
-                    "queryable": true,
-                    "ontology": null,
-                    "documentation": "Field path, in the fitted document, of the independent values (\"mydocumenttype.x\"). <- v1 `fit_data.input_data_field`.",
-                    "constraints": {}
-                },
-                {
-                    "name": "output_field",
-                    "type": "char",
-                    "blank_value": "",
-                    "default_value": "",
-                    "mustBeNonEmpty": false,
-                    "mustBeScalar": true,
-                    "mustNotHaveNaN": false,
-                    "queryable": true,
-                    "ontology": null,
-                    "documentation": "Field path, in the fitted document, of the dependent values. <- v1 `fit_data.output_data_field`.",
-                    "constraints": {}
                 }
             ]
         }

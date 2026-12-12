@@ -3,39 +3,209 @@
         "The field-name registry of the flat document layout (did-schema #414; Decided by Jess Haley, 2026-11-30 [flat document layout is the target], did_v2_go_forward_class_audit.md: 'each field name meaning one thing everywhere (a field-name registry and gate)').",
         "One row per top-level field name: its one `type` and its one `meaning`. `value` is the role field, typed per value kind. The envelope keys `document_class`, `depends_on` and `files` are not fields and have no row; a field may not take one of their names.",
         "A row is Proposed (not decided) unless a decision names it. A row a decision names says `Decided in part (see `decided`); the rest Proposed (not decided)`: `decided` lists each aspect a decision settled (`name`, `meaning`, `text_kind`, `constraints`, `type`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). No meaning is confirmed by a status: the meanings are confirmed or rewritten by the team about ten at a time ([field meanings reviewed in batches]); a meaning is decided only where `decided.meaning` says so.",
-        "`target_name` is the decided name a field is renamed to; `text_kind` is the decided closed marker of a text field with a known syntax (file_path, file_pattern, code_class, curie, hash; [timestamps, entity_type and text_kind]). Both are RECORDED, NOT BUILT: the class files keep today's names until DID-matlab and NDI-matlab read the new ones (siblings first, CLAUDE.md section 3), so a row stays keyed by the name the tree holds.",
+        "`renamed_from` lists the names a row had before the decided renames ([field renames for consistency], [timestamps, entity_type and text_kind], [document_creation_timestamp]); on the flat-switch branch (did-schema #414) the class files hold the decided names, and DID-matlab and NDI-matlab read and write the new names when the schema says \"layout\": \"flat\" (siblings first, CLAUDE.md section 3). `text_kind` is the decided closed marker of a text field with a known syntax (file_path, file_pattern, code_class, curie, hash; [timestamps, entity_type and text_kind]), also declared on the field in its class file.",
         "Read by tools/field_name_census.py (report-only): a tree name with no row, a row naming no tree name, a row whose type is not the tree's, the recorded targets and text kinds, and a decided aspect whose tag does not resolve are reported, not failed."
     ],
     "names": {
+        "acceleration": {
+            "type": "acceleration",
+            "meaning": "The value cell of a document whose value kind is `acceleration`: how much or what, in the slots `acceleration` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "angle": {
+            "type": "angle",
+            "meaning": "The value cell of a document whose value kind is `angle`: how much or what, in the slots `angle` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "angular_velocity": {
+            "type": "angular_velocity",
+            "meaning": "The value cell of a document whose value kind is `angular_velocity`: how much or what, in the slots `angular_velocity` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "area": {
+            "type": "area",
+            "meaning": "The value cell of a document whose value kind is `area`: how much or what, in the slots `area` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
         "axes": {
             "type": "structure",
             "meaning": "One entry per coordinate axis of a coordinate system, in coordinate order.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed as written"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "byte_order": {
             "type": "char",
             "meaning": "The order of bytes within one datum of a sampled body: 'little' or 'big'.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
         },
-        "clock": {
-            "type": "ontology_term",
-            "meaning": "The clock an alignment rule aligns, as a clock-type term.",
-            "status": "Proposed (not decided)"
+        "capacitance": {
+            "type": "capacitance",
+            "meaning": "The value cell of a document whose value kind is `capacitance`: how much or what, in the slots `capacitance` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "charge": {
+            "type": "charge",
+            "meaning": "The value cell of a document whose value kind is `charge`: how much or what, in the slots `charge` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "chemical": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `chemical`: how much or what, in the slots `chemical` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "clock_tolerance": {
             "type": "time",
             "meaning": "The stated precision of the timeline a time is expressed on.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "compression": {
             "type": "structure",
             "meaning": "How a body's stored bytes are compressed: a {term, parameters} block.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "concentration": {
+            "type": "concentration",
+            "meaning": "The value cell of a document whose value kind is `concentration`: how much or what, in the slots `concentration` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "conditions": {
             "type": "structure",
             "meaning": "One-value facts true of every value of the document (a statement, a relation, or one data body), each entry {variable, unit, source_unit, approximate} plus one value form.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "conductance": {
+            "type": "conductance",
+            "meaning": "The value cell of a document whose value kind is `conductance`: how much or what, in the slots `conductance` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "content_hash": {
             "type": "char",
@@ -52,48 +222,78 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
-        "cost": {
-            "type": "double",
-            "meaning": "The path-finding edge weight of a clock alignment.",
-            "status": "Proposed (not decided)"
+        "contrast_sensitivity": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `contrast_sensitivity`: how much or what, in the slots `contrast_sensitivity` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "contrast_tuning": {
+            "type": "structure",
+            "meaning": "The contrast tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `contrast_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "count": {
+            "type": "count",
+            "meaning": "The value cell of a document whose value kind is `count`: how much or what, in the slots `count` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "covariates": {
             "type": "structure",
             "meaning": "What is known about a value's positions along one or more of its dimensions.",
-            "status": "Proposed (not decided)"
-        },
-        "creation_timestamp": {
-            "type": "timestamp",
-            "meaning": "When the document was created, UTC, ISO 8601.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "document_creation_timestamp",
             "decided": {
-                "name": {
-                    "tag": "document_creation_timestamp",
-                    "what": "renamed `document_creation_timestamp`, so that in a flat document it does not read as when the entity was made (this later line renames what [timestamps, entity_type and text_kind] kept)"
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning is confirmed as written"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
             ]
         },
-        "data_body": {
-            "type": "boolean",
-            "meaning": "True: the value's bytes are stored outside the document, in data bodies.",
+        "current": {
+            "type": "current",
+            "meaning": "The value cell of a document whose value kind is `current`: how much or what, in the slots `current` declares.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "external",
             "decided": {
                 "name": {
-                    "tag": "data_body flag is external",
-                    "what": "the value's boolean `data_body` is renamed `external`; the flag stays, because without it a value with nothing inline cannot be told from one whose bodies are lost (this later line renames what [naming review limited to flagged names] kept)"
-                },
-                "meaning": {
-                    "tag": "data_body flag is external",
-                    "what": "true: the value's bytes are stored outside the document, in data bodies"
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [data_body flag is external] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "data_type": {
@@ -110,10 +310,33 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "datetime": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `datetime`: how much or what, in the slots `datetime` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
         "datum_order": {
             "type": "char",
             "meaning": "'C' or 'F': the order of the values of the array its dimensions describe.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "dimensions": {
             "type": "structure",
@@ -131,56 +354,102 @@
         },
         "distributive": {
             "type": "boolean",
-            "meaning": "For a statement or relation whose subject is a group: true when it holds of each member as well as of the group.",
-            "status": "Proposed (not decided)"
-        },
-        "epoch_map_format": {
-            "type": "char",
-            "meaning": "How to parse an epoch's probe-map file.",
+            "meaning": "For a statement whose subject, or a relation whose child, is a group: true when it holds of each member as well as of the group.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "probe_map_format",
-            "text_kind": "code_class",
             "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "epoch_map_format -> probe_map_format"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning reads \"For a statement whose subject, or a relation whose child, is a group: true when it holds of each member as well as of the group.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
             ]
         },
-        "epoch_map_pattern": {
-            "type": "string",
-            "meaning": "Which of an epoch's files is the probe-map file.",
+        "document_creation_timestamp": {
+            "type": "timestamp",
+            "meaning": "When the document was created, UTC, ISO 8601.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "probe_map_patterns",
-            "text_kind": "file_pattern",
             "decided": {
                 "name": {
-                    "tag": "field renames for consistency",
-                    "what": "epoch_map_pattern -> probe_map_patterns"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                    "tag": "document_creation_timestamp",
+                    "what": "renamed `document_creation_timestamp`, so that in a flat document it does not read as when the entity was made (this later line renames what [timestamps, entity_type and text_kind] kept)"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "creation_timestamp"
             ]
         },
-        "file_created": {
+        "dose": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `dose`: how much or what, in the slots `dose` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "energy": {
+            "type": "energy",
+            "meaning": "The value cell of a document whose value kind is `energy`: how much or what, in the slots `energy` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "entity_type": {
+            "type": "ontology_term",
+            "meaning": "What kind of entity an entity is (organism, culture, tissue, device, session, dataset, group, ...).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "entity.type -> entity_type (NDI and DID code first)"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "type"
+            ]
+        },
+        "external": {
+            "type": "boolean",
+            "meaning": "True: the value's bytes are stored outside the document, in data bodies. Declared by `value`, so in a flat document it sits at the top level beside the kind cell.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "data_body flag is external",
+                    "what": "the value's boolean `data_body` is renamed `external`; the flag stays, because without it a value with nothing inline cannot be told from one whose bodies are lost (this later line renames what [naming review limited to flagged names] kept)"
+                },
+                "meaning": {
+                    "tag": "data_body flag is external",
+                    "what": "true: the value's bytes are stored outside the document, in data bodies"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [data_body flag is external] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "file_creation_timestamp": {
             "type": "timestamp",
             "meaning": "When a body's payload file was created, if the source recorded it.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "file_creation_timestamp",
             "decided": {
                 "name": {
                     "tag": "timestamps, entity_type and text_kind",
@@ -189,13 +458,15 @@
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "file_created"
             ]
         },
-        "file_modified": {
+        "file_modification_timestamp": {
             "type": "timestamp",
             "meaning": "When a body's payload file was last modified, if the source recorded it.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "file_modification_timestamp",
             "decided": {
                 "name": {
                     "tag": "timestamps, entity_type and text_kind",
@@ -204,6 +475,26 @@
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "file_modified"
+            ]
+        },
+        "file_name": {
+            "type": "char",
+            "meaning": "A body's payload's original file name, if any.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "filename -> file_name"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "filename"
             ]
         },
         "file_paths": {
@@ -230,78 +521,133 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
-        "file_pattern": {
+        "file_patterns": {
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "file_pattern -> file_patterns; epoch_parameter_reader.file_regex -> file_patterns (a one-entry list)"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "file_pattern",
+                "file_regex"
+            ],
+            "text_kind": "file_pattern",
             "type": "string",
-            "meaning": "Which files make up one epoch, as declared patterns.",
+            "meaning": "Which files a component takes, as declared patterns: the files that make up one epoch (an epoch file pattern) or the epoch file a parameter reader parses.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "file_patterns",
-            "text_kind": "file_pattern",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "file_pattern -> file_patterns"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ]
-        },
-        "file_regex": {
-            "type": "char",
-            "meaning": "The pattern matching the epoch file a parameter reader parses.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "file_patterns",
-            "text_kind": "file_pattern",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "epoch_parameter_reader.file_regex -> file_patterns (a one-entry list)"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ]
-        },
-        "filename": {
-            "type": "char",
-            "meaning": "A body's payload's original file name, if any.",
-            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "file_name",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "filename -> file_name"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
-            ]
+            "open": "Proposed (not decided): two rows merged by the renames of [field renames for consistency] (`file_pattern`, and `epoch_parameter_reader.file_regex` as a one-entry list); the merged meaning's wording is for the meaning review ([field meanings reviewed in batches])."
         },
         "fill_value": {
             "type": "char",
             "meaning": "What every position of a missing chunk of a sampled body holds.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "force": {
+            "type": "force",
+            "meaning": "The value cell of a document whose value kind is `force`: how much or what, in the slots `force` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "format": {
             "type": "ontology_term",
             "meaning": "The container format of a body's carried bytes, as a file-format term.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
         },
-        "global_identifier": {
+        "formulation": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `formulation`: how much or what, in the slots `formulation` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "fraction": {
+            "type": "fraction",
+            "meaning": "The value cell of a document whose value kind is `fraction`: how much or what, in the slots `fraction` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "frequency": {
+            "type": "frequency",
+            "meaning": "The value cell of a document whose value kind is `frequency`: how much or what, in the slots `frequency` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "gain": {
+            "type": "gain",
+            "meaning": "The value cell of a document whose value kind is `gain`: how much or what, in the slots `gain` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "global_identifiers": {
             "type": "string",
             "meaning": "Identifiers an entity is known by outside the dataset, each a registered CURIE.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "global_identifiers",
             "text_kind": "curie",
             "decided": {
                 "name": {
@@ -316,22 +662,178 @@
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "global_identifier"
+            ]
+        },
+        "harmonic_component": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `harmonic_component`: how much or what, in the slots `harmonic_component` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "hash_algorithm": {
             "type": "char",
             "meaning": "The algorithm `content_hash` was computed with.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "humidity": {
+            "type": "humidity",
+            "meaning": "The value cell of a document whose value kind is `humidity`: how much or what, in the slots `humidity` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "id": {
             "type": "did_uid",
             "meaning": "The document's unique identifier.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "intensity": {
+            "type": "intensity",
+            "meaning": "The value cell of a document whose value kind is `intensity`: how much or what, in the slots `intensity` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "irradiance": {
+            "type": "irradiance",
+            "meaning": "The value cell of a document whose value kind is `irradiance`: how much or what, in the slots `irradiance` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "item": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `item`: how much or what, in the slots `item` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "label": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `label`: how much or what, in the slots `label` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "length": {
+            "type": "length",
+            "meaning": "The value cell of a document whose value kind is `length`: how much or what, in the slots `length` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "local_identifier": {
             "type": "char",
-            "meaning": "An entity's handle, unique within its dataset among entities of its type.",
-            "status": "Proposed (not decided)"
+            "meaning": "An entity's handle: unique within its dataset for an organism, a Session or a recording epoch, and unique within its session for every other entity type.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "unique within its dataset for organism, Session and recording epoch, and unique within its session for every other entity type"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "logical": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `logical`: how much or what, in the slots `logical` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "mass": {
+            "type": "mass",
+            "meaning": "The value cell of a document whose value kind is `mass`: how much or what, in the slots `mass` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "method": {
             "type": "structure",
@@ -351,6 +853,20 @@
             "type": "boolean",
             "meaning": "True when a demo document is self-test or demonstration data.",
             "status": "Proposed (not decided)"
+        },
+        "model_fit": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `model_fit`: how much or what, in the slots `model_fit` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "name": {
             "type": "char",
@@ -394,11 +910,38 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "orientation_direction_tuning": {
+            "type": "structure",
+            "meaning": "The orientation/direction tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `orientation_direction_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
         "origin_relation": {
             "type": "ontology_term",
             "meaning": "How a time stands to its origin (or frame): a registered term whose definition fixes what any number on the time counts from.",
-            "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) close it to RO:0002092, BFO:0000062 and BFO:0000063; [a bare date-time has no frame and no origin relation] (2026-12-02) makes it required only on a time with a frame or an origin (rule origin_relation_with_frame_or_origin)."
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [a time states its relation to its origin] and [origin relations are RO and BFO terms] (Jess Haley, 2026-12-02) close it to RO:0002092, BFO:0000062 and BFO:0000063; [a bare date-time has no frame and no origin relation] (2026-12-02) makes it required only on a time with a frame or an origin (rule origin_relation_with_frame_or_origin).",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "parameters": {
             "type": "structure",
@@ -412,6 +955,122 @@
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "ph": {
+            "type": "ph",
+            "meaning": "The value cell of a document whose value kind is `ph`: how much or what, in the slots `ph` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "polynomial": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `polynomial`: how much or what, in the slots `polynomial` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "position": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `position`: how much or what, in the slots `position` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "power": {
+            "type": "power",
+            "meaning": "The value cell of a document whose value kind is `power`: how much or what, in the slots `power` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "pressure": {
+            "type": "pressure",
+            "meaning": "The value cell of a document whose value kind is `pressure`: how much or what, in the slots `pressure` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "probe_map_class": {
+            "type": "char",
+            "meaning": "How to parse an epoch's probe-map file.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "text_kind": "code_class",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "epoch_map_format -> probe_map_class (the name is Jess Haley's change of 2026-12-10, [probe map class name], replacing probe_map_format; that line is on did-schema #532)"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "epoch_map_format"
+            ]
+        },
+        "probe_map_patterns": {
+            "type": "string",
+            "meaning": "Which of an epoch's files is the probe-map file.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "text_kind": "file_pattern",
+            "decided": {
+                "name": {
+                    "tag": "field renames for consistency",
+                    "what": "epoch_map_pattern -> probe_map_patterns"
+                },
+                "text_kind": {
+                    "tag": "timestamps, entity_type and text_kind",
+                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+            ],
+            "renamed_from": [
+                "epoch_map_pattern"
             ]
         },
         "purpose": {
@@ -447,12 +1106,34 @@
         "redundant": {
             "type": "boolean",
             "meaning": "True when the document adds no information beyond its sources (an exact, deterministic rebuild exists), so it is safe to delete.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "reference_point": {
             "type": "ontology_term",
             "meaning": "Which point of a coordinate system's referent is zero, as a term.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed as written"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "relation": {
             "type": "ontology_term",
@@ -475,63 +1156,254 @@
         },
         "repeat": {
             "type": "structure",
-            "meaning": "A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them.",
-            "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [repeat on a time] (2026-11-09) and [regular repeats stay on the time] (2026-12-01) decide the shape; [inline times declare repeat and clock tolerance] (2026-12-02) puts it on the inline time too."
+            "meaning": "A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them; the time's start and end describe its first occurrence.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: [repeat on a time] (2026-11-09) and [regular repeats stay on the time] (2026-12-01) decide the shape; [inline times declare repeat and clock tolerance] (2026-12-02) puts it on the inline time too.",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning reads \"A regular repeat of a time: how many occurrences, and the period (start to start) and/or gap (end to next start) between them; the time's start and end describe its first occurrence.\""
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "resistance": {
+            "type": "resistance",
+            "meaning": "The value cell of a document whose value kind is `resistance`: how much or what, in the slots `resistance` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "roles": {
             "type": "ontology_term",
             "meaning": "A child's contributor roles in a contribution relation.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed as written"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "score": {
+            "type": "score",
+            "meaning": "The value cell of a document whose value kind is `score`: how much or what, in the slots `score` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "size_bytes": {
             "type": "integer",
             "meaning": "The size of a body's stored bytes.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 2",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "source_data_type": {
             "type": "char",
             "meaning": "The source's own spelling of the value's data type, when it is not canonical.",
-            "status": "Proposed (not decided)"
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning is confirmed as written"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "spatial_frequency_tuning": {
+            "type": "structure",
+            "meaning": "The spatial frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `spatial_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "speed_tuning": {
+            "type": "structure",
+            "meaning": "The speed tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `speed_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "substance_amount": {
+            "type": "substance_amount",
+            "meaning": "The value cell of a document whose value kind is `substance_amount`: how much or what, in the slots `substance_amount` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "temperature": {
+            "type": "temperature",
+            "meaning": "The value cell of a document whose value kind is `temperature`: how much or what, in the slots `temperature` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "temporal_frequency_tuning": {
+            "type": "structure",
+            "meaning": "The temporal frequency tuning calculator's own results (its significance, fits and the values read off the curve, each with its fixed unit), declared by `temporal_frequency_tuning_calculation` only. Built under [one real class per calculator] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md); the field is named as v1 named its block ([field meanings batch 3]).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 3",
+                    "what": "the meaning is confirmed"
+                },
+                "name": {
+                    "tag": "field meanings batch 3",
+                    "what": "the name is confirmed: each calculator's result block is named as v1 named its block"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 3] (did_v2_go_forward_class_audit.md)"
+            ]
         },
         "term": {
             "type": "ontology_term",
-            "meaning": "A method document's technique or stimulus kind, as a term.",
+            "meaning": "The term this document states: a term statement's kind cell, or a method document's technique or stimulus kind.",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
             "decided": {
                 "name": {
                     "tag": "naming review limited to flagged names",
                     "what": "field names equal to class names stay; a standalone method document keeps `term` ([standalone method keeps term and parameters])"
+                },
+                "meaning": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "`term` takes the widened meaning \"the term this document states\" (a term statement's cell and a method's technique)"
                 }
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "text": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `text`: how much or what, in the slots `text` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "time": {
+            "type": "time",
+            "meaning": "The value cell of a document whose value kind is `time`: how much or what, in the slots `time` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "time_reference": {
             "type": "structure",
             "meaning": "An interaction's own moment, an inline time: its `value` holds `start` and `end` as a shared `time_reference` does; never beside a `time_reference_id` (did-schema #306).",
-            "status": "Proposed (not decided)"
-        },
-        "type": {
-            "type": "ontology_term",
-            "meaning": "What kind of entity an entity is (organism, culture, tissue, device, session, dataset, group, ...).",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
-            "target_name": "entity_type",
             "decided": {
                 "name": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "entity.type -> entity_type (NDI and DID code first)"
+                    "tag": "field meanings batch 1",
+                    "what": "the field keeps its name: a seventh field named like a class, beside the six [naming review limited to flagged names] keeps (data_body, now `external`; method, purpose, relation, term, value)"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "tuning_curve": {
+            "type": "structure",
+            "meaning": "The value cell of a document whose value kind is `tuning_curve`: how much or what, in the slots `tuning_curve` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "value": {
             "type": "per value kind",
-            "meaning": "How much or what: the role field, typed by the document's value kind (the `value` mixin in `superclasses`), whose kinds name the slots inside it ([flat document layout is the target]).",
+            "meaning": "Superseded as the role field by the kind cells ([a quantity cell is named for its kind]: a statement's cell is a field named for its value kind); still declared by `demo` and by `time_reference` (its `start` and `end` cells).",
             "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
             "role": true,
             "open": "Proposed (not decided): `time_reference.value` (the time, `start` and `end` cells: [time fields are value start and end]) is declared by a class that is not a value kind; it replaced the `value` of the retired `absolute_time_reference` and `relative_time_reference` on 2026-12-02 ([old time classes retire as the new value lands], #306). (`demo.value` is decided: [demo takes a number value kind].)",
@@ -552,8 +1424,59 @@
         },
         "variable": {
             "type": "ontology_term",
-            "meaning": "The property of the subject a statement is about (T16).",
-            "status": "Proposed (not decided)"
+            "meaning": "The property of the subject a statement is about, a noun phrase that could be observed as well as set, never the act (T16).",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "meaning": {
+                    "tag": "field meanings batch 1",
+                    "what": "the meaning reads \"The property of the subject a statement is about, a noun phrase that could be observed as well as set, never the act (T16).\""
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "velocity": {
+            "type": "velocity",
+            "meaning": "The value cell of a document whose value kind is `velocity`: how much or what, in the slots `velocity` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "voltage": {
+            "type": "voltage",
+            "meaning": "The value cell of a document whose value kind is `voltage`: how much or what, in the slots `voltage` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
+        },
+        "volume": {
+            "type": "volume",
+            "meaning": "The value cell of a document whose value kind is `volume`: how much or what, in the slots `volume` declares.",
+            "status": "Decided in part (see `decided`); the rest Proposed (not decided)",
+            "decided": {
+                "name": {
+                    "tag": "a quantity cell is named for its kind",
+                    "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                }
+            },
+            "decision": [
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+            ]
         }
     }
 }

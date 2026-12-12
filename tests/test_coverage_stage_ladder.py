@@ -709,8 +709,12 @@ class TestTheCommittedLedger(unittest.TestCase):
         # whole as v1 by DID-matlab's noMigratorCarryRows, as `animalsubject`
         # and the two demo series are ([last rename-pass classes] carry-168 /
         # carry-169; [bootstrap classes carried for now] carry-203 / carry-204).
+        # 11 -> 10 on 2026-12-10: `base` LEFT. The flat switch renames the root
+        # class to `document` ([flat document layout is the target]), so `base`
+        # now has a decided target, `document`, that no migrator emits: it is a
+        # build-ahead row (test_the_build_ahead_rows_are_named), not untouched.
         self.assertEqual(cap["genuinely_untouched_rows"], [
-            "animalsubject", "base", "calculator",
+            "animalsubject", "calculator",
             "demoNDISeries", "demoNDISeriesMixed",
             "hartley_reverse_correlation",
             "imageStack_parameters", "mock",
@@ -831,7 +835,11 @@ class TestTheCommittedLedger(unittest.TestCase):
         # Jess Haley): pyraview's migrator emits `relative_time_reference` from the
         # block (DID-matlab +migrators_j/pyraview.m), credited through its authored
         # `emitted_by` like `filter`.
-        self.assertEqual(failed, ["ensemble"])
+        # `base` joined on 2026-12-10 with the flat switch: its decided target is
+        # the root class `document` ([flat document layout is the target]), and no
+        # migrator emits a `document`-class document; every v2 document has it as
+        # its root. Schema ahead of migrator.
+        self.assertEqual(failed, ["base", "ensemble"])
         self.assertNotIn(
             "app", failed,
             "`app` is emitted by jSoftwareFromApp; if it is back here, the "
@@ -1246,7 +1254,9 @@ class TestMutationsRedden(unittest.TestCase):
         # 11 since 2026-12-09: the four NDIcalc-vis calculator classes the
         # ledger now reads (did-schema #522); see
         # test_the_untouched_rows_are_the_ones_we_expect
-        self.assertEqual(rollup["capped"]["genuinely_untouched"], 11,
+        # 10 since 2026-12-10: `base` became a build-ahead row (decided target
+        # `document`, the flat switch)
+        self.assertEqual(rollup["capped"]["genuinely_untouched"], 10,
                          "precondition: eight rows have nothing built and "
                          "nothing excused. Nine until `generic_file` was "
                          "credited to did2.convert.foldGenericFiles (OPEN_WORK "

@@ -155,7 +155,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The settings the codec wrote the bytes with, one entry per setting in the order the source gives them (Blosc: inner compressor, compression level, shuffle filter, compression block size). Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` (`quantity` and `matrix` before the numeric shape) -- the entry of a method's `parameters` and a covariate's (data_body plan AMENDMENT 6). A setting key the source writes that has no registered variable is kept with the key as the variable's name (a label), so nothing is lost. NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+                    "documentation": "The settings the codec wrote the bytes with, one entry per setting in the order the source gives them (Blosc: inner compressor, compression level, shuffle filter, compression block size). Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` (`quantity` and `matrix` before the numeric shape) -- the entry of a method's `parameters` and a covariate's (data_body plan AMENDMENT 6). Every setting names a registered variable: the binding is required, and a name-only label is refused ([every variable binding required], [binding check armed after a corpus count]). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
                     "constraints": {},
                     "fields": [
                         {
@@ -489,7 +489,7 @@
             ]
         },
         {
-            "name": "filename",
+            "name": "file_name",
             "type": "char",
             "blank_value": "",
             "default_value": "",
@@ -498,7 +498,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Original filename of the payload, if any.",
+            "documentation": "Original filename of the payload, if any. Renamed from `filename`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -512,7 +512,8 @@
             "queryable": true,
             "ontology": null,
             "documentation": "Optional hash of the payload bytes AS STORED in `body_data` -- after `compression`, not before. A natural dedup / integrity key, checkable without decoding. did_v1 source: `generic_file.checksum`, the 32-character lowercase MD5 ndi.fun.file.MD5 computes over the stored file. The algorithm is declared beside it, in `hash_algorithm`.",
-            "constraints": {}
+            "constraints": {},
+            "text_kind": "hash"
         },
         {
             "name": "notes",
@@ -561,7 +562,7 @@
             "constraints": {}
         },
         {
-            "name": "file_created",
+            "name": "file_creation_timestamp",
             "type": "timestamp",
             "blank_value": "",
             "default_value": "",
@@ -570,11 +571,11 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the payload file was created, if the source recorded it. Named file_* so it is never confused with the document's own timestamp.",
+            "documentation": "When the payload file was created, if the source recorded it. Named file_* so it is never confused with the document's own timestamp. Renamed from `file_created`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
-            "name": "file_modified",
+            "name": "file_modification_timestamp",
             "type": "timestamp",
             "blank_value": "",
             "default_value": "",
@@ -583,7 +584,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the payload file was last modified, if the source recorded it.",
+            "documentation": "When the payload file was last modified, if the source recorded it. Renamed from `file_modified`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -596,7 +597,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "True = this body adds NO information beyond its owner's non-redundant body (e.g. a coarser zoom level of an image pyramid): an exact, deterministic rebuild exists, so it is safe to delete. That non-redundant body is its source -- no edge is needed, and the reason it is kept goes in `description` (T6 as amended by #73 audit 2 D6). Nothing may cite a redundant body as the only copy of a fact.",
+            "documentation": "True = this body adds NO information beyond its owner's non-redundant body (e.g. a coarser zoom level of an image pyramid): an exact, deterministic rebuild exists, so it is safe to delete. That non-redundant body is its source -- no edge is needed, and the reason it is kept goes in `notes` (T6 as amended by #73 audit 2 D6). Nothing may cite a redundant body as the only copy of a fact.",
             "constraints": {}
         },
         {

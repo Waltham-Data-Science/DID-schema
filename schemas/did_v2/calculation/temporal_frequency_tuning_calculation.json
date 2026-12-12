@@ -10,5 +10,1137 @@
     },
     "depends_on": [],
     "file": [],
-    "fields": []
+    "fields": [
+        {
+            "name": "temporal_frequency_tuning",
+            "type": "structure",
+            "blank_value": {},
+            "default_value": {},
+            "mustBeNonEmpty": false,
+            "mustBeScalar": true,
+            "mustNotHaveNaN": false,
+            "queryable": true,
+            "ontology": null,
+            "documentation": "The temporal frequency calculator's own results, its one typed output (Lepsky et al. 2026: \"a single well-defined output document type\" whose \"form is rigorously specified\"): every result field with its fixed unit, beside the curve it was computed from (the `tuning_curve` cell) (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md). Named for the calculator, as v1 named the block.",
+            "constraints": {},
+            "fields": [
+                {
+                    "name": "significance",
+                    "type": "structure",
+                    "blank_value": {},
+                    "default_value": {},
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": true,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "Statistical significance of the tuning (ANOVA p-values), a result of this calculator (v1 `significance`) (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md).",
+                    "constraints": {},
+                    "fields": [
+                        {
+                            "name": "visual_response_anova_p",
+                            "type": "double",
+                            "blank_value": 0,
+                            "default_value": 0,
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "p-value of the ANOVA relating mean response values between the raw (stimulus) and control groups. Unit: none (one, om:one).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "across_stimuli_anova_p",
+                            "type": "double",
+                            "blank_value": 0,
+                            "default_value": 0,
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "p-value of the ANOVA relating mean response values across different stimuli (tuning vs. flat). Unit: none (one, om:one).",
+                            "constraints": {}
+                        }
+                    ]
+                },
+                {
+                    "name": "interpolated_values",
+                    "type": "structure",
+                    "blank_value": [],
+                    "default_value": [],
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": false,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "Fit-less values the temporal frequency calculator reads off the raw curve by interpolation, a LIST of entries ([interpolated values are a list]): one per reading of the curve, the one read from |response| marked by `response_transform` (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md).",
+                    "constraints": {},
+                    "fields": [
+                        {
+                            "name": "preferred_value",
+                            "type": "double",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The temporal frequency at which the raw curve's peak response occurs (v1 `fitless.Pref`). Unit: hertz (om:hertz).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "half_maximum_below",
+                            "type": "double",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The temporal frequency BELOW the peak where the response falls to half its maximum (v1 `fitless.L50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: hertz (om:hertz).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "half_maximum_above",
+                            "type": "double",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The temporal frequency ABOVE the peak where the response falls to half its maximum (v1 `fitless.H50`). +Inf if no such point exists (Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: hertz (om:hertz).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "bandwidth",
+                            "type": "double",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "log2(half_maximum_above / half_maximum_below) (v1 `fitless.bandwidth`); Inf if either bound is infinite. Unit: octave (log2 of a ratio of frequencies; no registered unit term).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "low_pass_index",
+                            "type": "double",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Response at the lowest tested temporal frequency divided by the response at the peak (responses rectified to be non-negative; v1 `fitless.low_pass_index`). Unit: none (one, om:one).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "high_pass_index",
+                            "type": "double",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Response at the highest tested temporal frequency divided by the response at the peak (responses rectified to be non-negative; v1 `fitless.high_pass_index`). Unit: none (one, om:one).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "response_transform",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "OPTIONAL: a transform applied to the responses before these values were read off the curve, when it is not the curve as stated ('absolute value': read from |response|, v1 `abs.fitless`). Empty: read from the responses as stated (Jess Haley 2026-10-30 [interpolated values are a list]).",
+                            "constraints": {
+                                "enum": [
+                                    "absolute value"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "model_fit",
+                    "type": "structure",
+                    "blank_value": [],
+                    "default_value": [],
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": false,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "ARRAY of the temporal frequency calculator's fits: each the fit entry (model_fit.value's shape) with the values read off it (`metrics`) beside it (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md).",
+                    "constraints": {},
+                    "fields": [
+                        {
+                            "name": "model",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The fitted model, a term (naka_rushton, von_mises, double_gaussian, ...; a label when no term exists), bound (Jess Haley 2026-10-22 [one fit entry]). <- v1 `fit_name`.",
+                            "constraints": {
+                                "binding": {
+                                    "strength": "preferred",
+                                    "node_form": "curie"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "equation",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The formula as written, evaluable against the coefficients' labels (\"y=a+b*x.^c\"). <- v1 `fit_equation`.",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "independent_variables",
+                            "type": "structure",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": false,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The fit's inputs, in `equation` order. <- v1 `fit_independent_variable_names`.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "variable",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": true,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Which independent variable: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "symbol",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [a fit with an equation names every symbol] S2, [fit symbol terms batch 1] U5). <- v1 `fit_independent_variable_names`.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Canonical unit; absent for a categorical variable. Bound (Jess Haley 2026-10-22 [remaining units bound]).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "dependent_variable",
+                            "type": "structure",
+                            "blank_value": {},
+                            "default_value": {},
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The fit's output. <- v1 `fit_dependent_variable_names`.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "variable",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": true,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Which dependent variable: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "symbol",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [a fit with an equation names every symbol] S2, [fit symbol terms batch 1] U5). <- v1 `fit_dependent_variable_names`.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Canonical unit; absent for a categorical variable. Bound (Jess Haley 2026-10-22 [remaining units bound]).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "coefficients",
+                            "type": "structure",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": false,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a registered term ([fit symbols need term nodes]); the coefficient's symbol in the model's equation is `symbol`. (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "variable",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": true,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Which coefficient: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "symbol",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`, [fit symbols unique across the fit]). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_parameter_names`.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "numeric",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "Its value, in `unit` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 5: a coefficient is an ordinary list item).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "Canonical unit of `numeric`; empty when none is stated (a migrated fit: v1 states none). Bound as every entry's `unit` is (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 5).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "source_numeric",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "Its value as the source wrote it, in `source_unit` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "source_unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The unit the source gave, as a registered unit term; blank when the source gives none (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "constraints",
+                            "type": "structure",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": false,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Constraints the fit was held to, one entry each. <- v1 `fit_constraints`.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "variable",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": true,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Which constrained coefficient: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "symbol",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The constrained coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every constrained coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`, [fit symbols unique across the fit]). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_constraints`.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "numeric",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "Its value, in `unit` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 5: a coefficient is an ordinary list item).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "Canonical unit of `numeric`; empty when none is stated (a migrated fit: v1 states none). Bound as every entry's `unit` is (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 5).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "source_numeric",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "Its value as the source wrote it, in `source_unit` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "source_unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The unit the source gave, as a registered unit term; blank when the source gives none (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "goodness",
+                            "type": "structure",
+                            "blank_value": {},
+                            "default_value": {},
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "How well the fit matches the measured responses.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "r2",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Coefficient of determination between the responses and the fit (v1 `r2` / `r_squared`).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "sse",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Sum of squared errors of the fit.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "sse_per_point",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Sum of squared errors per fitted point (v1 vmspikefit `fit_sse_perpoint`).",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "sampled_fit",
+                            "type": "structure",
+                            "blank_value": {},
+                            "default_value": {},
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "OPTIONAL: the fit evaluated on a grid, as v1 stored it. Kept rather than recomputed from model + coefficients, because recomputation reproduces it only if the model definition is exact.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "independent_values",
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": false,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The grid: one entry per fit input, in the order of the fitted value's dimensions (a model_fit's `independent_variables`).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "response",
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": false,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Fit response at each grid point, sized by the grid.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "response_transform",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "OPTIONAL: a transform applied to the responses before this fit, when it is not the curve as stated ('absolute value': the fit is to |response|). Empty: the fit is to the responses as stated. <- v1 `abs` block of `spatial_frequency_tuning` / `temporal_frequency_tuning` (Jess Haley 2026-10-28 [absolute-value fits are fit entries]: one calculator output is one calculation, T10).",
+                            "constraints": {
+                                "enum": [
+                                    "absolute value"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "metrics",
+                            "type": "structure",
+                            "blank_value": {},
+                            "default_value": {},
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The values this calculator reads off THIS fit, each in its fixed unit (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md).",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "preferred_value",
+                                    "type": "double",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The temporal frequency at which the fit's peak response occurs (v1 `Pref`). Unit: hertz (om:hertz).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "half_maximum_below",
+                                    "type": "double",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The temporal frequency BELOW the peak where the fit falls to half its maximum (v1 `L50`); -Inf if no such point exists. Unit: hertz (om:hertz).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "half_maximum_above",
+                                    "type": "double",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The temporal frequency ABOVE the peak where the fit falls to half its maximum (v1 `H50`); +Inf if no such point exists. Unit: hertz (om:hertz).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "bandwidth",
+                                    "type": "double",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "log2(half_maximum_above / half_maximum_below) (v1 `bandwidth`); Inf if either bound is infinite. Unit: octave (log2 of a ratio of frequencies; no registered unit term).",
+                                    "constraints": {}
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "rules": [
+        {
+            "name": "fit_symbols_named",
+            "fields": [
+                "temporal_frequency_tuning.model_fit.coefficients.symbol",
+                "temporal_frequency_tuning.model_fit.constraints.symbol",
+                "temporal_frequency_tuning.model_fit.equation"
+            ],
+            "statement": "When a fit's `equation` is non-empty, every coefficient and constraint entry carries a `symbol`, unique across the fit's coefficients and constraints together (the equation uses one namespace for both) (Jess Haley 2026-12-03 [a fit with an equation names every symbol] S1; 2026-12-04 [fit symbols unique across the fit], which names the rule; checked by DID-matlab did2.build.checkFitSymbolsNamed, VH-Lab/DID-matlab#602)."
+        },
+        {
+            "name": "fit_metric_unit",
+            "fields": [
+                "temporal_frequency_tuning.model_fit.metrics.preferred_value",
+                "temporal_frequency_tuning.model_fit.metrics.half_maximum_below",
+                "temporal_frequency_tuning.model_fit.metrics.half_maximum_above",
+                "temporal_frequency_tuning.model_fit.metrics.bandwidth",
+                "covariates.unit"
+            ],
+            "statement": "A fit metric read along the tuned dimension (`preferred_value`, `half_maximum_below`, `half_maximum_above`) is in the unit of the curve's covariate along that dimension, which for this calculator is hertz (om:hertz); the fit's independent variable states that same unit (Jess Haley 2026-10-22 [calculator units], amended 2026-12-11 by [one real class per calculator]: the unit is fixed by the class). `bandwidth` is in octaves."
+        }
+    ]
 }

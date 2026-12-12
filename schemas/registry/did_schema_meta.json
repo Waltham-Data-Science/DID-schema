@@ -1,8 +1,9 @@
 {
+    "layout": "flat",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://did-schema.example.org/V_eta/did_schema_meta.json",
     "title": "DID/NDI Schema Meta-Schema (V_eta)",
-    "description": "Validates the structure of DID/NDI schema files for V_eta. The design rules the schema follows are the tenets (docs/did_v2_tenets.md, T1-T19); this file checks form only. Named composite types (the value cells: time, voltage, mass, pressure, ..., count, score, ontology_term) declare their sub-fields inline, so the canonical slot and the source provenance are read from the schema, not from this description. Canonical units are PRACTICAL SI (grams, liters, celsius, mmHg, degrees; #73 item 44). Every value cell is {<canonical slot>, source_numeric, source_unit, approximate, tolerance} (did_v2_numeric_shape_plan.md [one shape for measured numbers]: `source_numeric` is `source_value` renamed), except where T14 says otherwise (a count; a date's precision and its text source_value).",
+    "description": "Validates the structure of DID/NDI schema files for V_eta. The design rules the schema follows are the tenets (docs/did_v2_tenets.md, T1-T22); this file checks form only. Named composite types (the value cells: time, voltage, mass, pressure, ..., count, score, ontology_term) declare their sub-fields inline, so the canonical slot and the source provenance are read from the schema, not from this description. Canonical units are PRACTICAL SI (grams, liters, celsius, mmHg, degrees; #73 item 44). Every value cell is {<canonical slot>, source_numeric, source_unit, approximate, tolerance} (did_v2_numeric_shape_plan.md [one shape for measured numbers]: `source_numeric` is `source_value` renamed), except where T14 says otherwise (a count; a date's precision and its text source_value).",
     "type": "object",
     "required": [
         "document_class",
@@ -400,6 +401,10 @@
                     "type": "boolean",
                     "description": "Value must be a single element (not array/matrix). Domain-specific to MATLAB/scientific computing; has no JSON Schema equivalent. ENFORCED ON TOP-LEVEL FIELDS ONLY: on a nested sub-field it is declarative until DID-matlab descends into declared sub-fields (cache.m validateDocument calls validateField only for a block's own fields). #73 audit 2 D13."
                 },
+                "series": {
+                    "type": "boolean",
+                    "description": "Optional, on a numeric value cell's canonical field(s) and its `source_numeric`: true means the field holds a series as an array when the cell is a statement's own value (one cell whose canonical field and `source_numeric` are arrays, did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4). Where the same cell is embedded in another field (a dose's `mass`, a time's `start`) the field holds one number, as `mustBeScalar` says. DID-matlab did2.schema.numericShapeFields reads it. The keyword name is Proposed (not decided)."
+                },
                 "mustNotHaveNaN": {
                     "type": "boolean",
                     "description": "No NaN values permitted. Domain-specific; NaN is not valid JSON but can appear in MATLAB/HDF5 data."
@@ -525,6 +530,17 @@
                 "needs_ndi": {
                     "type": "boolean",
                     "description": "True when this field carries an NDI-runtime class handle that DID cannot resolve on its own (governance marker; the concrete class is defined in NDI-matlab)."
+                },
+                "text_kind": {
+                    "type": "string",
+                    "enum": [
+                        "file_path",
+                        "file_pattern",
+                        "code_class",
+                        "curie",
+                        "hash"
+                    ],
+                    "description": "The closed marker of a text field with a known syntax (Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind], did_v2_go_forward_class_audit.md): file_path (file_paths), file_pattern (file_patterns, probe_map_patterns), code_class (probe_map_class), curie (global_identifiers), hash (content_hash)."
                 }
             },
             "if": {

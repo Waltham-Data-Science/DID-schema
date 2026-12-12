@@ -12,7 +12,7 @@ schemas/registry/did_v2_class_dispositions.json if the class is new, then run
 
 TWO KINDS OF THING
 ------------------
-RULES (R1-R18) are checks only. A failure names the file and what is wrong;
+RULES (R1-R20) are checks only. A failure names the file and what is wrong;
 the fix is an edit to the JSON.
 
 DERIVED pieces (D1-D6) are copies of a fact held elsewhere, so they are
@@ -91,6 +91,9 @@ NON_ASCII = {"term_registry_meta.json", "class_disposition_meta.json",
 # in_progress"; `in_progress` is refused.
 DISPOSITIONS = {"persist", "retire"}
 PASSES = {"assertions", "distributive", "context", "nothing"}
+# [session placement is its own column] (Jess Haley, 2026-12-11): a yes/no
+# column on every relation row, apart from `passes`
+PLACES_CHILD = "places_child_in_parent_sessions"
 ENTRY_LISTS = ("conditions", "parameters")
 # the time_reference families governed by the uniqueness rule (#52, CHANGE 5)
 # unique by clock AND referent ([device clocks on one epoch], Jess Haley 2026-10-26)
@@ -375,14 +378,20 @@ def r9_bindings(t, meta):
 
 
 def r10_registry(t, reg):
-    """Every relation row says what it `passes` (12.16: no default); the
-    contributor roles are the CRediT set, each with a node."""
+    """Every relation row says what it `passes` (12.16: no default), and
+    whether it places its child in its parent's sessions
+    (`places_child_in_parent_sessions`, true or false, no default: Jess Haley,
+    2026-12-11 [session placement is its own column]); the contributor roles
+    are the CRediT set, each with a node."""
     bad, n = [], 0
     for r in reg.get("relation_bindings", []):
         n += 1
         if r.get("passes") not in PASSES:
             bad.append(f"relation `{r['relation']['name']}` passes {r.get('passes')!r}, "
                        f"not one of {sorted(PASSES)}")
+        if not isinstance(r.get(PLACES_CHILD), bool):
+            bad.append(f"relation `{r['relation']['name']}` {PLACES_CHILD} is "
+                       f"{r.get(PLACES_CHILD)!r}, not true or false")
     roles = next((f for f in t.doc("directed_relation")["fields"] if f["name"] == "roles"), None)
     if roles is None:
         bad.append("directed_relation declares no `roles`")
@@ -505,15 +514,42 @@ def r13_one_shape(t):
     return len(blocks) + len(entries), bad
 
 
+KIND_CELL = "<kind cell>"   # how a rule's `fields` names the value kind's cell
+
+
+def kind_cell(cn, d):
+    """The value cell class CN declares itself: the field named for the kind
+    (Jess Haley, 2026-12-02 [a quantity cell is named for its kind]), or None."""
+    return next((f for f in d.get("fields", []) if f["name"] == cn), None)
+
+
 def r14_values(t):
-    """Every direct subclass of `value` declares exactly one `value` field."""
+    """Every direct subclass of `value` declares exactly one value cell, the
+    field named for its kind, and no role field `value` ([a quantity cell is
+    named for its kind], Jess Haley, 2026-12-02, which supersedes the `value`
+    role field of [flat document layout is the target]); no cell carries the
+    data-body flag, which `value` declares ([external is declared on value,
+    not in the kind cell], 2026-12-03). A value kind is a class of the `value`
+    family folder: a class elsewhere that takes `value` directly is not one
+    (`receptive_field_calculation`, whose result is always in data bodies, once
+    the `receptive_field` kind retired into it: Jess Haley, 2026-12-11
+    [receptive field value retires]), as field_name_census.value_kinds reads it."""
     bad, n = [], 0
-    for cn, (_, _, d) in t.classes.items():
+    for cn, (fam, _, d) in t.classes.items():
+        if fam != "value":
+            continue
         if any(s["class_name"] == "value" for s in d["document_class"]["superclasses"]):
             n += 1
-            k = sum(1 for f in d["fields"] if f["name"] == "value")
+            k = sum(1 for f in d["fields"] if f["name"] == cn)
             if k != 1:
-                bad.append(f"{cn} declares {k} `value` fields")
+                bad.append(f"{cn} declares {k} cell(s) named `{cn}`, expected exactly one")
+            if any(f["name"] == "value" for f in d["fields"]):
+                bad.append(f"{cn} declares the role field `value`; its cell is `{cn}`")
+            c = kind_cell(cn, d)
+            if c and any(x["name"] in ("external", "data_body") for x in c.get("fields") or []):
+                bad.append(f"{cn}.{cn} carries the data-body flag; `value` declares `external`")
+    if not any(f["name"] == "external" for f in t.doc("value").get("fields", [])):
+        bad.append("`value` declares no `external`")
     return n, bad
 
 
@@ -581,13 +617,12 @@ def _has_edge(doc, name):
     return False
 
 
-_VALUE_PATH = re.compile(r"^(?:[A-Za-z]\w*\.)?value(?:$|[.(])")
-
-
-def _value_named_in_gaps(gaps):
+def _value_named_in_gaps(gaps, cell="value"):
     """True when a gap (a {field, reason} the run's migration report lists for
-    the document, with a reason) names the value or a field within it:
-    `value`, `<block>.value`, `<block>.value.<field>...`."""
+    the document, with a reason) names the value cell CELL or a field within
+    it: `<cell>`, `<cell>.<field>...`, `<cell>(k)...` (and, on a nested
+    document, `<block>.<cell>...`)."""
+    path = re.compile(r"^(?:[A-Za-z]\w*\.)?" + re.escape(cell) + r"(?:$|[.(])")
     entries = gaps or []
     if isinstance(entries, dict):
         entries = [entries]
@@ -596,12 +631,12 @@ def _value_named_in_gaps(gaps):
             continue
         field, reason = e.get("field"), e.get("reason")
         if (isinstance(field, str) and isinstance(reason, str) and reason.strip()
-                and _VALUE_PATH.match(field.strip())):
+                and path.match(field.strip())):
             return True
     return False
 
 
-def value_inline_or_body(doc, gaps=None):
+def value_inline_or_body(doc, gaps=None, cell="value"):
     """THE DOCUMENT CHECK for rule `value_inline_or_body` (Jess Haley,
     2026-10-21, signed; data_body AMENDMENT 5 and its clarification): a value
     document is inline (its `value` filled) or in data bodies (`data_body`
@@ -620,11 +655,11 @@ def value_inline_or_body(doc, gaps=None):
     lists for this document ([gap accepted when the report lists it], Jess
     Haley, 2026-11-01: the document no longer carries them, `base.needs_info`
     being dropped by [migration record]); none given, none are listed."""
-    if doc.get("data_body") is True or _has_edge(doc, "value_id"):
+    if doc.get("external") is True or _has_edge(doc, "value_id"):
         return []
-    if _is_blank(doc.get("value")) and not _value_named_in_gaps(gaps):
-        return [(f"rule {VALUE_RULE}: `value` is empty, `data_body` is not true and "
-                 "there is no `value_id` edge -- the value is nowhere")]
+    if _is_blank(doc.get(cell)) and not _value_named_in_gaps(gaps, cell):
+        return [(f"rule {VALUE_RULE}: the cell `{cell}` is empty, `external` is not true "
+                 "and there is no `value_id` edge -- the value is nowhere")]
     return []
 
 
@@ -639,44 +674,26 @@ def r16_value_inline_or_body(t):
     r = rules.get(VALUE_RULE)
     if r is None:
         bad.append(f"value declares no rule {VALUE_RULE!r}")
-    elif sorted(r["fields"]) != ["data_body", "value", "value_id"]:
-        bad.append(f"rule {VALUE_RULE} covers {r['fields']}, expected value, data_body, value_id")
+    elif sorted(r["fields"]) != sorted([KIND_CELL, "external", "value_id"]):
+        bad.append(f"rule {VALUE_RULE} covers {r['fields']}, expected "
+                   f"{KIND_CELL}, external, value_id")
     n = 1
     for cn, (_, _, d) in t.classes.items():
         if cn == "value" or "value" not in t.chain(cn):
             continue
         for f in d.get("fields", []):
-            if f["name"] == "value":
+            if f["name"] == cn:
                 n += 1
                 if f.get("mustBeNonEmpty"):
-                    bad.append(f"{cn}.value is mustBeNonEmpty; rule {VALUE_RULE} on `value` "
-                               "replaces it (set it false)")
+                    bad.append(f"{cn}.{cn} is mustBeNonEmpty; rule {VALUE_RULE} on the kind "
+                               "cell replaces it (set it false)")
     return n, bad
 
 
-def r17_one_fit_entry(t):
-    """ONE fit entry (Jess Haley 2026-10-22 [one fit entry]): every `model_fit`
-    block (a tuning curve's, a contrast sensitivity's) begins with exactly the
-    fields of `model_fit.value`, in its order and shape; what follows them is
-    that calculator's own results. Documentation and required-ness may differ."""
-    ref = next(f for f in t.doc("model_fit")["fields"] if f["name"] == "value")["fields"]
-    want = [_shape(x) for x in ref]
-    bad, n = [], 0
-    for cn, (_, _, d) in t.classes.items():
-        if cn == "model_fit":
-            continue
-        for path, f in walk_fields(d.get("fields")):
-            if f["name"] != "model_fit" or f["type"] != "structure":
-                continue
-            n += 1
-            got = [_shape(x) for x in (f.get("fields") or [])[:len(ref)]]
-            if got != want:
-                names = [x["name"] for x in (f.get("fields") or [])]
-                bad.append(f"{cn}.{path} does not begin with the fit entry "
-                           f"{[x['name'] for x in ref]}: {names}")
-    if n == 0:
-        bad.append("no `model_fit` block found besides model_fit.value")
-    return n, bad
+# R17 (one fit entry) is retired: Decided by Jess Haley, 2026-12-11 [model fit drops
+# field paths] (did_v2_go_forward_class_audit.md): `model_fit` drops `input_field` and
+# `output_field`, and validate_v_eta drops the rule that required every fit block to
+# begin with them. The number R17 is not reused.
 
 
 # The slots of a quantity cell that are not canonicals (T14, source_unit plan,
@@ -687,13 +704,13 @@ _NOT_CANONICAL = ("source_unit", "source_value", "source_numeric", "approximate"
 
 
 def value_cells(t):
-    """{value class: its own `value` field}, for every class under `value`
-    that declares a `value` cell with fields of its own."""
+    """{value class: its own cell}, for every class under `value` that
+    declares a cell (the field named for the kind) with fields of its own."""
     out = {}
     for cn, (_, _, d) in t.classes.items():
         if cn == "value" or "value" not in t.chain(cn):
             continue
-        f = next((x for x in d.get("fields", []) if x["name"] == "value"), None)
+        f = kind_cell(cn, d)
         if f is not None and f.get("fields"):
             out[cn] = f
     return out
@@ -707,7 +724,7 @@ def quantity_references(t, cells):
         for path, f in walk_fields(d.get("fields")):
             if isinstance(f.get("type"), list):
                 continue   # a choice of value leaves: r19_leaf_choices
-            if f.get("type") in cells and not (cn == f["type"] and path == "value"):
+            if f.get("type") in cells and not (cn == f["type"] and path == cn):
                 refs.append((cn, path, f["type"], f))
     return refs
 
@@ -724,9 +741,9 @@ def r18_quantity_references(t):
         n += 1
         if f.get("fields") and _strip_docs(f["fields"]) != _strip_docs(cells[vc]["fields"]):
             bad.append(f"{cn}.{path} names {vc} but its own `fields` differ from "
-                       f"{vc}.value; drop them (the cell is read from {vc})")
+                       f"{vc}'s cell; drop them (the cell is read from {vc})")
     if not cells:
-        bad.append("no value class declares a `value` cell")
+        bad.append("no value class declares a cell named for its kind")
     return n, bad
 
 
@@ -803,18 +820,30 @@ RULES = [
     ("R7 inherited edges (audit 2 D12)", lambda c: r7_inheritance(c["tree"])),
     ("R8 the time_reference uniqueness rule (#52)", lambda c: r8_referent_unique(c["tree"])),
     ("R9 bindings", lambda c: r9_bindings(c["tree"], c["meta"])),
-    ("R10 relation `passes` and contributor roles", lambda c: r10_registry(c["tree"], c["reg"])),
+    ("R10 relation `passes`, session placement and contributor roles", lambda c: r10_registry(c["tree"], c["reg"])),
     ("R11 CURIE prefix spelling", lambda c: r11_curies(c["tree"], c["reg"], c["curie"])),
     ("R12 source_unit and variable are bound terms", lambda c: r12_vocabulary_slots(c["tree"])),
     ("R13 one method shape, one entry", lambda c: r13_one_shape(c["tree"])),
-    ("R14 one `value` per value class", lambda c: r14_values(c["tree"])),
+    ("R14 one kind cell per value class, named for its kind", lambda c: r14_values(c["tree"])),
     ("R15 closed value sets are registered terms", lambda c: r15_value_sets(c["reg"], c["tree"].root)),
     ("R16 a value is inline or in bodies (value_inline_or_body)",
      lambda c: r16_value_inline_or_body(c["tree"])),
-    ("R17 one fit entry", lambda c: r17_one_fit_entry(c["tree"])),
     ("R18 a nested quantity names its value class", lambda c: r18_quantity_references(c["tree"])),
     ("R19 a choice of value leaves can be told apart", lambda c: r19_leaf_choices(c["tree"])),
+    ("R20 the layout key is flat or absent", lambda c: r20_layout_key(c["meta"])),
 ]
+
+def r20_layout_key(meta):
+    """[layout key is flat or absent] (Jess Haley, 2026-12-02;
+    did_v2_go_forward_class_audit.md): the schema set's temporary `layout` key
+    in registry/did_schema_meta.json is absent (nested) or exactly "flat";
+    "nested", or any other value, is refused."""
+    if "layout" not in meta or meta["layout"] == "flat":
+        return 1, []
+    msg = (f"did_schema_meta.json: \"layout\" is {meta['layout']!r}; "
+           f"it is absent or exactly \"flat\" ([layout key is flat or absent])")
+    return 1, [msg]
+
 
 
 # ---------------------------------------------------------------------------

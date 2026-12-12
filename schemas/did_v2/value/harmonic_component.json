@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "harmonic_component",
             "type": "structure",
             "blank_value": {},
             "default_value": {},
@@ -100,58 +100,6 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Imaginary part of the control response, one per reading.",
-                            "constraints": {}
-                        }
-                    ]
-                },
-                {
-                    "name": "response_unit",
-                    "type": "ontology_term",
-                    "blank_value": {
-                        "node": "",
-                        "name": ""
-                    },
-                    "default_value": {
-                        "node": "",
-                        "name": ""
-                    },
-                    "mustBeNonEmpty": false,
-                    "mustBeScalar": true,
-                    "mustNotHaveNaN": false,
-                    "queryable": true,
-                    "ontology": null,
-                    "documentation": "Unit of the response values (e.g. hertz for a spike rate; what is measured, such as firing rate, goes in the statement's `variable`: Jess Haley 2026-10-22 [response variable]), a term like every other unit.",
-                    "constraints": {
-                        "binding": {
-                            "strength": "preferred",
-                            "node_form": "curie"
-                        }
-                    },
-                    "fields": [
-                        {
-                            "name": "node",
-                            "type": "char",
-                            "blank_value": "",
-                            "default_value": "",
-                            "mustBeNonEmpty": false,
-                            "mustBeScalar": true,
-                            "mustNotHaveNaN": false,
-                            "queryable": true,
-                            "ontology": null,
-                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
-                            "constraints": {}
-                        },
-                        {
-                            "name": "name",
-                            "type": "char",
-                            "blank_value": "",
-                            "default_value": "",
-                            "mustBeNonEmpty": false,
-                            "mustBeScalar": true,
-                            "mustNotHaveNaN": false,
-                            "queryable": true,
-                            "ontology": null,
-                            "documentation": "The human-readable label.",
                             "constraints": {}
                         }
                     ]

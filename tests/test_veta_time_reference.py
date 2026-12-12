@@ -155,7 +155,8 @@ def _through_reference(field):
     if built is None:
         return field
     cell = next((x for x in built[1].get("fields", [])
-                 if x["name"] == "value" and x.get("type") == field["type"]), None)
+                 if x["name"] in (field["type"], "value") and x.get("type") == field["type"]),
+                None)   # a kind's cell is named for its kind (2026-12-02)
     assert cell is not None and cell.get("fields"), (
         "{!r} names {!r}, which declares no `value` cell".format(field["name"], field["type"]))
     return dict(field, fields=cell["fields"])
@@ -194,7 +195,7 @@ def test_the_two_old_classes_are_retired():
 def test_time_reference_is_the_one_concrete_time_class():
     _t, root = BUILT["time_reference"]
     assert root["document_class"].get("abstract") is False
-    assert [s["class_name"] for s in root["document_class"]["superclasses"]] == ["base"]
+    assert [s["class_name"] for s in root["document_class"]["superclasses"]] == ["document"]
     subclasses = [n for n, (_t2, d) in BUILT.items()
                   if "time_reference" in [s["class_name"] for s in d["document_class"].get("superclasses", [])]]
     assert subclasses == [], subclasses
@@ -214,7 +215,7 @@ def test_the_value_is_start_and_end_each_seconds_or_datetime_with_a_zone():
     leaves = {}
     for leaf in ("time", "datetime"):
         _t2, d = BUILT[leaf]
-        leaves[leaf] = _field(d, "value")
+        leaves[leaf] = _field(d, leaf)   # a kind's cell is named for its kind (2026-12-02)
     assert _sub(leaves["time"], "seconds")["type"] == "double"
     assert _sub(leaves["datetime"], "datetime")["type"] == "char"
     assert "zone" in _subnames(leaves["datetime"])
@@ -503,7 +504,7 @@ def test_change_7_every_time_value_can_state_an_asymmetric_tolerance():
     assert "relative_time_reference" not in BUILT and "absolute_time_reference" not in BUILT
     dims = 0
     for name, (_tier, d) in BUILT.items():
-        f = next((x for x in d.get("fields", []) if x["name"] == "value"), None)
+        f = next((x for x in d.get("fields", []) if x["name"] == name), None)
         if f is None or f.get("type") != name or "source_unit" not in _subnames(f) \
                 or name == "score":   # scale-relative, not dimensioned (count too)
             continue

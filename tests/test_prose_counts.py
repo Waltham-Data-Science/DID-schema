@@ -188,7 +188,9 @@ def test_derivations_match_an_independent_recomputation():
                                         # 2026-10-08 (signed): what each entity.type requires
                                         + len(reg["entity_type_bindings"])
                                         # 2026-10-29 [allowed units are source units]
-                                        + len(reg["unit_bindings"]))
+                                        + len(reg["unit_bindings"])
+                                        # 2026-12-10 [dataset-level documents have no session membership]
+                                        + len(reg["session_less_kinds"]))
 
     md = subprocess.run(["find", os.path.join(REPO_ROOT, "docs"), "-name", "*.md"],
                         capture_output=True, text=True, check=True)

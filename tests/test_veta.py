@@ -12,8 +12,6 @@ pharmacological family, the dataseries -> data_body consolidation, and the
 meta-schema `binding` formalization) is an in-progress follow-up; those tests
 land with that increment.
 """
-import contextlib
-import io
 import json
 import os
 import re
@@ -77,15 +75,20 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     assert "channels" not in {f["name"] for f in si["fields"]}
     si_edges = {e["name"]: e for e in si["depends_on"]}
     assert "acquisition_channels_id" not in si_edges
-    # the edge keeps its name; the class it names is `acquisition_configuration`
-    # (Jess Haley 2026-11-19 [acquisition configuration renamed])
-    assert si_edges["acquisition_system_id"]["must_refer_to_document_class"] == \
-        "acquisition_configuration"
-    assert si_edges["acquisition_system_id"]["mustBeNonEmpty"] is False
+    # the edge keeps its name and now points at the rig's device, declared on
+    # observation and manipulation, not on every interaction (Jess Haley
+    # 2026-12-11 [clock alignment edge names] (3), [no rig edges on
+    # calculations]; it named `acquisition_configuration` until [DAQ setup is
+    # statements about the rig] retired that class)
+    assert "acquisition_system_id" not in si_edges
+    for direction in ("observation", "manipulation"):
+        de = {e["name"]: e for e in _load(SP.class_path(direction))["depends_on"]}
+        assert de["acquisition_system_id"]["must_refer_to_document_class"] == "entity", direction
+        assert de["acquisition_system_id"]["mustBeNonEmpty"] is False, direction
     dr = _load(SP.class_path("directed_relation"))
     assert "conditions" in {f["name"] for f in dr["fields"]}
     parent = next(e for e in dr["depends_on"] if e["name"] == "parent_id")
-    assert "acquisition_configuration" in parent["must_refer_to_document_class"].split(",")
+    assert "acquisition_configuration" not in parent["must_refer_to_document_class"].split(",")
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     rows = [r for r in reg["relation_bindings"] if r["relation"]["node"] == "RO:0002170"]
     assert len(rows) == 1 and rows[0]["class"] == "directed_relation", rows
@@ -98,6 +101,12 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     assert "device" in {t["type"] for t in reg["entity_type_bindings"]}
     # [acquisition configuration renamed] (Jess Haley 2026-11-19): a move, not a copy
     assert SP.class_path("acquisition_system") is None
+    # [DAQ setup is statements about the rig] and [clock alignment setup is
+    # statements about the rigs] (Jess Haley 2026-12-10): the configuration
+    # classes retire; their files stay loadable in retiring/ until the
+    # siblings' readers no longer name them, and what follows reads them there
+    for retired in ("acquisition_configuration", "clock_alignment_configuration"):
+        assert SP.family(SP.class_path(retired)) == "retiring", retired
     rig = _load(SP.class_path("acquisition_configuration"))
     # Jess Haley 2026-10-22 [required acquisition edges]: ndi.daq.system cannot be
     # built without its reader and file pattern, so those two are required; the
@@ -222,8 +231,10 @@ def test_subject_is_bare_identity():
     fields = {f["name"] for f in RECORDS["entity"][1]["fields"]}
     # `description` became `notes` (Jess Haley, 2026-10-25, [one free-text
     # field: notes], did_v2_go_forward_class_audit.md)
-    assert fields == {"type", "name", "local_identifier", "notes",
-                      "global_identifier"}, fields
+    # entity_type and global_identifiers: [timestamps, entity_type and text_kind]
+    # and [field renames for consistency] (Jess Haley, 2026-12-01)
+    assert fields == {"entity_type", "name", "local_identifier", "notes",
+                      "global_identifiers"}, fields
     # [times are linked from the time, not the epoch] (Jess Haley, 2026-12-02):
     # the entity's time_reference_id edge is dropped; a time names its entity
     # by `frame_id` (T1: entities hold identity)
@@ -235,7 +246,7 @@ def test_subject_statement_restored_and_owns_variable():
     assert "statement" in RECORDS
     dc = RECORDS["statement"][1]["document_class"]
     assert dc.get("abstract") is True
-    assert dc["superclasses"] == [{"class_name": "base"}]
+    assert dc["superclasses"] == [{"class_name": "document"}]   # [flat document layout is the target]: the root is `document`
     assert _flat_field_types("statement").get("variable") == "ontology_term"
     assert "entity_id" in _flat_dep_names("statement")
 
@@ -278,10 +289,18 @@ def test_path_t_removed_and_element_id_retired():
 
 
 def test_instrument_id_is_optional_device_edge():
-    deps = {d["name"]: d for d in RECORDS["interaction"][1]["depends_on"]}
-    assert "instrument_id" in deps
-    assert deps["instrument_id"]["mustBeNonEmpty"] is False
-    assert deps["instrument_id"]["must_refer_to_document_class"] == "entity"
+    # declared on observation and manipulation, not on every interaction: a
+    # calculation reaches its instrument through its inputs (Jess Haley,
+    # 2026-12-11 [no rig edges on calculations], [a response reaches its
+    # stimulator through its presentation])
+    assert "instrument_id" not in {d["name"] for d in RECORDS["interaction"][1]["depends_on"]}
+    for direction in ("observation", "manipulation"):
+        deps = {d["name"]: d for d in RECORDS[direction][1]["depends_on"]}
+        assert "instrument_id" in deps, direction
+        assert deps["instrument_id"]["mustBeNonEmpty"] is False
+        assert deps["instrument_id"]["must_refer_to_document_class"] == "entity"
+    assert "instrument_id" not in _flat_dep_names("calculation")
+    assert "acquisition_system_id" not in _flat_dep_names("calculation")
 
 
 def test_derived_from_is_statement_typed_provenance():
@@ -329,7 +348,9 @@ def test_leaf_tier_named_by_data_type_no_scalar_prefix():
         assert dim in RECORDS and "value" in _chain(dim), f"missing value {dim}"
         assert f"{dim}_observation" not in RECORDS, f"{dim}_observation is back"
         assert f"scalar_{dim}_observation" not in RECORDS
-        assert _flat_field_types(dim).get("value") == dim
+        # its cell is named for its kind ([a quantity cell is named for its
+        # kind], Jess Haley, 2026-12-02)
+        assert _flat_field_types(dim).get(dim) == dim
     assert "term_observation" not in RECORDS and "categorical_observation" not in RECORDS
     assert "scalar_observation" not in RECORDS and "scalar_manipulation" not in RECORDS
 
@@ -374,7 +395,7 @@ def test_entity_genus():
                  "dataset", "web_resource", "session", "epoch", "strain", "product",
                  "software", "study"):
         assert gone not in RECORDS, f"{gone} should have merged into entity"
-    t = next(f for f in RECORDS["entity"][1]["fields"] if f["name"] == "type")
+    t = next(f for f in RECORDS["entity"][1]["fields"] if f["name"] == "entity_type")
     names = [v["name"] for v in t["constraints"]["binding"]["values"]]
     # each type stored by its ontology label since 2026-10-22 (Jess Haley
     # [vocabulary nodes] L2): strain, dataset, session, epoch
@@ -388,10 +409,12 @@ def test_entity_genus():
     dr = {d["name"]: d for d in RECORDS["directed_relation"][1]["depends_on"]}
     assert dr["child_id"]["must_refer_to_document_class"].split(",") == [
         "entity", "statement", "value", "method"], dr["child_id"]
-    # ... and, as a parent only, the acquisition system a probe is wired to
-    # (Jess Haley 2026-11-01 [probe wiring is a relation], `connected to`)
+    # ... and no longer, as a parent, the acquisition configuration a probe was
+    # wired to (Jess Haley 2026-11-01 [probe wiring is a relation]): the rig is
+    # its device entity and the configuration retires (Jess Haley 2026-12-10
+    # [DAQ setup is statements about the rig])
     assert dr["parent_id"]["must_refer_to_document_class"].split(",") == [
-        "entity", "statement", "value", "acquisition_configuration"], dr["parent_id"]
+        "entity", "statement", "value"], dr["parent_id"]
     # acquisition_configuration (acquisition_system until [acquisition
     # configuration renamed]) is configuration, not an entity (sec. 8)
     assert "entity" not in _chain("acquisition_configuration")
@@ -428,7 +451,7 @@ def test_local_identifier_required_on_subject_and_session_optional_elsewhere():
     # organization needs `name` OR `global_identifier`, not `name` alone
     org = next(r for r in reg["entity_type_bindings"] if r["type"] == "organization")
     assert org["requires"] == [], org
-    assert org["requires_one_of"] == [["name", "global_identifier"]], org
+    assert org["requires_one_of"] == [["name", "global_identifiers"]], org
     # each configuration class with a name declares `name`; V2 `base.name` is
     # deleted (Jess Haley, [v1 name goes to the class's own name field] and
     # [base.name kept until retire classes leave], did_v2_go_forward_class_audit.md)
@@ -436,8 +459,8 @@ def test_local_identifier_required_on_subject_and_session_optional_elsewhere():
         names = [f["name"] for f in RECORDS[e][1]["fields"]]
         assert "name" in names, f"{e} should declare its own `name` (#73 item 54)"
         assert not {"full_name", "title", "label"} & set(names), names
-    base_fields = [f["name"] for f in RECORDS["base"][1]["fields"]]
-    assert base_fields, "base declares no fields -- the check would be vacuous"
+    base_fields = [f["name"] for f in RECORDS["document"][1]["fields"]]
+    assert base_fields, "document declares no fields -- the check would be vacuous"
     assert "name" not in base_fields, base_fields
 
 
@@ -515,17 +538,18 @@ def test_manipulation_tier_is_strict_j():
     # composites are structure-typed value mixins
     for comp in ("dose", "formulation", "chemical"):
         assert comp in RECORDS
-        assert _flat_field_types(comp).get("value") == "structure"
+        assert _flat_field_types(comp).get(comp) == "structure"
     # a payload-free act is a manipulation with a bound term value
-    assert _flat_field_types("term").get("value") == "ontology_term"
+    assert _flat_field_types("term").get("term") == "ontology_term"
 
 
 def test_storage_mode_on_statement():
     """INVERTED by #73 item 60 (2026-09-25): `storage_mode` is deleted. `reference` is
-    `value_id` present, and "my value is in bodies" is the boolean `data_body` on
-    value, with the value it describes."""
+    `value_id` present, and "my value is in bodies" is the boolean `external` on
+    value, beside the cell it describes (`data_body` until [data_body flag is
+    external], Jess Haley, 2026-12-01)."""
     assert "storage_mode" not in _flat_field_types("statement")
-    db = next(f for f in RECORDS["value"][1]["fields"] if f["name"] == "data_body")
+    db = next(f for f in RECORDS["value"][1]["fields"] if f["name"] == "external")
     assert db["type"] == "boolean" and db["mustBeNonEmpty"] is False
     assert db["blank_value"] is False
     assert "value_id" in {e["name"] for e in RECORDS["statement"][1]["depends_on"]}
@@ -763,7 +787,7 @@ def test_data_body_classes():
     # about -- it cares that an opaque body can describe its payload, not where
     # the declaration sits.
     of = set(_flat_field_types("opaque_body"))
-    assert {"format", "filename", "notes"} <= of   # `description` until [one free-text field: notes]
+    assert {"format", "file_name", "notes"} <= of   # `description` until [one free-text field: notes]
 
 
 def test_the_two_stranding_classes_have_a_tombstone():
@@ -852,9 +876,9 @@ def test_the_two_stranding_classes_have_a_tombstone():
     # (hash_algorithm, size_bytes, file_created/_modified) and `redundant`.
     # Lightsheet L1/L3 (2026-09-25) moved `keys` + `complete` up from sampled_body
     # and added `conditions` (a one-value fact true of one body's values).
-    assert {"format", "compression", "filename", "content_hash",
-            "notes", "hash_algorithm", "size_bytes", "file_created",
-            "file_modified", "redundant",
+    assert {"format", "compression", "file_name", "content_hash",
+            "notes", "hash_algorithm", "size_bytes", "file_creation_timestamp",
+            "file_modification_timestamp", "redundant",
             "conditions"} == db_fields, db_fields
     # #73 item 65: `keys` + `complete` moved on up to `data` (shared with value).
     # AMENDMENT 6 (2026-10-22): `keys` became `dimensions` + `covariates`, and
@@ -925,7 +949,7 @@ def test_data_type_value_is_body_backable():
     inline value. Inline-requiredness is an ingest validator, not the meta-schema."""
     for comp in ("voltage", "frequency", "mass", "current", "temperature"):
         fields = {f["name"]: f for f in RECORDS[comp][1]["fields"]}
-        assert fields["value"]["mustBeNonEmpty"] is False, comp
+        assert fields[comp]["mustBeNonEmpty"] is False, comp   # the kind's cell
 
 
 def test_phase1_source_cleanup_and_dep_typing():
@@ -999,9 +1023,14 @@ def test_phase1_source_cleanup_and_dep_typing():
     # #73 review item 40 (2026-09-25): the restored navigator edge carries the
     # V_eta name, pointing at `epoch_file_pattern` (the navigator's signed
     # successor, id preserved). The v1 tombstone keeps `filenavigator_id`.
-    _efp = _dep("ingestion_manifest", "epoch_file_pattern_id")
+    # the manifest points at its rig's device, which replaces the edge to the
+    # retired `epoch_file_pattern` (Jess Haley, 2026-12-11 [clock alignment
+    # edge names] (2), [rig v1 ids by own file; syncgraph rebuilt] (1))
+    assert not any(d["name"] == "epoch_file_pattern_id"
+                   for d in RECORDS["ingestion_manifest"][1]["depends_on"])
+    _efp = _dep("ingestion_manifest", "acquisition_system_id")
     assert _efp["mustBeNonEmpty"] is True
-    assert _efp["must_refer_to_document_class"] == "epoch_file_pattern"
+    assert _efp["must_refer_to_document_class"] == "entity"
     assert not any(d["name"] == "filenavigator_id"
                    for d in RECORDS["ingestion_manifest"][1]["depends_on"])
     assert _dep("ingestion_manifest", "epoch_id")["must_refer_to_document_class"] == "entity"
@@ -1193,7 +1222,7 @@ def test_dataset_controlled_term_assertions_take_ontology_terms():
         assert isinstance(r["values"], list) and r["values"], r
     # the field bindings that remain are the entity's own: its type
     assert [(r["class"], r["field"]) for r in reg["entity_field_bindings"]] == [
-        ("entity", "type")]
+        ("entity", "entity_type")]
 
 
 # openMINDS `latest` as pinned by openMINDS_MATLAB v0.12.0 (NDI-matlab's pin;
@@ -1318,7 +1347,7 @@ def test_openminds_crosswalk_round_trips():
     curie = _load(os.path.join(os.path.dirname(VETA), "registry", "CURIE_lookups_meta.json"))
     ent = _load(SP.class_path("entity"))
     types = {v["name"] for v in next(
-        f for f in ent["fields"] if f["name"] == "type")["constraints"]["binding"]["values"]}
+        f for f in ent["fields"] if f["name"] == "entity_type")["constraints"]["binding"]["values"]}
     field_names = {f["name"] for f in ent["fields"]}
     inspected = 0
     by_kind = {}
@@ -1620,9 +1649,9 @@ def test_strain_is_an_entity_with_a_recursive_pedigree():
     background is still stored once and referenced. `global_identifier` stays
     OPTIONAL and repeatable: Dabrowska's Cre lines carry no identifier at all."""
     assert "strain" not in RECORDS
-    gi = next(f for f in RECORDS["entity"][1]["fields"] if f["name"] == "global_identifier")
+    gi = next(f for f in RECORDS["entity"][1]["fields"] if f["name"] == "global_identifiers")
     assert gi["mustBeNonEmpty"] is False
-    assert gi["mustBeScalar"] is False, "global_identifier must be repeatable"
+    assert gi["mustBeScalar"] is False, "global_identifiers must be repeatable"
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     # by node (Jess Haley 2026-10-22 [vocabulary nodes] L1): derived_from,
     # instance_of; entity types by their label (L2)
@@ -1940,7 +1969,7 @@ def test_relation_bindings_present():
     # every endpoint type is a real class or an entity `type` (2026-10-08)
     ent = RECORDS["entity"][1]
     known = {r[1]["document_class"]["class_name"] for r in RECORDS.values()} | {
-        v["name"] for v in next(f for f in ent["fields"] if f["name"] == "type")[
+        v["name"] for v in next(f for f in ent["fields"] if f["name"] == "entity_type")[
             "constraints"]["binding"]["values"]}
     for r in rows:
         for t in r.get("child_types", []) + r.get("parent_types", []) + \
@@ -1979,7 +2008,7 @@ def test_stored_vocabulary_names_are_the_labels_of_their_nodes():
               for r in reg["relation_bindings"]]
     stored += [("entity_type_bindings", r["node"], r["type"])
                for r in reg["entity_type_bindings"]]
-    for cls, fld in (("entity", "type"), ("directed_relation", "relation"),
+    for cls, fld in (("entity", "entity_type"), ("directed_relation", "relation"),
                      ("undirected_relation", "relation"), ("clock_alignment", "relation")):
         f = next(x for x in RECORDS[cls][1]["fields"] if x["name"] == fld)
         stored += [(f"{cls}.{fld}", v["node"], v["name"])
@@ -2012,10 +2041,25 @@ _VALUE_SLOT_EXCEPTIONS = set()
 
 
 def _data_type_composites():
+    # a value kind is a class of the `value` family folder that takes `value`
+    # directly (validate_v_eta R14); a class elsewhere that takes it is not a
+    # kind (test_only_the_receptive_field_calculation_takes_value_outside_the_kinds)
     for name, (tier, d) in RECORDS.items():
         chain = [s["class_name"] for s in d["document_class"].get("superclasses", [])]
-        if "value" in chain:
+        if "value" in chain and tier == "value":
             yield name, d
+
+
+def test_only_the_receptive_field_calculation_takes_value_outside_the_kinds():
+    # [receptive field value retires] (Jess Haley, 2026-12-11): the empty
+    # `receptive_field` kind retired into `receptive_field_calculation`, which
+    # takes `value` directly (its result is always in data bodies) and declares
+    # no cell of its own
+    outside = sorted(name for name, (tier, d) in RECORDS.items()
+                     if tier != "value" and "value" in
+                     [s["class_name"] for s in d["document_class"].get("superclasses", [])])
+    assert outside == ["receptive_field_calculation"]
+    assert RECORDS["receptive_field_calculation"][1]["fields"] == []
 
 
 def test_data_type_composites_expose_one_value_slot():
@@ -2024,11 +2068,12 @@ def test_data_type_composites_expose_one_value_slot():
         if name in _VALUE_SLOT_EXCEPTIONS:
             continue
         names = [f["name"] for f in d.get("fields", [])]
-        if names != ["value"]:
+        if names != [name]:
             offenders[name] = names
     assert not offenders, (
-        "value composites must expose exactly one payload field named "
-        f"`value` (descriptors ride INSIDE the cell, beside the payload): {offenders!r}")
+        "value composites must expose exactly one payload field, named for the "
+        "kind ([a quantity cell is named for its kind], Jess Haley, 2026-12-02; "
+        f"descriptors ride INSIDE the cell, beside the payload): {offenders!r}")
 
 
 def test_value_slot_exceptions_are_still_real():
@@ -2037,7 +2082,7 @@ def test_value_slot_exceptions_are_still_real():
     for name in _VALUE_SLOT_EXCEPTIONS:
         assert name in RECORDS, f"{name} is no longer a class; drop it from the allowlist"
         names = [f["name"] for f in RECORDS[name][1].get("fields", [])]
-        assert names != ["value"], (
+        assert names != [name], (
             f"{name} now conforms — remove it from _VALUE_SLOT_EXCEPTIONS")
 
 
@@ -2059,7 +2104,7 @@ def test_named_composite_cells_declare_their_layout():
     # validators expand that class's `value` cell, so the reference is not
     # opaque -- provided the class it names really declares a cell.
     cells = {n: v for n, (_, d) in RECORDS.items()
-             for v in [next((x for x in d.get("fields", []) if x["name"] == "value"), None)]
+             for v in [next((x for x in d.get("fields", []) if x["name"] == n), None)]
              if v is not None and v.get("fields")}
     missing = []
 
@@ -2139,192 +2184,29 @@ def test_dimensioned_cells_carry_source_provenance():
     assert not bad, f"dimensioned cells missing the source triple: {bad!r}"
 
 
-def test_no_new_duplicate_field_declarations_in_a_chain():
-    # #69's cheap interim, asserted here as well as in CI so a local run catches it.
-    #
-    # A subclass that redeclares an ancestor's field creates TWO live storage
-    # locations for one fact and nothing says which wins. It is invisible by
-    # construction: resolvePlacement's collision check fires only within one
-    # targetBlock, and the default placement puts ancestor and descendant in
-    # DIFFERENT blocks, so the redeclaration never trips it -- and a cross-block
-    # duplicate name is checked nowhere else either.
-    #
-    # A RATCHET, not a zero. Most rows are V1 FIDELITY: NDI's own templates
-    # declare a class-block `name` beside `base.name`, and a tombstone that
-    # dropped it would stop matching the writer. The fidelity split is DERIVED
-    # from schemas/generated/did_v2_ndi_ground_truth.json -- see the tests below, and the
-    # tool's docstring for why the hand list it replaced had to go.
-    # LOADED BY PATH, not imported. `tools/` has no __init__.py and the package
-    # is installed with `pip install -e .`, so `import tools.x` resolves locally
-    # (cwd on sys.path) and raises ModuleNotFoundError in CI. Running only
-    # `pytest tests/test_veta.py` locally hid it; CI runs the whole suite.
-    mod = _load_tool("check_duplicate_field_declarations")
-
-    classes = mod.load_classes()
-    assert classes, "no V_eta classes were read -- the check would pass vacuously"
-    rows = mod.find_duplicates(classes)
-    assert len(rows) <= mod.BASELINE, (
-        f"new duplicate field declaration(s): {[(c, f, o) for c, f, o in rows][:20]!r}")
-    assert len(rows) == mod.BASELINE, (
-        f"BASELINE is stale ({len(rows)} found, baseline {mod.BASELINE}) -- "
-        "lower it so the ratchet keeps the ground it won")
-
-
-def test_duplicate_field_fidelity_split_is_derived_from_the_ground_truth():
-    """The V1-FIDELITY split must come from NDI, not from a list beside it.
-
-    THE HAND LIST DRIFTED, in the direction that costs documents: the module
-    docstring said "six of the nine rows are V1 FIDELITY" and named
-    `stimulus_parameter.name` as the sixth while the set held five and omitted
-    it, so a field NDI's own schema declares was filed under "no template forces
-    this -- OPEN: which block is authoritative?". Acting on that bucket means
-    dropping the field from a PURE PASSTHROUGH tombstone, which leaves it
-    undeclared on every real document and quarantines all of them.
-
-    So this asserts the property the list could not have: every V1-FIDELITY
-    verdict is RE-DERIVED here, straight out of the ground truth artifact, by
-    code that shares nothing with the tool's classifier but the artifact itself.
-    """
-    mod = _load_tool("check_duplicate_field_declarations")
-
-    classes = mod.load_classes()
-    gt_index, gt_stats = mod.load_ground_truth()
-    # DENOMINATORS, asserted rather than printed. A missing artifact would make
-    # every row NOT-DERIVABLE, and "0 misfiled rows" would be true and vacuous.
-    assert gt_stats["present"], (
-        f"ground truth artifact not read ({gt_stats['error']}) -- this check "
-        "would pass while classifying nothing")
-    assert gt_stats["classes"] > 0 and gt_stats["field_names"] > 0, gt_stats
-    assert classes, "no V_eta classes were read -- the check would pass vacuously"
-    rows = mod.find_duplicates(classes)
-    # The tree holds no duplicate row since V2 `base.name` was deleted
-    # ([v1 name goes to the class's own name field], [base.name kept until
-    # retire classes leave], 2026-11-19). The classifier is tested on rows of
-    # each kind built from the v1 truth: did_v1 declares `name` in both base and
-    # stimulus_parameter (V1-FIDELITY), and `entity` has no did_v1 class
-    # (NOT-DERIVABLE; the row the tree held until 2026-11-19).
-    assert rows == [], rows
-    rows = [("stimulus_parameter", "name", ("base", "stimulus_parameter")),
-            ("entity", "name", ("base", "entity"))]
-
-    classified, _ = mod.classify(rows, gt_index, gt_stats)
-    assert {r["derived"] for r in classified} == {mod.V1_FIDELITY, mod.NOT_DERIVABLE}, classified
-    assert len(classified) == len(rows)
-
-    # Independent re-derivation: read the raw artifact, not the tool's index.
-    with open(mod.GROUND_TRUTH) as fh:
-        raw = json.load(fh)
-    norm = mod._norm
-    v1 = {norm(cn): {norm(f) for f in (e.get("fields") or [])}
-          for cn, e in (raw.get("classes") or {}).items()}
-
-    for r in classified:
-        declaring = [o for o in r["owners"]
-                     if norm(o) in v1 and norm(r["name"]) in v1[norm(o)]]
-        unknown = [o for o in r["owners"] if norm(o) not in v1]
-        if r["derived"] == mod.V1_FIDELITY:
-            assert len(declaring) >= 2, (
-                f"{r['leaf']}.{r['name']} is filed V1-FIDELITY but did_v1 "
-                f"declares it in {declaring!r}, fewer than two blocks")
-        elif r["derived"] == mod.V_ETA_SHADOW:
-            assert not unknown and len(declaring) < 2, (
-                f"{r['leaf']}.{r['name']} is filed V_eta-SHADOW but "
-                f"unknown={unknown!r} declaring={declaring!r}")
-        else:
-            assert r["derived"] == mod.NOT_DERIVABLE, r
-            assert unknown, (
-                f"{r['leaf']}.{r['name']} is filed NOT-DERIVABLE but every "
-                "declaring class has a did_v1 counterpart -- the ground truth "
-                "could have answered it")
-
-    # The row the drift misfiled was stimulus_parameter.name. That class was
-    # deleted 2026-10-30 ([one folder, final classes only]; RETIRED_CLASSES in
-    # tools/veta_record.py), so the row no longer exists to pin.
-
-
-def test_duplicate_field_overrides_cannot_outvote_ndi_and_cannot_go_stale():
-    """The hand list survives only as a NOT-DERIVABLE override, and a dead one fails.
-
-    Both halves matter, and for opposite reasons. An override that could
-    overrule the artifact would reintroduce the drift under a new name; an
-    override nobody uses is an exception nobody is checking, which is exactly
-    how the old list went wrong -- by omission, silently, for two days.
-    """
-    mod = _load_tool("check_duplicate_field_declarations")
-
-    classes = mod.load_classes()
-    gt_index, gt_stats = mod.load_ground_truth()
-    assert gt_stats["present"], gt_stats
-    rows = mod.find_duplicates(classes)
-
-    # The tree may hold no derivable row (the last, stimulus_parameter.name,
-    # left with its class on 2026-10-30). The override mechanics are tested on
-    # that row, built from the v1 truth: did_v1 declares `name` in both base and
-    # stimulus_parameter, so the ground truth answers it.
-    if not any(r["derived"] != mod.NOT_DERIVABLE
-               for r in mod.classify(rows, gt_index, gt_stats)[0]):
-        rows = rows + [("stimulus_parameter", "name", ("base", "stimulus_parameter"))]
-    # Nor any NOT-DERIVABLE row since V2 `base.name` was deleted (2026-11-19,
-    # [v1 name goes to the class's own name field]): the four were a class's
-    # own `name` beside it. `entity` has no did_v1 class, so its former row is
-    # one the ground truth cannot answer.
-    if not any(r["derived"] == mod.NOT_DERIVABLE
-               for r in mod.classify(rows, gt_index, gt_stats)[0]):
-        rows = rows + [("entity", "name", ("base", "entity"))]
-    derivable = [r for r in mod.classify(rows, gt_index, gt_stats)[0]
-                 if r["derived"] != mod.NOT_DERIVABLE]
-    undecided = [r for r in mod.classify(rows, gt_index, gt_stats)[0]
-                 if r["derived"] == mod.NOT_DERIVABLE]
-    assert derivable and undecided, (
-        "this test needs one row of each kind to mean anything; got "
-        f"{len(derivable)} derivable, {len(undecided)} not")
-
-    # 1. An override on a row the artifact ANSWERS is refused, and the reported
-    #    bucket stays the derived one -- NDI wins, the hand entry loses.
-    victim = (derivable[0]["leaf"], derivable[0]["name"])
-    wrong = mod.V_ETA_SHADOW if derivable[0]["derived"] == mod.V1_FIDELITY \
-        else mod.V1_FIDELITY
-    out, ovr = mod.classify(rows, gt_index, gt_stats,
-                            {victim: (wrong, "a hand claim contradicting NDI")})
-    got = next(r for r in out if (r["leaf"], r["name"]) == victim)
-    assert victim in ovr["refused"], ovr
-    assert got["bucket"] == got["derived"] != wrong, got
-
-    # 2. An override on a NOT-DERIVABLE row applies.
-    target = (undecided[0]["leaf"], undecided[0]["name"])
-    out, ovr = mod.classify(rows, gt_index, gt_stats,
-                            {target: (mod.V1_FIDELITY, "renamed from a v1 source")})
-    got = next(r for r in out if (r["leaf"], r["name"]) == target)
-    assert target in ovr["used"] and got["bucket"] == mod.V1_FIDELITY, (got, ovr)
-
-    # 3. An override matching no row is reported unused...
-    _, ovr = mod.classify(rows, gt_index, gt_stats,
-                          {("no_such_class", "no_such_field"): (mod.V1_FIDELITY, "x")})
-    assert ovr["unused"] == [("no_such_class", "no_such_field")], ovr
-
-    # 4. ...and unused or refused overrides FAIL the tool, with or without
-    #    --enforce. Driven through main() so the exit code is the thing tested.
-    real = mod.OVERRIDES
-    try:
-        for bad, label in ((({("no_such_class", "no_such_field"):
-                              (mod.V1_FIDELITY, "stale")}), "unused"),
-                           (({victim: (wrong, "contradicts NDI")}), "refused")):
-            mod.OVERRIDES = bad
-            for argv in ([], ["--enforce"]):
-                buf = io.StringIO()
-                with contextlib.redirect_stdout(buf):
-                    code = mod.main(argv)
-                assert code == 1, (
-                    f"a {label} override exited {code} with argv={argv!r} -- a "
-                    "silent stale exception is the defect this replaces")
-                assert "FAIL:" in buf.getvalue(), buf.getvalue()
-    finally:
-        mod.OVERRIDES = real
-
-    # 5. And the committed set is clean under the real overrides.
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        assert mod.main(["--enforce"]) == 0, buf.getvalue()
+def test_no_field_name_is_declared_twice_in_a_chain():
+    """[duplicate-field check folds into the census] (Jess Haley, 2026-12-01,
+    did_v2_go_forward_class_audit.md): check_duplicate_field_declarations is
+    retired into field_name_census, whose --enforce gate (E3) fails on a name
+    two classes of one chain declare. The tree holds none, and a synthetic
+    chain that redeclares a field is caught."""
+    mod = _load_tool("field_name_census")
+    classes, read = mod.load_classes()
+    assert read > 0 and classes, "no class was read -- the check would pass vacuously"
+    c = mod.census(classes)
+    assert c["chain_duplicates"] == [], c["chain_duplicates"]
+    f = {"name": "x", "type": "char"}
+    syn = {
+        "pop": {"path": "pop.json", "family": "core", "json": {
+            "document_class": {"class_name": "pop", "superclasses": []},
+            "fields": [dict(f)], "depends_on": []}},
+        "kid": {"path": "kid.json", "family": "core", "json": {
+            "document_class": {"class_name": "kid", "superclasses": [{"class_name": "pop"}]},
+            "fields": [dict(f)], "depends_on": []}},
+    }
+    sc = mod.census(syn)
+    assert {(d["class"], d["name"]) for d in sc["chain_duplicates"]} == {("kid", "x")}
+    assert any(v.startswith("E3 ") for v in mod.violations(sc))
 
 
 def test_ndi_schema_documents_are_all_read():
@@ -2539,7 +2421,13 @@ def test_target_source_distinguishes_emitted_from_passthrough():
     # sweep over two thirds of the ledger.
     assert sum(kinds.values()) == len(rows), (
         f'{sum(kinds.values())} rows classified out of {len(rows)} -- a state is missing from this tally')
-    assert kinds["emitted"] > 0 and kinds["passthrough"] > 0
+    assert kinds["emitted"] > 0 and kinds["decided"] > 0
+    # `base` was the one passthrough (v1 `base` -> V_eta `base`). The root class is
+    # `document` since the flat switch (did_v2_go_forward_class_audit.md [flat
+    # document layout is the target]), so that row is a decided rename now, and the
+    # passthrough state has no member. Asserted by name so the move is visible.
+    base = next(r for r in rows if r["v1_class"] == "base")
+    assert base["target_source"] == "decided" and base["decided_targets"] == ["document"], base
 
 
 def test_no_passthrough_row_claims_a_migrator_emits_it():
@@ -3268,10 +3156,11 @@ def test_the_ngrid_fold_targets_exist_and_can_hold_what_the_fold_emits():
         "`name` and leaves the rest defaulted, so a new requirement quarantines "
         "every folded body")
 
-    # `data_body` true is what says the pixels are in the sampled_body (#73 item 60:
-    # it replaced storage_mode 'body', and lives on value with the value)
+    # `external` true is what says the pixels are in the sampled_body (#73 item 60:
+    # it replaced storage_mode 'body', and lives on value with the value; `data_body`
+    # until [data_body flag is external], Jess Haley, 2026-12-01)
     _t, dt = RECORDS["value"]
-    assert "data_body" in {f["name"] for f in dt["fields"]}
+    assert "external" in {f["name"] for f in dt["fields"]}
 
 
 def test_the_rf_family_and_ngrid_are_retired_and_nothing_inherits_them():
@@ -3565,7 +3454,10 @@ def test_member_of_registry_row_is_timed_and_ordered_as_the_signoff_requires():
             "software",
             # a step of a method pipeline (Jess Haley 2026-12-01 [multi-step
             # methods are pipelines])
-            "method"]
+            "method",
+            # a recording epoch in a standing group of epochs (Jess Haley
+            # 2026-12-11 [an epoch can be a group member])
+            "recording epoch"]
     # parent: a group, or a software pipeline (Jess Haley 2026-11-12 [pipeline
     # steps use member of], amending [member_of endpoints])
     assert row["child_types"] == phys and row["parent_types"] == ["Group", "software"], (
@@ -3627,7 +3519,9 @@ def test_logical_is_a_boolean_valued_statement_leaf():
     # old shape, removed by section 9 step 4 (did-schema#346). The block carries
     # no provenance triple: a truth value has no unit, no source unit and cannot
     # be approximate.
-    assert [f["name"] for f in comp["fields"]] == ["value"]
+    # The cell is named for its kind since [a quantity cell is named for its
+    # kind] (Jess Haley, 2026-12-02): `logical.logical`.
+    assert [f["name"] for f in comp["fields"]] == ["logical"]
     val = comp["fields"][0]
     assert val["type"] == "structure", (
         "`logical.value` is the block {logical}; a bare boolean is the removed old shape")
@@ -3811,7 +3705,7 @@ def test_logical_does_not_carry_a_v1_array_position():
     # The leaf that carried `sequence` is itself gone (#73 item 52); the value
     # type declares only `value`, so `sequence` cannot come back through it.
     assert "logical_observation" not in RECORDS
-    assert [f["name"] for f in RECORDS["logical"][1]["fields"]] == ["value"]
+    assert [f["name"] for f in RECORDS["logical"][1]["fields"]] == ["logical"]   # its cell
     # An ordinal is NOT retired as a concept -- directed_relation's (named
     # `sequence` until the T20 rename, now `order`) is a real order over a real
     # sequence. Pinned so this deletion is not read as a licence to delete
@@ -4065,8 +3959,10 @@ def test_chemical_formulation_dose_are_documents_with_one_how_much_each():
     assert di["must_refer_to_document_class"] == ing["must_refer_to_document_class"]
     assert di["multiple"] and di["ordered"] and di["min_count"] == 0
     assert di["mustBeNonEmpty"] is False
+    # one_canonical_slot since 2026-12-11 ([one shape for measured numbers]:
+    # an amount per body mass fills one slot; DID-matlab checkRules first)
     assert {r["name"] for r in RECORDS["dose"][1]["rules"]} == {
-        "ingredients_match_edges", "ingredient_in_formulation"}
+        "ingredients_match_edges", "ingredient_in_formulation", "one_canonical_slot"}
     assert "route" not in d and "formulation" not in d
     assert {s["name"] for s in d["amount_per_body_mass"]["fields"]} >= {
         "grams_per_gram", "liters_per_gram", "moles_per_gram"}
@@ -4089,7 +3985,8 @@ def test_value_descriptors_live_with_the_value():
     statement keeps only the claim, and references a shared value through value_id."""
     dt = {f["name"] for f in RECORDS["value"][1]["fields"]}
     # `datum_type` became `data_type` 2026-10-08 (signed, composition plan sec. 2)
-    assert dt == {"data_type", "source_data_type", "data_body"}
+    # `data_body` became `external` 2026-12-01 ([data_body flag is external])
+    assert dt == {"data_type", "source_data_type", "external"}
     # #73 item 65: the array shape is declared once, on the shared parent `data`.
     # `datum_order` joined `keys` here 2026-10-20 (Haley audit D-5): it describes the
     # same array, inline or in a body
@@ -4133,9 +4030,14 @@ def test_value_bearing_classes_are_data_types():
     for name, (tier, d) in RECORDS.items():
         if tier == "deprecated" or disp.get(name) == "retire" or name in exempt:
             continue
-        if not any(f["name"] == "value" for f in d.get("fields", [])):
-            continue
+        # a value cell: `value`, or (since [a quantity cell is named for its kind],
+        # Jess Haley, 2026-12-02) a value kind's field named for the kind. A
+        # field named for its class outside the value family (`purpose.purpose`)
+        # is not a value cell.
         chain = _chain(name)
+        own = {f["name"] for f in d.get("fields", [])}
+        if "value" not in own and not (name in own and "value" in chain):
+            continue
         if exempt_roots & set(chain) or name == "value":
             continue
         checked += 1
@@ -4157,9 +4059,9 @@ def test_item_generalises_timed_sequence():
     assert [s["class_name"] for s in d["document_class"]["superclasses"]] == ["value"]
     assert not d["document_class"].get("abstract")
     edge = {e["name"]: e for e in d["depends_on"]}["item_id"]
-    assert edge["must_refer_to_document_class"] == "base"
+    assert edge["must_refer_to_document_class"] == "document"
     assert edge["multiple"] is True and edge["ordered"] is True
-    val = next(f for f in d["fields"] if f["name"] == "value")
+    val = next(f for f in d["fields"] if f["name"] == "item")   # the kind's cell
     subs = {s["name"] for s in val["fields"]}
     # AMENDMENT 6 (2026-10-22): `offset` and `control_item` are deleted; the end of
     # each presentation is the `offset time` covariate and the control the
@@ -4499,7 +4401,7 @@ def test_a6_no_class_declares_the_removed_fields():
             continue
         walk(d.get("fields"), cls + ".")
     assert not hits, hits
-    item_value = next(f for f in RECORDS["item"][1]["fields"] if f["name"] == "value")
+    item_value = next(f for f in RECORDS["item"][1]["fields"] if f["name"] == "item")
     assert [s["name"] for s in item_value["fields"]] == ["item"]
 
 
@@ -4603,7 +4505,7 @@ def test_a6_presentation_onset_offset_terms_are_registered():
 
 
 def test_a6_tuning_curve_dimensions_follow_the_tuning_grid_decision():
-    value = next(f for f in RECORDS["tuning_curve"][1]["fields"] if f["name"] == "value")
+    value = next(f for f in RECORDS["tuning_curve"][1]["fields"] if f["name"] == "tuning_curve")
     doc = value["documentation"]
     assert "full grid" in doc and "`stimulus condition` dimension" in doc
     assert "[tuning grid]" in doc

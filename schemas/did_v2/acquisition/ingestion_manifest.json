@@ -4,16 +4,16 @@
         "class_version": "2.0.0",
         "superclasses": [
             {
-                "class_name": "base"
+                "class_name": "document"
             }
         ]
     },
     "depends_on": [
         {
-            "name": "epoch_file_pattern_id",
+            "name": "acquisition_system_id",
             "mustBeNonEmpty": true,
-            "documentation": "The epoch file pattern whose match produced this manifest (v1 `filenavigator_id`, id preserved). REQUIRED: it is the one edge NDI writes, restored after V_eta had dropped it for an invented `epochid`.",
-            "must_refer_to_document_class": "epoch_file_pattern"
+            "documentation": "The acquisition device (the rig's `device` entity) whose epoch files these are (Jess Haley, 2026-12-11 [clock alignment edge names] (2) and [rig v1 ids by own file; syncgraph rebuilt] (1), did_v2_go_forward_class_audit.md: \"each migrated epoch file list (`epochfiles_ingested`) points at the rig `device` entity, not at the navigator's successor\"). Replaces `epoch_file_pattern_id`, whose class retires ([DAQ setup is statements about the rig]).",
+            "must_refer_to_document_class": "entity"
         },
         {
             "name": "epoch_id",
@@ -35,7 +35,8 @@
             "queryable": false,
             "ontology": null,
             "documentation": "The files' original paths at ingestion, as an ordered list (one epoch's files). v1's leading `epochid://<epoch_id>` entry is not stored: it repeats the `epoch_id` edge, and NDI's reader restores it in memory (Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths], did_v2_go_forward_class_audit.md). A v1 list holding any other entry that is not a path is not converted: the epochfiles_ingested is kept whole (carry-190).",
-            "constraints": {}
+            "constraints": {},
+            "text_kind": "file_path"
         }
     ]
 }

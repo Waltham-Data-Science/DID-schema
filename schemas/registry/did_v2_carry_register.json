@@ -1073,7 +1073,7 @@
         "element.type",
         "element.ndi_element_class"
       ],
-      "when": "the type is not on the element type list, or is a probe type on an element whose class is not ndi.probe.* (e.g. a oneepoch or downsampled copy)",
+      "when": "the type is not on the element type list, or is a probe type on an element whose class is not ndi.probe.* (e.g. a oneepoch or downsampled copy); or (Jess Haley, 2026-12-11, [element class not rebuilt is carried]) its ndi_element_class does not rebuild from its entity type and device kind (DID-matlab +migrators_j/element.m; the migrator writes no \"software class\" assertion instead)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -1566,7 +1566,7 @@
       "fields": [
         "any field, block or edge the class's NDI template does not define"
       ],
-      "when": "the v1 document holds a field, block or edge outside its class's NDI template at the locked main, which the migrator therefore does not read (DID-matlab migrators on the raw v1 path; NDI-matlab second pass)",
+      "when": "the v1 document holds a field, block or edge outside its class's NDI template at the locked main, which the migrator therefore does not read (DID-matlab migrators on the raw v1 path; NDI-matlab second pass); and (Jess Haley, 2026-12-11, [section-only classes fold in]) a standalone document of a v1 class that only ever appears as a section inside another document (DID-matlab did2.convert.sectionOnlyClasses: app, calculator, epochid, stimulus_response, stimulus_response_scalar_parameters, ngrid, geneExpression, imageStack_parameters, hartley_reverse_correlation, reverse_correlation, speed_tuning_bootstrap, epochclocktimes, filter, mock), which is malformed; that decision supersedes the rows a standalone ngrid (carry-123), hartley_reverse_correlation (carry-168), reverse_correlation (carry-169) and speed_tuning_bootstrap (carry-203) were carried under, which are removed",
       "kind": "malformed",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -1890,25 +1890,6 @@
         "the axis description of the data body it describes, as [misc singletons] maps its fields"
       ],
       "decides": "which data body the parameters describe",
-      "resolved_by": "each dataset's import (not yet written)",
-      "kind_basis": "decided"
-    },
-    {
-      "id": "carry-123",
-      "v1_class": "ngrid",
-      "fields": [
-        "the whole document"
-      ],
-      "when": "a standalone `ngrid` (no NDI writer makes one): it names no statement for its sampled_body (DID-matlab +migrators/ngrid.m)",
-      "kind": "needs_mapping",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "ngrid with no statement carried"
-      },
-      "homes": [
-        "a sampled_body under the statement each dataset names"
-      ],
-      "decides": "which statement holds the grid's values",
       "resolved_by": "each dataset's import (not yet written)",
       "kind_basis": "decided"
     },
@@ -2600,38 +2581,6 @@
       "kind_basis": "decided"
     },
     {
-      "id": "carry-168",
-      "v1_class": "hartley_reverse_correlation",
-      "fields": [
-        "the whole document (the class has no v2 class and no migrator)"
-      ],
-      "when": "always: a v1 `hartley_reverse_correlation` (an NDIcalc-vis-matlab template, at the commit in tools/sibling_lock.json) has no v2 class, so it is carried whole as v1, the untouched v1 source (DID-matlab v1_to_v2.m, did2.convert.noMigratorCarryRows). A v2 class and migrator for it replace this row (did-schema #260).",
-      "kind": "awaiting_home",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "last rename-pass classes"
-      },
-      "issue": "Waltham-Data-Science/did-schema#286",
-      "home": "none decided: a v2 class and a migrator for it (did-schema #260)",
-      "kind_basis": "proposed"
-    },
-    {
-      "id": "carry-169",
-      "v1_class": "reverse_correlation",
-      "fields": [
-        "the whole document (the class has no v2 class and no migrator)"
-      ],
-      "when": "always: a v1 `reverse_correlation` (an NDIcalc-vis-matlab template, at the commit in tools/sibling_lock.json) has no v2 class, so it is carried whole as v1, the untouched v1 source (DID-matlab v1_to_v2.m, did2.convert.noMigratorCarryRows). A v2 class and migrator for it replace this row (did-schema #260).",
-      "kind": "awaiting_home",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "last rename-pass classes"
-      },
-      "issue": "Waltham-Data-Science/did-schema#286",
-      "home": "none decided: a v2 class and a migrator for it (did-schema #260)",
-      "kind_basis": "proposed"
-    },
-    {
       "id": "carry-170",
       "v1_class": "element",
       "fields": [
@@ -2639,7 +2588,7 @@
         "element.direct",
         "element.type"
       ],
-      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes); or name a subject other than the element's own `subject_id` ([element whose probe maps name another subject is malformed]: Dab's 2 bath stimulators); or a row's `type` differs from the element's `element.type` ([probe map type mismatch is malformed]; 0 in any corpus, VH-Lab/DID-matlab#486), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects); and the stimulus log of an epoch with no presentation whose stimulator's own probe-map rows name several subjects, so which animal received the stimuli is not known (DID-matlab did2.convert.resolveEpochProbemap, [stimulus log fallback names the stimulator's subject]). One v1 fault seen from several places: a v1 probe-map row that does not agree with its element (another subject, or another type)",
+      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes); or name a subject other than the element's own `subject_id` ([element whose probe maps name another subject is malformed]: Dab's 2 bath stimulators); or a row's `type` differs from the element's `element.type` ([probe map type mismatch is malformed]; 0 in any corpus, VH-Lab/DID-matlab#486), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects); and the stimulus log of an epoch with no presentation whose stimulator's own probe-map rows name several subjects, so which animal received the stimuli is not known (DID-matlab did2.convert.resolveEpochProbemap, [stimulus log fallback names the stimulator's subject]). One v1 fault seen from several places: a v1 probe-map row that does not agree with its element (another subject, or another type); and an epochfiles_ingested kept only because every probe-map row without a home is an unwirable row naming its own subject on an element carried under this row (malformed by dependency: the note names the element; DID-matlab did2.convert.resolveEpochProbemap, [an epoch file kept for a malformed element is malformed], Jess Haley, 2026-12-11)",
       "kind": "malformed",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -3020,7 +2969,7 @@
         "epochfiles_ingested.epoch_id",
         "depends_on filenavigator_id"
       ],
-      "when": "an epochfiles_ingested that the epoch probe-map pass does not rename to `ingestion_manifest`, so it is kept whole: its epoch string names no epoch of its session (refused_no_epoch, rename_skipped_no_epoch), it has no filenavigator_id (rename_skipped_no_filenavigator), a probe-map row has no home (no subject string, a subject string naming no subject, an imaging or unresolved modality, an unwirable row, a probe whose rows disagree, interleaved channel types: rename_skipped_rows_without_home), or the manifest fails validation (rename_quarantined). The manifest holds no serialized probe map, so the rows are kept in the v1 document (DID-matlab did2.convert.resolveEpochProbemap; VH-Lab/NDI-matlab#1352)",
+      "when": "an epochfiles_ingested that the epoch probe-map pass does not rename to `ingestion_manifest`, so it is kept whole: its epoch string names no epoch of its session (refused_no_epoch, rename_skipped_no_epoch), it has no filenavigator_id (rename_skipped_no_filenavigator), a probe-map row has no home (no subject string, a subject string naming no subject, an imaging or unresolved modality, an unwirable row, a probe whose rows disagree, interleaved channel types: rename_skipped_rows_without_home), or the manifest fails validation (rename_quarantined). The manifest holds no serialized probe map, so the rows are kept in the v1 document (DID-matlab did2.convert.resolveEpochProbemap; VH-Lab/NDI-matlab#1352). An epochfiles_ingested kept only because its rows' element was carried as malformed cites carry-170 instead ([an epoch file kept for a malformed element is malformed], Jess Haley, 2026-12-11)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -3261,31 +3210,12 @@
         "tag": "control rule fields carried"
       },
       "homes": [
-        "the control method's term and two registered variables (Waltham-Data-Science/did-schema#500's proposal: control stimulus pairing, control marker parameter, control marker value)"
+        "the control pairing calculation's method term \"same-repetition control trial pairing\" (EMPTY:0000578) and its one parameter, `control stimulus kind` (EMPTY:0000583) = \"blank screen\" (EMPTY:0000575): [presentation and control method terms] (Jess Haley, 2026-12-11), which replaces the drafted \"control stimulus pairing\" and the two control-marker variables of Waltham-Data-Science/did-schema#500"
       ],
-      "decides": "the terms for the control pairing method and its two settings",
-      "resolved_by": "the team's decision on the terms proposed in Waltham-Data-Science/did-schema#500",
+      "decides": "nothing left: the terms are decided ([presentation and control method terms]); the fields stay carried until NDI-matlab writes them",
+      "resolved_by": "NDI-matlab's control pairing calculation writing the decided method term and `control stimulus kind` parameter in place of the three carried fields (Waltham-Data-Science/did-schema#89)",
       "kind_basis": "decided",
       "scope": "field"
-    },
-    {
-      "id": "carry-203",
-      "v1_class": "speed_tuning_bootstrap",
-      "fields": [
-        "the whole document (no v2 target is decided for it)"
-      ],
-      "when": "always: a v1 `speed_tuning_bootstrap` (NDIcalc-vis-matlab ca03e33 `ndi_common/database_documents/vision/speed_tuning_bootstrap.json`, added by VH-Lab/NDIcalc-vis-matlab#109) has no decided V_eta target; it is carried whole as v1 and counted rather than quarantined (DID-matlab +did2/+convert/noMigratorCarryRows.m)",
-      "kind": "needs_mapping",
-      "decision": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "bootstrap classes carried for now"
-      },
-      "homes": [
-        "a calculation under the tuning model plan (did_v2_tuning_model_plan.md), to be proposed in Waltham-Data-Science/did-schema#503"
-      ],
-      "decides": "the V_eta target of the class",
-      "resolved_by": "a decided target for the class (Waltham-Data-Science/did-schema#503)",
-      "kind_basis": "decided"
     },
     {
       "id": "carry-204",
@@ -3324,6 +3254,175 @@
       "decides": "the subject of a camera frame and the V_eta documents the class becomes",
       "resolved_by": "a dataset with camera recordings, migrated with a decided conversion (Waltham-Data-Science/did-schema#527)",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-206",
+      "v1_class": "*",
+      "fields": [
+        "the whole document: an entity that no interaction in its session names, and each assertion about it"
+      ],
+      "when": "under [session membership is stated, not stored] (no `session_id` edge): a v1 document whose migrator makes an entity (an organism, a software entity, ...) that no interaction in the same session names by any edge, together with the v1 documents that make the assertions about that entity, is carried whole as v1, so v1's session membership (`base.session_id`) is kept and no v2 document points at the carried entity. Found by the Dab read-cost count on did-schema #306 (2026-11-30): 45 organisms and their 315 assertions, from ontology table rows the Dab import splits into statements (VH-Lab/NDI-matlab#1041), and 3 software entities. An epoch with no clock is not carried ([epoch time is its start on a shared clock]). The carry runs at the end of NDI-matlab's `ndi.migrate.local`, after NDI's second pass, which also creates interactions (such as stimulus presentations naming subjects), using a DID-matlab function that performs the carry (did_v2_go_forward_class_audit.md [unnamed-entity carry runs after the second pass]).",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "an entity no interaction names is carried for mapping"
+      },
+      "homes": [
+        "the dataset's own import, which states each such entity's session membership (for Dab, the ontology table rows the import splits into statements, VH-Lab/NDI-matlab#1041)"
+      ],
+      "decides": "the session membership of an entity no interaction names, and the assertions about it",
+      "resolved_by": "the dataset's own import (Waltham-Data-Science/did-schema#414)",
+      "kind_basis": "decided"
+    },
+    {
+      "id": "carry-207",
+      "v1_class": "stimulus_tuningcurve",
+      "fields": [
+        "independent_variable_label"
+      ],
+      "when": "a migrated tuning curve whose v1 `independent_variable_label` the axis terms (named from `independent_parameter`) do not restate: the curve converts, and the label text is held in the migration report's carried fields (DID-matlab did2.convert.tuningLabelNote, from +migrators_j/private/jCalculation.m); it was the last line of the curve's notes until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage"
+      },
+      "homes": [
+        "none in the generic migration: the axis is named by its terms ([tuning axes named from the varied property]); the v1 display label is kept only in the report"
+      ],
+      "decides": "whether a dataset's display label for a tuning axis is worth a home of its own",
+      "resolved_by": "a dataset import that needs the display label",
+      "kind_basis": "decided",
+      "scope": "field"
+    },
+    {
+      "id": "carry-208",
+      "v1_class": "lightsheetZarrPyramid",
+      "fields": [
+        "pyramid_name"
+      ],
+      "when": "a migrated lightsheet pyramid that names a source file (`source_file_id`) and states its NGFF multiscales name: the observation converts, and the name is held in the migration report's carried fields until DID-matlab's batch pass did2.convert.foldGenericFiles writes it into the description of the source's store body and removes it from the report; it stays there when no store body is made (the source record is carried as v1, or the fold is refused). It rode in the observation's notes after a separator until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage"
+      },
+      "homes": [
+        "the description of the pyramid's store body (an opaque_body of the observation), written by the batch pass"
+      ],
+      "decides": "whether the store body is made, which needs the pyramid's source record in the batch",
+      "resolved_by": "did2.convert.foldGenericFiles, with the source record in the batch",
+      "kind_basis": "decided",
+      "scope": "field"
+    },
+    {
+      "id": "carry-209",
+      "v1_class": "lightsheetZarrPyramid",
+      "fields": [
+        "pyramid_type"
+      ],
+      "when": "a migrated lightsheet pyramid that names a source file (`source_file_id`) and states its NGFF multiscales type: the observation converts, and the type is held in the migration report's carried fields until DID-matlab's batch pass did2.convert.foldGenericFiles writes it into the description of the source's store body and removes it from the report; it stays there when no store body is made (the source record is carried as v1, or the fold is refused). It rode in the observation's notes after a separator until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage"
+      },
+      "homes": [
+        "the description of the pyramid's store body (an opaque_body of the observation), written by the batch pass"
+      ],
+      "decides": "whether the store body is made, which needs the pyramid's source record in the batch",
+      "resolved_by": "did2.convert.foldGenericFiles, with the source record in the batch",
+      "kind_basis": "decided",
+      "scope": "field"
+    },
+    {
+      "id": "carry-210",
+      "v1_class": "demoNDI",
+      "fields": [
+        "the whole document (the v2 `demo` class retires)"
+      ],
+      "when": "always: a v1 `demoNDI` (NDI-matlab +ndi/+calc/+example/simple.m, the example calculator, which keeps writing and reading v1 `demoNDI`) has no v2 home: Jess Haley, 2026-12-11 [demo class retires; v1 demo deferred] retires the v2 `demo` class, and under [corpora first] the document stays readable as v1 and is reported by id as deferred (DID-matlab +migrators_j/demo_ndi.m). No corpus holds one.",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "corpora first"
+      },
+      "issue": "Waltham-Data-Science/did-schema#535",
+      "home": "none: given when a dataset holds one ([corpora first])",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-211",
+      "v1_class": "demoNDIMock",
+      "fields": [
+        "the whole document (the v2 `demo` class retires)"
+      ],
+      "when": "always: a v1 `demoNDIMock` (NDI-matlab +ndi/+calc/+example/simple.m, the example calculator, which keeps writing and reading v1 `demoNDI`) has no v2 home: Jess Haley, 2026-12-11 [demo class retires; v1 demo deferred] retires the v2 `demo` class, and under [corpora first] the document stays readable as v1 and is reported by id as deferred (DID-matlab +migrators_j/demo_ndi_mock.m). No corpus holds one.",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "corpora first"
+      },
+      "issue": "Waltham-Data-Science/did-schema#535",
+      "home": "none: given when a dataset holds one ([corpora first])",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-212",
+      "v1_class": "hartley_calc",
+      "fields": [
+        "hartley_reverse_correlation.frameTimes"
+      ],
+      "when": "its presentation's presentation_time.bin was read and the frame events written, and its `frameTimes` copy does not equal that presentation's channel-1 (display frame) events, from which NDIcalc-vis-matlab ndi.calc.vis.hartley computes them (stimevents(:,2)==1); equal within 1e-9 s relative to the largest time (NDI-matlab +migrate/+internal/hartleyFrameTimes.m, the second pass)",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "hartley frame times rebuilt once the file is readable"
+      },
+      "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-213",
+      "v1_class": "daqsystem",
+      "fields": [
+        "depends_on(filenavigator_id)"
+      ],
+      "when": "on a schema that retires the configuration classes, the rig's filenavigator is not in the batch, so its epoch file kinds cannot be stated about its device (DID-matlab +migrators_j/daqsystem.m statedRig); no corpus has one",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "DAQ setup is statements about the rig"
+      },
+      "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-214",
+      "v1_class": "*",
+      "fields": [
+        "the whole document (a v1 filenavigator, daqreader, daqreader_ndr or daqmetadatareader)"
+      ],
+      "when": "on a schema that retires the configuration classes, no converted rig places its id: no daqsystem of the batch names it, or no stated kind of its rig's epoch files takes its id (DID-matlab +migrators_j/private/jRigSuccessor.m, did2.convert.rigPlan); no corpus has one",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "rig v1 ids by own file; syncgraph rebuilt"
+      },
+      "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-215",
+      "v1_class": "syncrule",
+      "fields": [
+        "the whole document"
+      ],
+      "when": "on a schema that retires the configuration classes, the rule relates no two rig devices of its session: a rule class no decision gives a relation (ndi.time.syncrule.commonTriggersOverlappingEpochs, ndi.time.syncrule.randomPulses), a filefind rule naming a rig its session does not hold exactly once, or a filematch rule in a session with fewer than two rigs (DID-matlab +migrators_j/syncrule.m statedRule, did2.convert.rigAlignments); no corpus has one",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "corpora first"
+      },
+      "issue": "Waltham-Data-Science/did-schema#414",
+      "home": "none: given when a dataset holds one ([corpora first])",
+      "kind_basis": "proposed"
     }
   ]
 }

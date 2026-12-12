@@ -10,6 +10,15 @@
         "entity (software)"
       ]
     },
+    "base": {
+      "carried": [],
+      "second_pass": [],
+      "how": "The root class. Its fields `id` and `creation_timestamp` sit at the top level of every flat v2 document as `id` and `document_creation_timestamp`; it has no block and no `session_id` edge.",
+      "flags": "Recorded with the flat schema switch (did-schema #414). The decisions are did_v2_go_forward_class_audit.md [flat document layout is the target] (the root class is `document`) and [document_creation_timestamp]. A v1 `base` is the root of every v1 document, not a document class written on its own.",
+      "decided_targets": [
+        "document"
+      ]
+    },
     "binaryseries_parameters": {
       "carried": [],
       "second_pass": [],
@@ -187,30 +196,14 @@
     "demo_ndi": {
       "carried": [],
       "second_pass": [],
-      "how": "1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` FALSE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m.",
-      "flags": "the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query.",
-      "confirmed_targets": {
-        "targets": [
-          "demo"
-        ],
-        "confirmed": "Decided by Jess Haley, 2026-10-23 [confirm sheet matches]: answered YES (\"K8 a\") to the emitted set, and the migrator code was then read and found to match the description approved.",
-        "signoff": "did_v2_go_forward_class_audit.md [confirm sheet matches]",
-        "why": "THE EMITTED SET, confirmed. Recorded by Claude at the decider's instruction; the decision is the team's. Fed through the same rung 2 and rung 3 checks as any decided set."
-      }
+      "how": "CARRIED WHOLE AS v1, carry-210, reported by id as deferred: [demo class retires; v1 demo deferred] (Jess Haley, 2026-12-11) retires the v2 `demo` class; a v1 `demoNDI` has no v2 home yet under [corpora first] (DID-matlab +migrators_j/demo_ndi.m).",
+      "flags": "SUPERSEDED how (before the retirement): 1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` FALSE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m. | the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query. | SUPERSEDED confirmed_targets [demo]: the emitted set confirmed 2026-10-23 under [confirm sheet matches], before [demo class retires; v1 demo deferred]."
     },
     "demo_ndi_mock": {
       "carried": [],
       "second_pass": [],
-      "how": "1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` TRUE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m.",
-      "flags": "the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query.",
-      "confirmed_targets": {
-        "targets": [
-          "demo"
-        ],
-        "confirmed": "Decided by Jess Haley, 2026-10-23 [confirm sheet matches]: answered YES (\"K8 a\") to the emitted set, and the migrator code was then read and found to match the description approved.",
-        "signoff": "did_v2_go_forward_class_audit.md [confirm sheet matches]",
-        "why": "THE EMITTED SET, confirmed. Recorded by Claude at the decider's instruction; the decision is the team's. Fed through the same rung 2 and rung 3 checks as any decided set."
-      }
+      "how": "CARRIED WHOLE AS v1, carry-211, reported by id as deferred: [demo class retires; v1 demo deferred] (Jess Haley, 2026-12-11) retires the v2 `demo` class; a v1 `demoNDIMock` has no v2 home yet under [corpora first] (DID-matlab +migrators_j/demo_ndi_mock.m).",
+      "flags": "SUPERSEDED how (before the retirement): 1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` TRUE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m. | the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query. | SUPERSEDED confirmed_targets [demo]: the emitted set confirmed 2026-10-23 under [confirm sheet matches], before [demo class retires; v1 demo deferred]."
     },
     "distance_metadata": {
       "carried": [],
@@ -576,7 +569,7 @@
     "ontology_label": {
       "carried": [],
       "second_pass": [],
-      "how": "PASSES THROUGH UNCHANGED at DID-matlab V2 3c6c4d70 under NDI's own class name `ontologyLabel`, which has no v2 file (counted `passthrough_unvalidated_no_schema`); a label outside its template is carried, carry-100. NDI-matlab's second pass folds it into an observation (`ontologyLabelSubjects`). The v2 `ontology_label` class was deleted 2026-10-30 ([one folder, final classes only]).",
+      "how": "PASSES THROUGH UNCHANGED at DID-matlab V2 3c6c4d70 under NDI's own class name `ontologyLabel`, which has no v2 file (counted `passthrough_unvalidated_no_schema`); a label outside its template is carried, carry-100. NDI-matlab's second pass (`ontologyLabelSubjects`) no longer folds it into an observation: a label is carried whole as v1, `needs_mapping` (carry-096), until a dataset's map names the slot of the labelled document it fills ([labels are a field on what they label], Jess Haley, 2026-10-27; [second pass carries labels and unknown clocks], Jess Haley, 2026-11-26, NDI-matlab 391f7067 #1309). The v2 `ontology_label` class was deleted 2026-10-30 ([one folder, final classes only]).",
       "flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class is ONE field (`ontology_node`) and ONE edge (`document_id`), and `document_id` points at the document being labelled -- typically an image stack, which is NOT a subject. The subject is one hop further on, through the migrated-id graph, which only the second pass can see. | WAS a term_observation + anchor. That fold asked for {element_id, subject_id, probe_id} -- none of which the class has -- so `subject_id` came out EMPTY and `document_id` was DISCARDED on roughly 7,000 documents, validating cleanly at every gate. Pass 1 now returns {preBody} at :70 and REJECTS BY NAME any body carrying `ontology_name`/`label_id`/`label` (V_alpha inventions). The second-pass target named in the migrator header is a term_observation about the resolved subject with `derived_from` to the migrated data statement -- decided there, not recorded here. REGION PARTS (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md: a statement about an anatomical region of a subject targets that region's part entity, one per subject and region, `part_of` the subject; replaces D3's located-by-default): a resolved label whose node is an UBERON region becomes an observation of the subject's part for that region (NDI pathSPromotion, mode 'located'). No corpus label is anatomical today (JH's 7,007 are EMPTY:0000129-133), so this is exercised only by unit test."
     },
     "ontology_table_row": {
@@ -611,11 +604,9 @@
     },
     "openminds_stimulus": {
       "carried": [],
-      "second_pass": [
-        "purpose"
-      ],
+      "second_pass": [],
       "how": "DEFERRED to the NDI second pass; PASSES THROUGH UNCHANGED. Was a 1->1 assertion + term on the stimulus-subject; that was wrong twice over. It read the referent as `stimulus_id`, a name no did_v1 document has (NDI's template, schema and writer all say `stimulus_element_id`), so all ~635 documents migrated with an EMPTY subject_id. And the assertion tier is TIMELESS -- time_reference_# lives on interaction, the other branch -- so it could not carry the epoch the writer sets, and it asserted that the STIMULATOR is-a spatial-frequency-tuning. The document is an approach term + a stimulator + an epoch; its destination is `purpose` (named `interaction_purpose` until [purpose renamed now], 2026-10-31), which needs the migrated graph to resolve which interactions the purpose covers.",
-      "flags": "The `how` text below predates [purpose written by the dataset map] (Jess Haley, 2026-11-09, did_v2_go_forward_class_audit.md): no generic step, the NDI second pass included, writes `purpose`; the generic migration carries `openminds_stimulus` as v1 ([v1 passthroughs accepted], 2026-10-23), and the Dabrowska v2 import writes `purpose` (VH-Lab/NDI-matlab#1041). | guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name"
+      "flags": "[purpose retires] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md) supersedes [purpose written by the dataset map]: the `purpose` class retires; [tetanus labels are not stored] (Jess Haley, 2026-12-11) withdraws the part of it that made Dab's before/after tetanus labels a condition on each epoch's recordings: the labels are not stored, Dab's map keeps one optogenetic tetanus manipulation per recording run, timed relative to the run's last \"before\" epoch (ndi.setup.conv.dabrowska.sliceTetanus), and drops the labels where that rebuild reproduces them (VH-Lab/NDI-matlab#1041); no `purpose` is written for an `openminds_stimulus`, so `second_pass` is empty. The `how` text below predates [purpose written by the dataset map] (Jess Haley, 2026-11-09, did_v2_go_forward_class_audit.md): no generic step, the NDI second pass included, writes `purpose`; the generic migration carries `openminds_stimulus` as v1 ([v1 passthroughs accepted], 2026-10-23), and the Dabrowska v2 import writes `purpose` (VH-Lab/NDI-matlab#1041). | guarded passthrough: a body carrying a `stimulus_id` dependency is rejected by name"
     },
     "openminds_subject": {
       "carried": [
@@ -914,7 +905,12 @@
     "spikewaves": {
       "carried": [],
       "second_pass": [],
-      "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-101. The v2 class was deleted 2026-10-30 ([one folder, final classes only]).",
+      "how": "BUILT as two `calculation`s on the element, both with the extraction settings as their `method` ([spike waveforms are two calculations], [spike waveforms built now], Jess Haley, 2026-11-10; DID-matlab 7787e27b #438 and cd0c4212 #443, +migrators_j/spikewaves.m): the spike times, value kind `time`, in a `sampled_body`, keeping the v1 id; and the waveforms, value kind `voltage`, a `sampled_body` of spike x sample x channel whose spike dimension is keyed to the times. carry-101 is retired. A document is carried whole as v1 only under carry-100 (outside its template), carry-106 (a `base.name` the writer does not write), carry-120 (an empty edge or unreadable files) or carry-171 (its files). Was: CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-101; the v2 `spikewaves` class was deleted 2026-10-30 ([one folder, final classes only]).",
+      "decided_targets": [
+        "calculation + time",
+        "calculation + voltage",
+        "sampled_body"
+      ],
       "flags": "SUPERSEDED how (before the carry): GUARDED PASSTHROUGH, deferred to the NDI second pass. The real NDI class has ONE property field (`extraction_name`), the edges element_id and extraction_parameters_id, and the files spikewaves.vsw + spiketimes.bin. The spike count and the waveform extent live in the .vsw BINARY HEADER, and a single-document migrator carries files without reading their bytes (the pyraview precedent) -- so the shape of this series is not knowable in pass 1 by any means; the field names were never the obstacle. | WAS a body-backed voltage_observation + sampled_body + anchor; that fold read `num_spikes` and `samples_per_spike`, NEITHER OF WHICH EXISTS, so both defaulted to 0 and every document produced a sampled_body declaring ZERO SPIKES OF ZERO SAMPLES EACH -- a cleanly-validating description of an empty extraction that NEITHER Phase 1 counter can see (the values are the number 0, not blanks, and output WAS produced). Pass 1 now returns {preBody} at :58."
     },
     "stimulus_bath": {

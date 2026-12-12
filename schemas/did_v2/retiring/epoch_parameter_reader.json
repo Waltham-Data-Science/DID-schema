@@ -1,0 +1,36 @@
+{
+    "document_class": {
+        "class_name": "epoch_parameter_reader",
+        "class_version": "1.0.0",
+        "superclasses": [
+            {
+                "class_name": "document"
+            }
+        ]
+    },
+    "depends_on": [
+        {
+            "name": "software_id",
+            "mustBeNonEmpty": false,
+            "documentation": "The reader program itself, as a `software` entity -- the R1 replacement for an NDI class-handle string.",
+            "must_refer_to_document_class": "entity"
+        }
+    ],
+    "file": [],
+    "fields": [
+        {
+            "name": "file_patterns",
+            "type": "string",
+            "blank_value": [],
+            "default_value": [],
+            "mustBeNonEmpty": false,
+            "mustBeScalar": false,
+            "mustNotHaveNaN": false,
+            "queryable": true,
+            "ontology": null,
+            "documentation": "The pattern matching the epoch file this reader parses for the epoch's parameters (e.g. '.*\\.tsv\\>', 'stims.mat', '#_\\d{6}_\\d{6}\\._epochprobemap\\.txt\\>'). SYNTAX: whatever the class behind `software_id` applies, the same as epoch_file_pattern's `file_pattern` (Jess Haley 2026-10-22 [audit mechanical fixes 2]; the two names do not mark two syntaxes). <- v1 `tab_separated_file_parameter`. Renamed from `file_regex` and made a list (one entry for a v1 reader), as epoch_file_pattern's `file_patterns`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "constraints": {},
+            "text_kind": "file_pattern"
+        }
+    ]
+}
