@@ -5,10 +5,12 @@
             "disposition": "persist"
         },
         "acquisition_configuration": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `daqsystem` id goes to the rig's device entity. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "acquisition_reader": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `daqreader` id goes to the rig's recorded-data epoch file format assertion. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "angle": {
             "disposition": "persist"
@@ -20,9 +22,6 @@
             "disposition": "persist"
         },
         "assertion": {
-            "disposition": "persist"
-        },
-        "base": {
             "disposition": "persist"
         },
         "calculation": {
@@ -41,10 +40,12 @@
             "disposition": "persist"
         },
         "clock_alignment_configuration": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [clock alignment setup is statements about the rigs], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig clock alignment shape], [clock alignment terms], [every device pair aligned] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). Which rigs' clocks are aligned, and by what technique, is a \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between two devices with the technique as `method.term`; a `clock_alignment` points at it by `device_alignment_id` ([clock alignment edge names]). The v1 `syncrule` becomes the session's rig relations. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "clock_alignment_policy": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [clock alignment setup is statements about the rigs], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig clock alignment shape], [clock alignment terms], [every device pair aligned] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). Which rigs' clocks are aligned, and by what technique, is a \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between two devices with the technique as `method.term`; a `clock_alignment` points at it by `device_alignment_id` ([clock alignment edge names]). A v1 `syncgraph` keeps no id ([a rebuilt document may lose its id]): its rule list is rebuilt as the session's rig relations. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "concentration": {
             "disposition": "persist"
@@ -80,9 +81,13 @@
             "disposition": "persist"
         },
         "demo": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [demo class retires; v1 demo deferred], Jess Haley 2026-12-11 (did_v2_go_forward_class_audit.md). A v1 `demoNDI` or `demoNDIMock` document has no v2 home yet under [corpora first]: DID-matlab carries it whole as v1 (carry-210, carry-211) and the run reports it by id as deferred; NDI's example calculator keeps writing and reading v1 `demoNDI`. No DID-matlab or NDI-matlab V2 code writes `demo`; it stays loadable in retiring/ for documents migrated before, and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "directed_relation": {
+            "disposition": "persist"
+        },
+        "document": {
             "disposition": "persist"
         },
         "dose": {
@@ -95,10 +100,12 @@
             "disposition": "persist"
         },
         "epoch_file_pattern": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `filenavigator` id goes to the format assertion of its probe-map file; an ingestion manifest points at the device by `acquisition_system_id`. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "epoch_parameter_reader": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `daqmetadatareader` id goes to the format assertion of the file it reads. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "force": {
             "disposition": "persist"
@@ -185,11 +192,8 @@
             "disposition": "persist"
         },
         "purpose": {
-            "disposition": "persist",
-            "disposition_note": "Kept, to be renamed `purpose` with its edge to interactions only: [purpose class], Jess Haley 2026-10-27 (the rename waits on NDI-matlab's second pass)."
-        },
-        "receptive_field": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [purpose retires], Jess Haley 2026-12-11 (did_v2_go_forward_class_audit.md; supersedes [purpose class] and [purpose written by the dataset map]). A study's or dataset's purpose is a term assertion on that entity; Dab's before/after tetanus labels become a condition on each epoch's recordings, written by Dab's map. No generic step and no DID-matlab or NDI-matlab V2 code writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "receptive_field_calculation": {
             "disposition": "persist"

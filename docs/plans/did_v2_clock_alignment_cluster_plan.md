@@ -163,7 +163,7 @@ clock_alignment_configuration ⊂ base        (was syncrule)   base.id + base.na
 
 clock_alignment_policy ⊂ base               (was syncgraph)  base.id PRESERVED
    depends_on:
-      session_id                       -> session                        REQUIRED
+      session_id                       -> session                        REQUIRED   (note 2026-12-11: the `session_id` field and edge are gone; T21 in docs/did_v2_tenets.md, [tenets T21 and T22], Jess Haley: a session holds what a fact places in it, membership is stated, never stored as a field; kept as history)
       software_id                      -> software           <- ndi_syncgraph_class (R1)
       clock_alignment_configuration_#  -> clock_alignment_configuration  OPTIONAL
 

@@ -20,7 +20,8 @@ having looked:
      hand-built class pair where the right answer was decided before the tool
      ran.
 
-  3. IT AGREES WITH THE NAME-LEVEL TOOL. check_duplicate_field_declarations.py
+  3. IT AGREES WITH THE NAME-LEVEL CHECK. field_name_census.py (E3, which took over
+     check_duplicate_field_declarations.py)
      answers "declared twice?" and this one answers "which way did it move?".
      They must see the SAME set of redeclarations over the tiers they share --
      if they diverge, one of them is reading a corpus it does not think it is.
@@ -259,33 +260,24 @@ def test_an_unresolved_superclass_is_counted_not_ignored():
 # 3. agreement with the name-level tool
 # ---------------------------------------------------------------------------
 
-def test_agrees_with_the_duplicate_name_checker():
-    """Two tools, two questions, one set of rows. Both read every family
-    folder of schemas/did_v2/ ([schema folders by family]), so the check is
-    about agreement over the same corpus."""
-    dup = _load_tool("check_duplicate_field_declarations")
-    dup_classes = dup.load_classes()
-    assert dup_classes, "the name-level tool read no classes"
-    dup_rows = dup.find_duplicates(dup_classes)
-
-    # (declaring class, field name) pairs, from each tool's own output.
-    theirs = set()
-    for leaf, name, owners in dup_rows:
-        for owner in owners:
-            if owner != leaf:
-                continue
-            theirs.add((leaf, name))
+def test_agrees_with_the_field_name_census():
+    """Two tools, two questions, one set of rows: the census's E3 (a name two
+    classes of one chain declare; it took over check_duplicate_field_declarations,
+    [duplicate-field check folds into the census], Jess Haley, 2026-12-01) and
+    this tool's redeclaration sweep. The shipped tree holds no redeclaration, so
+    both are also run on one synthetic chain, where each must see the pair."""
+    census = _load_tool("field_name_census")
+    classes, read = census.load_classes()
+    assert read > 0 and classes, "the census read no classes"
+    theirs = {(d["class"], d["name"]) for d in census.census(classes)["chain_duplicates"]
+              if d["declared_by"][-1] == d["class"]}
     mine = {(r["child"], r["name"]) for r in FIELD_ROWS}
     assert theirs <= mine, (
-        f"seen by the name-level tool and NOT by this one: {sorted(theirs - mine)!r}")
-    # The shipped tree holds no redeclaration since V2 `base.name` was deleted
-    # (2026-11-19, [v1 name goes to the class's own name field]; the four were a
-    # class's own `name` beside it), so agreement on it alone is vacuous. Both
-    # tools are also run on one synthetic chain, where each must see the pair.
+        f"seen by the census and NOT by this one: {sorted(theirs - mine)!r}")
     tree = _tree(_field("name"), _field("name", mustBeNonEmpty=True))
-    syn = {cn: schema for cn, (_, schema) in tree.items()}
-    theirs = {(leaf, name) for leaf, name, owners in dup.find_duplicates(syn)
-              if leaf in owners}
+    syn = {cn: {"path": cn + ".json", "family": fam, "json": schema}
+           for cn, (fam, schema) in tree.items()}
+    theirs = {(d["class"], d["name"]) for d in census.census(syn)["chain_duplicates"]}
     rows, _ = TOOL.sweep(tree, "fields")
     mine = {(r["child"], r["name"]) for r in rows}
     assert theirs == {("kid", "name")}, theirs

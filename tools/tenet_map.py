@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The tenet -> class map: which classes each of Brainstorm J's tenets shaped (19 since T19, 2026-10-20).
+"""The tenet -> class map: which classes each of Brainstorm J's tenets shaped (22 since T21 and T22, 2026-12-11).
 
 WHY THIS IS A CURATED TABLE AND NOT A DERIVATION. The link from a tenet to the
 classes it shaped exists only in prose, and it is not recoverable mechanically:
@@ -19,7 +19,7 @@ claim in front of a reader is worse than a shorter table.
 
 THREE THINGS THIS TOOL DOES THAT A ROW-COUNTER WOULD NOT:
 
-  1. It states its denominator: 19 tenets declared, N with at least one row, and
+  1. It states its denominator: the tenets declared, N with at least one row, and
      it NAMES the tenets with none. A tenet rendering as an empty panel and a
      tenet nobody has mapped look identical in a viewer; they are not the same
      fact, and the one that is unmapped is the one worth knowing about.
@@ -60,7 +60,7 @@ LEDGER = SCHEMAS / "generated" / "did_v2_coverage_ledger.json"
 VETA_INDEX = SCHEMAS / "generated" / "index.json"
 OUT = REPO / "web" / "public" / "tenets.json"
 
-TENET_IDS = [f"T{i}" for i in range(1, 20)]
+TENET_IDS = [f"T{i}" for i in range(1, 23)]
 
 # A string that cannot occur in a plan document, used to ask the substantiation
 # lookup whether it is capable of saying no. Not a constant anyone should ever

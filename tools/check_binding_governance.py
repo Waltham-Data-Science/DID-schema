@@ -126,6 +126,10 @@ REGISTRY_LISTS = {
     # 2026-10-29 (Jess Haley [allowed units are source units]): the units a
     # source may give each variable's value in. Normative; names no field.
     "unit_bindings": True,
+    # 2026-12-10 (Jess Haley [dataset-level documents have no session
+    # membership]): the closed list of session-less kinds. Normative; names
+    # no field.
+    "session_less_kinds": True,
 }
 
 # A CURIE-looking token: a prefix, a colon, then a local part. Deliberately

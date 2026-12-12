@@ -178,25 +178,25 @@ def _structure_blank_is_rebuilt(ftype, blank):
 # Each entry is (class_name, dotted field path, declared type).
 # ---------------------------------------------------------------------------
 KNOWN_DIVERGENT = {
-    ("chemical", "value.concentration", "concentration"),   # #73 item 59: was value.amount
-    ("concentration", "value", "concentration"),
-    ("current", "value", "current"),
-    ("dose", "value.mass", "mass"),   # #73 item 59: the inline formulation became an edge
-    ("dose", "value.volume", "volume"),
+    ("chemical", "chemical.concentration", "concentration"),   # #73 item 59: was value.amount
+    ("concentration", "concentration", "concentration"),
+    ("current", "current", "current"),
+    ("dose", "dose.mass", "mass"),   # #73 item 59: the inline formulation became an edge
+    ("dose", "dose.volume", "volume"),
     # 2026-10-21 [dose per ingredient]: the per-ingredient entries reuse the same cells
-    ("dose", "value.ingredients.mass", "mass"),
-    ("dose", "value.ingredients.volume", "volume"),
-    ("time", "value", "time"),
+    ("dose", "dose.ingredients.mass", "mass"),
+    ("dose", "dose.ingredients.volume", "volume"),
+    ("time", "time", "time"),
     # #73 item 59: chemicals[] -> ingredients[] (how much added / final concentration)
-    ("formulation", "value.ingredients.concentration", "concentration"),
-    ("formulation", "value.ingredients.mass", "mass"),
-    ("formulation", "value.ingredients.volume", "volume"),
-    ("formulation", "value.osmolarity", "concentration"),
-    ("frequency", "value", "frequency"),
+    ("formulation", "formulation.ingredients.concentration", "concentration"),
+    ("formulation", "formulation.ingredients.mass", "mass"),
+    ("formulation", "formulation.ingredients.volume", "volume"),
+    ("formulation", "formulation.osmolarity", "concentration"),
+    ("frequency", "frequency", "frequency"),
     # the four frequency_filter rows left with the class ([filters are
     # methods], Jess Haley, 2026-10-22: the filter is a `method`)
-    ("length", "value", "length"),
-    ("mass", "value", "mass"),
+    ("length", "length", "length"),
+    ("mass", "mass", "mass"),
     # the three pyraview rows left with the class (deleted 2026-10-30, [one
     # folder, final classes only])
     # ("sampled_body", "sample_time.dt"/".t0") REMOVED 2026-08-15: the body-side
@@ -209,8 +209,8 @@ KNOWN_DIVERGENT = {
     # AMENDMENT 3 flattened `term.value` to a scalar `term`, whose blank is the
     # ontology_term struct, repairing both rows.
     ("time_reference", "clock_tolerance", "time"),
-    ("voltage", "value", "voltage"),
-    ("volume", "value", "volume"),
+    ("voltage", "voltage", "voltage"),
+    ("volume", "volume", "volume"),
 }
 
 

@@ -4,7 +4,7 @@
         "class_version": "1.0.0",
         "superclasses": [
             {
-                "class_name": "base"
+                "class_name": "document"
             }
         ]
     },
@@ -13,7 +13,7 @@
             "name": "referent_id",
             "mustBeNonEmpty": true,
             "documentation": "The document the reference point is ON: an image, a probe, a subject (bregma), an atlas. REQUIRED -- a coordinate system always says whose space it is (item 9).",
-            "must_refer_to_document_class": "base"
+            "must_refer_to_document_class": "document"
         }
     ],
     "file": [],

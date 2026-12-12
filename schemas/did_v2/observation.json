@@ -12,7 +12,20 @@
             "count": 1
         }
     },
-    "depends_on": [],
+    "depends_on": [
+        {
+            "name": "instrument_id",
+            "mustBeNonEmpty": false,
+            "documentation": "Optional: the device that sensed or acted on the subject (an electrode, a stimulator, a camera, a thermometer), an entity of type device; its finer kind is an `Equipment Type` assertion. The agent role; entity_id is the patient. Empty for hand measurements (D2). Kept beside `acquisition_system_id` (the device that produced the files), with no rule tying the two; one device that does both is the same entity in both (Jess Haley 2026-10-22 [instrument and device]). Declared on `observation` and `manipulation`, not on every interaction: a calculation reaches its rig and instrument through its inputs ([no rig edges on calculations], Jess Haley, 2026-12-11; [a response reaches its stimulator through its presentation]).",
+            "must_refer_to_document_class": "entity"
+        },
+        {
+            "name": "acquisition_system_id",
+            "mustBeNonEmpty": false,
+            "documentation": "Optional: the acquisition device (the rig's `device` entity) this interaction was recorded on or delivered through, pointed at directly (Jess Haley, 2026-12-11 [clock alignment edge names] (3): \"`interaction.acquisition_system_id` is kept and now points at the device\"; [DAQ setup is statements about the rig]). Declared on `observation` and `manipulation`, not on every interaction: a calculation reaches its rig through its inputs ([no rig edges on calculations], Jess Haley, 2026-12-11). Which of the system's channels carried it is not here: the instrument (the probe) is `connected to` (RO:0002170, [wiring relation term]) the device by a `directed_relation` timed by the epoch, whose conditions name the channels per channel type (Jess Haley 2026-11-01 [probe wiring is a relation]). Distinct from `instrument_id`. Replaces `acquisition_channels_id` and its shared `acquisition_channels` document (#73 item 56).",
+            "must_refer_to_document_class": "entity"
+        }
+    ],
     "file": [],
     "fields": []
 }

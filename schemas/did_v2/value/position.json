@@ -19,7 +19,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "position",
             "type": "structure",
             "blank_value": {},
             "default_value": {},
@@ -80,7 +80,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "How far BELOW the stated value the true value may lie, in the canonical unit (meters) (for a time: how much EARLIER). Non-negative.",
+                            "documentation": "How far BELOW the stated value the true value may lie, in the coordinate system's spacing units, as `tolerance` says (for a time: how much EARLIER). Non-negative.",
                             "constraints": {
                                 "minimum": 0
                             }
@@ -95,7 +95,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "How far ABOVE the stated value the true value may lie, in the canonical unit (meters) (for a time: how much LATER). Non-negative.",
+                            "documentation": "How far ABOVE the stated value the true value may lie, in the coordinate system's spacing units, as `tolerance` says (for a time: how much LATER). Non-negative.",
                             "constraints": {
                                 "minimum": 0
                             }

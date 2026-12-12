@@ -48,15 +48,15 @@ def _asset():
 def test_denominator_is_stated_and_every_tenet_is_accounted_for():
     a = _asset()
     d = a["denominator"]
-    assert d["tenets_declared"] == 19
-    assert len(a["tenets"]) == 19
+    assert d["tenets_declared"] == 22
+    assert len(a["tenets"]) == 22
     assert d["rows"] == len(a["rows"]) > 0
     # Reported, not asserted to be zero: the point is that the count exists and
     # the unmapped tenets are NAMED. A future table with a bare tenet must
     # still pass this -- and must still say which one.
     assert isinstance(d["tenets_with_no_substantiated_row"], list)
     assert (d["tenets_with_at_least_one_row"]
-            + len(d["tenets_with_no_substantiated_row"]) == 19)
+            + len(d["tenets_with_no_substantiated_row"]) == 22)
 
 
 def test_every_citation_resolves_in_the_document_on_disk():
@@ -89,9 +89,9 @@ def test_tenet_statements_are_quoted_from_the_north_star():
         assert f"### {t['id']} — {t['title']}" in doc
         assert t["statement"].strip(), f"{t['id']} carries an empty statement"
         checked += 1
-    assert checked == 19, (
+    assert checked == 22, (
         f"{checked} tenet statement(s) compared against the north star, "
-        "expected 19")
+        "expected 22")
 
 
 def test_plan_only_class_names_are_flagged_rather_than_rendered_plain():
@@ -168,10 +168,10 @@ def test_mutation_a_tenet_with_no_rows_is_reported_not_silently_empty():
     assert only_t1, "the table has no T1 row, so this mutation proves nothing"
     payload = tm.build(table=only_t1)
     unmapped = payload["denominator"]["tenets_with_no_substantiated_row"]
-    assert unmapped == [f"T{i}" for i in range(2, 20)]
+    assert unmapped == [f"T{i}" for i in range(2, 23)]
     assert payload["denominator"]["tenets_with_at_least_one_row"] == 1
-    # Still rendered -- all 19 tenets reach the viewer, 18 of them with no row.
-    assert len(payload["tenets"]) == 19
+    # Still rendered -- all 22 tenets reach the viewer, 21 of them with no row.
+    assert len(payload["tenets"]) == 22
 
 
 def test_the_real_table_leaves_no_tenet_unmapped_today():
@@ -183,6 +183,9 @@ def test_the_real_table_leaves_no_tenet_unmapped_today():
     unmapped = payload["denominator"]["tenets_with_no_substantiated_row"]
     # T15 (edge naming) was unmapped for one commit, between being written
     # (42d3aad) and being built; its row landed with the rename build.
-    assert unmapped == [], (
+    # T20, T21 and T22 are unmapped since TENET_IDS reached T22 (2026-12-11,
+    # [tenets T21 and T22]): no curated row substantiates a class each one
+    # shaped yet. Adding rows is a curation of the table, not a fix.
+    assert unmapped == ["T20", "T21", "T22"], (
         f"{len(unmapped)} tenet(s) have no substantiated row: {unmapped}. "
         "That is reportable, not fatal -- update this test with the reason.")

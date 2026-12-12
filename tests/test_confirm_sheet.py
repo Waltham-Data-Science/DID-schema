@@ -246,9 +246,17 @@ class AgainstTheLiveLedger(unittest.TestCase):
 
     def test_the_sheet_is_not_empty_and_not_everything(self):
         """A sort that put all 102 in one bucket would 'pass' every test above."""
-        rows, _ = cs.build(self.led, self.tmap)
+        # built as tools/confirm_sheet.py main() builds the sheet, with the
+        # decided whole-document carries, so the carried bucket is sorted too
+        rows, _ = cs.build(self.led, self.tmap, carried_whole=cs.decided_whole_carries(
+            cs.load(cs.CARRY_REGISTER)))
         counts = {b: sum(1 for r in rows if r["bucket"] == b) for b in cs.BUCKETS}
-        self.assertGreater(counts[cs.B_CONFIRM], 0)
+        # `B_CONFIRM > 0` was asserted here while a class's emitted set waited
+        # for the team. The last one, `spikewaves`, is answered by decision
+        # lines already made ([spike waveforms are two calculations], [spike
+        # waveforms built now], Jess Haley, 2026-11-10), recorded as its
+        # `decided_targets` on 2026-12-11, so an empty confirm bucket is now the
+        # expected state. The sort is still checked for inertness below.
         # `B_PASSTHROUGH > 0` was asserted here while a class passed through
         # under its own did_v2 tombstone. The last one at stage 1, `openminds`,
         # lost that self-target when [handed-on are v1 as written] (Jess Haley,
@@ -376,8 +384,11 @@ class AgainstTheLiveLedgerQuestions(unittest.TestCase):
         rows, unsorted_ = cs.build(cs.load(cs.LEDGER),
                                    cs.load(cs.TARGETS)["classes"])
         self.assertEqual(unsorted_, [])
-        team = [r for r in rows if r["answer_from"] == "team"]
-        self.assertTrue(team)
+        # `team` was asserted non-empty while `spikewaves` waited for the team;
+        # its emitted set is decided (see test_the_sheet_is_not_empty_and_not_
+        # everything), so no team question may be the live state. The property
+        # the page's count is computed from is still checked on every row.
+        self.assertTrue(rows)
         for r in rows:
             self.assertEqual(bool(r["options"]), r["answer_from"] == "team",
                              r["v1_class"])

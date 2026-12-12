@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "polynomial",
             "type": "structure",
             "blank_value": {},
             "default_value": {},
@@ -26,7 +26,7 @@
             "fields": [
                 {
                     "name": "coefficients",
-                    "type": "matrix",
+                    "type": "structure",
                     "blank_value": [],
                     "default_value": [],
                     "mustBeNonEmpty": false,
@@ -34,8 +34,218 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Coefficients, HIGHEST ORDER FIRST -- MATLAB's polyval convention. Documented because the opposite convention is equally common and the two are silently interchangeable.",
-                    "constraints": {}
+                    "documentation": "The coefficients, one entry each, NAMED and each naming its `power`, in the entry shape `model_fit.coefficients` uses (Jess Haley, 2026-12-11 [a coefficient entry names its power], did_v2_go_forward_class_audit.md, building [one type per value slot path] V3: \"`polynomial.value.coefficients` takes model_fit's named-entry list, each entry naming its power\"). A clock alignment writes two: variable slope (STATO:0000656) with power 1 and no unit, and variable intercept (STATO:0000657) with power 0 in second (om:second-Time; [clock shift is in om:second-Time], did_v2_go_forward_class_audit.md). The v1 rebuild orders the entries by power, highest first (MATLAB's polyval order, as v1 `syncrule_mapping.mapping` stored them). Before 2026-12-11 a matrix, highest order first.",
+                    "constraints": {},
+                    "fields": [
+                        {
+                            "name": "variable",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": true,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Which coefficient: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                            "constraints": {
+                                "binding": {
+                                    "strength": "required",
+                                    "node_form": "curie"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "symbol",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`, [fit symbols unique across the fit]). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_parameter_names`.",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "numeric",
+                            "type": "double",
+                            "blank_value": 0.0,
+                            "default_value": 0.0,
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": false,
+                            "ontology": null,
+                            "documentation": "Its value, in `unit` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 5: a coefficient is an ordinary list item).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "unit",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": false,
+                            "ontology": null,
+                            "documentation": "Canonical unit of `numeric`; empty when none is stated (a migrated fit: v1 states none). Bound as every entry's `unit` is (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 5).",
+                            "constraints": {
+                                "binding": {
+                                    "strength": "preferred",
+                                    "node_form": "curie"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "source_numeric",
+                            "type": "double",
+                            "blank_value": 0.0,
+                            "default_value": 0.0,
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": false,
+                            "ontology": null,
+                            "documentation": "Its value as the source wrote it, in `source_unit` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "source_unit",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": false,
+                            "ontology": null,
+                            "documentation": "The unit the source gave, as a registered unit term; blank when the source gives none (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17).",
+                            "constraints": {
+                                "binding": {
+                                    "strength": "preferred",
+                                    "node_form": "curie"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "power",
+                            "type": "integer",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Optional: the power of the independent variable this coefficient multiplies (1 for a slope, 0 for an intercept). Written by a polynomial (a clock alignment writes slope, STATO:0000656, with power 1 and intercept, STATO:0000657, with power 0); left empty by model fits (Jess Haley, 2026-12-11 [a coefficient entry names its power], did_v2_go_forward_class_audit.md, building [one type per value slot path] V3).",
+                            "constraints": {}
+                        }
+                    ]
                 },
                 {
                     "name": "degree",
@@ -47,7 +257,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "numel(coefficients) - 1. DERIVABLE, and kept anyway: the did2 query layer has no length predicate, so `degree > 1` -- which alignments are non-linear, the interesting question about a clock mapping -- is expressible ONLY if degree is stored. Same test that kept the dimension's `n` and dropped `ngrid.data_size`: derivable AT QUERY TIME, not derivable in code. CHECKED against coefficients, so it is an index rather than a second source of truth.",
+                    "documentation": "The highest `power` among the coefficients (numel(coefficients) - 1 for a polynomial with every power stated). DERIVABLE, and kept anyway: the did2 query layer has no length predicate, so `degree > 1` -- which alignments are non-linear, the interesting question about a clock mapping -- is expressible ONLY if degree is stored. Same test that kept the dimension's `n` and dropped `ngrid.data_size`: derivable AT QUERY TIME, not derivable in code. CHECKED against coefficients, so it is an index rather than a second source of truth.",
                     "constraints": {}
                 }
             ]

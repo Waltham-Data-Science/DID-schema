@@ -13,7 +13,7 @@
             "name": "item_id",
             "mustBeNonEmpty": false,
             "documentation": "The DISTINCT documents the value names, deduplicated, in order: any document. Value k names the k-th entry (0-based, T14). A stimulus given as a RECIPE is a `method` document, one per distinct stimulus (term \"drifting sinusoidal grating\", parameters orientation / spatial frequency / temporal frequency / contrast / waveform ...; a blank is its own `method` document). A stimulus given as WHAT WAS DELIVERED (a movie's frames, a current trace) is the value for that quantity. A subject, for a track's nearest patch. (did_v2_method_plan.md, 2026-10-21: a stimulus is no longer a class per kind, such as the deleted `visual_grating`.)",
-            "must_refer_to_document_class": "base",
+            "must_refer_to_document_class": "document",
             "multiple": true,
             "min_count": 0,
             "ordered": true
@@ -22,12 +22,12 @@
     "file": [
         {
             "name": "presentation_time.bin",
-            "documentation": "Optional: the v1 stimulus presentation's per-presentation onsets and offsets, kept attached as the raw source of the `onset time` / `offset time` covariates NDI's second pass reads from it (Jess Haley 2026-10-22 [presentation times from the file], 7.1c; declared by [presentation file declared]). Absent on documents that never had it."
+            "documentation": "Optional: the v1 stimulus presentation's `presentation_time.bin` (per trial: its clock, onset, offset, setup and shutdown times and stimulus events), kept attached only when it cannot be read where migration runs (not on that computer, or unreadable: the corpus zips hold no binaries, VH-Lab/NDI-matlab#785): the presentation then migrates what its JSON holds and the run reports it by id as \"presentation file not available\" (Jess Haley 2026-12-11 [unreadable presentation file stays attached; term check after nodes] (1)). A file that is read is decoded into statements (the `onset time` / `offset time` and setup / shutdown covariates, the stimulator's event observations) and not carried (Jess Haley 2026-12-11 [presentation file decoded], amending [presentation file declared] and [presentation times from the file]). Absent on documents that never had it."
         }
     ],
     "fields": [
         {
-            "name": "value",
+            "name": "item",
             "type": "structure",
             "blank_value": {},
             "default_value": {},

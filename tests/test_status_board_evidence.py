@@ -101,17 +101,42 @@ def test_in_progress_is_a_declaration_not_a_measurement():
     rewrites every other index field from the class files and keeps this one,
     so it is still a declaration and never a measurement.
     """
-    # The open set is EMPTY since 2026-11-19 ([retired classes leave V2] step
-    # 3): no class is `in_progress` and the last retire classes are deleted.
-    # Pinned as the state, so a class reopened by hand shows here and must
-    # carry the disposition_note saying what is open.
+    # The open set was EMPTY from 2026-11-19 ([retired classes leave V2] step
+    # 3) to 2026-12-11, when `purpose` retired ([purpose retires], Jess Haley,
+    # did_v2_go_forward_class_audit.md): it is a retire class in retiring/,
+    # kept loadable until the siblings' readers stop naming it, so it is open
+    # by declaration. Pinned as the state, so any other class reopened by hand
+    # shows here and must carry the disposition_note saying what is open.
+    # `demo` joined it on 2026-12-11 ([demo class retires; v1 demo deferred],
+    # Jess Haley, did_v2_go_forward_class_audit.md): retired into retiring/,
+    # loadable for documents migrated before, with its disposition_note.
+    # 2026-12-12: the four DAQ configuration classes and the two clock
+    # alignment configuration classes retire the same way ([DAQ setup is
+    # statements about the rig], [clock alignment setup is statements about the
+    # rigs], Jess Haley, 2026-12-10), each note citing its decision.
     open_classes = _open_classes()
     with open(INDEX) as fh:
         idx = {s["class_name"]: s for s in json.load(fh)["schemas"]}
     assert len(idx) > 0, "the index lists no class -- this sweep read nothing"
-    assert open_classes == [], (
+    # each open class's note names the decision that retired it
+    retired_by = {"purpose": "[purpose retires]",
+                  "demo": "[demo class retires; v1 demo deferred]",
+                  "acquisition_configuration": "[DAQ setup is statements about the rig]",
+                  "acquisition_reader": "[DAQ setup is statements about the rig]",
+                  "epoch_file_pattern": "[DAQ setup is statements about the rig]",
+                  "epoch_parameter_reader": "[DAQ setup is statements about the rig]",
+                  "clock_alignment_configuration": "[clock alignment setup is statements about the rigs]",
+                  "clock_alignment_policy": "[clock alignment setup is statements about the rigs]"}
+    assert open_classes == sorted(retired_by), (
         f"{len(open_classes)} open class(es) {open_classes}: a reopened class "
         "needs a disposition_note, and this test its rewrite")
+    with open(os.path.join(os.path.dirname(INDEX), "..", "registry",
+                           "did_v2_class_dispositions.json")) as fh:
+        disp = json.load(fh)
+    disp = disp.get("classes", disp)
+    for name in open_classes:
+        assert disp[name]["disposition"] == "retire", name
+        assert retired_by[name] in disp[name].get("disposition_note", ""), name
     src = Path(os.path.join(TOOLS, "validate_v_eta.py")).read_text()
     assert 'disp = prev.get("disposition")' in src, (
         "validate_v_eta.py no longer copies `disposition` from index.json -- if it "
@@ -690,6 +715,9 @@ PRE_PORT = "229c12e^1"
 # literal (merge 92200cd, "no old leaf-class literals"). The leaf-name form is
 # pinned at the merge, the direction + 'ValueKind' form at the checkout.
 PORT_MERGE = "229c12e"
+# The last DID-matlab tree whose jDemoFold.m wrote `document_class.class_name`
+# as a field (the first parent of ee5c4a55, "Flat layout: ... demo writer").
+PRE_FLAT = "2f125f65b06b31fd3a8eda05cb4c407fe38d2b48"
 _MJ = "src/did/+did2/+convert/+migrators_j/"
 
 
@@ -727,7 +755,13 @@ _IDIOM_SOURCES = [
     # element_epoch is carried as v1 there (DID-matlab #481), so its
     # `acquisition_epoch` write is gone; jDemoFold.m's `demo` write is the
     # same idiom.
-    ("3 class_name field write", "private/jDemoFold.m", None,
+    # Pinned to a tree when the sibling lock moved to DID-matlab 5aa51620:
+    # the flat layout's jDemoFold.m builds through did2.build.document
+    # (DID-matlab ee5c4a55), and the file is deleted there (d52f369a, [demo
+    # class retires; v1 demo deferred]); no migrator in the checkout writes
+    # the class name as a field any more. The bytes are cut from ee5c4a55's
+    # first parent, the last tree that wrote it, as idioms 1 and 2 are.
+    ("3 class_name field write", "private/jDemoFold.m", PRE_FLAT,
      "v2Body.document_class.class_name = 'demo'", None,
      "demo"),
     # #88 (DID-matlab #218 after 229c12e): the builder.

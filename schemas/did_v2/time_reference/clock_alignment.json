@@ -25,16 +25,10 @@
             "must_refer_to_document_class": "time_reference"
         },
         {
-            "name": "clock_alignment_configuration_id",
+            "name": "device_alignment_id",
             "mustBeNonEmpty": true,
-            "documentation": "The rule that produced this alignment.",
-            "must_refer_to_document_class": "clock_alignment_configuration"
-        },
-        {
-            "name": "clock_alignment_policy_id",
-            "mustBeNonEmpty": true,
-            "documentation": "The policy this alignment belongs to.",
-            "must_refer_to_document_class": "clock_alignment_policy"
+            "documentation": "The \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between two devices this alignment was computed under: its method is the technique (Jess Haley, 2026-12-11 [clock alignment edge names] (1) and [clock alignment terms] (3), did_v2_go_forward_class_audit.md). Replaces `clock_alignment_configuration_id` and `clock_alignment_policy_id`, whose classes retire ([clock alignment setup is statements about the rigs]).",
+            "must_refer_to_document_class": "directed_relation"
         }
     ],
     "file": [],
@@ -55,7 +49,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The alignment relation, as a term. Bound (preferred) to the `clock_alignment` rows of binding_registry_meta.relation_bindings, from which the allowed values are generated (Jess Haley 2026-10-22 [clock alignment relation bound]): today the one kind did2.convert.resolveClockAlignment's bodies write, \"temporally aligned with\", which passes nothing (T17). Its node is still empty: this is a MAPPING predicate, not an OWL-Time interval relation, so it cannot reuse the OWL-Time interval binding of the retired relative_time_reference, and no term is decided for it.",
+            "documentation": "The alignment relation, as a term. Bound (preferred) to the `clock_alignment` rows of binding_registry_meta.relation_bindings, from which the allowed values are generated (Jess Haley 2026-10-22 [clock alignment relation bound]): today the one kind did2.convert.resolveClockAlignment's bodies write, \"temporally aligned with\", which passes nothing (T17). Its node is EMPTY:0000440 \"temporally aligned with\" (registered, decided: Jess Haley 2026-11-10 [culture and alignment nodes]): a MAPPING predicate, not an OWL-Time interval relation, so it does not reuse the OWL-Time interval binding of the retired relative_time_reference.",
             "constraints": {
                 "binding": {
                     "root": "did_relation_clock_alignment",
@@ -98,19 +92,6 @@
                     "constraints": {}
                 }
             ]
-        },
-        {
-            "name": "cost",
-            "type": "double",
-            "blank_value": 0.0,
-            "default_value": 0.0,
-            "mustBeNonEmpty": false,
-            "mustBeScalar": true,
-            "mustNotHaveNaN": false,
-            "queryable": true,
-            "ontology": null,
-            "documentation": "The path-finding edge weight. On the leaf rather than inside `value` because it is a property of the ALIGNMENT, not of the polynomial.",
-            "constraints": {}
         }
     ]
 }

@@ -29,6 +29,8 @@ META_FILES = {
 
 # did_v1 / V_zeta class name -> the V_eta class it became (section 1 of the builder)
 RENAME = {
+    # [flat document layout is the target] (did_v2_go_forward_class_audit.md): the root class is `document`
+    "base": "document",
     # [purpose class] / [purpose renamed now] (did_v2_go_forward_class_audit.md)
     "interaction_purpose": "purpose",
     # [acquisition configuration renamed] (did_v2_standing_wiring_plan.md)
@@ -158,30 +160,51 @@ _DELETE_UNUSED_LEAVES = {
     "volume_assertion",
 }
 
-# v1 classes CARRIED WHOLE AS v1 by decision, with no v2 class: their did-schema
-# tombstones were deleted (Decided by Jess Haley, 2026-10-27 [carried v1
-# validates against NDI templates], did_v2_go_forward_class_audit.md: "a document
-# carried whole as v1 is validated against NDI-matlab's v1 templates ... then all
+# v1 classes CARRIED WHOLE AS v1, with no v2 class: their did-schema tombstones
+# were deleted (Decided by Jess Haley, 2026-10-27 [carried v1 validates against
+# NDI templates], did_v2_go_forward_class_audit.md: "a document carried whole as
+# v1 is validated against NDI-matlab's v1 templates ... then all
 # `schemas/did_v2/deprecated/` tombstones and V2 `base.name` are deleted"). Each
 # has no migrator: DID-matlab v1_to_v2 passes it through unchanged, counted as
 # passthrough_unvalidated_no_schema, never quarantined. Keyed by the v1 class
 # name as the coverage ledger spells it; the value is the one-line account.
 # coverage.py reads it as a decided passthrough; ndi_required_stamp.py as the
 # cause `carried_as_v1`, not the genuine hole.
+#
+# WHAT IS DECIDED ABOUT THEM NOW (2026-12-11). Carrying a class in its v1 shape
+# is no longer an end state: [generic migration means every class is settled]
+# (Jess Haley, 2026-12-10) requires a settled v2 home for every v1 class and
+# replaces [v1 passthroughs accepted]; [corpora first] (Jess Haley, 2026-12-11,
+# did-schema#535) applies that to the v1 classes the corpora contain, and a class
+# absent from the corpora gets its v2 home later, its documents staying readable
+# in v1 and reported by the run. None of the three below has a writer in NDI
+# (did-schema#535 verification of carried.md, NDI-matlab main 55ac72c0); whether
+# a corpus holds one is not measured here. So each is a deferred home, not a
+# settled passthrough. The run's report of deferred documents by id is
+# DID-matlab's build of [corpora first] (pending).
 CARRIED_AS_V1 = {
-    "projectvar": ("passes through unchanged as v1: no v2 class until real "
-                   "documents exist to model its untyped `data` field against"),
-    "stimulus_parameter_table": ("passes through unchanged as v1: no writer in "
-                                 "NDI and one untyped string[] field, so nothing "
-                                 "to model against"),
-    "imageCollection": ("passes through unchanged as v1: no writer in NDI, "
-                        "nothing establishes its content"),
+    "projectvar": ("passes through unchanged as v1 for now: no v2 home until real "
+                   "documents exist to model its untyped `data` field against "
+                   "(deferred, [corpora first]; a settled home is owed by "
+                   "[generic migration means every class is settled])"),
+    "stimulus_parameter_table": ("passes through unchanged as v1 for now: no "
+                                 "writer in NDI and one untyped string[] field, "
+                                 "so nothing to model against (deferred, "
+                                 "[corpora first])"),
+    "imageCollection": ("passes through unchanged as v1 for now: no writer in "
+                        "NDI, nothing establishes its content (deferred, "
+                        "[corpora first])"),
 }
 
 # EVERY class name the builder deleted (os.remove'd) and that is not in the
 # tree today. validate_v_eta.py fails if one comes back: re-adding a retired
 # name is a decision, made by deleting it from this set in the same change.
 RETIRED_CLASSES = {
+    # persist class retired 2026-12-11 ([receptive field value retires], Jess Haley,
+    # did_v2_go_forward_class_audit.md): the empty `receptive_field` value kind retires
+    # into `receptive_field_calculation`, which holds the Hartley reverse-correlation
+    # result (in its sampled_body planes) under [one real class per calculator].
+    "receptive_field",
     # persist classes retired 2026-12-02 ([old time classes retire as the new
     # value lands], Jess Haley, did_v2_go_forward_class_audit.md; did-schema
     # #306): one change declares `time_reference.value` and retires both, so

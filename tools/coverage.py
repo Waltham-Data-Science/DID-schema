@@ -209,9 +209,15 @@ _NONPROD_CLASSES = {"mock", "demoNDI"}
 # gaps. Value = where they went.
 #
 # EVERY ENTRY HERE IS AN ASSERTION ABOUT NDI, so it must be checked against NDI
-# `origin/main` before being added, and re-checked when NDI moves. Verified:
-#   animalsubject -- template still shipped, but ZERO .m files reference it, so
-#                    nothing writes one. Dissolution not contradicted.
+# `origin/main` before being added, and re-checked when NDI moves.
+#
+# REMOVED 2026-12-11, because the record contradicted itself: `animalsubject:
+# subject`. The ledger said "dissolved -> subject" while DID-matlab carries every
+# v1 `animalsubject` whole as v1 (+did2/+convert/noMigratorCarryRows.m:
+# 'animalsubject', '[carry-158]'), and carry-158 in
+# schemas/registry/did_v2_carry_register.json says `home: none decided`, kind
+# awaiting_home ([classes without a migrator carry as v1]). Nothing dissolved it
+# into `subject`; it has no home yet (did-schema#535).
 #
 # REMOVED, because it was FALSE: `subjectmeasurement: measurement`. NDI never
 # performed that dissolution. `subjectmeasurement` is still a shipped template
@@ -220,7 +226,7 @@ _NONPROD_CLASSES = {"mock", "demoNDI"}
 # replacement. The false entry made the ledger report those documents as
 # deliberately retired when in fact they have no V_eta home and no migrator --
 # the exact silent loss this ledger exists to surface.
-_PRE_ZETA_DISSOLVED = {"animalsubject": "subject"}
+_PRE_ZETA_DISSOLVED = {}
 
 
 def vzeta_classes():

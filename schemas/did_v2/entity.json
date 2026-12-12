@@ -4,7 +4,7 @@
         "class_version": "1.0.0",
         "superclasses": [
             {
-                "class_name": "base"
+                "class_name": "document"
             }
         ]
     },
@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "type",
+            "name": "entity_type",
             "type": "ontology_term",
             "blank_value": {
                 "node": "",
@@ -27,7 +27,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "What kind of entity this is -- organism (one whole living individual) | culture (a mass grown as one, whose members are never entities: a bacterial lawn, a cell culture) | tissue (part of an organism: a slice, a biopsy, a region) | cell (one cell) | group (an entity whose members are entities, by `member_of`: a cohort, an ensemble) | device (an instrument or a piece of apparatus) | material (a non-living object or substance: an agar plate) | strain (a genetically defined line; its members are `instance_of` it) | product (something bought: a reagent, a device model; units are `instance_of` it) | software (a program, at a version) | person (a person) | organization (an institution, a lab, a company, a funder) | funding (a grant or award) | dataset (a published body of data, at a version) | study (a unit of research with its own question and design) | publication (an article or preprint) | protocol (a written procedure) | session (a period of work: one sitting at the rig, one day of an assay) | epoch (one recording: the files one acquisition system wrote for one stretch of time). Bound, required. What each type requires is in `binding_registry_meta.json` `entity_type_bindings`. The finer kind (species, cell type, instrument type) is an assertion. Each type has a node (Jess Haley 2026-10-22 [vocabulary nodes]; `culture` has none decided yet), and code matches a type by its node. The stored name becomes the node's ontology label (\"Organism Strain\", \"Data Set\") in the coordinated change with DID-matlab and NDI ([vocabulary nodes] L2); until then the name is the type's handle. The registry holds nodes only: no published v2 data carries the handles, so they need no registry entry.",
+            "documentation": "What kind of entity this is -- organism (one whole living individual) | culture (a mass grown as one, whose members are never entities: a bacterial lawn, a cell culture) | tissue (part of an organism: a slice, a biopsy, a region) | cell (one cell) | group (an entity whose members are entities, by `member_of`: a cohort, an ensemble; a pipeline group may also hold `method` documents as its ordered steps, [multi-step methods are pipelines], [pipeline wording]) | device (an instrument or a piece of apparatus) | material (a non-living object or substance: an agar plate) | strain (a genetically defined line; its members are `instance_of` it) | product (something bought: a reagent, a device model; units are `instance_of` it) | software (a program, at a version) | person (a person) | organization (an institution, a lab, a company, a funder) | funding (a grant or award) | dataset (a published body of data, at a version) | study (a unit of research with its own question and design) | publication (an article or preprint) | protocol (a written procedure) | session (a period of work: one sitting at the rig, one day of an assay) | epoch (one recording: the files one acquisition system wrote for one stretch of time). Bound, required. What each type requires is in `binding_registry_meta.json` `entity_type_bindings`. The finer kind (species, cell type, instrument type) is an assertion. Each type has a node (Jess Haley 2026-10-22 [vocabulary nodes]; `culture` has none decided yet), and code matches a type by its node. The stored name becomes the node's ontology label (\"Organism Strain\", \"Data Set\") in the coordinated change with DID-matlab and NDI ([vocabulary nodes] L2); until then the name is the type's handle. The registry holds nodes only: no published v2 data carries the handles, so they need no registry entry. Renamed from `type`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {
                 "binding": {
                     "root": "did_entity_type",
@@ -166,7 +166,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A handle, unique within its dataset among entities of its type. Required for the types that `entity_type_bindings` says require it.",
+            "documentation": "A handle: unique within its dataset for an organism, a Session or a recording epoch, and unique within its session for every other entity type (Jess Haley 2026-12-11 [field meanings batch 1], did_v2_go_forward_class_audit.md). Required for the types that `entity_type_bindings` says require it.",
             "constraints": {}
         },
         {
@@ -183,7 +183,7 @@
             "constraints": {}
         },
         {
-            "name": "global_identifier",
+            "name": "global_identifiers",
             "type": "string",
             "blank_value": [],
             "default_value": [],
@@ -192,8 +192,9 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Identifiers this entity is known by outside the dataset, each a CURIE whose prefix is registered in CURIE_lookups_meta.json and written as that entry's `spelling`, the way the identifier's issuer cites it ('ORCID:0000-0002-1825-0097', 'doi:10.1234/abc', 'WormBase:WBStrain00000001'), or, where no prefix exists, a full IRI ('https://lab.org/haley'). A reader matches the prefix by the entry's key, spelling or synonyms, ignoring case. The local id must match its prefix's `pattern`. A URL is an address for this entity, so it lives here rather than on a separate document.",
-            "constraints": {}
+            "documentation": "Identifiers this entity is known by outside the dataset, each a CURIE whose prefix is registered in CURIE_lookups_meta.json and written as that entry's `spelling`, the way the identifier's issuer cites it ('ORCID:0000-0002-1825-0097', 'doi:10.1234/abc', 'WormBase:WBStrain00000001'), or, where no prefix exists, a full IRI ('https://lab.org/haley'). A reader matches the prefix by the entry's key, spelling or synonyms, ignoring case. The local id must match its prefix's `pattern`. A URL is an address for this entity, so it lives here rather than on a separate document. Renamed from `global_identifier`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "constraints": {},
+            "text_kind": "curie"
         }
     ]
 }

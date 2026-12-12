@@ -93,23 +93,25 @@
         },
         {
             "class_name": "acquisition_configuration",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/acquisition/acquisition_configuration.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/acquisition_configuration.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `daqsystem` id goes to the rig's device entity. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "acquisition_reader",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/acquisition/acquisition_reader.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/acquisition_reader.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `daqreader` id goes to the rig's recorded-data epoch file format assertion. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "angle",
@@ -149,14 +151,6 @@
                 "statement"
             ],
             "path": "schemas/did_v2/assertion.json",
-            "disposition": "persist"
-        },
-        {
-            "class_name": "base",
-            "family": "core",
-            "class_version": "1.0.0",
-            "superclasses": [],
-            "path": "schemas/did_v2/base.json",
             "disposition": "persist"
         },
         {
@@ -212,23 +206,25 @@
         },
         {
             "class_name": "clock_alignment_configuration",
-            "family": "time_reference",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/time_reference/clock_alignment_configuration.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/clock_alignment_configuration.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [clock alignment setup is statements about the rigs], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig clock alignment shape], [clock alignment terms], [every device pair aligned] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). Which rigs' clocks are aligned, and by what technique, is a \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between two devices with the technique as `method.term`; a `clock_alignment` points at it by `device_alignment_id` ([clock alignment edge names]). The v1 `syncrule` becomes the session's rig relations. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "clock_alignment_policy",
-            "family": "time_reference",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/time_reference/clock_alignment_policy.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/clock_alignment_policy.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [clock alignment setup is statements about the rigs], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig clock alignment shape], [clock alignment terms], [every device pair aligned] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). Which rigs' clocks are aligned, and by what technique, is a \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between two devices with the technique as `method.term`; a `clock_alignment` points at it by `device_alignment_id` ([clock alignment edge names]). A v1 `syncgraph` keeps no id ([a rebuilt document may lose its id]): its rule list is rebuilt as the session's rig relations. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "concentration",
@@ -286,7 +282,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/coordinate_system.json",
             "disposition": "persist"
@@ -316,7 +312,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/data.json",
             "disposition": "persist"
@@ -343,13 +339,14 @@
         },
         {
             "class_name": "demo",
-            "family": "core",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/demo.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/demo.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [demo class retires; v1 demo deferred], Jess Haley 2026-12-11 (did_v2_go_forward_class_audit.md). A v1 `demoNDI` or `demoNDIMock` document has no v2 home yet under [corpora first]: DID-matlab carries it whole as v1 (carry-210, carry-211) and the run reports it by id as deferred; NDI's example calculator keeps writing and reading v1 `demoNDI`. No DID-matlab or NDI-matlab V2 code writes `demo`; it stays loadable in retiring/ for documents migrated before, and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "directed_relation",
@@ -359,6 +356,14 @@
                 "relation"
             ],
             "path": "schemas/did_v2/relation/directed_relation.json",
+            "disposition": "persist"
+        },
+        {
+            "class_name": "document",
+            "family": "core",
+            "class_version": "1.0.0",
+            "superclasses": [],
+            "path": "schemas/did_v2/document.json",
             "disposition": "persist"
         },
         {
@@ -386,30 +391,32 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/entity.json",
             "disposition": "persist"
         },
         {
             "class_name": "epoch_file_pattern",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/acquisition/epoch_file_pattern.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/epoch_file_pattern.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `filenavigator` id goes to the format assertion of its probe-map file; an ingestion manifest points at the device by `acquisition_system_id`. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "epoch_parameter_reader",
-            "family": "acquisition",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/acquisition/epoch_parameter_reader.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/epoch_parameter_reader.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [DAQ setup is statements about the rig], Jess Haley 2026-12-10 (did_v2_go_forward_class_audit.md), with [rig v1 ids go to their assertions] and [rig v1 ids by own file; syncgraph rebuilt] (2026-12-11). A rig's acquisition setup is stated as assertions about the rig's `device` entity (one \"epoch file format\" assertion per kind of epoch file, its pattern a condition); NDI chooses its classes in code from them (T22). The v1 `daqmetadatareader` id goes to the format assertion of the file it reads. No migration and no DID-matlab or NDI-matlab V2 writer writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "force",
@@ -486,7 +493,7 @@
             "family": "acquisition",
             "class_version": "2.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/acquisition/ingestion_manifest.json",
             "disposition": "persist"
@@ -586,7 +593,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/method.json",
             "disposition": "persist"
@@ -596,7 +603,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/migration.json",
             "disposition": "persist"
@@ -693,24 +700,14 @@
         },
         {
             "class_name": "purpose",
-            "family": "core",
+            "family": "retiring",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
-            "path": "schemas/did_v2/purpose.json",
-            "disposition": "persist",
-            "disposition_note": "Kept, to be renamed `purpose` with its edge to interactions only: [purpose class], Jess Haley 2026-10-27 (the rename waits on NDI-matlab's second pass)."
-        },
-        {
-            "class_name": "receptive_field",
-            "family": "value",
-            "class_version": "1.0.0",
-            "superclasses": [
-                "value"
-            ],
-            "path": "schemas/did_v2/value/receptive_field.json",
-            "disposition": "persist"
+            "path": "schemas/did_v2/retiring/purpose.json",
+            "disposition": "retire",
+            "disposition_note": "Retires: [purpose retires], Jess Haley 2026-12-11 (did_v2_go_forward_class_audit.md; supersedes [purpose class] and [purpose written by the dataset map]). A study's or dataset's purpose is a term assertion on that entity; Dab's before/after tetanus labels become a condition on each epoch's recordings, written by Dab's map. No generic step and no DID-matlab or NDI-matlab V2 code writes one; it stays loadable in retiring/ and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         {
             "class_name": "receptive_field_calculation",
@@ -718,7 +715,7 @@
             "class_version": "1.0.0",
             "superclasses": [
                 "calculation",
-                "receptive_field"
+                "value"
             ],
             "path": "schemas/did_v2/calculation/receptive_field_calculation.json",
             "disposition": "persist"
@@ -728,7 +725,7 @@
             "family": "relation",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/relation/relation.json",
             "disposition": "persist"
@@ -788,7 +785,7 @@
             "family": "core",
             "class_version": "1.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/statement.json",
             "disposition": "persist"
@@ -858,7 +855,7 @@
             "family": "time_reference",
             "class_version": "5.0.0",
             "superclasses": [
-                "base"
+                "document"
             ],
             "path": "schemas/did_v2/time_reference/time_reference.json",
             "disposition": "persist"

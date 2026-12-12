@@ -2054,15 +2054,12 @@
       "node": "om:RelativeHumidity",
       "definition": "",
       "status": "decided",
-      "decided": "Jess Haley, 2026-10-19",
+      "decided": "Jess Haley, 2026-10-19; its unit fields removed 2026-12-11 ([unit offsets when needed]: it is the variable, not a unit; humidity stays in percent, [humidity in percent])",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
-      "canonical_unit": {
-        "node": "om:RelativeHumidity",
-        "name": "relative humidity"
-      },
-      "factor": 1,
+      "canonical_unit": false,
+      "factor": false,
       "equivalent": [],
       "synonyms": []
     },
@@ -2543,13 +2540,15 @@
       "node": "EDAM:format_3997",
       "definition": "A digital multimedia container format most commonly used to store video and audio.",
       "status": "decided",
-      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20",
+      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20; its NCIT equivalent recorded by [image formats are the EDAM rows; Dab MAT layout] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md): a migrated JH image body's NCIT format is written as this term",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIT:C190180"
+      ],
       "synonyms": []
     },
     {
@@ -2557,13 +2556,15 @@
       "node": "EDAM:format_3591",
       "definition": "A versatile bitmap format.",
       "status": "decided",
-      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20",
+      "decided": "Jess Haley, 2026-10-14 (Haley import decision #84); registered 2026-10-20; its NCIT equivalent recorded by [image formats are the EDAM rows; Dab MAT layout] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md): a migrated JH image body's NCIT format is written as this term",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIT:C70631"
+      ],
       "synonyms": []
     },
     {
@@ -2571,13 +2572,15 @@
       "node": "EDAM:format_3603",
       "definition": "PNG is a file format for image compression.",
       "status": "decided",
-      "decided": "registered 2026-10-20 beside the other EDAM image formats",
+      "decided": "registered 2026-10-20 beside the other EDAM image formats; its NCIT equivalent recorded by [image formats are the EDAM rows; Dab MAT layout] (Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md): a migrated JH image body's NCIT format is written as this term",
       "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIT:C85437"
+      ],
       "synonyms": []
     },
     {
@@ -14035,9 +14038,9 @@
     {
       "name": "temporally aligned with",
       "node": "EMPTY:0000440",
-      "definition": "A relation between two time references in which the times of the first are mapped onto the times of the second by a clock alignment.",
+      "definition": "A relation in which times on the clock of the first are mapped onto times on the clock of the second.",
       "status": "decided",
-      "decided": "Jess Haley, 2026-11-10 [culture and alignment nodes]",
+      "decided": "Jess Haley, 2026-11-10 [culture and alignment nodes]; definition widened by Jess Haley, 2026-12-11 [clock alignment terms] (1), did_v2_go_forward_class_audit.md (from \"A relation between two time references in which the times of the first are mapped onto the times of the second by a clock alignment\"), so it also relates two rig devices",
       "first_used_in": "NDI v2 clock alignments (did-schema clock_alignment relation; v1 syncrule mappings)",
       "obsolete": false,
       "number_unit": false,

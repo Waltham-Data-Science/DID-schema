@@ -12,7 +12,7 @@
     "file": [],
     "fields": [
         {
-            "name": "value",
+            "name": "count",
             "type": "count",
             "blank_value": [],
             "default_value": [

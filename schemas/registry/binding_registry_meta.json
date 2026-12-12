@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://did-schema.example.org/meta/binding_registry_meta.json",
     "title": "Binding registry for DID/NDI V_eta",
-    "description": "Three coordinated registries, one per binding shape: subject_statement_bindings (keyed by variable, for statement leaves), relation_bindings (keyed by relation term, for edges), and entity_field_bindings (keyed by class+field, for a controlled-term field named directly on an entity -- e.g. an entity's `type`). subject_statement_bindings map a statement's variable (and, on interactions, method) to the statement class that carries it (its direction: assertion, observation, manipulation or calculation, with the value kind it takes; T3 since 2026-10-08). A term-valued row additionally pins the admissible term set as an enumerated values list (each an ontology term) or an ontology subtree (ontology + root_node). Rows flagged subject_defining are the kind-defining variables (D9). relation_bindings map a relation term to its carrier class (directed_relation, with child -> parent endpoints, / undirected_relation, with a symmetric member set) and the admissible endpoint entity types. Every relation name and entity type has a node (Jess Haley 2026-10-22 [vocabulary nodes]); code matches a relation or an entity type by its node. Consumer tooling resolves a value or endpoint against the matching binding at validation time. unit_bindings (Jess Haley, 2026-10-29 [allowed units are source units], did_v2_go_forward_class_audit.md): one row per variable node, `{variable, source_units}`: the closed list of units a SOURCE may give that variable's value in (the value's `source_unit`), each converted to the value class's canonical unit. Seeded with time and spatial position ([allowed units are closed source_unit lists]); condition variables in use are added as they are decided. Checked by tools/check_term_registry.py R15; enforcement is DID-matlab's.",
+    "description": "Three coordinated registries, one per binding shape: subject_statement_bindings (keyed by variable, for statement leaves), relation_bindings (keyed by relation term, for edges), and entity_field_bindings (keyed by class+field, for a controlled-term field named directly on an entity -- e.g. an entity's `entity_type`). subject_statement_bindings map a statement's variable (and, on interactions, method) to the statement class that carries it (its direction: assertion, observation, manipulation or calculation, with the value kind it takes; T3 since 2026-10-08). A term-valued row additionally pins the admissible term set as an enumerated values list (each an ontology term) or an ontology subtree (ontology + root_node). Rows flagged subject_defining are the kind-defining variables (D9). relation_bindings map a relation term to its carrier class (directed_relation, with child -> parent endpoints, / undirected_relation, with a symmetric member set) and the admissible endpoint entity types. Every relation name and entity type has a node (Jess Haley 2026-10-22 [vocabulary nodes]); code matches a relation or an entity type by its node. Consumer tooling resolves a value or endpoint against the matching binding at validation time. unit_bindings (Jess Haley, 2026-10-29 [allowed units are source units], did_v2_go_forward_class_audit.md): one row per variable node, `{variable, source_units}`: the closed list of units a SOURCE may give that variable's value in (the value's `source_unit`), each converted to the value class's canonical unit. Seeded with time and spatial position ([allowed units are closed source_unit lists]); condition variables in use are added as they are decided. Checked by tools/check_term_registry.py R15; enforcement is DID-matlab's.",
     "subject_statement_bindings": [
         {
             "variable": {
@@ -2171,6 +2171,84 @@
             "entity_type": "Study",
             "subject_defining": false,
             "node_form": "curie"
+        },
+        {
+            "variable": {
+                "node": "EMPTY:0000548",
+                "name": "epoch file format"
+            },
+            "class": "assertion",
+            "value_kind": "term",
+            "entity_type": "device",
+            "subject_defining": false,
+            "node_form": "curie",
+            "values": [
+                {
+                    "node": "EMPTY:0000549",
+                    "name": "Intan RHD format"
+                },
+                {
+                    "node": "openminds:contentTypes/application_vnd.spike2.sonpy.son",
+                    "name": "application/vnd.spike2.sonpy.son"
+                },
+                {
+                    "node": "EMPTY:0000550",
+                    "name": "VH-Lab reference list format"
+                },
+                {
+                    "node": "EMPTY:0000551",
+                    "name": "VH-Lab channel grouping format"
+                },
+                {
+                    "node": "EMPTY:0000552",
+                    "name": "NDI epoch probe map format"
+                },
+                {
+                    "node": "EMPTY:0000553",
+                    "name": "VH-Lab stimulus trigger times format"
+                },
+                {
+                    "node": "EMPTY:0000554",
+                    "name": "VH-Lab vertical blanking times format"
+                },
+                {
+                    "node": "EMPTY:0000555",
+                    "name": "linear clock mapping text format"
+                },
+                {
+                    "node": "EMPTY:0000556",
+                    "name": "Dabrowska lab MAT layout"
+                },
+                {
+                    "node": "EMPTY:0000585",
+                    "name": "NewStim stimulus record MAT layout"
+                },
+                {
+                    "node": "EDAM:format_3997",
+                    "name": "MPEG-4"
+                },
+                {
+                    "node": "EDAM:format_3591",
+                    "name": "TIFF"
+                }
+            ]
+        },
+        {
+            "variable": {
+                "node": "EMPTY:0000586",
+                "name": "stimulus marker signal"
+            },
+            "class": "assertion",
+            "value_kind": "term",
+            "entity_type": "device",
+            "subject_defining": false,
+            "node_form": "curie",
+            "values": [
+                {
+                    "node": "EMPTY:0000587",
+                    "name": "active-low pulse"
+                }
+            ]
         }
     ],
     "relation_bindings": [
@@ -2180,8 +2258,8 @@
                 "name": "part of"
             },
             "class": "directed_relation",
-            "child_role": "the part (a portion of the whole's own material)",
-            "parent_role": "the whole",
+            "child_role": "the part (a portion of the whole's own material; or a software component, part of its program: [software components are named as their repo calls them], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)",
+            "parent_role": "the whole (or the program, a software entity at its version)",
             "child_types": [
                 "organism",
                 "cell culture",
@@ -2189,7 +2267,8 @@
                 "cell",
                 "Group",
                 "device",
-                "material entity"
+                "material entity",
+                "software"
             ],
             "parent_types": [
                 "organism",
@@ -2198,11 +2277,13 @@
                 "cell",
                 "Group",
                 "device",
-                "material entity"
+                "material entity",
+                "software"
             ],
             "timed": false,
             "ordered": false,
-            "passes": "assertions"
+            "passes": "assertions",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2210,19 +2291,43 @@
                 "name": "isPartOf"
             },
             "class": "directed_relation",
-            "child_role": "the record (a session, a study)",
-            "parent_role": "the record it is filed under (a study, a dataset)",
+            "child_role": "the record (a session, a study), or a recording epoch filed under its session (as DID-matlab's migration and NDI write it where membership is stated: [session membership is stated, not stored], 2026-11-30)",
+            "parent_role": "the record it is filed under (a study, a dataset), or the session of a recording epoch",
             "child_types": [
                 "Session",
-                "Study"
+                "Study",
+                "recording epoch"
             ],
             "parent_types": [
                 "Study",
-                "Data Set"
+                "Data Set",
+                "Session"
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
+        },
+        {
+            "relation": {
+                "node": "RO:0000056",
+                "name": "participates in"
+            },
+            "class": "directed_relation",
+            "child_role": "the participant: a subject entity (an organism or a cell culture, as [getsubjects is organisms and cultures] reads subject), one relation per session it belongs to ([every subject states its session], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md), or a rig (the acquisition-system device entity), one per session it was used in ([every rig states its session], Jess Haley, 2026-12-11); probes and elements are not covered",
+            "parent_role": "the Session entity the participant takes part in; migration writes the relation from the v1 document's base.session_id, NDI whenever the subject or rig is added to a session, and the session index reads it",
+            "child_types": [
+                "organism",
+                "cell culture",
+                "device"
+            ],
+            "parent_types": [
+                "Session"
+            ],
+            "timed": false,
+            "ordered": false,
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2252,7 +2357,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "context"
+            "passes": "context",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2271,7 +2377,8 @@
                 "device",
                 "material entity",
                 "software",
-                "method"
+                "method",
+                "recording epoch"
             ],
             "parent_types": [
                 "Group",
@@ -2279,7 +2386,8 @@
             ],
             "timed": true,
             "ordered": true,
-            "passes": "distributive"
+            "passes": "distributive",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2293,7 +2401,8 @@
             "parent_types": [],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2323,7 +2432,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "assertions"
+            "passes": "assertions",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2353,7 +2463,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2371,7 +2482,8 @@
             ],
             "timed": false,
             "ordered": true,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2389,7 +2501,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2407,7 +2520,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2425,7 +2539,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2443,7 +2558,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2464,7 +2580,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2483,7 +2600,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2502,7 +2620,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2521,7 +2640,8 @@
             ],
             "timed": false,
             "ordered": true,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2539,7 +2659,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2557,7 +2678,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2575,7 +2697,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2593,7 +2716,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2618,7 +2742,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "assertions"
+            "passes": "assertions",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2637,7 +2762,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2655,7 +2781,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2673,7 +2800,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2687,7 +2815,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2701,7 +2830,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2715,7 +2845,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2729,7 +2860,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2747,7 +2879,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2765,7 +2898,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2783,7 +2917,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2801,7 +2936,8 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         },
         {
             "relation": {
@@ -2819,7 +2955,8 @@
             ],
             "timed": true,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": true
         },
         {
             "relation": {
@@ -2837,7 +2974,27 @@
             ],
             "timed": false,
             "ordered": false,
-            "passes": "nothing"
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
+        },
+        {
+            "relation": {
+                "node": "EMPTY:0000440",
+                "name": "temporally aligned with"
+            },
+            "class": "directed_relation",
+            "child_role": "the rig whose clock's times are mapped (a v1 filefind rule's daqsystem1, whose epochs hold the synchronization file); the method names the technique ([rig clock alignment shape], [clock alignment terms], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)",
+            "parent_role": "the rig whose clock the times are mapped onto (a v1 filefind rule's daqsystem2)",
+            "child_types": [
+                "device"
+            ],
+            "parent_types": [
+                "device"
+            ],
+            "timed": false,
+            "ordered": false,
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         }
     ],
     "controlled_vocabularies": {
@@ -2850,7 +3007,7 @@
     "entity_field_bindings": [
         {
             "class": "entity",
-            "field": "type",
+            "field": "entity_type",
             "vocabulary": "did",
             "term_set": "did_entity_type",
             "closed": true,
@@ -2955,7 +3112,7 @@
             "requires_one_of": [
                 [
                     "name",
-                    "global_identifier"
+                    "global_identifiers"
                 ]
             ]
         },
@@ -3014,6 +3171,65 @@
             "requires": [
                 "local_identifier"
             ]
+        }
+    ],
+    "session_less_kinds": [
+        {
+            "entity_type": {
+                "node": "NCIT:C47824",
+                "name": "Data Set"
+            },
+            "description": "the dataset entity: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "NCIT:C25190",
+                "name": "Person"
+            },
+            "description": "a person: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "OBI:0000245",
+                "name": "organization"
+            },
+            "description": "an organization: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "NCIT:C16644",
+                "name": "Grant"
+            },
+            "description": "funding (a grant): an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "IAO:0000311",
+                "name": "publication"
+            },
+            "description": "a publication: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "IAO:0000010",
+                "name": "software"
+            },
+            "description": "software: an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it"
+        },
+        {
+            "entity_type": {
+                "node": "OBI:0000272",
+                "name": "protocol"
+            },
+            "description": "a protocol (a written procedure): an entity of this type may have no session membership; it belongs to the dataset, and to every session whose documents use it or link to it ([relations place by link and by containment], Jess Haley, 2026-12-11)"
+        },
+        {
+            "class_name": "method",
+            "description": "a method document: it may have no session membership; it belongs to the dataset, and to every session whose interactions name it"
+        },
+        {
+            "class_name": "migration",
+            "description": "a migration record: it has no session membership; it belongs to the dataset (or session) its `entity_id` names (did_v2_go_forward_class_audit.md [migration record restored], Jess Haley, 2026-12-11)"
         }
     ],
     "unit_bindings": [
@@ -3198,5 +3414,5 @@
             ]
         }
     ],
-    "documentation": " Every relation_bindings row declares `passes`, what reaches the child from the parent along it (tenet T17): `assertions` (an assertion about the parent is true of the child), `distributive` (only a statement or relation marked distributive on the group is true of each member), `context` (the parent's interactions overlapping the stay, as context, never fact) or `nothing`. A subject_statement_bindings row may carry `values`, a CLOSED list of the value terms the variable admits, each a {node, name} term that must be in the term registry (schemas/registry/did_v2_term_registry.json; tools/validate_v_eta.py R15, tools/check_term_registry.py R9); did2.build refuses a value outside it. An empty `values` list is legal and admits nothing yet: a value is added through review. A row whose statement value is data rather than a term (Gene Expression: the value is a body) says so with `term_valued: false` and carries no admissible set. (Jess Haley, 2026-10-21; recorded, not signed.)"
+    "documentation": " Every relation_bindings row declares `passes`, what reaches the child from the parent along it (tenet T17): `assertions` (an assertion about the parent is true of the child), `distributive` (only a statement or relation marked distributive on the group is true of each member), `context` (the parent's interactions overlapping the stay, as context, never fact) or `nothing`. A subject_statement_bindings row may carry `values`, a CLOSED list of the value terms the variable admits, each a {node, name} term that must be in the term registry (schemas/registry/did_v2_term_registry.json; tools/validate_v_eta.py R15, tools/check_term_registry.py R9); did2.build refuses a value outside it. An empty `values` list is legal and admits nothing yet: a value is added through review. A row whose statement value is data rather than a term (Gene Expression: the value is a body) says so with `term_valued: false` and carries no admissible set. (Jess Haley, 2026-10-21; recorded, not signed.) `session_less_kinds` is the CLOSED list of the kinds of v2 document that may have no session membership (Decided by Jess Haley, 2026-12-10 [dataset-level documents have no session membership], did_v2_go_forward_class_audit.md): the dataset entity, people, organizations, funding, publications, software and protocols (rows by `entity_type`, a {node, name} term compared by node first) and method documents (a row by `class_name`). A document's sessions are those of the documents that use it or link to it; one with none belongs to the dataset only and is found by a dataset search, not a session search. Any other v2 document with no session membership is reported as an orphan by the integrity check (DID-matlab did2.database.sessionOrphans, read by sqlitedb.checkSessionMembership). Every relation_bindings row also declares `places_child_in_parent_sessions`, a yes/no column apart from `passes` (Decided by Jess Haley, 2026-12-11 [session placement is its own column], [relations place by link and by containment], did_v2_go_forward_class_audit.md): the session index (DID-matlab did2.database.deriveSessionMembership), for an entity that no interaction names and that states no \"participates in\" ([session index walks relations]), places the parent of every relation (each end of an undirected one) in the sessions of its child (each other end), unless the parent's kind is session-less, and, on a row whose column is true, also places the child in the parent's sessions. The rows that say true are the physical containment rows `part of`, `located in` and `connected to`, and `sameAs`. Neither direction reads `passes`."
 }

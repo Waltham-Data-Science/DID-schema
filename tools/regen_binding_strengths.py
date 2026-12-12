@@ -109,6 +109,10 @@ REGISTRY_LISTS = {
     # 2026-10-29 (Jess Haley [allowed units are source units]): the units a
     # source may give each variable's value in. Normative; names no field.
     "unit_bindings": True,
+    # 2026-12-10 (Jess Haley [dataset-level documents have no session
+    # membership]): the closed list of session-less kinds. Normative; names
+    # no field.
+    "session_less_kinds": True,
 }
 
 # The derived column is written LAST in the row, so a reader can see at a glance

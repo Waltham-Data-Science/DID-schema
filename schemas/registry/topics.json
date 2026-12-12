@@ -1,8 +1,8 @@
 {
     "set_version": "V_zeta",
-    "notes": "Topic tree for human navigation in the viewer. Independent of the class/superclass hierarchy and of any schema semantics; intended only to group related schemas by subject area, mirroring the directory layout used by the original NDI-matlab document_data tree. Editing this file does not affect schema validation or document classes. Classes not listed below appear under 'Uncategorized' in the viewer. The top-level 'classes' array holds classes that should appear as bare leaves at the root (no folder); 'topics' holds folder categories. Entries at each level are alphabetized, except that 'base' is pinned as the first top-level entry and 'meta' is pinned as the second.",
+    "notes": "Topic tree for human navigation in the viewer. Independent of the class/superclass hierarchy and of any schema semantics; intended only to group related schemas by subject area, mirroring the directory layout used by the original NDI-matlab document_data tree. Editing this file does not affect schema validation or document classes. Classes not listed below appear under 'Uncategorized' in the viewer. The top-level 'classes' array holds classes that should appear as bare leaves at the root (no folder); 'topics' holds folder categories. Entries at each level are alphabetized, except that 'document' is pinned as the first top-level entry and 'meta' is pinned as the second.",
     "classes": [
-        "base"
+        "document"
     ],
     "topics": [
         {

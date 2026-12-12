@@ -177,6 +177,53 @@ DECLARED_DIVERGENCES = {
         "resolveDeferredBaths; NDI's stimulusBathToBath call sites are "
         "exercised by NDI's unit tests and e2e, not by the six-corpus gate "
         "(as `resolveDeferredBaths` above)."),
+    "consumeImageLabels": (
+        "HARNESS ONLY. did2.convert.consumeImageLabels removes the v1 "
+        "`ontologyLabel` of an image that migrated with the label as its "
+        "variable ([an image's label is its variable]; [labelled masks "
+        "migrate; maps wait for the dataset map]); runCorpusDiscovery runs it "
+        "after foldGenericFiles. NDI applies the same rule in its own second "
+        "pass, ndi.migrate.internal.ontologyLabelSubjects (called in "
+        "+ndi/+migrate/local.m; its report counts `image_labels_consumed`), "
+        "with its copy of the table, ndi.migrate.internal.imageLabelTerm, as "
+        "the pass's own header says. CONSEQUENCE: the six-corpus gate "
+        "measures DID-matlab's pass; NDI's copy is exercised by NDI's unit "
+        "tests (TestOntologyLabelSubjects) and e2e, not by the six-corpus "
+        "gate."),
+    "carryUnnamedEntities": (
+        "NDI ONLY. did2.convert.carryUnnamedEntities carries whole as v1 an "
+        "entity no interaction in its session names, with the assertions "
+        "about it (carry-206, [an entity no interaction names is carried for "
+        "mapping]); by [unnamed-entity carry runs after the second pass] it "
+        "runs at the end of +ndi/+migrate/local.m, after NDI's second pass "
+        "(which also creates interactions), and only where session "
+        "membership is stated. The harness runs no NDI second pass, so it "
+        "cannot run it at the decided point. CONSEQUENCE: exercised by "
+        "DID-matlab's unit tests (testCarryUnnamedEntities) and NDI's e2e, "
+        "not by the six-corpus gate."),
+    "sessionLedger": (
+        "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. did2.convert.sessionLedger "
+        "holds, outside the documents, the session of each v2 body emitted "
+        "with none stored ([session membership is stated, not stored]). "
+        "did2.convert.v1_to_v2 and did2.build.document record into it and the "
+        "batch passes (epochMint, foldGenericFiles, resolveValidIntervals, "
+        "resolveRegionParts, resolveDatasetEntities, ...) read it inside "
+        "themselves, on both sides; NDI names it only to clear it at the "
+        "start of the outermost run (+ndi/+migrate/local.m) and to read it in "
+        "ndi.migrate.internal.sessionOf. It transforms no document. "
+        "CONSEQUENCE: none for coverage; the ledger is corpus-exercised "
+        "inside the batch passes."),
+    "softwareComponent": (
+        "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. "
+        "did2.convert.softwareComponent maps a v1 `app` name and version to "
+        "the software entity's name, version and URL; NDI calls it in "
+        "+ndi/+migrate/+internal/appSoftware.m (a stimulus presentation's "
+        "app, in its second pass), and the harness reaches the same function "
+        "inside the per-document migrators (+migrators_j/private/"
+        "jSoftwareFromApp.m). It transforms no document on its own. "
+        "CONSEQUENCE: the table is corpus-exercised through the migrators; "
+        "NDI's appSoftware call site is exercised by NDI's unit tests and "
+        "e2e, not by the six-corpus gate."),
 }
 
 

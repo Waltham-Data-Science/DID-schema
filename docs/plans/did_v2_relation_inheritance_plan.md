@@ -74,7 +74,7 @@ pointed at. Nothing in v1 refers to a session document by its `base.id`.
    `base.id` is its session id, so it points at itself (the session's own
    searches, scoped by this edge, must find it). Dataset-level documents
    (people, strains, studies, the dataset) point at the dataset entity. Storage
-   scope, never membership: membership is `included_in`.
+   scope, never membership: membership is `included_in`. *(note 2026-12-11: the `session_id` field and edge are gone; T21 in docs/did_v2_tenets.md, [tenets T21 and T22], Jess Haley: a session holds what a fact places in it, membership is stated, never stored as a field; kept as history).*
 
    - **Migration:** a migrated session entity takes the v1 session id as its
      `base.id`, and every migrated document's `session_id` edge points at it.

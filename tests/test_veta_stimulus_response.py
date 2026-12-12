@@ -111,8 +111,9 @@ def test_harmonic_component_is_a_concrete_data_type_composite():
     assert "maturity_level" not in d["document_class"]   # [one folder, final classes only]
     assert not d["document_class"].get("abstract")
     assert [s["class_name"] for s in d["document_class"]["superclasses"]] == ["value"]
-    # T14: ONE `value` slot, structure, not a bag of loose top-level fields.
-    assert [f["name"] for f in d["fields"]] == ["value"]
+    # T14: ONE value cell, structure, not a bag of loose top-level fields; it is
+    # named for its kind ([a quantity cell is named for its kind], 2026-12-02).
+    assert [f["name"] for f in d["fields"]] == ["harmonic_component"]
     assert d["fields"][0]["type"] == "structure"
 
 
@@ -121,10 +122,12 @@ def test_the_value_cell_carries_the_five_signed_subfields():
     control_imaginary}. The CONTROL pair is the half V_eta previously had no home
     for at all -- `control_response_real[]` is meaningless without it."""
     _tier, d = BUILT["harmonic_component"]
-    subs = {s["name"]: s for s in _field(d, "value")["fields"]}
+    subs = {s["name"]: s for s in _field(d, "harmonic_component")["fields"]}
     # #73 item 69 (2026-09-29): the control pair nests as control{real, imaginary}.
-    # #73 audit 2 D3: response_unit, as on tuning_curve and contrast_sensitivity.
-    assert set(subs) == {"harmonic", "real", "imaginary", "control", "response_unit"}
+    # #73 audit 2 D3 added response_unit; [receptive field value retires] (Jess
+    # Haley, 2026-12-11) drops it: no writer ever set it (DID-matlab
+    # stimulus_response_scalar.m), and the control numbers stay inside.
+    assert set(subs) == {"harmonic", "real", "imaginary", "control"}
     assert {s["name"] for s in subs["control"]["fields"]} == {"real", "imaginary"}
 
 
@@ -143,7 +146,7 @@ def test_the_four_coefficient_subfields_are_matrices_and_harmonic_is_scalar():
     `harmonic` stays scalar: there is exactly one harmonic number per component,
     which is what makes the component a component."""
     _tier, d = BUILT["harmonic_component"]
-    subs = {s["name"]: s for s in _field(d, "value")["fields"]}
+    subs = {s["name"]: s for s in _field(d, "harmonic_component")["fields"]}
     ctrl = {s["name"]: s for s in subs["control"]["fields"]}
     for name, s in [("real", subs["real"]), ("imaginary", subs["imaginary"]),
                     ("control.real", ctrl["real"]), ("control.imaginary", ctrl["imaginary"])]:
@@ -174,7 +177,7 @@ def test_harmonic_component_calculation_is_restored():
 
 
 def test_the_leaf_inherits_every_edge_the_fold_writes():
-    """The migrator writes the entity edge, time_reference_1, instrument_id,
+    """The migrator writes the entity edge, time_reference_1,
     derived_from_1, derived_from_2 and method_parameters_id (named `method_id`
     since 2026-10-21, did_v2_method_plan.md; the pinned migrator still writes the
     old name until it moves with #73). Each must be
@@ -186,8 +189,13 @@ def test_the_leaf_inherits_every_edge_the_fold_writes():
     declared = set()
     for cls in chain:
         declared |= _dep_names(BUILT[cls][1])
-    assert {"entity_id", "time_reference_id", "instrument_id",
+    assert {"entity_id", "time_reference_id",
             "method_id", "input_id"} <= declared
+    # the response writes no instrument: a calculation reaches its stimulator
+    # through its input presentation (Jess Haley, 2026-12-11 [no rig edges on
+    # calculations], [a response reaches its stimulator through its
+    # presentation]), so no class of the chain declares it
+    assert "instrument_id" not in declared
     # input_id REPEATS (T15), so the fold may write two input_id entries.
     # #63 has not put a maximum on it; assert there is none, so a future cap
     # cannot land silently under a fold that emits two.
@@ -334,7 +342,7 @@ def test_freq_response_is_a_harmonic_number_not_a_boolean():
     assert "stimulus_response_scalar_parameters_basic" not in BUILT
     assert "freq_response" in NDI["stimulus_response_scalar_parameters_basic"]["fields"]
     _tier, hc = BUILT["harmonic_component"]
-    harmonic = {s["name"]: s for s in _field(hc, "value")["fields"]}["harmonic"]
+    harmonic = {s["name"]: s for s in _field(hc, "harmonic_component")["fields"]}["harmonic"]
     assert harmonic["type"] == "integer"
     assert "maximum" not in (harmonic.get("constraints") or {})
 
@@ -629,7 +637,11 @@ def test_isspike_is_left_alone_and_the_inert_spelling_is_counted():
     # [old time classes retire as the new value lands] (Jess Haley):
     # relative_time_reference and absolute_time_reference retired. Neither
     # declared an inert `min`/`max`; the list stays empty.
-    assert walked == 85, f"schema count moved; re-derive the inert set ({walked})"
+    # FORTY-SIXTH MOVEMENT, re-derived not bumped: 85 -> 84 on 2026-12-11,
+    # [receptive field value retires] (Jess Haley): the empty receptive_field
+    # value kind retired into receptive_field_calculation. It declared no inert
+    # `min`/`max`; the list stays empty.
+    assert walked == 84, f"schema count moved; re-derive the inert set ({walked})"
     assert sorted(inert) == []
 
 
@@ -694,7 +706,8 @@ def test_subject_statement_now_has_the_axes_stimid_needs():
         "extent and the stimid move has no target.")
     assert names == {"dimensions", "covariates", "datum_order"}  # datum_order: 2026-10-20, D-5
     assert {f["name"] for f in BUILT["value"][1]["fields"]} == {
-        "data_type", "source_data_type", "data_body"}   # datum_type renamed 2026-10-08
+        "data_type", "source_data_type", "external"}   # datum_type renamed 2026-10-08;
+    # data_body renamed external ([data_body flag is external], 2026-12-01)
     # and it is THE ONE ENTRY, not a fourth spelling -- the identity check lives
     # in test_veta.py::test_all_axes_declarations_are_the_one_entry, which picks
     # this mount up automatically because it walks every class rather than a list.
@@ -743,10 +756,9 @@ def test_relative_reference_still_requires_a_referent_no_migrator_can_mint():
     # an epoch is an `entity` of type epoch since 2026-10-08 (signed)
     epoch = BUILT["entity"][1]
     assert "session_id" not in {x["name"] for x in epoch["depends_on"]}
-    # 2026-10-20 (did_v2_relation_inheritance_plan.md): `base.session_id` is no
-    # longer a field but the required `session_id` edge on `base`, to the session
-    # entity, whose base.id is the session id.
-    base = BUILT["base"][1]
-    assert "session_id" not in {f["name"] for f in base["fields"]}
-    sid = next(x for x in base["depends_on"] if x["name"] == "session_id")
-    assert sid["mustBeNonEmpty"] is True
+    # 2026-10-20 (did_v2_relation_inheritance_plan.md): `base.session_id` became
+    # the required `session_id` edge on `base`; 2026-11-30 [session membership
+    # is stated, not stored] removes it from the root class (`document`).
+    root = BUILT["document"][1]
+    assert "session_id" not in {f["name"] for f in root["fields"]}
+    assert "session_id" not in {x["name"] for x in root["depends_on"]}

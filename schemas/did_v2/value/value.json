@@ -57,7 +57,7 @@
             "constraints": {}
         },
         {
-            "name": "data_body",
+            "name": "external",
             "type": "boolean",
             "blank_value": false,
             "default_value": false,
@@ -66,7 +66,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "True: this value's bytes are in data_body documents that point here through `owner_id`. False (the default): the value is inline in `value`. Never neither (rule `value_inline_or_body`): a value with no inline `value` must say `data_body: true`. A document marked true with no body pointing at it has lost its data -- the batch check (item 60).",
+            "documentation": "True: this value's bytes are stored outside the document, in data_body documents (sampled_body, opaque_body) that point here through `owner_id`. False or absent: the value is inline in the kind cell (the field named for the value kind). Never neither (rule `value_inline_or_body`). A document marked true with no body pointing at it has lost its data -- the batch check (item 60). Renamed from `data_body` (Jess Haley, 2026-12-01 [data_body flag is external]); declared here on `value`, so in a flat document it sits at the top level beside the kind cell, never inside it, and every kind cell has one shape (Jess Haley, 2026-12-03 [external is declared on value, not in the kind cell]).",
             "constraints": {}
         }
     ],
@@ -75,18 +75,25 @@
             "name": "data_type_when_bytes",
             "fields": [
                 "data_type",
-                "data_body"
+                "external"
             ],
-            "statement": "`data_type` is required only when the value's bytes are a plain array: in a `sampled_body`, or an untyped inline value (a bare numeric or text array, not a declared cell). When its bodies are opaque (`opaque_body`), their `format` term is the encoding and no `data_type` is needed; a typed cell already says its type (`temperature.value.celsius` is a double). A body's kind is not visible on the owner, so the sampled_body half is a batch check. (Jess Haley, 2026-10-21; did_v2_data_body_model_plan.md AMENDMENT 5.)"
+            "statement": "`data_type` is required only when the value's bytes are a plain array: in a `sampled_body`, or an untyped inline value (a bare numeric or text array, not a declared cell). When its bodies are opaque (`opaque_body`), their `format` term is the encoding and no `data_type` is needed; a typed cell already says its type (`temperature.celsius` is a double). A body's kind is not visible on the owner, so the sampled_body half is a batch check. (Jess Haley, 2026-10-21; did_v2_data_body_model_plan.md AMENDMENT 5; `external` is `data_body` renamed, 2026-12-01 [data_body flag is external].)"
         },
         {
             "name": "value_inline_or_body",
             "fields": [
-                "value",
-                "data_body",
+                "<kind cell>",
+                "external",
                 "value_id"
             ],
-            "statement": "A value is inline (its `value` field filled) or in data bodies (`data_body` true), never neither; a statement may instead take its value from a shared value document through a non-empty `value_id` edge (statement.json), which is itself inline or in bodies. This one rule replaces a per-class required `value` (Jess Haley, 2026-10-21, signed: did_v2_data_body_model_plan.md AMENDMENT 5 and its clarification). A blank `value` is also accepted when the run's migration report lists it, or a field within it (`<block>.value...`), as a gap of the document: a fact the source never stated, such as a formulation in which no ingredient states an amount (Jess Haley, 2026-10-31, did_v2_go_forward_class_audit.md [formulation amount needs info]; listed in the report, not the document, since [gap accepted when the report lists it], 2026-11-01)."
+            "statement": "A value is inline (its kind cell filled: the field named for its value kind, `mass`, `voltage`, ..., Jess Haley, 2026-12-02 [a quantity cell is named for its kind]) or in data bodies (`external` true, Jess Haley, 2026-12-01 [data_body flag is external]; declared on `value`, beside the cell, 2026-12-03 [external is declared on value, not in the kind cell]), never neither; a statement may instead take its value from a shared value document through a non-empty `value_id` edge (statement.json), which is itself inline or in bodies. This one rule replaces a per-class required value (Jess Haley, 2026-10-21, signed: did_v2_data_body_model_plan.md AMENDMENT 5 and its clarification). A blank cell is also accepted when the run's migration report lists it, or a field within it (`<kind cell>...`), as a gap of the document: a fact the source never stated, such as a formulation in which no ingredient states an amount (Jess Haley, 2026-10-31, did_v2_go_forward_class_audit.md [formulation amount needs info]; listed in the report, not the document, since [gap accepted when the report lists it], 2026-11-01)."
+        },
+        {
+            "name": "one_kind_cell",
+            "fields": [
+                "<kind cell>"
+            ],
+            "statement": "A statement holds at most one kind cell, and it is the cell named for its value kind (the kind its superclasses list): no field named for another value kind and no second cell. Whether a value exists at all is `value_inline_or_body`'s question: a value in data bodies (`external` true) or behind `value_id` writes no cell. Declared on `value`, so every value kind inherits it (Jess Haley, 2026-12-03 [the one-kind-cell rule], did_v2_go_forward_class_audit.md; the rule of 2026-12-02 [a quantity cell is named for its kind]). Checked by DID-matlab's did2.build (checkRules.m, VH-Lab/DID-matlab#596)."
         }
     ]
 }

@@ -164,9 +164,10 @@ jobs:
       #       plan documents that disagreed. The board is DERIVED, so it cannot
       #       drift; this fails when it is stale, or when a class cites a
       #       decision line (tools/decision_citations.py) that does not exist.
-      #   check_duplicate_field_declarations --enforce   #69, a RATCHET: the
-      #       count may fall freely and may not grow, so the known rows stay
-      #       visible instead of quietly becoming one more.
+      #   field_name_census --enforce         one meaning and one type per
+      #       name and per value slot path, and no name declared twice in one
+      #       chain (#69's check_duplicate_field_declarations, retired into it:
+      #       [duplicate-field check folds into the census], 2026-12-01).
       #   check_constraint_refinement         #69's other half, REPORT-ONLY by
       #       design -- it prints the DIRECTION of each redeclared field
       #       (IDENTICAL / TIGHTENED / LOOSENED / DIVERGENT) with its
