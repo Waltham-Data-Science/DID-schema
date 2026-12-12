@@ -1073,7 +1073,7 @@
         "element.type",
         "element.ndi_element_class"
       ],
-      "when": "the type is not on the element type list, or is a probe type on an element whose class is not ndi.probe.* (e.g. a oneepoch or downsampled copy)",
+      "when": "the type is not on the element type list, or is a probe type on an element whose class is not ndi.probe.* (e.g. a oneepoch or downsampled copy); or (Jess Haley, 2026-12-11, [element class not rebuilt is carried]) its ndi_element_class does not rebuild from its entity type and device kind (DID-matlab +migrators_j/element.m; the migrator writes no \"software class\" assertion instead)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -3333,6 +3333,38 @@
       "resolved_by": "did2.convert.foldGenericFiles, with the source record in the batch",
       "kind_basis": "decided",
       "scope": "field"
+    },
+    {
+      "id": "carry-210",
+      "v1_class": "demoNDI",
+      "fields": [
+        "the whole document (the v2 `demo` class retires)"
+      ],
+      "when": "always: a v1 `demoNDI` (NDI-matlab +ndi/+calc/+example/simple.m, the example calculator, which keeps writing and reading v1 `demoNDI`) has no v2 home: Jess Haley, 2026-12-11 [demo class retires; v1 demo deferred] retires the v2 `demo` class, and under [corpora first] the document stays readable as v1 and is reported by id as deferred (DID-matlab +migrators_j/demo_ndi.m). No corpus holds one.",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "corpora first"
+      },
+      "issue": "Waltham-Data-Science/did-schema#535",
+      "home": "none: given when a dataset holds one ([corpora first])",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-211",
+      "v1_class": "demoNDIMock",
+      "fields": [
+        "the whole document (the v2 `demo` class retires)"
+      ],
+      "when": "always: a v1 `demoNDIMock` (NDI-matlab +ndi/+calc/+example/simple.m, the example calculator, which keeps writing and reading v1 `demoNDI`) has no v2 home: Jess Haley, 2026-12-11 [demo class retires; v1 demo deferred] retires the v2 `demo` class, and under [corpora first] the document stays readable as v1 and is reported by id as deferred (DID-matlab +migrators_j/demo_ndi_mock.m). No corpus holds one.",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "corpora first"
+      },
+      "issue": "Waltham-Data-Science/did-schema#535",
+      "home": "none: given when a dataset holds one ([corpora first])",
+      "kind_basis": "stated"
     }
   ]
 }
