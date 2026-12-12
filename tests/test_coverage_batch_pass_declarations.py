@@ -335,7 +335,12 @@ class TestTheCommittedLedger(unittest.TestCase):
         # 10 again since the sibling lock moved to DID-matlab e73aec7: the
         # uncalled resolveLawnPlateSubjects was deleted (DID-matlab ad66d7bc,
         # PR #251, [early migration pieces fixed] (6)). It credited no rung.
-        self.assertEqual(self.bp["chain_size"], 10)
+        # 11 since the sibling lock moved to DID-matlab 5aa51620: the label
+        # pass consumeImageLabels joined the chain ([an image's label is its
+        # variable]; [labelled masks migrate; maps wait for the dataset map],
+        # did_v2_go_forward_class_audit.md). It consumes ontologyLabel and
+        # credits no rung; the row pins below are unchanged.
+        self.assertEqual(self.bp["chain_size"], 11)
 
     def test_the_rows_this_channel_moved_are_pinned(self):
         # PINNED BY NAME. rung 1: two rows a batch pass CONSUMES (epochid via

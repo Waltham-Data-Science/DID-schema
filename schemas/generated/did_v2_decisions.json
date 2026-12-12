@@ -2422,40 +2422,41 @@
           "DID-matlab:convert"
         ],
         "packages_missing": [],
-        "files_read": 544,
-        "lines_read": 111116,
+        "files_read": 601,
+        "lines_read": 120948,
         "classes_queried": 8,
-        "classes_emitted_as_document_class": 7,
+        "classes_emitted_as_document_class": 6,
         "unresolved_mint_sites": [
-          "DID-matlab:convert/+entities/entityDoc.m:127 (assertion + kind)",
-          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:40 (CLASS)",
-          "DID-matlab:convert/+roundtrip/daqreader.m:40 (CLASS)",
-          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:203 (CLASS;)",
-          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:236 (CLASS)",
-          "DID-matlab:convert/+roundtrip/daqsystem.m:63 (CLASS)",
-          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:97 (CLASS)",
-          "DID-matlab:convert/+roundtrip/filenavigator.m:43 (CLASS)",
+          "DID-matlab:convert/+entities/entityDoc.m:135 (assertion + kind)",
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:64 (CLASS)",
+          "DID-matlab:convert/+roundtrip/daqreader.m:62 (CLASS)",
+          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208 (CLASS;)",
+          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241 (CLASS)",
+          "DID-matlab:convert/+roundtrip/daqsystem.m:71 (CLASS)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:114 (CLASS)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:54 (CLASS)",
           "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
-          "DID-matlab:convert/+roundtrip/imageStack.m:122 (CLASS)",
-          "DID-matlab:convert/+roundtrip/private/calcParts.m:154 (v1Class)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:24 (v1Class)",
-          "DID-matlab:convert/+roundtrip/private/methodDocParts.m:126 (v1Class)",
+          "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
+          "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:44 (v1Class)",
+          "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
+          "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:80 (className)",
           "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:214 (CLASS)",
           "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
           "DID-matlab:convert/+roundtrip/syncgraph.m:40 (CLASS)",
-          "DID-matlab:convert/+roundtrip/syncrule.m:160 (CLASS)",
-          "DID-matlab:convert/resolveEpochProbemap.m:1560 (kind.className)",
-          "DID-matlab:convert/resolveEpochProbemap.m:2644 (entry.class)",
-          "DID-matlab:convert/resolveOpenmindsCitations.m:1154 (assertion + yearKind)",
+          "DID-matlab:convert/+roundtrip/syncrule.m:174 (CLASS)",
+          "DID-matlab:convert/resolveEpochProbemap.m:1665 (kind.className)",
+          "DID-matlab:convert/resolveEpochProbemap.m:2778 (entry.class)",
+          "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)",
           "DID-matlab:migrators_j/gene_list_mapping.m:184 (valueClass)",
           "DID-matlab:migrators_j/treatment.m:176 (manipulation + kind)"
         ],
-        "n_unresolved_mint_sites": 23,
+        "n_unresolved_mint_sites": 24,
         "mint_sites_by_idiom": {
-          "1": 34,
-          "3": 3,
-          "4": 94,
+          "1": 37,
+          "3": 2,
+          "4": 105,
           "5": 46
         },
         "groups": [
@@ -2476,33 +2477,32 @@
           ]
         },
         "files_read_by_group": {
-          "per_document_migrator": 239,
-          "batch_post_pass": 305
+          "per_document_migrator": 257,
+          "batch_post_pass": 344
         },
         "lines_read_by_group": {
-          "per_document_migrator": 54707,
-          "batch_post_pass": 56409
+          "per_document_migrator": 58345,
+          "batch_post_pass": 62603
         },
         "classes_emitted_as_document_class_by_group": {
-          "per_document_migrator": 7,
+          "per_document_migrator": 6,
           "batch_post_pass": 0
         },
         "mint_sites_by_idiom_by_group": {
           "per_document_migrator": {
             "1": 1,
-            "3": 1,
-            "4": 60,
+            "4": 68,
             "5": 46
           },
           "batch_post_pass": {
-            "1": 33,
+            "1": 36,
             "3": 2,
-            "4": 34
+            "4": 37
           }
         },
         "n_unresolved_mint_sites_by_group": {
           "per_document_migrator": 2,
-          "batch_post_pass": 21
+          "batch_post_pass": 22
         },
         "unresolved_mint_sites_by_group": {
           "per_document_migrator": [
@@ -2510,27 +2510,28 @@
             "DID-matlab:migrators_j/treatment.m:176 (manipulation + kind)"
           ],
           "batch_post_pass": [
-            "DID-matlab:convert/+entities/entityDoc.m:127 (assertion + kind)",
-            "DID-matlab:convert/+roundtrip/daqmetadatareader.m:40 (CLASS)",
-            "DID-matlab:convert/+roundtrip/daqreader.m:40 (CLASS)",
-            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:203 (CLASS;)",
-            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:236 (CLASS)",
-            "DID-matlab:convert/+roundtrip/daqsystem.m:63 (CLASS)",
-            "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:97 (CLASS)",
-            "DID-matlab:convert/+roundtrip/filenavigator.m:43 (CLASS)",
+            "DID-matlab:convert/+entities/entityDoc.m:135 (assertion + kind)",
+            "DID-matlab:convert/+roundtrip/daqmetadatareader.m:64 (CLASS)",
+            "DID-matlab:convert/+roundtrip/daqreader.m:62 (CLASS)",
+            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208 (CLASS;)",
+            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241 (CLASS)",
+            "DID-matlab:convert/+roundtrip/daqsystem.m:71 (CLASS)",
+            "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:114 (CLASS)",
+            "DID-matlab:convert/+roundtrip/filenavigator.m:54 (CLASS)",
             "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
-            "DID-matlab:convert/+roundtrip/imageStack.m:122 (CLASS)",
-            "DID-matlab:convert/+roundtrip/private/calcParts.m:154 (v1Class)",
-            "DID-matlab:convert/+roundtrip/private/demoInverse.m:24 (v1Class)",
-            "DID-matlab:convert/+roundtrip/private/methodDocParts.m:126 (v1Class)",
+            "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
+            "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
+            "DID-matlab:convert/+roundtrip/private/demoInverse.m:44 (v1Class)",
+            "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
+            "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:80 (className)",
             "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:214 (CLASS)",
             "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
             "DID-matlab:convert/+roundtrip/syncgraph.m:40 (CLASS)",
-            "DID-matlab:convert/+roundtrip/syncrule.m:160 (CLASS)",
-            "DID-matlab:convert/resolveEpochProbemap.m:1560 (kind.className)",
-            "DID-matlab:convert/resolveEpochProbemap.m:2644 (entry.class)",
-            "DID-matlab:convert/resolveOpenmindsCitations.m:1154 (assertion + yearKind)"
+            "DID-matlab:convert/+roundtrip/syncrule.m:174 (CLASS)",
+            "DID-matlab:convert/resolveEpochProbemap.m:1665 (kind.className)",
+            "DID-matlab:convert/resolveEpochProbemap.m:2778 (entry.class)",
+            "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)"
           ]
         },
         "v_zeta_packages_excluded": [
@@ -2539,7 +2540,7 @@
           "+migrators_e"
         ],
         "n_files_excluded_by_package": {
-          "+migrators_j": 179
+          "+migrators_j": 185
         },
         "n_files_excluded_v_zeta": 0,
         "files_excluded_v_zeta": [],
@@ -2602,27 +2603,27 @@
         "migrator_file": null,
         "n_consuming_refs": 1,
         "consuming_refs": [
-          "DID-matlab:migrators_j/daqsystem.m:446 (guard)"
+          "DID-matlab:migrators_j/daqsystem.m:460 (guard)"
         ],
         "n_emitted_class_refs": 1,
         "emitted_class_refs": [
-          "DID-matlab:migrators_j/daqsystem.m:447 (emitted_class)"
+          "DID-matlab:migrators_j/daqsystem.m:461 (emitted_class)"
         ],
         "emission_counts_as_build": true,
         "retired_by_decision_in_favour_of": null,
         "emission_discounted": null,
         "n_field_write_refs": 0,
         "field_write_refs": [],
-        "n_named_refs": 6,
+        "n_named_refs": 7,
         "named_refs": [
           "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
           "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
           "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
-          "DID-matlab:convert/epochMint.m:4362 (named)",
-          "DID-matlab:convert/resolveEpochProbemap.m:3794 (named)",
-          "DID-matlab:convert/resolveEpochProbemap.m:734 (named)"
+          "DID-matlab:convert/epochMint.m:4493 (named)",
+          "DID-matlab:convert/resolveEpochProbemap.m:4013 (named)",
+          "DID-matlab:convert/resolveEpochProbemap.m:770 (named)"
         ],
-        "n_comment_mentions": 12,
+        "n_comment_mentions": 17,
         "comment_mentions": [
           "DID-matlab:convert/acquisitionConfigurationClass.m:11 (comment_mention)",
           "DID-matlab:convert/acquisitionConfigurationClass.m:5 (comment_mention)",
@@ -2635,22 +2636,23 @@
           "per_document_migrator": {
             "n_consuming_refs": 1,
             "consuming_refs": [
-              "DID-matlab:migrators_j/daqsystem.m:446 (guard)"
+              "DID-matlab:migrators_j/daqsystem.m:460 (guard)"
             ],
             "n_emitted_class_refs": 1,
             "emitted_class_refs": [
-              "DID-matlab:migrators_j/daqsystem.m:447 (emitted_class)"
+              "DID-matlab:migrators_j/daqsystem.m:461 (emitted_class)"
             ],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 0,
             "named_refs": [],
-            "n_comment_mentions": 4,
+            "n_comment_mentions": 5,
             "comment_mentions": [
-              "DID-matlab:migrators_j/Contents.m:649 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:652 (comment_mention)",
               "DID-matlab:migrators_j/daqsystem.m:2 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:305 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:442 (comment_mention)"
+              "DID-matlab:migrators_j/daqsystem.m:314 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:456 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:496 (comment_mention)"
             ]
           },
           "batch_post_pass": {
@@ -2660,16 +2662,16 @@
             "emitted_class_refs": [],
             "n_field_write_refs": 0,
             "field_write_refs": [],
-            "n_named_refs": 6,
+            "n_named_refs": 7,
             "named_refs": [
               "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
               "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
               "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
-              "DID-matlab:convert/epochMint.m:4362 (named)",
-              "DID-matlab:convert/resolveEpochProbemap.m:3794 (named)",
-              "DID-matlab:convert/resolveEpochProbemap.m:734 (named)"
+              "DID-matlab:convert/epochMint.m:4493 (named)",
+              "DID-matlab:convert/resolveEpochProbemap.m:4013 (named)",
+              "DID-matlab:convert/resolveEpochProbemap.m:770 (named)"
             ],
-            "n_comment_mentions": 8,
+            "n_comment_mentions": 12,
             "comment_mentions": [
               "DID-matlab:convert/acquisitionConfigurationClass.m:11 (comment_mention)",
               "DID-matlab:convert/acquisitionConfigurationClass.m:5 (comment_mention)",
@@ -2695,17 +2697,19 @@
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
-          "1 consuming reference(s) (1 per-document migrator)",
+          "3 consuming reference(s) (1 per-document migrator, 2 batch post-pass)",
           "minted as a document class at 1 site(s) (1 per-document migrator)"
         ],
         "migrator_file": null,
-        "n_consuming_refs": 1,
+        "n_consuming_refs": 3,
         "consuming_refs": [
-          "DID-matlab:migrators_j/daqreader_ndr.m:182 (guard)"
+          "DID-matlab:convert/+roundtrip/daqreader.m:39 (guard)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:38 (guard)",
+          "DID-matlab:migrators_j/daqreader_ndr.m:184 (guard)"
         ],
         "n_emitted_class_refs": 1,
         "emitted_class_refs": [
-          "DID-matlab:migrators_j/daqreader.m:178 (emitted_class)"
+          "DID-matlab:migrators_j/daqreader.m:188 (emitted_class)"
         ],
         "emission_counts_as_build": true,
         "retired_by_decision_in_favour_of": null,
@@ -2714,14 +2718,14 @@
         "field_write_refs": [],
         "n_named_refs": 6,
         "named_refs": [
-          "DID-matlab:convert/+roundtrip/daqreader.m:33 (named)",
-          "DID-matlab:convert/+roundtrip/daqreader.m:37 (named)",
-          "DID-matlab:convert/+roundtrip/daqreader.m:38 (named)",
-          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:30 (named)",
-          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:34 (named)",
-          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:35 (named)"
+          "DID-matlab:convert/+roundtrip/daqreader.m:43 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader.m:47 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader.m:48 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:49 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:53 (named)",
+          "DID-matlab:convert/+roundtrip/daqreader_ndr.m:54 (named)"
         ],
-        "n_comment_mentions": 22,
+        "n_comment_mentions": 26,
         "comment_mentions": [
           "DID-matlab:convert/+roundtrip/daqreader.m:12 (comment_mention)",
           "DID-matlab:convert/+roundtrip/daqreader.m:7 (comment_mention)",
@@ -2734,43 +2738,46 @@
           "per_document_migrator": {
             "n_consuming_refs": 1,
             "consuming_refs": [
-              "DID-matlab:migrators_j/daqreader_ndr.m:182 (guard)"
+              "DID-matlab:migrators_j/daqreader_ndr.m:184 (guard)"
             ],
             "n_emitted_class_refs": 1,
             "emitted_class_refs": [
-              "DID-matlab:migrators_j/daqreader.m:178 (emitted_class)"
+              "DID-matlab:migrators_j/daqreader.m:188 (emitted_class)"
             ],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 0,
             "named_refs": [],
-            "n_comment_mentions": 16,
+            "n_comment_mentions": 18,
             "comment_mentions": [
-              "DID-matlab:migrators_j/Contents.m:627 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:640 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:647 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:630 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:643 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:650 (comment_mention)",
               "DID-matlab:migrators_j/daqreader.m:112 (comment_mention)",
-              "DID-matlab:migrators_j/daqreader.m:148 (comment_mention)",
-              "DID-matlab:migrators_j/daqreader.m:3 (comment_mention)"
+              "DID-matlab:migrators_j/daqreader.m:139 (comment_mention)",
+              "DID-matlab:migrators_j/daqreader.m:158 (comment_mention)"
             ]
           },
           "batch_post_pass": {
-            "n_consuming_refs": 0,
-            "consuming_refs": [],
+            "n_consuming_refs": 2,
+            "consuming_refs": [
+              "DID-matlab:convert/+roundtrip/daqreader.m:39 (guard)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:38 (guard)"
+            ],
             "n_emitted_class_refs": 0,
             "emitted_class_refs": [],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 6,
             "named_refs": [
-              "DID-matlab:convert/+roundtrip/daqreader.m:33 (named)",
-              "DID-matlab:convert/+roundtrip/daqreader.m:37 (named)",
-              "DID-matlab:convert/+roundtrip/daqreader.m:38 (named)",
-              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:30 (named)",
-              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:34 (named)",
-              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:35 (named)"
+              "DID-matlab:convert/+roundtrip/daqreader.m:43 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader.m:47 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader.m:48 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:49 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:53 (named)",
+              "DID-matlab:convert/+roundtrip/daqreader_ndr.m:54 (named)"
             ],
-            "n_comment_mentions": 6,
+            "n_comment_mentions": 8,
             "comment_mentions": [
               "DID-matlab:convert/+roundtrip/daqreader.m:12 (comment_mention)",
               "DID-matlab:convert/+roundtrip/daqreader.m:7 (comment_mention)",
@@ -2796,17 +2803,18 @@
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
-          "1 consuming reference(s) (1 batch post-pass)",
+          "2 consuming reference(s) (2 batch post-pass)",
           "minted as a document class at 1 site(s) (1 per-document migrator)"
         ],
         "migrator_file": null,
-        "n_consuming_refs": 1,
+        "n_consuming_refs": 2,
         "consuming_refs": [
-          "DID-matlab:convert/+roundtrip/syncrule.m:86 (guard)"
+          "DID-matlab:convert/+roundtrip/syncrule.m:84 (guard)",
+          "DID-matlab:convert/+roundtrip/syncrule.m:91 (guard)"
         ],
         "n_emitted_class_refs": 1,
         "emitted_class_refs": [
-          "DID-matlab:migrators_j/syncrule.m:532 (emitted_class)"
+          "DID-matlab:migrators_j/syncrule.m:651 (emitted_class)"
         ],
         "emission_counts_as_build": true,
         "retired_by_decision_in_favour_of": null,
@@ -2815,19 +2823,19 @@
         "field_write_refs": [],
         "n_named_refs": 4,
         "named_refs": [
-          "DID-matlab:convert/+roundtrip/syncrule.m:132 (named)",
-          "DID-matlab:convert/+roundtrip/syncrule.m:136 (named)",
-          "DID-matlab:convert/+roundtrip/syncrule.m:138 (named)",
-          "DID-matlab:migrators_j/syncrule.m:544 (named)"
+          "DID-matlab:convert/+roundtrip/syncrule.m:146 (named)",
+          "DID-matlab:convert/+roundtrip/syncrule.m:150 (named)",
+          "DID-matlab:convert/+roundtrip/syncrule.m:152 (named)",
+          "DID-matlab:migrators_j/syncrule.m:663 (named)"
         ],
-        "n_comment_mentions": 14,
+        "n_comment_mentions": 17,
         "comment_mentions": [
           "DID-matlab:convert/+roundtrip/private/clockText.m:5 (comment_mention)",
           "DID-matlab:convert/+roundtrip/syncrule.m:13 (comment_mention)",
           "DID-matlab:convert/resolveClockAlignment.m:21 (comment_mention)",
+          "DID-matlab:convert/resolveClockAlignment.m:237 (comment_mention)",
           "DID-matlab:convert/resolveClockAlignment.m:29 (comment_mention)",
-          "DID-matlab:convert/resolveClockAlignment.m:36 (comment_mention)",
-          "DID-matlab:migrators_j/Contents.m:1008 (comment_mention)"
+          "DID-matlab:convert/resolveClockAlignment.m:36 (comment_mention)"
         ],
         "by_group": {
           "per_document_migrator": {
@@ -2835,28 +2843,29 @@
             "consuming_refs": [],
             "n_emitted_class_refs": 1,
             "emitted_class_refs": [
-              "DID-matlab:migrators_j/syncrule.m:532 (emitted_class)"
+              "DID-matlab:migrators_j/syncrule.m:651 (emitted_class)"
             ],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 1,
             "named_refs": [
-              "DID-matlab:migrators_j/syncrule.m:544 (named)"
+              "DID-matlab:migrators_j/syncrule.m:663 (named)"
             ],
-            "n_comment_mentions": 9,
+            "n_comment_mentions": 10,
             "comment_mentions": [
-              "DID-matlab:migrators_j/Contents.m:1008 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:1007 (comment_mention)",
               "DID-matlab:migrators_j/syncrule.m:147 (comment_mention)",
+              "DID-matlab:migrators_j/syncrule.m:198 (comment_mention)",
               "DID-matlab:migrators_j/syncrule.m:2 (comment_mention)",
-              "DID-matlab:migrators_j/syncrule.m:217 (comment_mention)",
-              "DID-matlab:migrators_j/syncrule.m:40 (comment_mention)",
-              "DID-matlab:migrators_j/syncrule.m:435 (comment_mention)"
+              "DID-matlab:migrators_j/syncrule.m:227 (comment_mention)",
+              "DID-matlab:migrators_j/syncrule.m:40 (comment_mention)"
             ]
           },
           "batch_post_pass": {
-            "n_consuming_refs": 1,
+            "n_consuming_refs": 2,
             "consuming_refs": [
-              "DID-matlab:convert/+roundtrip/syncrule.m:86 (guard)"
+              "DID-matlab:convert/+roundtrip/syncrule.m:84 (guard)",
+              "DID-matlab:convert/+roundtrip/syncrule.m:91 (guard)"
             ],
             "n_emitted_class_refs": 0,
             "emitted_class_refs": [],
@@ -2864,15 +2873,16 @@
             "field_write_refs": [],
             "n_named_refs": 3,
             "named_refs": [
-              "DID-matlab:convert/+roundtrip/syncrule.m:132 (named)",
-              "DID-matlab:convert/+roundtrip/syncrule.m:136 (named)",
-              "DID-matlab:convert/+roundtrip/syncrule.m:138 (named)"
+              "DID-matlab:convert/+roundtrip/syncrule.m:146 (named)",
+              "DID-matlab:convert/+roundtrip/syncrule.m:150 (named)",
+              "DID-matlab:convert/+roundtrip/syncrule.m:152 (named)"
             ],
-            "n_comment_mentions": 5,
+            "n_comment_mentions": 7,
             "comment_mentions": [
               "DID-matlab:convert/+roundtrip/private/clockText.m:5 (comment_mention)",
               "DID-matlab:convert/+roundtrip/syncrule.m:13 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:21 (comment_mention)",
+              "DID-matlab:convert/resolveClockAlignment.m:237 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:29 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:36 (comment_mention)"
             ]
@@ -2900,7 +2910,7 @@
         "consuming_refs": [],
         "n_emitted_class_refs": 1,
         "emitted_class_refs": [
-          "DID-matlab:migrators_j/syncgraph.m:211 (emitted_class)"
+          "DID-matlab:migrators_j/syncgraph.m:223 (emitted_class)"
         ],
         "emission_counts_as_build": true,
         "retired_by_decision_in_favour_of": null,
@@ -2913,14 +2923,14 @@
           "DID-matlab:convert/+roundtrip/syncgraph.m:35 (named)",
           "DID-matlab:convert/+roundtrip/syncgraph.m:36 (named)"
         ],
-        "n_comment_mentions": 15,
+        "n_comment_mentions": 18,
         "comment_mentions": [
           "DID-matlab:convert/+roundtrip/syncgraph.m:7 (comment_mention)",
           "DID-matlab:convert/resolveClockAlignment.m:17 (comment_mention)",
+          "DID-matlab:convert/resolveClockAlignment.m:238 (comment_mention)",
           "DID-matlab:convert/resolveClockAlignment.m:29 (comment_mention)",
-          "DID-matlab:convert/resolveClockAlignment.m:584 (comment_mention)",
-          "DID-matlab:convert/resolveClockAlignment.m:7 (comment_mention)",
-          "DID-matlab:migrators_j/Contents.m:1006 (comment_mention)"
+          "DID-matlab:convert/resolveClockAlignment.m:689 (comment_mention)",
+          "DID-matlab:convert/resolveClockAlignment.m:7 (comment_mention)"
         ],
         "by_group": {
           "per_document_migrator": {
@@ -2928,20 +2938,20 @@
             "consuming_refs": [],
             "n_emitted_class_refs": 1,
             "emitted_class_refs": [
-              "DID-matlab:migrators_j/syncgraph.m:211 (emitted_class)"
+              "DID-matlab:migrators_j/syncgraph.m:223 (emitted_class)"
             ],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 0,
             "named_refs": [],
-            "n_comment_mentions": 10,
+            "n_comment_mentions": 11,
             "comment_mentions": [
-              "DID-matlab:migrators_j/Contents.m:1006 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:1005 (comment_mention)",
               "DID-matlab:migrators_j/private/jSessionDocId.m:31 (comment_mention)",
               "DID-matlab:migrators_j/syncgraph.m:132 (comment_mention)",
+              "DID-matlab:migrators_j/syncgraph.m:161 (comment_mention)",
               "DID-matlab:migrators_j/syncgraph.m:2 (comment_mention)",
-              "DID-matlab:migrators_j/syncgraph.m:57 (comment_mention)",
-              "DID-matlab:migrators_j/syncgraph.m:77 (comment_mention)"
+              "DID-matlab:migrators_j/syncgraph.m:57 (comment_mention)"
             ]
           },
           "batch_post_pass": {
@@ -2957,12 +2967,13 @@
               "DID-matlab:convert/+roundtrip/syncgraph.m:35 (named)",
               "DID-matlab:convert/+roundtrip/syncgraph.m:36 (named)"
             ],
-            "n_comment_mentions": 5,
+            "n_comment_mentions": 7,
             "comment_mentions": [
               "DID-matlab:convert/+roundtrip/syncgraph.m:7 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:17 (comment_mention)",
+              "DID-matlab:convert/resolveClockAlignment.m:238 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:29 (comment_mention)",
-              "DID-matlab:convert/resolveClockAlignment.m:584 (comment_mention)",
+              "DID-matlab:convert/resolveClockAlignment.m:689 (comment_mention)",
               "DID-matlab:convert/resolveClockAlignment.m:7 (comment_mention)"
             ]
           }
@@ -2982,85 +2993,76 @@
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
-          "2 consuming reference(s) (2 batch post-pass)",
-          "minted as a document class at 1 site(s) (1 per-document migrator)"
+          "2 consuming reference(s) (2 batch post-pass)"
         ],
         "migrator_file": null,
         "n_consuming_refs": 2,
         "consuming_refs": [
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:16 (guard)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:23 (guard)"
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:42 (guard)"
         ],
-        "n_emitted_class_refs": 1,
-        "emitted_class_refs": [
-          "DID-matlab:migrators_j/private/jDemoFold.m:160 (emitted_class)"
-        ],
-        "emission_counts_as_build": true,
+        "n_emitted_class_refs": 0,
+        "emitted_class_refs": [],
+        "emission_counts_as_build": false,
         "retired_by_decision_in_favour_of": null,
         "emission_discounted": null,
-        "n_field_write_refs": 1,
-        "field_write_refs": [
-          "DID-matlab:migrators_j/private/jDemoFold.m:165 (field_write)"
-        ],
+        "n_field_write_refs": 0,
+        "field_write_refs": [],
         "n_named_refs": 1,
         "named_refs": [
-          "DID-matlab:migrators_j/private/jDemoFold.m:164 (named)"
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)"
         ],
-        "n_comment_mentions": 42,
+        "n_comment_mentions": 31,
         "comment_mentions": [
           "DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)",
           "DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)",
           "DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:25 (comment_mention)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:26 (comment_mention)"
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:12 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:15 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)"
         ],
         "by_group": {
           "per_document_migrator": {
             "n_consuming_refs": 0,
             "consuming_refs": [],
-            "n_emitted_class_refs": 1,
-            "emitted_class_refs": [
-              "DID-matlab:migrators_j/private/jDemoFold.m:160 (emitted_class)"
-            ],
-            "n_field_write_refs": 1,
-            "field_write_refs": [
-              "DID-matlab:migrators_j/private/jDemoFold.m:165 (field_write)"
-            ],
-            "n_named_refs": 1,
-            "named_refs": [
-              "DID-matlab:migrators_j/private/jDemoFold.m:164 (named)"
-            ],
-            "n_comment_mentions": 32,
-            "comment_mentions": [
-              "DID-matlab:migrators_j/Contents.m:677 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:679 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:681 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:683 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:685 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:687 (comment_mention)"
-            ]
-          },
-          "batch_post_pass": {
-            "n_consuming_refs": 2,
-            "consuming_refs": [
-              "DID-matlab:convert/+roundtrip/private/demoInverse.m:16 (guard)",
-              "DID-matlab:convert/+roundtrip/private/demoInverse.m:23 (guard)"
-            ],
             "n_emitted_class_refs": 0,
             "emitted_class_refs": [],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 0,
             "named_refs": [],
-            "n_comment_mentions": 10,
+            "n_comment_mentions": 17,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/demo_ndi.m:10 (comment_mention)",
+              "DID-matlab:migrators_j/demo_ndi.m:103 (comment_mention)",
+              "DID-matlab:migrators_j/demo_ndi.m:19 (comment_mention)",
+              "DID-matlab:migrators_j/demo_ndi.m:21 (comment_mention)",
+              "DID-matlab:migrators_j/demo_ndi.m:23 (comment_mention)",
+              "DID-matlab:migrators_j/demo_ndi.m:30 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 2,
+            "consuming_refs": [
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:42 (guard)"
+            ],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 1,
+            "named_refs": [
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)"
+            ],
+            "n_comment_mentions": 14,
             "comment_mentions": [
               "DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)",
               "DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)",
               "DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)",
-              "DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)",
-              "DID-matlab:convert/+roundtrip/private/demoInverse.m:25 (comment_mention)",
-              "DID-matlab:convert/+roundtrip/private/demoInverse.m:26 (comment_mention)"
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:12 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:15 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)"
             ]
           }
         },
@@ -3079,36 +3081,40 @@
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
+          "1 consuming reference(s) (1 batch post-pass)",
           "minted as a document class at 1 site(s) (1 per-document migrator)"
         ],
         "migrator_file": null,
-        "n_consuming_refs": 0,
-        "consuming_refs": [],
+        "n_consuming_refs": 1,
+        "consuming_refs": [
+          "DID-matlab:convert/+roundtrip/filenavigator.m:41 (guard)"
+        ],
         "n_emitted_class_refs": 1,
         "emitted_class_refs": [
-          "DID-matlab:migrators_j/filenavigator.m:189 (emitted_class)"
+          "DID-matlab:migrators_j/filenavigator.m:207 (emitted_class)"
         ],
         "emission_counts_as_build": true,
         "retired_by_decision_in_favour_of": null,
         "emission_discounted": null,
         "n_field_write_refs": 0,
         "field_write_refs": [],
-        "n_named_refs": 5,
+        "n_named_refs": 8,
         "named_refs": [
-          "DID-matlab:convert/+roundtrip/filenavigator.m:35 (named)",
-          "DID-matlab:convert/+roundtrip/filenavigator.m:39 (named)",
-          "DID-matlab:convert/+roundtrip/filenavigator.m:41 (named)",
-          "DID-matlab:convert/+roundtrip/filenavigator.m:48 (named)",
-          "DID-matlab:convert/+roundtrip/filenavigator.m:50 (named)"
+          "DID-matlab:convert/+roundtrip/filenavigator.m:45 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:49 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:52 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:59 (named)",
+          "DID-matlab:convert/+roundtrip/filenavigator.m:61 (named)",
+          "DID-matlab:migrators_j/filenavigator.m:198 (named)"
         ],
-        "n_comment_mentions": 21,
+        "n_comment_mentions": 23,
         "comment_mentions": [
           "DID-matlab:convert/+roundtrip/filenavigator.m:7 (comment_mention)",
           "DID-matlab:convert/+roundtrip/filenavigator.m:9 (comment_mention)",
-          "DID-matlab:convert/resolveEpochProbemap.m:3199 (comment_mention)",
+          "DID-matlab:convert/resolveEpochProbemap.m:3332 (comment_mention)",
+          "DID-matlab:convert/rigsAreStated.m:12 (comment_mention)",
           "DID-matlab:migrators_j/Contents.m:177 (comment_mention)",
-          "DID-matlab:migrators_j/Contents.m:727 (comment_mention)",
-          "DID-matlab:migrators_j/daqsystem.m:169 (comment_mention)"
+          "DID-matlab:migrators_j/Contents.m:723 (comment_mention)"
         ],
         "by_group": {
           "per_document_migrator": {
@@ -3116,42 +3122,49 @@
             "consuming_refs": [],
             "n_emitted_class_refs": 1,
             "emitted_class_refs": [
-              "DID-matlab:migrators_j/filenavigator.m:189 (emitted_class)"
+              "DID-matlab:migrators_j/filenavigator.m:207 (emitted_class)"
             ],
             "n_field_write_refs": 0,
             "field_write_refs": [],
-            "n_named_refs": 0,
-            "named_refs": [],
-            "n_comment_mentions": 18,
+            "n_named_refs": 3,
+            "named_refs": [
+              "DID-matlab:migrators_j/filenavigator.m:198 (named)",
+              "DID-matlab:migrators_j/filenavigator.m:201 (named)",
+              "DID-matlab:migrators_j/filenavigator.m:204 (named)"
+            ],
+            "n_comment_mentions": 19,
             "comment_mentions": [
               "DID-matlab:migrators_j/Contents.m:177 (comment_mention)",
-              "DID-matlab:migrators_j/Contents.m:727 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:169 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:17 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:55 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:723 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:178 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:26 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:64 (comment_mention)",
               "DID-matlab:migrators_j/epochfiles_ingested.m:204 (comment_mention)"
             ]
           },
           "batch_post_pass": {
-            "n_consuming_refs": 0,
-            "consuming_refs": [],
+            "n_consuming_refs": 1,
+            "consuming_refs": [
+              "DID-matlab:convert/+roundtrip/filenavigator.m:41 (guard)"
+            ],
             "n_emitted_class_refs": 0,
             "emitted_class_refs": [],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 5,
             "named_refs": [
-              "DID-matlab:convert/+roundtrip/filenavigator.m:35 (named)",
-              "DID-matlab:convert/+roundtrip/filenavigator.m:39 (named)",
-              "DID-matlab:convert/+roundtrip/filenavigator.m:41 (named)",
-              "DID-matlab:convert/+roundtrip/filenavigator.m:48 (named)",
-              "DID-matlab:convert/+roundtrip/filenavigator.m:50 (named)"
+              "DID-matlab:convert/+roundtrip/filenavigator.m:45 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:49 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:52 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:59 (named)",
+              "DID-matlab:convert/+roundtrip/filenavigator.m:61 (named)"
             ],
-            "n_comment_mentions": 3,
+            "n_comment_mentions": 4,
             "comment_mentions": [
               "DID-matlab:convert/+roundtrip/filenavigator.m:7 (comment_mention)",
               "DID-matlab:convert/+roundtrip/filenavigator.m:9 (comment_mention)",
-              "DID-matlab:convert/resolveEpochProbemap.m:3199 (comment_mention)"
+              "DID-matlab:convert/resolveEpochProbemap.m:3332 (comment_mention)",
+              "DID-matlab:convert/rigsAreStated.m:12 (comment_mention)"
             ]
           }
         },
@@ -3170,34 +3183,38 @@
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
+          "1 consuming reference(s) (1 batch post-pass)",
           "minted as a document class at 1 site(s) (1 per-document migrator)"
         ],
         "migrator_file": null,
-        "n_consuming_refs": 0,
-        "consuming_refs": [],
+        "n_consuming_refs": 1,
+        "consuming_refs": [
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:38 (guard)"
+        ],
         "n_emitted_class_refs": 1,
         "emitted_class_refs": [
-          "DID-matlab:migrators_j/daqmetadatareader.m:163 (emitted_class)"
+          "DID-matlab:migrators_j/daqmetadatareader.m:185 (emitted_class)"
         ],
         "emission_counts_as_build": true,
         "retired_by_decision_in_favour_of": null,
         "emission_discounted": null,
         "n_field_write_refs": 0,
         "field_write_refs": [],
-        "n_named_refs": 3,
+        "n_named_refs": 4,
         "named_refs": [
-          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:33 (named)",
-          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:37 (named)",
-          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:38 (named)"
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:42 (named)",
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:46 (named)",
+          "DID-matlab:convert/+roundtrip/daqmetadatareader.m:47 (named)",
+          "DID-matlab:migrators_j/daqmetadatareader.m:177 (named)"
         ],
-        "n_comment_mentions": 6,
+        "n_comment_mentions": 8,
         "comment_mentions": [
           "DID-matlab:convert/+roundtrip/daqmetadatareader.m:11 (comment_mention)",
           "DID-matlab:convert/+roundtrip/daqmetadatareader.m:8 (comment_mention)",
+          "DID-matlab:convert/rigsAreStated.m:12 (comment_mention)",
           "DID-matlab:migrators_j/daqmetadatareader.m:104 (comment_mention)",
-          "DID-matlab:migrators_j/daqmetadatareader.m:156 (comment_mention)",
-          "DID-matlab:migrators_j/daqsystem.m:18 (comment_mention)",
-          "DID-matlab:migrators_j/daqsystem.m:402 (comment_mention)"
+          "DID-matlab:migrators_j/daqmetadatareader.m:131 (comment_mention)",
+          "DID-matlab:migrators_j/daqmetadatareader.m:168 (comment_mention)"
         ],
         "by_group": {
           "per_document_migrator": {
@@ -3205,37 +3222,43 @@
             "consuming_refs": [],
             "n_emitted_class_refs": 1,
             "emitted_class_refs": [
-              "DID-matlab:migrators_j/daqmetadatareader.m:163 (emitted_class)"
+              "DID-matlab:migrators_j/daqmetadatareader.m:185 (emitted_class)"
             ],
             "n_field_write_refs": 0,
             "field_write_refs": [],
-            "n_named_refs": 0,
-            "named_refs": [],
-            "n_comment_mentions": 4,
+            "n_named_refs": 1,
+            "named_refs": [
+              "DID-matlab:migrators_j/daqmetadatareader.m:177 (named)"
+            ],
+            "n_comment_mentions": 5,
             "comment_mentions": [
               "DID-matlab:migrators_j/daqmetadatareader.m:104 (comment_mention)",
-              "DID-matlab:migrators_j/daqmetadatareader.m:156 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:18 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:402 (comment_mention)"
+              "DID-matlab:migrators_j/daqmetadatareader.m:131 (comment_mention)",
+              "DID-matlab:migrators_j/daqmetadatareader.m:168 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:27 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:416 (comment_mention)"
             ]
           },
           "batch_post_pass": {
-            "n_consuming_refs": 0,
-            "consuming_refs": [],
+            "n_consuming_refs": 1,
+            "consuming_refs": [
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:38 (guard)"
+            ],
             "n_emitted_class_refs": 0,
             "emitted_class_refs": [],
             "n_field_write_refs": 0,
             "field_write_refs": [],
             "n_named_refs": 3,
             "named_refs": [
-              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:33 (named)",
-              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:37 (named)",
-              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:38 (named)"
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:42 (named)",
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:46 (named)",
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:47 (named)"
             ],
-            "n_comment_mentions": 2,
+            "n_comment_mentions": 3,
             "comment_mentions": [
               "DID-matlab:convert/+roundtrip/daqmetadatareader.m:11 (comment_mention)",
-              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:8 (comment_mention)"
+              "DID-matlab:convert/+roundtrip/daqmetadatareader.m:8 (comment_mention)",
+              "DID-matlab:convert/rigsAreStated.m:12 (comment_mention)"
             ]
           }
         },
@@ -3271,11 +3294,11 @@
         "n_comment_mentions": 31,
         "comment_mentions": [
           "DID-matlab:convert/epochMint.m:336 (comment_mention)",
-          "DID-matlab:convert/epochMint.m:3669 (comment_mention)",
+          "DID-matlab:convert/epochMint.m:3763 (comment_mention)",
           "DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)",
           "DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)",
-          "DID-matlab:convert/resolveOpenmindsCitations.m:1069 (comment_mention)",
-          "DID-matlab:convert/v1_to_v2.m:1162 (comment_mention)"
+          "DID-matlab:convert/resolveOpenmindsCitations.m:1072 (comment_mention)",
+          "DID-matlab:convert/v1_to_v2.m:1217 (comment_mention)"
         ],
         "by_group": {
           "per_document_migrator": {
@@ -3291,10 +3314,10 @@
             ],
             "n_comment_mentions": 25,
             "comment_mentions": [
-              "DID-matlab:migrators_j/Contents.m:388 (comment_mention)",
-              "DID-matlab:migrators_j/daqmetadatareader.m:139 (comment_mention)",
-              "DID-matlab:migrators_j/daqreader.m:156 (comment_mention)",
-              "DID-matlab:migrators_j/daqsystem.m:380 (comment_mention)",
+              "DID-matlab:migrators_j/Contents.m:391 (comment_mention)",
+              "DID-matlab:migrators_j/daqmetadatareader.m:151 (comment_mention)",
+              "DID-matlab:migrators_j/daqreader.m:166 (comment_mention)",
+              "DID-matlab:migrators_j/daqsystem.m:394 (comment_mention)",
               "DID-matlab:migrators_j/electrode_offset_voltage.m:126 (comment_mention)",
               "DID-matlab:migrators_j/filenavigator.m:108 (comment_mention)"
             ]
@@ -3311,11 +3334,11 @@
             "n_comment_mentions": 6,
             "comment_mentions": [
               "DID-matlab:convert/epochMint.m:336 (comment_mention)",
-              "DID-matlab:convert/epochMint.m:3669 (comment_mention)",
+              "DID-matlab:convert/epochMint.m:3763 (comment_mention)",
               "DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)",
               "DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)",
-              "DID-matlab:convert/resolveOpenmindsCitations.m:1069 (comment_mention)",
-              "DID-matlab:convert/v1_to_v2.m:1162 (comment_mention)"
+              "DID-matlab:convert/resolveOpenmindsCitations.m:1072 (comment_mention)",
+              "DID-matlab:convert/v1_to_v2.m:1217 (comment_mention)"
             ]
           }
         },

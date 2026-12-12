@@ -715,6 +715,9 @@ PRE_PORT = "229c12e^1"
 # literal (merge 92200cd, "no old leaf-class literals"). The leaf-name form is
 # pinned at the merge, the direction + 'ValueKind' form at the checkout.
 PORT_MERGE = "229c12e"
+# The last DID-matlab tree whose jDemoFold.m wrote `document_class.class_name`
+# as a field (the first parent of ee5c4a55, "Flat layout: ... demo writer").
+PRE_FLAT = "2f125f65b06b31fd3a8eda05cb4c407fe38d2b48"
 _MJ = "src/did/+did2/+convert/+migrators_j/"
 
 
@@ -752,7 +755,13 @@ _IDIOM_SOURCES = [
     # element_epoch is carried as v1 there (DID-matlab #481), so its
     # `acquisition_epoch` write is gone; jDemoFold.m's `demo` write is the
     # same idiom.
-    ("3 class_name field write", "private/jDemoFold.m", None,
+    # Pinned to a tree when the sibling lock moved to DID-matlab 5aa51620:
+    # the flat layout's jDemoFold.m builds through did2.build.document
+    # (DID-matlab ee5c4a55), and the file is deleted there (d52f369a, [demo
+    # class retires; v1 demo deferred]); no migrator in the checkout writes
+    # the class name as a field any more. The bytes are cut from ee5c4a55's
+    # first parent, the last tree that wrote it, as idioms 1 and 2 are.
+    ("3 class_name field write", "private/jDemoFold.m", PRE_FLAT,
      "v2Body.document_class.class_name = 'demo'", None,
      "demo"),
     # #88 (DID-matlab #218 after 229c12e): the builder.
