@@ -655,13 +655,18 @@ def test_the_genuine_hole_bucket_holds_only_classes_with_no_migrator_row():
         "cellTypeLabels", "fileReference", "geneListMapping",
         "spatialGeneExpressionCells", "spatialGeneExpressionPyramid",
         "spatialGeneExpressionTiles",
+        # 2026-12-12: NDI main 16989342 (the lock moved to it, did-schema #546)
+        # added these two templates. They have no V_eta home and no migrator;
+        # DID-matlab quarantines their documents (did2:convert:noMigrator). 0 in
+        # all six corpora. Carry-or-quarantine and the home: did-schema #548.
+        "imageFieldRegistration", "imageROI",
     }
     unexpected = [n for n in named if n not in KNOWN_UNDISPOSITIONED]
     assert unexpected == [], (
         f'`no_home_no_migrator` has {len(unexpected)} UNEXPECTED member(s): {unexpected}. '
         'A did_v1 source with no V_eta home and no migrator STRANDS -- its documents are '
-        'lost on migration. Six known-undispositioned members from the 2026-09 NDI-main '
-        'sweep are allow-listed above (team disposition tracked separately); anything else '
+        'lost on migration. The known-undispositioned members (the 2026-09 NDI-main '
+        'sweep, and the two of 2026-12-12) are allow-listed above (team disposition tracked separately); anything else '
         'is a new stranding class that must be read, not absorbed.')
 
 
