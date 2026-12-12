@@ -3324,6 +3324,39 @@
       "decides": "the subject of a camera frame and the V_eta documents the class becomes",
       "resolved_by": "a dataset with camera recordings, migrated with a decided conversion (Waltham-Data-Science/did-schema#527)",
       "kind_basis": "decided"
+    },
+    {
+      "id": "carry-206",
+      "v1_class": "*",
+      "fields": [
+        "the whole document: an entity that no interaction in its session names, and each assertion about it"
+      ],
+      "when": "under [session membership is stated, not stored] (no `session_id` edge): a v1 document whose migrator makes an entity (an organism, a software entity, ...) that no interaction in the same session names by any edge, together with the v1 documents that make the assertions about that entity, is carried whole as v1, so v1's session membership (`base.session_id`) is kept and no v2 document points at the carried entity. Found by the Dab read-cost count on did-schema #306 (2026-11-30): 45 organisms and their 315 assertions, from ontology table rows the Dab import splits into statements (VH-Lab/NDI-matlab#1041), and 3 software entities. An epoch with no clock is not carried ([epoch time is its start on a shared clock]). The carry runs at the end of NDI-matlab's `ndi.migrate.local`, after NDI's second pass, which also creates interactions (such as stimulus presentations naming subjects), using a DID-matlab function that performs the carry (did_v2_go_forward_class_audit.md [unnamed-entity carry runs after the second pass]).",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "an entity no interaction names is carried for mapping"
+      },
+      "homes": [
+        "the dataset's own import, which states each such entity's session membership (for Dab, the ontology table rows the import splits into statements, VH-Lab/NDI-matlab#1041)"
+      ],
+      "decides": "the session membership of an entity no interaction names, and the assertions about it",
+      "resolved_by": "the dataset's own import (Waltham-Data-Science/did-schema#414)",
+      "kind_basis": "decided"
+    },
+    {
+      "id": "carry-212",
+      "v1_class": "hartley_calc",
+      "fields": [
+        "hartley_reverse_correlation.frameTimes"
+      ],
+      "when": "its presentation's presentation_time.bin was read and the frame events written, and its `frameTimes` copy does not equal that presentation's channel-1 (display frame) events, from which NDIcalc-vis-matlab ndi.calc.vis.hartley computes them (stimevents(:,2)==1); equal within 1e-9 s relative to the largest time (NDI-matlab +migrate/+internal/hartleyFrameTimes.m, the second pass)",
+      "kind": "malformed",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "hartley frame times rebuilt once the file is readable"
+      },
+      "kind_basis": "proposed"
     }
   ]
 }
