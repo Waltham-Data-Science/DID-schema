@@ -357,7 +357,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1396 decision line(s) accepted, 2 rejected; 67 cited by a class, 1329 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1406 decision line(s) accepted, 2 rejected; 67 cited by a class, 1339 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1496,6 +1496,16 @@ field). If one decides a class's disposition, that class should cite it.
 - every device pair aligned. "Decided by Jess Haley, 2026-12-11 [every device pair" (did_v2_go_forward_class_audit.md:3166).
 - clock alignment edge names. "Decided by Jess Haley, 2026-12-11 [clock alignment edge" (did_v2_go_forward_class_audit.md:3168).
 - a calendar-dated unframed time belongs to its entity's sessions. "Decided by Jess Haley, 2026-12-11 [a calendar-dated" (did_v2_go_forward_class_audit.md:3170).
+- a response reaches its stimulator through its presentation. "Decided by Jess Haley, 2026-12-11 [a response reaches its" (did_v2_go_forward_class_audit.md:3172).
+- element class not rebuilt is carried. "Decided by Jess Haley, 2026-12-11 [element class not" (did_v2_go_forward_class_audit.md:3174).
+- demo class retires; v1 demo deferred. "Decided by Jess Haley, 2026-12-11 [demo class retires; v1" (did_v2_go_forward_class_audit.md:3176).
+- a coefficient entry names its power. "Decided by Jess Haley, 2026-12-11 [a coefficient entry" (did_v2_go_forward_class_audit.md:3178).
+- field meanings batch 1. "Decided by Jess Haley, 2026-12-11 [field meanings batch 1]" (did_v2_go_forward_class_audit.md:3180).
+- field meanings batch 2. "Decided by Jess Haley, 2026-12-11 [field meanings batch 2]" (did_v2_go_forward_class_audit.md:3182).
+- field meanings batch 3. "Decided by Jess Haley, 2026-12-11 [field meanings batch 3]" (did_v2_go_forward_class_audit.md:3184).
+- an epoch file kept for a malformed element is malformed. "Decided by Jess Haley, 2026-12-11 [an epoch file kept for a" (did_v2_go_forward_class_audit.md:3186).
+- labelled masks migrate; maps wait for the dataset map. "Decided by Jess Haley, 2026-12-12 [labelled masks migrate" (did_v2_go_forward_class_audit.md:3188).
+- hartley frame times rebuilt once the file is readable. "Decided by Jess Haley, 2026-12-12 [hartley frame times" (did_v2_go_forward_class_audit.md:3190).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

@@ -112,8 +112,12 @@ names: "Bar-1" there means integrity, "Bar-2" means done.)*
   settled]; replaces the "lossless" definition of 2026-10-24)*: (1) every v2
   class is settled: the class files, and the terms, bindings and statements
   migration writes into them, have a decided final shape the team would defend
-  if designing from scratch; (2) every v1 class has a settled v2 home, and no
-  class is dropped or carried over in its v1 shape; (3) a v1 document that does
+  if designing from scratch; (2) every v1 class the six corpora contain has a
+  settled v2 home, and no such class is dropped or carried over in its v1
+  shape; a v1 class absent from the corpora, or one that waits for a dataset,
+  gets its home later, and until then its documents stay readable in v1 and
+  the run reports them by id (amended 2026-12-11, Jess Haley, [corpora
+  first]); (3) a v1 document that does
   not migrate is one that is malformed or missing information: it stays
   readable in the original v1 dataset and the run reports it by id with the
   reason. A *publishable* v2 dataset is still a per-dataset import whose
