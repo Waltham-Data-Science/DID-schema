@@ -771,9 +771,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1406,
+          "accepted_lines": 1408,
           "accepted_lines_by_kind": {
-            "Decided by": 1286,
+            "Decided by": 1288,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9944,6 +9944,22 @@
               "tag": "hartley frame times rebuilt once the file is readable",
               "date": "2026-12-12",
               "anchor": "Decided by Jess Haley, 2026-12-12 [hartley frame times"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3192,
+              "kind": "Decided by",
+              "tag": "MPEG-4 and TIFF are epoch file formats",
+              "date": "2026-12-12",
+              "anchor": "Decided by Jess Haley, 2026-12-12 [MPEG-4 and TIFF are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3194,
+              "kind": "Decided by",
+              "tag": "clock shift is in om:second-Time",
+              "date": "2026-12-12",
+              "anchor": "Decided by Jess Haley, 2026-12-12 [clock shift is in"
             },
             {
               "document": "did_v2_image_model_plan.md",
