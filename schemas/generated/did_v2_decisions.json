@@ -2487,7 +2487,7 @@
         ],
         "packages_missing": [],
         "files_read": 601,
-        "lines_read": 120948,
+        "lines_read": 120767,
         "classes_queried": 8,
         "classes_emitted_as_document_class": 6,
         "unresolved_mint_sites": [
@@ -2545,8 +2545,8 @@
           "batch_post_pass": 344
         },
         "lines_read_by_group": {
-          "per_document_migrator": 58345,
-          "batch_post_pass": 62603
+          "per_document_migrator": 58347,
+          "batch_post_pass": 62420
         },
         "classes_emitted_as_document_class_by_group": {
           "per_document_migrator": 6,
@@ -2683,7 +2683,7 @@
           "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
           "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
           "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
-          "DID-matlab:convert/epochMint.m:4493 (named)",
+          "DID-matlab:convert/epochMint.m:4462 (named)",
           "DID-matlab:convert/resolveEpochProbemap.m:4013 (named)",
           "DID-matlab:convert/resolveEpochProbemap.m:770 (named)"
         ],
@@ -2731,7 +2731,7 @@
               "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
               "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
               "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
-              "DID-matlab:convert/epochMint.m:4493 (named)",
+              "DID-matlab:convert/epochMint.m:4462 (named)",
               "DID-matlab:convert/resolveEpochProbemap.m:4013 (named)",
               "DID-matlab:convert/resolveEpochProbemap.m:770 (named)"
             ],
@@ -3358,7 +3358,7 @@
         "n_comment_mentions": 31,
         "comment_mentions": [
           "DID-matlab:convert/epochMint.m:336 (comment_mention)",
-          "DID-matlab:convert/epochMint.m:3763 (comment_mention)",
+          "DID-matlab:convert/epochMint.m:3756 (comment_mention)",
           "DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)",
           "DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)",
           "DID-matlab:convert/resolveOpenmindsCitations.m:1072 (comment_mention)",
@@ -3398,7 +3398,7 @@
             "n_comment_mentions": 6,
             "comment_mentions": [
               "DID-matlab:convert/epochMint.m:336 (comment_mention)",
-              "DID-matlab:convert/epochMint.m:3763 (comment_mention)",
+              "DID-matlab:convert/epochMint.m:3756 (comment_mention)",
               "DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)",
               "DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)",
               "DID-matlab:convert/resolveOpenmindsCitations.m:1072 (comment_mention)",
