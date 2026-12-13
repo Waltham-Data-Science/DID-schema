@@ -4754,6 +4754,124 @@
    },
    "writer_divergence": []
   },
+  "imageFieldRegistration": {
+   "consumers": {
+    "convert_package_mentions": [],
+    "per_class_migrators": []
+   },
+   "migrator_reads": [],
+   "ndi": {
+    "depends_on": [
+     "image_element_id"
+    ],
+    "depends_on_required": {
+     "image_element_id": true
+    },
+    "depends_on_schema": [
+     "image_element_id"
+    ],
+    "depends_on_template": [
+     "image_element_id"
+    ],
+    "fields": [
+     "coord_units",
+     "depth",
+     "depth_units",
+     "group_name",
+     "has_drift_correction",
+     "initial_drift_x",
+     "initial_drift_y",
+     "offset_x",
+     "offset_y",
+     "reference_epochid"
+    ],
+    "files": [],
+    "path": "src/ndi/ndi_common/database_documents/data/imageFieldRegistration.json @origin/main",
+    "raw_fields": [
+     "coord_units",
+     "depth",
+     "depth_units",
+     "group_name",
+     "has_drift_correction",
+     "initial_drift_x",
+     "initial_drift_y",
+     "offset_x",
+     "offset_y",
+     "reference_epochid"
+    ],
+    "schema_document_form": "flat",
+    "superclasses": [
+     "base",
+     "epochid"
+    ]
+   },
+   "ndi_absent_reason": null,
+   "v_alpha_divergence": null,
+   "writer_divergence": []
+  },
+  "imageROI": {
+   "consumers": {
+    "convert_package_mentions": [],
+    "per_class_migrators": []
+   },
+   "migrator_reads": [],
+   "ndi": {
+    "depends_on": [
+     "element_id",
+     "image_element_id"
+    ],
+    "depends_on_required": {
+     "element_id": true,
+     "image_element_id": false
+    },
+    "depends_on_schema": [
+     "element_id",
+     "image_element_id"
+    ],
+    "depends_on_template": [
+     "element_id",
+     "image_element_id"
+    ],
+    "fields": [
+     "centroid_x",
+     "centroid_y",
+     "coord_space",
+     "coord_units",
+     "image_size",
+     "label",
+     "n_vertices",
+     "pixel_indexes",
+     "present",
+     "roi_format_version",
+     "vertices_x",
+     "vertices_y"
+    ],
+    "files": [],
+    "path": "src/ndi/ndi_common/database_documents/data/imageROI.json @origin/main",
+    "raw_fields": [
+     "centroid_x",
+     "centroid_y",
+     "coord_space",
+     "coord_units",
+     "image_size",
+     "label",
+     "n_vertices",
+     "pixel_indexes",
+     "present",
+     "roi_format_version",
+     "vertices_x",
+     "vertices_y"
+    ],
+    "schema_document_form": "flat",
+    "superclasses": [
+     "base",
+     "epochid"
+    ]
+   },
+   "ndi_absent_reason": null,
+   "v_alpha_divergence": null,
+   "writer_divergence": []
+  },
   "imageStack": {
    "consumers": {
     "convert_package_mentions": [
@@ -11805,15 +11923,15 @@
   "convert_package_files_scanned": 122,
   "did_matlab_available": true,
   "ledger_disagreements": [],
-  "ledger_rows_read": 120,
+  "ledger_rows_read": 122,
   "migrator_packages_searched": [
    "migrators_j",
    "migrators",
    "migrators_i"
   ],
-  "ndi_ground_truth_classes": 105,
+  "ndi_ground_truth_classes": 107,
   "rows_with_a_per_class_migrator_file": 96,
-  "rows_with_an_ndi_declaration": 105,
+  "rows_with_an_ndi_declaration": 107,
   "rows_without_one": 15
  },
  "description": "For each did_v1 source class: what NDI actually declares, what consumes it in DID-matlab, and the built V_eta schemas its targets resolve to (joined in the viewer against the schema index it already loads). A projection of generated artifacts plus a file:line search of the convert package -- no new facts.",
