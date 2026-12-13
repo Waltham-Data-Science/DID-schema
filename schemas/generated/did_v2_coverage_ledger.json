@@ -2,7 +2,7 @@
   "title": "V_eta migration coverage ledger",
   "description": "One row per did_v1 SOURCE class, from BOTH v1 writers: the NDI production templates (read from NDI-matlab `origin/main`, not a lagging feature branch) AND the vhlab app/calculator classes that appear in real corpora but ship no NDI template (footprint = a bespoke migrator that consumes them). Post-v1 DID intermediate classes (zarr, directory, the `*_observation` leaves, ...) are V_eta TARGETS, not v1 sources, and are excluded.",
   "summary": {
-    "total": 120,
+    "total": 122,
     "batch_pass": {
       "measured": true,
       "why": null,
@@ -23,7 +23,7 @@
       "missing": [],
       "invalid": [],
       "accounting_disagreement": [],
-      "denominator_rows": 120,
+      "denominator_rows": 122,
       "credited_rung_1": [
         {
           "v1_class": "epochid",
@@ -372,23 +372,23 @@
     },
     "by_disposition": {
       "consumed by migrator (no tombstone)": 95,
-      "UNMAPPED (needs a V_eta home)": 6,
+      "UNMAPPED (needs a V_eta home)": 8,
       "no V_eta home, no migrator -- UNVERIFIED": 17,
       "test/demo fixture (non-production)": 2
     },
     "by_source": {
-      "ndi": 109,
+      "ndi": 111,
       "app": 11
     },
     "with_migrator": 96,
-    "gaps": 6,
+    "gaps": 8,
     "no_target": {
-      "rows_naming_no_target": 38,
+      "rows_naming_no_target": 40,
       "by_reason": {
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "unrecorded": 28
+        "unrecorded": 30
       },
       "target_gaps": [
         "SpikeInterfaceSortingOutputs",
@@ -403,6 +403,8 @@
         "element_epoch",
         "geneExpression",
         "hartley_reverse_correlation",
+        "imageFieldRegistration",
+        "imageROI",
         "imageStack_parameters",
         "oneepoch",
         "ontologyLabel",
@@ -429,20 +431,20 @@
       "stimulus_presentation"
     ],
     "stage_rollup": {
-      "classified": 120,
+      "classified": 122,
       "unclassifiable": 0,
       "unclassifiable_rows": [],
       "headline": {
         "rung": 1,
         "name": "a migrator CONSUMES it",
-        "denominator": 120,
+        "denominator": 122,
         "yes": 102,
-        "no": 18,
+        "no": 20,
         "n/a": 0,
         "not measured": 0
       },
       "by_stage_reached": {
-        "0": 18,
+        "0": 20,
         "1": 21,
         "2": 17,
         "3": 64,
@@ -455,21 +457,21 @@
       "per_stage_state_counts": {
         "1": {
           "yes": 102,
-          "no": 18
+          "no": 20
         },
         "2": {
-          "not measured": 31,
+          "not measured": 33,
           "yes": 81,
           "n/a": 8
         },
         "3": {
-          "not measured": 31,
+          "not measured": 33,
           "yes": 62,
           "no": 19,
           "n/a": 8
         },
         "4": {
-          "not measured": 120
+          "not measured": 122
         }
       },
       "per_stage_satisfied_independently": {
@@ -479,26 +481,28 @@
         "4": 0
       },
       "capped": {
-        "denominator": 120,
+        "denominator": 122,
         "rows": 2,
         "row_names": [
           "base",
           "ensemble"
         ],
         "highest_rung_satisfied_independently_histogram": {
-          "0": 16,
+          "0": 18,
           "1": 23,
           "2": 19,
           "3": 62,
           "4": 0
         },
-        "genuinely_untouched": 10,
+        "genuinely_untouched": 12,
         "genuinely_untouched_rows": [
           "animalsubject",
           "calculator",
           "demoNDISeries",
           "demoNDISeriesMixed",
           "hartley_reverse_correlation",
+          "imageFieldRegistration",
+          "imageROI",
           "imageStack_parameters",
           "mock",
           "reverse_correlation",
@@ -537,6 +541,18 @@
             "governance": "proposed (not decided)"
           },
           {
+            "v1_class": "imageFieldRegistration",
+            "disposition": "UNMAPPED (needs a V_eta home)",
+            "target_source": "unknown",
+            "governance": "proposed (not decided)"
+          },
+          {
+            "v1_class": "imageROI",
+            "disposition": "UNMAPPED (needs a V_eta home)",
+            "target_source": "unknown",
+            "governance": "proposed (not decided)"
+          },
+          {
             "v1_class": "imageStack_parameters",
             "disposition": "no V_eta home, no migrator -- UNVERIFIED",
             "target_source": "decided",
@@ -558,13 +574,13 @@
             "v1_class": "speed_tuning_bootstrap",
             "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "unknown",
-            "governance": "decided"
+            "governance": "proposed (not decided)"
           },
           {
             "v1_class": "speedtuning_bootstrap_calc",
             "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "unknown",
-            "governance": "decided"
+            "governance": "proposed (not decided)"
           }
         ],
         "genuinely_untouched_recorded_passthrough": 0,
@@ -579,8 +595,8 @@
         ]
       },
       "no_target_recorded": {
-        "denominator": 120,
-        "rows": 39,
+        "denominator": 122,
+        "rows": 41,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
@@ -598,6 +614,8 @@
           "geneExpression",
           "hartley_reverse_correlation",
           "imageCollection",
+          "imageFieldRegistration",
+          "imageROI",
           "imageStack_parameters",
           "mock",
           "ngrid",
@@ -678,25 +696,25 @@
         "what_would_light_it_up": "a DID-matlab corpus run's `<corpus>-summary.json` reports reachable from this repo -- pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS. Each report must carry `source_census.by_class` (per v1 SOURCE class) plus `quarantine_count`, `fragment_count`, `reference_integrity.orphan_count` and `silent_loss.empty_required_dependency`."
       },
       "governance": {
-        "denominator": 120,
+        "denominator": 122,
         "by_state": {
-          "decided": 89,
+          "decided": 87,
           "DISPUTED": 0,
           "citation UNRESOLVED": 0,
-          "proposed (not decided)": 31
+          "proposed (not decided)": 35
         },
         "signed_by": {
-          "cited by the class": 76,
+          "cited by the class": 74,
           "checked transcription on the row": 13
         },
         "join": {
-          "rows_inspected": 120,
-          "rows_with_a_resolved_citation": 89,
+          "rows_inspected": 122,
+          "rows_with_a_resolved_citation": 87,
           "matched_on": {
-            "v1_class": 89
+            "v1_class": 87
           },
           "decided_by_document": {
-            "did_v2_go_forward_class_audit.md": 30,
+            "did_v2_go_forward_class_audit.md": 28,
             "did_v2_tenet_audit.md": 1,
             "did_v2_subject_calculation_plan.md": 1,
             "did_v2_spatial_transcriptomics_plan.md": 16,
@@ -722,7 +740,7 @@
           "unmoved_by_cause": {
             "the class cites a decision line that does not resolve": 0,
             "no citation names this class; a class it EMITS cites a decision": 0,
-            "no citation names this class, and the row has no V_eta class and no target either": 8,
+            "no citation names this class, and the row has no V_eta class and no target either": 12,
             "no decision citation names this class": 23
           },
           "unmoved_rows_by_cause": {
@@ -733,8 +751,12 @@
               "demoNDISeries",
               "demoNDISeriesMixed",
               "hartley_reverse_correlation",
+              "imageFieldRegistration",
+              "imageROI",
               "mock",
-              "reverse_correlation"
+              "reverse_correlation",
+              "speed_tuning_bootstrap",
+              "speedtuning_bootstrap_calc"
             ],
             "no decision citation names this class": [
               "base",
@@ -800,10 +822,10 @@
               "cited_by_classes": []
             }
           ],
-          "classes_citing": 90,
-          "citations_total": 118,
+          "classes_citing": 88,
+          "citations_total": 114,
           "citations_unresolved": [],
-          "lines_cited": 69,
+          "lines_cited": 67,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -9095,6 +9117,14 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
+              "line": 2973,
+              "kind": "Decided by",
+              "tag": "bootstrap classes carried for now",
+              "date": "2026-12-09",
+              "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
               "line": 2975,
               "kind": "Decided by",
               "tag": "probe_geometry row corrected",
@@ -9156,6 +9186,14 @@
               "tag": "v2fr fit table waits for a dataset",
               "date": "2026-12-10",
               "anchor": "Decided by Jess Haley, 2026-12-10 [v2fr fit table waits for"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 2993,
+              "kind": "Decided by",
+              "tag": "bootstrap speed tuning waits for a dataset",
+              "date": "2026-12-10",
+              "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -17393,6 +17431,182 @@
       }
     },
     {
+      "v1_class": "imageFieldRegistration",
+      "veta_class": null,
+      "disposition": "UNMAPPED (needs a V_eta home)",
+      "migrator": false,
+      "source": "ndi",
+      "nonprod": false,
+      "gap": true,
+      "targets": [],
+      "decided_targets": [],
+      "decided_targets_source": null,
+      "decided_signoff": null,
+      "target_source": "unknown",
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_account": null,
+      "no_target_signoff": null,
+      "target_gap": true,
+      "build_state": {
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
+        "schema_targets_missing": [],
+        "migrator_emits_decided_targets": false,
+        "has_per_class_migrator": false,
+        "batch_pass_consumers": [],
+        "batch_pass_emits": {},
+        "batch_pass_emits_decided_targets": false,
+        "helper_consumers": [],
+        "helper_emits": {},
+        "helper_emits_decided_targets": false,
+        "emitted_by_migrator": null,
+        "emitted_by_targets": [],
+        "emitted_by_emits_decided_targets": false
+      },
+      "carried": [],
+      "second_pass": [],
+      "how": "",
+      "target_flags": "",
+      "decided_by_citation": null,
+      "decision_citations": [],
+      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "governance": {
+        "state": "proposed (not decided)",
+        "signoff": null,
+        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+      },
+      "stage": {
+        "unclassifiable": false,
+        "unclassifiable_why": null,
+        "reached": 0,
+        "reached_name": "source identified",
+        "blocked_by": 1,
+        "blocked_by_state": "no",
+        "ladder": [
+          {
+            "stage": 1,
+            "name": "a migrator CONSUMES it",
+            "state": "no",
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+          },
+          {
+            "stage": 2,
+            "name": "its decided target classes EXIST in the build",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+          },
+          {
+            "stage": 3,
+            "name": "the migrator emits THE DECIDED targets",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+          },
+          {
+            "stage": 4,
+            "name": "CORPUS-PROVEN",
+            "state": "not measured",
+            "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
+          }
+        ],
+        "anomalies": [],
+        "highest_rung_satisfied_independently": 0,
+        "capped": false,
+        "nothing_built": true,
+        "nothing_satisfied": true,
+        "only_excused": false,
+        "corpus_rung_state": "not measured"
+      }
+    },
+    {
+      "v1_class": "imageROI",
+      "veta_class": null,
+      "disposition": "UNMAPPED (needs a V_eta home)",
+      "migrator": false,
+      "source": "ndi",
+      "nonprod": false,
+      "gap": true,
+      "targets": [],
+      "decided_targets": [],
+      "decided_targets_source": null,
+      "decided_signoff": null,
+      "target_source": "unknown",
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_account": null,
+      "no_target_signoff": null,
+      "target_gap": true,
+      "build_state": {
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
+        "schema_targets_missing": [],
+        "migrator_emits_decided_targets": false,
+        "has_per_class_migrator": false,
+        "batch_pass_consumers": [],
+        "batch_pass_emits": {},
+        "batch_pass_emits_decided_targets": false,
+        "helper_consumers": [],
+        "helper_emits": {},
+        "helper_emits_decided_targets": false,
+        "emitted_by_migrator": null,
+        "emitted_by_targets": [],
+        "emitted_by_emits_decided_targets": false
+      },
+      "carried": [],
+      "second_pass": [],
+      "how": "",
+      "target_flags": "",
+      "decided_by_citation": null,
+      "decision_citations": [],
+      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "governance": {
+        "state": "proposed (not decided)",
+        "signoff": null,
+        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+      },
+      "stage": {
+        "unclassifiable": false,
+        "unclassifiable_why": null,
+        "reached": 0,
+        "reached_name": "source identified",
+        "blocked_by": 1,
+        "blocked_by_state": "no",
+        "ladder": [
+          {
+            "stage": 1,
+            "name": "a migrator CONSUMES it",
+            "state": "no",
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+          },
+          {
+            "stage": 2,
+            "name": "its decided target classes EXIST in the build",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+          },
+          {
+            "stage": 3,
+            "name": "the migrator emits THE DECIDED targets",
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+          },
+          {
+            "stage": 4,
+            "name": "CORPUS-PROVEN",
+            "state": "not measured",
+            "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
+          }
+        ],
+        "anomalies": [],
+        "highest_rung_satisfied_independently": 0,
+        "capped": false,
+        "nothing_built": true,
+        "nothing_satisfied": true,
+        "only_excused": false,
+        "corpus_rung_state": "not measured"
+      }
+    },
+    {
       "v1_class": "imageStack",
       "veta_class": null,
       "disposition": "consumed by migrator (no tombstone)",
@@ -22503,64 +22717,13 @@
       "second_pass": [],
       "how": "",
       "target_flags": "",
-      "decided_by_citation": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "bootstrap classes carried for now",
-        "resolved": true,
-        "line": 2973,
-        "kind": "Decided by",
-        "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
-        "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
-        "matches": 1,
-        "why": null,
-        "matched_name": "speed_tuning_bootstrap",
-        "matched_on": "v1_class"
-      },
-      "decision_citations": [
-        {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "bootstrap classes carried for now",
-          "resolved": true,
-          "line": 2973,
-          "kind": "Decided by",
-          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
-          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
-          "matches": 1,
-          "why": null,
-          "matched_name": "speed_tuning_bootstrap",
-          "matched_on": "v1_class"
-        },
-        {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "bootstrap speed tuning waits for a dataset",
-          "resolved": true,
-          "line": 2993,
-          "kind": "Decided by",
-          "decision": "\"C\" (to Claude's options for Waltham-Data-Science/did-schema#503's proposal for `speedtuning_bootstrap_calc` and `speed_tuning_bootstrap`: (a) one calculation, the bootstrap fits as a `sampled_body`, and `uncertainty` and `tests` lists added to `model_fit`; (b) the same with `indexes` carried as a v1 field; (c) defer until a dataset holds them; no corpus holds either class, VH-Lab/NDIcalc-vis-matlab#109) neither class gets a V_eta target now; both stay carried whole under carry-203 and carry-204 ([bootstrap classes carried for now]), which are already built, until a dataset that holds them is imported. The proposal on #503 (P1-P3) is kept as the starting point. Build pending: did-schema, DID-matlab. Tracked in: Waltham-Data-Science/did-schema#503.",
-          "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning",
-          "matches": 1,
-          "why": null,
-          "matched_name": "speed_tuning_bootstrap",
-          "matched_on": "v1_class"
-        }
-      ],
-      "governance_gap": null,
+      "decided_by_citation": null,
+      "decision_citations": [],
+      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
       "governance": {
-        "state": "decided",
-        "signoff": {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "bootstrap classes carried for now",
-          "resolved": true,
-          "line": 2973,
-          "kind": "Decided by",
-          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
-          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
-          "matches": 1,
-          "why": null,
-          "matched_name": "speed_tuning_bootstrap",
-          "matched_on": "v1_class"
-        },
-        "why": "the class cites `did_v2_go_forward_class_audit.md` [bootstrap classes carried for now] (as `speed_tuning_bootstrap`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2973. Re-resolved on every build (tools/decision_citations.py)"
+        "state": "proposed (not decided)",
+        "signoff": null,
+        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
       },
       "stage": {
         "unclassifiable": false,
@@ -22746,64 +22909,13 @@
       "second_pass": [],
       "how": "",
       "target_flags": "",
-      "decided_by_citation": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "tag": "bootstrap classes carried for now",
-        "resolved": true,
-        "line": 2973,
-        "kind": "Decided by",
-        "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
-        "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
-        "matches": 1,
-        "why": null,
-        "matched_name": "speedtuning_bootstrap_calc",
-        "matched_on": "v1_class"
-      },
-      "decision_citations": [
-        {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "bootstrap classes carried for now",
-          "resolved": true,
-          "line": 2973,
-          "kind": "Decided by",
-          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
-          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
-          "matches": 1,
-          "why": null,
-          "matched_name": "speedtuning_bootstrap_calc",
-          "matched_on": "v1_class"
-        },
-        {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "bootstrap speed tuning waits for a dataset",
-          "resolved": true,
-          "line": 2993,
-          "kind": "Decided by",
-          "decision": "\"C\" (to Claude's options for Waltham-Data-Science/did-schema#503's proposal for `speedtuning_bootstrap_calc` and `speed_tuning_bootstrap`: (a) one calculation, the bootstrap fits as a `sampled_body`, and `uncertainty` and `tests` lists added to `model_fit`; (b) the same with `indexes` carried as a v1 field; (c) defer until a dataset holds them; no corpus holds either class, VH-Lab/NDIcalc-vis-matlab#109) neither class gets a V_eta target now; both stay carried whole under carry-203 and carry-204 ([bootstrap classes carried for now]), which are already built, until a dataset that holds them is imported. The proposal on #503 (P1-P3) is kept as the starting point. Build pending: did-schema, DID-matlab. Tracked in: Waltham-Data-Science/did-schema#503.",
-          "anchor": "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning",
-          "matches": 1,
-          "why": null,
-          "matched_name": "speedtuning_bootstrap_calc",
-          "matched_on": "v1_class"
-        }
-      ],
-      "governance_gap": null,
+      "decided_by_citation": null,
+      "decision_citations": [],
+      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
       "governance": {
-        "state": "decided",
-        "signoff": {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "bootstrap classes carried for now",
-          "resolved": true,
-          "line": 2973,
-          "kind": "Decided by",
-          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
-          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
-          "matches": 1,
-          "why": null,
-          "matched_name": "speedtuning_bootstrap_calc",
-          "matched_on": "v1_class"
-        },
-        "why": "the class cites `did_v2_go_forward_class_audit.md` [bootstrap classes carried for now] (as `speedtuning_bootstrap_calc`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2973. Re-resolved on every build (tools/decision_citations.py)"
+        "state": "proposed (not decided)",
+        "signoff": null,
+        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
       },
       "stage": {
         "unclassifiable": false,

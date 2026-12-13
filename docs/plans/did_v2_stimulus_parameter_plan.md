@@ -305,3 +305,5 @@ RE-DERIVED 2026-11-09 (sibling lock's NDI `main` moved to `73f46d194` by [lock m
 RE-DERIVED 2026-12-01 (ndi_m_files, sibling lock moved for VH-Lab/NDI-matlab#1321: NDI `main` merged into `V2`; `check_prose_counts`): NDI `origin/main` at `dd4719689`: 1,391 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1391). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.
 
 RE-DERIVED 2026-12-07 (ndi_m_files, sibling lock moved to today's sibling heads, [move the NDIcalc-vis lock], did-schema #503; `check_prose_counts`): NDI `origin/main` at `55ac72c02`: 1,397 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1397). Only the denominator moved; 105 NDI templates, unchanged. Re-derive, do not quote.
+
+RE-DERIVED 2026-12-12 (ndi_m_files and ndi_templates, the lock's NDI `main` moved to 16989342, did-schema #546; `check_prose_counts`): NDI `origin/main` at `169893422`: 1,431 .m files (`git ls-tree -r origin/main | grep -c '\.m$'` = 1431) and **107 NDI templates** on origin/main (was 105; NDI-matlab #1370 added `imageFieldRegistration` and `imageROI`). Re-derive, do not quote.
