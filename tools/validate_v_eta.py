@@ -830,18 +830,20 @@ RULES = [
      lambda c: r16_value_inline_or_body(c["tree"])),
     ("R18 a nested quantity names its value class", lambda c: r18_quantity_references(c["tree"])),
     ("R19 a choice of value leaves can be told apart", lambda c: r19_leaf_choices(c["tree"])),
-    ("R20 the layout key is flat or absent", lambda c: r20_layout_key(c["meta"])),
+    ("R20 the layout key is gone", lambda c: r20_layout_key(c["meta"])),
 ]
 
 def r20_layout_key(meta):
-    """[layout key is flat or absent] (Jess Haley, 2026-12-02;
-    did_v2_go_forward_class_audit.md): the schema set's temporary `layout` key
-    in registry/did_schema_meta.json is absent (nested) or exactly "flat";
-    "nested", or any other value, is refused."""
-    if "layout" not in meta or meta["layout"] == "flat":
+    """[no nested v2; layout switch is temporary] (Jess Haley, 2026-12-01;
+    did_v2_go_forward_class_audit.md): every v2 document is flat, and the
+    switch window's `layout` key ([layout key is flat or absent], 2026-12-02)
+    is removed with the code that wrote nested v2 (did-schema #414). A
+    `layout` key in registry/did_schema_meta.json, with any value, is
+    refused."""
+    if "layout" not in meta:
         return 1, []
-    msg = (f"did_schema_meta.json: \"layout\" is {meta['layout']!r}; "
-           f"it is absent or exactly \"flat\" ([layout key is flat or absent])")
+    msg = (f"did_schema_meta.json: \"layout\" is {meta['layout']!r}; the key is "
+           f"gone: every v2 document is flat ([no nested v2; layout switch is temporary])")
     return 1, [msg]
 
 
