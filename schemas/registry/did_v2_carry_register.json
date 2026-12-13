@@ -3223,18 +3223,15 @@
       "fields": [
         "the whole document (no v2 target is decided for it)"
       ],
-      "when": "always: a v1 `speedtuning_bootstrap_calc` (NDIcalc-vis-matlab ca03e33 `ndi_common/database_documents/calc/speedtuning_bootstrap_calc.json`, added by VH-Lab/NDIcalc-vis-matlab#109) has no decided V_eta target; it is carried whole as v1 and counted rather than quarantined (DID-matlab +did2/+convert/noMigratorCarryRows.m)",
-      "kind": "needs_mapping",
+      "when": "always: a v1 `speedtuning_bootstrap_calc` (NDIcalc-vis-matlab ca03e33 `ndi_common/database_documents/calc/speedtuning_bootstrap_calc.json`, added by VH-Lab/NDIcalc-vis-matlab#109) has no v2 home: Jess Haley, 2026-12-10 [bootstrap speed tuning waits for a dataset] gives it no V_eta target until a dataset that holds one is imported (the proposal on Waltham-Data-Science/did-schema#503, P1-P3, is kept as the starting point), and under [corpora first] the document stays readable as v1 and is reported by id as deferred (DID-matlab +did2/+convert/noMigratorCarryRows.m). No corpus holds one (the writer, VH-Lab/NDIcalc-vis-matlab#109, is newer than every corpus).",
+      "kind": "awaiting_home",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "bootstrap classes carried for now"
+        "tag": "bootstrap speed tuning waits for a dataset"
       },
-      "homes": [
-        "a calculation under the tuning model plan (did_v2_tuning_model_plan.md), to be proposed in Waltham-Data-Science/did-schema#503"
-      ],
-      "decides": "the V_eta target of the class",
-      "resolved_by": "a decided target for the class (Waltham-Data-Science/did-schema#503)",
-      "kind_basis": "decided"
+      "issue": "Waltham-Data-Science/did-schema#535",
+      "home": "none: given when a dataset holds one ([bootstrap speed tuning waits for a dataset], [corpora first]); the starting point is the proposal on Waltham-Data-Science/did-schema#503 (one calculation, the bootstrap fits as a `sampled_body`)",
+      "kind_basis": "proposed"
     },
     {
       "id": "carry-205",
