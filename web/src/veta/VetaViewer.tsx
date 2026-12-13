@@ -89,7 +89,7 @@ export default function VetaViewer({ onOpenSchema }: Props) {
         <p className="registry-description">
           The go-forward V_eta class set, rendered directly from{" "}
           <code>schemas/did_v2/</code> at build time as an inheritance tree from{" "}
-          <code>base</code>. Nothing here is copied in: edit a schema, rebuild,
+          <code>document</code>. Nothing here is copied in: edit a schema, rebuild,
           and this page follows.
         </p>
         <Denominator model={MODEL} />
@@ -225,11 +225,11 @@ function Stat({ n, label, warn }: { n: number; label: string; warn?: boolean }) 
 // ---- the class tree -------------------------------------------------------
 //
 // Classes are drawn by inheritance, starting from the tree's roots (in V_eta,
-// only `base`). A class with several superclasses -- most leaves are
+// only `document`). A class with several superclasses -- most leaves are
 // `<direction>_observation` + `<value>` -- appears under EACH parent, and
 // says where else it sits, so no parent looks childless.
 //
-// A node's key is its path from the root ("base/data/statement"),
+// A node's key is its path from the root ("document/data/statement"),
 // because the same class can be open under one parent and closed under another.
 
 const SEP = "/";

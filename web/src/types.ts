@@ -296,7 +296,7 @@ export interface TopicsFile {
   set_version: string;
   notes?: string;
   // Top-level bare leaf classes (rendered without a folder at the root of
-  // the topic tree). Example: `base`.
+  // the topic tree). Example: `document`.
   classes?: string[];
   topics: TopicCategory[];
 }
