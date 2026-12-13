@@ -294,7 +294,7 @@ DENOMINATOR: 8 open class(es); 1 cite a decision line that exists. The decision 
 
 ## Every decision citation
 
-DENOMINATOR: 88 class(es) cite 114 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 90 class(es) cite 118 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -361,6 +361,8 @@ DENOMINATOR: 88 class(es) cite 114 decision line(s); 0 citation(s) do not resolv
 | `spatialGeneExpressionPyramid` | consumed by migrator (no tombstone) | 5 of 5 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `spatialGeneExpressionROI` | consumed by migrator (no tombstone) | 2 of 2 | [spatial ROI is an outline]. "Decided by Jess Haley, 2026-11-09 [spatial ROI is an" (did_v2_spatial_transcriptomics_plan.md:657). |
 | `spatialGeneExpressionTiles` | consumed by migrator (no tombstone) | 1 of 1 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
+| `speed_tuning_bootstrap` | UNMAPPED (needs a V_eta home) | no target recorded | [bootstrap classes carried for now]. "Decided by Jess Haley, 2026-12-09 [bootstrap classes" (did_v2_go_forward_class_audit.md:2973).; [bootstrap speed tuning waits for a dataset]. "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning" (did_v2_go_forward_class_audit.md:2993). |
+| `speedtuning_bootstrap_calc` | UNMAPPED (needs a V_eta home) | no target recorded | [bootstrap classes carried for now]. "Decided by Jess Haley, 2026-12-09 [bootstrap classes" (did_v2_go_forward_class_audit.md:2973).; [bootstrap speed tuning waits for a dataset]. "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning" (did_v2_go_forward_class_audit.md:2993). |
 | `spike_clusters` | consumed by migrator (no tombstone) | no target recorded | [spike clusters wait for a dataset]. "Decided by Jess Haley, 2026-11-19 [spike clusters wait for" (did_v2_go_forward_class_audit.md:2105).; [unbuilt spike classes carry as needs home]. "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes" (did_v2_go_forward_class_audit.md:1424). |
 | `spike_extraction_parameters` | consumed by migrator (no tombstone) | 1 of 1 | [spike processing parameters]. "TEAM-SIGN-OFF [spike processing parameters]: jess" (did_v2_method_parameters_plan.md:32). |
 | `spike_extraction_parameters_modification` | consumed by migrator (no tombstone) | 1 of 1 | [spike processing parameters]. "TEAM-SIGN-OFF [spike processing parameters]: jess" (did_v2_method_parameters_plan.md:32). |
@@ -392,7 +394,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1410 decision line(s) accepted, 2 rejected; 67 cited by a class, 1343 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1410 decision line(s) accepted, 2 rejected; 69 cited by a class, 1341 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1434,7 +1436,6 @@ field). If one decides a class's disposition, that class should cite it.
 - builder test terms substituted. "Decided by Jess Haley, 2026-12-09 [builder test terms" (did_v2_go_forward_class_audit.md:2967).
 - #91 superseded. "Decided by Jess Haley, 2026-12-09 [#91 superseded]" (did_v2_go_forward_class_audit.md:2969).
 - control rule fields carried. "Decided by Jess Haley, 2026-12-09 [control rule fields" (did_v2_go_forward_class_audit.md:2971).
-- bootstrap classes carried for now. "Decided by Jess Haley, 2026-12-09 [bootstrap classes" (did_v2_go_forward_class_audit.md:2973).
 - probe_geometry row corrected. "Decided by Jess Haley, 2026-12-09 [probe_geometry row" (did_v2_go_forward_class_audit.md:2975).
 - presentation and control pairing variables. "Decided by Jess Haley, 2026-12-09 [presentation and control" (did_v2_go_forward_class_audit.md:2977).
 - camera recordings carried until a dataset holds them. "Decided by Jess Haley, 2026-12-10 [camera recordings" (did_v2_go_forward_class_audit.md:2979).
@@ -1443,7 +1444,6 @@ field). If one decides a class's disposition, that class should cite it.
 - getsubjects is organisms and cultures. "Decided by Jess Haley, 2026-12-10 [getsubjects is organisms" (did_v2_go_forward_class_audit.md:2987).
 - v1 reads cache part_of parents and group members. "Decided by Jess Haley, 2026-12-10 [v1 reads cache part_of" (did_v2_go_forward_class_audit.md:2989).
 - v2fr fit table waits for a dataset. "Decided by Jess Haley, 2026-12-10 [v2fr fit table waits for" (did_v2_go_forward_class_audit.md:2991).
-- bootstrap speed tuning waits for a dataset. "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning" (did_v2_go_forward_class_audit.md:2993).
 - unnamed-entity carry runs after the second pass. "Decided by Jess Haley, 2026-12-10 [unnamed-entity carry" (did_v2_go_forward_class_audit.md:2995).
 - a bare-date manipulation belongs to its entity's sessions. "Decided by Jess Haley, 2026-12-10 [a bare-date manipulation" (did_v2_go_forward_class_audit.md:2997).
 - DID Dab test reads only Dabrowska. "Decided by Jess Haley, 2026-12-10 [DID Dab test reads only" (did_v2_go_forward_class_audit.md:2999).

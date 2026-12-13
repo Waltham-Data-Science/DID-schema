@@ -294,6 +294,17 @@ CITATIONS = {
     "spike_clusters": [(_GFA, "spike clusters wait for a dataset"),
                        (_GFA, "unbuilt spike classes carry as needs home")],
     "SpikeInterfaceSortingOutputs": [(_GFA, "spike interface sorting carried as v1")],
+    # ADDED 2026-12-12 (Waltham-Data-Science/did-schema#503): the two
+    # NDIcalc-vis-matlab classes the lock move added ([move the NDIcalc-vis
+    # lock]). Both lines name both classes; the second gives neither a V_eta
+    # target until a dataset holds one. `speed_tuning_bootstrap` is only ever
+    # the section of `speedtuning_bootstrap_calc`, so a standalone one is
+    # malformed ([section-only classes fold in] names it by its rule, not by
+    # name, so it is not cited).
+    "speedtuning_bootstrap_calc": [(_GFA, "bootstrap classes carried for now"),
+                                   (_GFA, "bootstrap speed tuning waits for a dataset")],
+    "speed_tuning_bootstrap": [(_GFA, "bootstrap classes carried for now"),
+                               (_GFA, "bootstrap speed tuning waits for a dataset")],
     # Supersedes [transfer method keeps its node] and the transfer cases of
     # [broken transfer values are malformed] for the generic stage.
     "treatment_transfer": [(_GFA, "treatment transfer stays v1")],
