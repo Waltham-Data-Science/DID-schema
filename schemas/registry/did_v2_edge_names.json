@@ -258,18 +258,6 @@
             "meaning": "The device entity that sensed or acted on the subject of an observation or manipulation (the agent role; `entity_id` is the patient).",
             "status": "Proposed (not decided)"
         },
-        "interaction_id": {
-            "classes": [
-                "purpose"
-            ],
-            "must_refer_to": {
-                "purpose": [
-                    "interaction"
-                ]
-            },
-            "meaning": "An interaction a purpose applies to.",
-            "status": "Proposed (not decided)"
-        },
         "interpreter_id": {
             "classes": [
                 "interaction"

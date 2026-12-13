@@ -19,8 +19,7 @@
             "name": "annotations",
             "description": "Annotation families: curatorial classifications such as group membership.",
             "classes": [
-                "group_assignment",
-                "purpose"
+                "group_assignment"
             ],
             "topics": []
         },

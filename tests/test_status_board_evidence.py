@@ -103,9 +103,10 @@ def test_in_progress_is_a_declaration_not_a_measurement():
     """
     # The open set was EMPTY from 2026-11-19 ([retired classes leave V2] step
     # 3) to 2026-12-11, when `purpose` retired ([purpose retires], Jess Haley,
-    # did_v2_go_forward_class_audit.md): it is a retire class in retiring/,
-    # kept loadable until the siblings' readers stop naming it, so it is open
-    # by declaration. Pinned as the state, so any other class reopened by hand
+    # did_v2_go_forward_class_audit.md): it was a retire class in retiring/,
+    # kept loadable until the siblings' readers stopped naming it, so it was
+    # open by declaration; its file was deleted on 2026-12-13 once DID-matlab
+    # stopped reading it ([retired classes leave V2]). Pinned as the state, so any other class reopened by hand
     # shows here and must carry the disposition_note saying what is open.
     # `demo` joined it on 2026-12-11 ([demo class retires; v1 demo deferred],
     # Jess Haley, did_v2_go_forward_class_audit.md): retired into retiring/,
@@ -119,8 +120,7 @@ def test_in_progress_is_a_declaration_not_a_measurement():
         idx = {s["class_name"]: s for s in json.load(fh)["schemas"]}
     assert len(idx) > 0, "the index lists no class -- this sweep read nothing"
     # each open class's note names the decision that retired it
-    retired_by = {"purpose": "[purpose retires]",
-                  "demo": "[demo class retires; v1 demo deferred]",
+    retired_by = {"demo": "[demo class retires; v1 demo deferred]",
                   "acquisition_configuration": "[DAQ setup is statements about the rig]",
                   "acquisition_reader": "[DAQ setup is statements about the rig]",
                   "epoch_file_pattern": "[DAQ setup is statements about the rig]",

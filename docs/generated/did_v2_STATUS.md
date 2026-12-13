@@ -14,23 +14,23 @@ else is **Proposed (not decided)**, whatever any prose says.
 
 | | count |
 |---|---|
-| target classes | 91 |
+| target classes | 90 |
 | settled (persist) | 83 |
-| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 8 |
+| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 7 |
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |
-| **open classes in all** | **8** |
-| &nbsp;&nbsp;decided (cites a decision line), awaiting build | 1 |
+| **open classes in all** | **7** |
+| &nbsp;&nbsp;decided (cites a decision line), awaiting build | 0 |
 | &nbsp;&nbsp;**proposed (not decided), awaiting review** | **7** |
 
 | open-class BUILD/PROOF state (derived, see below) | count |
 |---|---|
-| (a) nothing built (the decision state is a separate column) | 1 |
+| (a) nothing built (the decision state is a separate column) | 0 |
 | (b) built, awaiting corpus proof | 7 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
 
-## What is actually left on the 8 open classes
+## What is actually left on the 7 open classes
 
 `in_progress` is a HAND-WRITTEN DECLARATION: every one of these classes is
 open because its hand-written `disposition` in `schemas/registry/did_v2_class_dispositions.json` is
@@ -53,7 +53,7 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: migrator lines inspected | 120767 |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 58347 |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | 62420 |
-| build: classes queried | 8 |
+| build: classes queried | 7 |
 | build: open classes MINTED as a document class | 6 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 6 |
 | build: &nbsp;&nbsp;-- open classes minted in a batch post-pass (rows overlap) | 0 |
@@ -72,11 +72,11 @@ an `unconverted_count`, so **state (c) cannot be reached by any class in**
 key measured nothing; its silence is not a zero. Point `--census` at a
 directory of corpus reports, or run the DID-matlab corpus gate.
 
-### Where the 8 open classes sit
+### Where the 7 open classes sit
 
 | state | classes |
 |---|---|
-| (a) nothing built (the decision state is a separate column) | 1 |
+| (a) nothing built (the decision state is a separate column) | 0 |
 | (b) built, awaiting corpus proof | 7 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
@@ -254,11 +254,6 @@ post-pass -- so no cell in this table is an undifferentiated count.
 | `demo` | proposed (not decided) | (b) | 2 consuming reference(s) (2 batch post-pass) | - | - | 1 (0+1) | 31 (17+14) | n/a -- not measured |
 | `epoch_file_pattern` | proposed (not decided) | (b) | 1 consuming reference(s) (1 batch post-pass); minted as a document class at 1 site(s) (1 per-document migrator) | 1 (1+0) | - | 8 (3+5) | 23 (19+4) | n/a -- not measured |
 | `epoch_parameter_reader` | proposed (not decided) | (b) | 1 consuming reference(s) (1 batch post-pass); minted as a document class at 1 site(s) (1 per-document migrator) | 1 (1+0) | - | 4 (1+3) | 8 (5+3) | n/a -- not measured |
-| `purpose` | decided | (a) | *none* | - | - | 1 (1+0) | 31 (25+6) | n/a -- not measured |
-
-#### (a) nothing built (the decision state is a separate column) -- 1
-
-- `purpose` (decided) -- NAMED as a string value at 1 site(s), per-document migrator: `DID-matlab:migrators_j/session.m:131 (named)`; mentioned in 25 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/Contents.m:391 (comment_mention)`, `DID-matlab:migrators_j/daqmetadatareader.m:151 (comment_mention)`, `DID-matlab:migrators_j/daqreader.m:166 (comment_mention)`, `DID-matlab:migrators_j/daqsystem.m:394 (comment_mention)`, `DID-matlab:migrators_j/electrode_offset_voltage.m:126 (comment_mention)`, `DID-matlab:migrators_j/filenavigator.m:108 (comment_mention)` ...; mentioned in 6 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/epochMint.m:336 (comment_mention)`, `DID-matlab:convert/epochMint.m:3756 (comment_mention)`, `DID-matlab:convert/resolveDatasetEntities.m:80 (comment_mention)`, `DID-matlab:convert/resolveDeferredBaths.m:182 (comment_mention)`, `DID-matlab:convert/resolveOpenmindsCitations.m:1072 (comment_mention)`, `DID-matlab:convert/v1_to_v2.m:1217 (comment_mention)`
 
 #### (b) built, awaiting corpus proof -- 7
 
@@ -272,7 +267,7 @@ post-pass -- so no cell in this table is an undifferentiated count.
 
 ## Proposed (not decided) -- awaiting review
 
-DENOMINATOR: 8 open class(es); 7 cite no decision line that resolves.
+DENOMINATOR: 7 open class(es); 7 cite no decision line that resolves.
 
 | class | citations that did not resolve |
 |---|---|
@@ -286,15 +281,11 @@ DENOMINATOR: 8 open class(es); 7 cite no decision line that resolves.
 
 ## Decided, awaiting build -- the open classes
 
-DENOMINATOR: 8 open class(es); 1 cite a decision line that exists. The decision column is the line's own text, not a summary.
-
-| class | targets built | decided in | decision |
-|---|---|---|---|
-| `purpose` | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9). | jess, 2026-08-09 -- `binaryseries_parameters` folds into the data_body model and is retired (its `time_type` is the time axis's new `datum_type`, its `data_type` the statement's, `data_dim` the axis count, `samples_re...` |
+DENOMINATOR: 7 open class(es); 0 cite a decision line that exists. The decision column is the line's own text, not a summary.
 
 ## Every decision citation
 
-DENOMINATOR: 90 class(es) cite 118 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 89 class(es) cite 116 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -351,7 +342,6 @@ DENOMINATOR: 90 class(es) cite 118 decision line(s); 0 citation(s) do not resolv
 | `probe_geometry` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `projectvar` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [carried v1 validates against NDI templates]. "Decided by Jess Haley, 2026-10-27 [carried v1 validates" (did_v2_go_forward_class_audit.md:1504). |
-| `purpose` | retire | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [purpose class]. "Decided by Jess Haley, 2026-10-27 [purpose class]: (" (did_v2_go_forward_class_audit.md:1566). |
 | `pyraview` | consumed by migrator (no tombstone) | 1 of 1 | [raw recording observation]. "TEAM-SIGN-OFF [raw recording observation]" (did_v2_recording_observation_plan.md:99).; [pyraview levels, amends the 2026-08-13 pyraview pyramid confirmation]. "TEAM-SIGN-OFF [pyraview levels, amends the 2026-08-13" (did_v2_recording_observation_plan.md:111). |
 | `session` | consumed by migrator (no tombstone) | 1 of 1 | [session]. "TEAM-SIGN-OFF [session]: jess@walthamdatascience.com /" (did_v2_go_forward_class_audit.md:664). |
 | `simple_calc` | consumed by migrator (no tombstone) | no target recorded | [simple_calc carries as needs home]. "Decided by Jess Haley, 2026-10-27 [simple_calc carries as" (did_v2_go_forward_class_audit.md:1438). |
@@ -394,7 +384,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1410 decision line(s) accepted, 2 rejected; 69 cited by a class, 1341 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1410 decision line(s) accepted, 2 rejected; 68 cited by a class, 1342 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -752,6 +742,7 @@ field). If one decides a class's disposition, that class should cite it.
 - binaryseries parameters fold as decided. "Decided by Jess Haley, 2026-10-27 [binaryseries parameters" (did_v2_go_forward_class_audit.md:1558).
 - Guard A amended. "Decided by Jess Haley, 2026-10-27 [Guard A amended]: (" (did_v2_go_forward_class_audit.md:1560).
 - documents without base carry. "Decided by Jess Haley, 2026-10-27 [documents without base" (did_v2_go_forward_class_audit.md:1562).
+- purpose class. "Decided by Jess Haley, 2026-10-27 [purpose class]: (" (did_v2_go_forward_class_audit.md:1566).
 - redeclarations only narrow. "Decided by Jess Haley, 2026-10-27 [redeclarations only" (did_v2_go_forward_class_audit.md:1568).
 - no value rollup now. "Decided by Jess Haley, 2026-10-27 [no value rollup now]: (" (did_v2_go_forward_class_audit.md:1570).
 - ngrid migrates to sampled bodies. "Decided by Jess Haley, 2026-10-27 [ngrid migrates to" (did_v2_go_forward_class_audit.md:1572).

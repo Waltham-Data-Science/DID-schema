@@ -1700,7 +1700,8 @@ def test_numbered_edge_families_declare_cardinality():
             "describe a family")
         if "max_count" in dep:
             assert dep["max_count"] >= max(dep["min_count"], 1)
-    # the spine and the purpose edge are the two that must be PRESENT
+    # the spine is the edge that must be PRESENT (the purpose edge left with
+    # its class: [purpose retires], Jess Haley, 2026-12-11)
     required = {(c, d["name"]) for c, d in fams if d["min_count"] >= 1}
     # An interaction's time: the edge's min_count 1, or, once a time may be
     # inline (#306 step 2), the rule interaction_has_time that replaces it
@@ -1709,7 +1710,6 @@ def test_numbered_edge_families_declare_cardinality():
     interaction_rules = {r["name"] for r in RECORDS["interaction"][1].get("rules", [])}
     assert (("interaction", "time_reference_id") in required
             or "interaction_has_time" in interaction_rules)
-    assert ("purpose", "interaction_id") in required
     # (syncgraph, whose syncrule_id_# NDI lets be empty, was deleted 2026-10-30
     # with the retire classes nothing passes through.)
 
@@ -2518,7 +2518,8 @@ _PIVOT_BINDINGS = [
     ("statement", "variable"),
     # the bound term inside the `method` block since 2026-10-21 (did_v2_method_plan.md)
     ("interaction", "method.term"),
-    ("purpose", "purpose"),   # interaction_purpose until [purpose renamed now]
+    # `purpose.purpose` left with its class ([purpose retires], Jess Haley,
+    # 2026-12-11, did_v2_go_forward_class_audit.md)
 ]
 
 
@@ -2536,12 +2537,11 @@ def _pivot_field(d, dotted):
 # The strength each pivot binding is at. `statement.variable` moved to
 # `required` under Jess Haley's decision of 2026-12-01 (did_v2_go_forward_class_audit.md
 # [every variable binding required]), after every bound variable slot was
-# measured on the corpora; `method.term` and `purpose` are not variables and
-# stay `preferred`.
+# measured on the corpora; `method.term` is not a variable and stays
+# `preferred`. (`purpose.purpose` left with its class, [purpose retires].)
 _PIVOT_STRENGTH = {
     ("statement", "variable"): "required",
     ("interaction", "method.term"): "preferred",
-    ("purpose", "purpose"): "preferred",
 }
 
 
@@ -3252,27 +3252,16 @@ def test_openminds_stimulus_passthrough_keeps_the_second_pass_join_keys():
     assert rows["carry-165"]["v1_class"] == "openminds_stimulus", (
         "carry-165 is the row that carries every openminds_stimulus as v1")
 
-    # The destination the sign-off names must exist, and must not be emittable
-    # with a blank required edge -- which is the standing reason the build stays
-    # a second pass rather than a pass-1 migrator.
-    # `interaction_purpose` was renamed `purpose` ([purpose class], built by
-    # [purpose renamed now], did_v2_go_forward_class_audit.md, 2026-10-31).
-    assert "purpose" in RECORDS, (
-        "the signed destination for these 635 documents no longer exists")
+    # INVERTED 2026-12-13, not deleted. This pinned that the destination the
+    # sign-off named (`interaction_purpose`, renamed `purpose` by [purpose
+    # class]) existed. [purpose retires] (Jess Haley, 2026-12-11,
+    # did_v2_go_forward_class_audit.md) supersedes [purpose class] and [purpose
+    # written by the dataset map]: the class retires, and its file is deleted
+    # once no sibling reads it ([retired classes leave V2]). What must hold now:
+    # neither name is a class, both are known to the tools as retired or renamed.
+    assert "purpose" not in RECORDS, "the retired purpose class came back"
     assert "interaction_purpose" not in RECORDS, "the rename is a move, not a copy"
-    ip = {d["name"]: d for d in RECORDS["purpose"][1]["depends_on"]}
-    assert ip["interaction_id"]["min_count"] >= 1, (
-        "interaction_id is REQUIRED, so a pass that cannot resolve an "
-        "interaction must pass through rather than emit a blank edge")
-    purpose = next(f for f in RECORDS["purpose"][1]["fields"]
-                   if f["name"] == "purpose")
-    # [notes on three classes]: its one free-text field is `notes`, as on statement
-    own = {f["name"] for f in RECORDS["purpose"][1]["fields"]}
-    assert "notes" in own and "comment" not in own, sorted(own)
-    assert purpose["mustBeScalar"] is True, (
-        "one purpose per document is what keeps the v1 and V_eta counts equal at "
-        "635: an epoch carrying two approach names was two v1 documents and "
-        "becomes two purpose documents")
+    assert "purpose" in veta_record.RETIRED_CLASSES
 
 
 def test_acquisition_epoch_declares_the_vhsb_payload():

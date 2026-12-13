@@ -463,16 +463,17 @@ def test_the_three_pivot_fields_declare_a_checkable_shape():
     VH-Lab/ndi-ontology-matlab, 2c19bf24c)."""
     # `interaction.method` became the block `method: {term, parameters}` on
     # 2026-10-21 (did_v2_method_plan.md); the bound term is now `method.term`.
+    # `purpose.purpose` left with its class ([purpose retires], Jess Haley,
+    # 2026-12-11, did_v2_go_forward_class_audit.md).
     want = {("statement", "variable"),
-            ("interaction", "method.term"),
-            ("purpose", "purpose")}
+            ("interaction", "method.term")}
     got = {(i["class"], i["field"]): i for i in LIVE["inventory"]}
     assert want <= set(got), sorted(got)
     for key in want:
         assert got[key]["shape"] == "node_form", got[key]
         # statement.variable is `required` since Jess Haley's decision of
         # 2026-12-01 (did_v2_go_forward_class_audit.md [every variable binding
-        # required]); the other two are not variables and stay `preferred`.
+        # required]); `method.term` is not a variable and stays `preferred`.
         want_strength = "required" if key == ("statement", "variable") else "preferred"
         assert got[key]["strength"] == want_strength, (got[key], want_strength)
     unenforceable = {(e["class"], e["field"])
