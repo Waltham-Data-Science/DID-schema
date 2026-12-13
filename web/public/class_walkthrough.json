@@ -237,7 +237,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 373,
+        "line": 374,
         "spelling": "base",
         "text": "if ~isfield(b, 'base') && isfield(b, 'id')"
        }
@@ -268,18 +268,6 @@
       ]
      },
      {
-      "pass": "epochIndex",
-      "path": "src/did/+did2/+convert/epochIndex.m",
-      "site_count": 1,
-      "sites": [
-       {
-        "line": 798,
-        "spelling": "base",
-        "text": "if ~isfield(b, 'base') || ~isstruct(b.base) || ~isscalar(b.base) ..."
-       }
-      ]
-     },
-     {
       "pass": "epochMint",
       "path": "src/did/+did2/+convert/epochMint.m",
       "site_count": 8,
@@ -305,22 +293,22 @@
         "text": "struct('base', struct('id', f))));"
        },
        {
-        "line": 4226,
+        "line": 4227,
         "spelling": "base",
         "text": "if ~isfield(b, 'base') || ~isstruct(b.base) || ~isfield(b.base, name); return; end"
        },
        {
-        "line": 4236,
+        "line": 4238,
         "spelling": "base",
         "text": "tf = isstruct(b) && isscalar(b) && ~isfield(b, 'base') && isfield(b, 'id');"
        },
        {
-        "line": 4656,
+        "line": 4658,
         "spelling": "base",
         "text": "if ~isstruct(body) || ~isfield(body, 'base') || ~isstruct(body.base)"
        },
        {
-        "line": 4682,
+        "line": 4688,
         "spelling": "base",
         "text": "if ~isfield(b, 'base') || ~isstruct(b.base) || ~isscalar(b.base) ..."
        }
@@ -349,27 +337,27 @@
         "text": "&& ~any(strcmp(fns{k}, {'base', 'document_class', 'files', 'depends_on'}))"
        },
        {
-        "line": 1544,
+        "line": 1545,
         "spelling": "base",
         "text": "tf = isstruct(b) && isscalar(b) && ~isfield(b, 'base') && isfield(b, 'id');"
        },
        {
-        "line": 1828,
+        "line": 1840,
         "spelling": "base",
         "text": "if isstruct(src) && ((isfield(src, 'base') && isstruct(src.base)) || isfield(src, 'id'))"
        },
        {
-        "line": 1853,
+        "line": 1865,
         "spelling": "base",
         "text": "if isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 1939,
+        "line": 1951,
         "spelling": "base",
         "text": "if isstruct(body) && isscalar(body) && ~isfield(body, 'base') && isfield(body, 'id')"
        },
        {
-        "line": 1951,
+        "line": 1963,
         "spelling": "base",
         "text": "if ~isstruct(body) || ~isfield(body, 'base') || ~isstruct(body.base)"
        }
@@ -393,7 +381,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 54,
+        "line": 55,
         "spelling": "base",
         "text": "elseif ~isfield(b, 'base') && isfield(b, 'id')"
        }
@@ -470,7 +458,7 @@
         "text": "if isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 797,
+        "line": 798,
         "spelling": "base",
         "text": "if ~isfield(b, 'base') || ~isstruct(b.base) || ~isscalar(b.base) ..."
        }
@@ -482,7 +470,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 454,
+        "line": 451,
         "spelling": "base",
         "text": "if isfield(p, 'base') && isstruct(p.base) && isscalar(p.base) && isfield(p.base, 'name')"
        }
@@ -516,12 +504,12 @@
         "text": "elseif isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 5363,
+        "line": 5364,
         "spelling": "base",
         "text": "tf = isstruct(b) && isscalar(b) && ~isfield(b, 'base') && isfield(b, 'id');"
        },
        {
-        "line": 5651,
+        "line": 5652,
         "spelling": "base",
         "text": "sprintf('epoch time %s on %s', clk, owner), struct('base', struct('id', frame))));"
        }
@@ -565,7 +553,7 @@
         "text": "elseif isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 1274,
+        "line": 1275,
         "spelling": "base",
         "text": "tf = isstruct(b) && isscalar(b) && ~isfield(b, 'base') && isfield(b, 'id');"
        }
@@ -604,7 +592,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 96,
+        "line": 97,
         "spelling": "base",
         "text": "if ~isstruct(b) || ~isfield(b, 'document_class') || ~isfield(b, 'base') ..."
        }
@@ -662,37 +650,37 @@
         "text": "if ~isfield(b, 'base') && isfield(b, 'id')"
        },
        {
-        "line": 1494,
+        "line": 1498,
         "spelling": "base",
         "text": "&& isfield(body, 'base') && ~did2.convert.isEmptyBlock(body.ndi_document);"
        },
        {
-        "line": 1698,
+        "line": 1702,
         "spelling": "base",
         "text": "if ~isfield(body, 'base') || ~isstruct(body.base) || ~isscalar(body.base)"
        },
        {
-        "line": 1723,
+        "line": 1728,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isscalar(body.base) ..."
        },
        {
-        "line": 1955,
+        "line": 1960,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'session_id') ..."
        },
        {
-        "line": 2182,
+        "line": 2187,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'session_id')"
        },
        {
-        "line": 2191,
+        "line": 2197,
         "spelling": "base",
         "text": "if ~isfield(m, 'base') || ~isstruct(m.base) || ~isfield(m.base, 'session_id') ..."
        },
        {
-        "line": 2334,
+        "line": 2340,
         "spelling": "base",
         "text": "if isstruct(body) && isscalar(body) && ~isfield(body, 'base') && isfield(body, 'id')"
        }
@@ -1231,7 +1219,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2042,
+        "line": 2047,
         "spelling": "control_stimulus_ids",
         "text": "'control_stimulus_ids', 'openminds_stimulus'};"
        }
@@ -1332,12 +1320,12 @@
         "text": "&& ~contains(b, '\"daqsystem\"') && ~contains(b, '\"daqmetadatareader\"') ..."
        },
        {
-        "line": 118,
+        "line": 119,
         "spelling": "daqmetadatareader",
         "text": "case 'daqmetadatareader'"
        },
        {
-        "line": 120,
+        "line": 121,
         "spelling": "daqmetadatareader",
         "text": "if isfield(b, 'daqmetadatareader') && isstruct(b.daqmetadatareader)"
        }
@@ -1468,7 +1456,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2041,
+        "line": 2046,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "handedOn = {'stimulus_presentation', 'daqmetadatareader_epochdata_ingested', ..."
        }
@@ -1546,12 +1534,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 109,
+        "line": 110,
         "spelling": "daqreader",
         "text": "case {'daqreader', 'daqreader_ndr'}"
        },
        {
-        "line": 111,
+        "line": 112,
         "spelling": "daqreader",
         "text": "if isfield(b, 'daqreader')"
        }
@@ -1967,12 +1955,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 109,
+        "line": 110,
         "spelling": "daqreader_ndr",
         "text": "case {'daqreader', 'daqreader_ndr'}"
        },
        {
-        "line": 114,
+        "line": 115,
         "spelling": "daqreader_ndr",
         "text": "if isfield(b, 'daqreader_ndr')"
        }
@@ -2072,12 +2060,12 @@
         "text": "&& ~contains(b, '\"daqsystem\"') && ~contains(b, '\"daqmetadatareader\"') ..."
        },
        {
-        "line": 136,
+        "line": 137,
         "spelling": "daqsystem",
         "text": "case 'daqsystem'"
        },
        {
-        "line": 142,
+        "line": 143,
         "spelling": "daqsystem",
         "text": "if isfield(b, 'daqsystem') && isstruct(b.daqsystem) && isscalar(b.daqsystem)"
        }
@@ -2236,17 +2224,17 @@
       "site_count": 3,
       "sites": [
        {
-        "line": 2173,
+        "line": 2178,
         "spelling": "dataset_session_info",
         "text": "isList = cellfun(@(c) ischar(c) && strcmp(c, 'dataset_session_info'), cls);"
        },
        {
-        "line": 2177,
+        "line": 2182,
         "spelling": "dataset_session_info",
         "text": "if isfield(body, 'dataset_session_info') && isstruct(body.dataset_session_info) ..."
        },
        {
-        "line": 2178,
+        "line": 2183,
         "spelling": "dataset_session_info",
         "text": "&& isfield(body.dataset_session_info, 'dataset_session_info')"
        }
@@ -2897,12 +2885,12 @@
         "text": "held{end+1} = struct('id', docIds{k}, 'element', el); %#ok<AGROW>"
        },
        {
-        "line": 5515,
+        "line": 5516,
         "spelling": "element",
         "text": "if isempty(b) || isempty(docIds{k}) || ~strcmp(classOf{k}, 'element') ..."
        },
        {
-        "line": 5517,
+        "line": 5518,
         "spelling": "element",
         "text": "|| ~isfield(b, 'element') || ~isstruct(b.element) || ~isfield(b.element, 'name')"
        }
@@ -2919,7 +2907,7 @@
         "text": "if strcmp(className, 'element') && ~carried"
        },
        {
-        "line": 1890,
+        "line": 1895,
         "spelling": "element",
         "text": "e = find(done & strcmp(ids, elementId) & strcmp(cls, 'element'), 1);"
        }
@@ -3025,7 +3013,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 4757,
+        "line": 4763,
         "spelling": "element_epoch",
         "text": "tf = strcmp(className, 'acquisition_epoch') || (strcmp(className, 'element_epoch') ..."
        }
@@ -3086,7 +3074,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 5555,
+        "line": 5556,
         "spelling": "element_epoch",
         "text": "tf = strcmp(className, 'acquisition_epoch') || (strcmp(className, 'element_epoch') ..."
        }
@@ -3235,7 +3223,7 @@
         "text": "LATER_STEP_CLASSES = {'ensemble', 'generic_file'};"
        },
        {
-        "line": 1579,
+        "line": 1583,
         "spelling": "ensemble",
         "text": "if strcmp(r.class_name, 'ensemble')"
        }
@@ -3400,12 +3388,12 @@
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 4503,
+        "line": 4505,
         "spelling": "epochfiles_ingested",
         "text": "case 'epochfiles_ingested'"
        },
        {
-        "line": 4504,
+        "line": 4506,
         "spelling": "epochfiles_ingested",
         "text": "if ~isfield(b, 'epochfiles_ingested') || ~isstruct(b.epochfiles_ingested)"
        }
@@ -3748,12 +3736,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 1585,
+        "line": 1586,
         "spelling": "file_reference",
         "text": "blk = blockOf(rec, 'file_reference');"
        },
        {
-        "line": 1587,
+        "line": 1588,
         "spelling": "fileReference",
         "text": "blk = blockOf(rec, 'fileReference');"
        }
@@ -3878,7 +3866,7 @@
         "text": "if ~contains(b, '\"filenavigator\"') && ~contains(b, '\"daqreader') ..."
        },
        {
-        "line": 103,
+        "line": 104,
         "spelling": "filenavigator",
         "text": "case 'filenavigator'"
        }
@@ -5624,7 +5612,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 1947,
+        "line": 1952,
         "spelling": "metadata_editor",
         "text": "isForm = cellfun(@(c) ischar(c) && strcmp(c, 'metadata_editor'), cls);"
        }
@@ -6598,7 +6586,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2042,
+        "line": 2047,
         "spelling": "openminds_stimulus",
         "text": "'control_stimulus_ids', 'openminds_stimulus'};"
        }
@@ -7556,12 +7544,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 395,
+        "line": 392,
         "spelling": "session",
         "text": "tf = strcmp(className, 'session');"
        },
        {
-        "line": 399,
+        "line": 396,
         "spelling": "session",
         "text": "tf = isstruct(t) && did2.build.isVocabulary(t, 'entity_type', 'session');   % by node (L2)"
        }
@@ -7687,12 +7675,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 2187,
+        "line": 2192,
         "spelling": "session_in_a_dataset",
         "text": "if ~strcmp(cls{j}, 'session_in_a_dataset')"
        },
        {
-        "line": 2193,
+        "line": 2199,
         "spelling": "session_in_a_dataset",
         "text": "|| ~isfield(m, 'session_in_a_dataset') || ~isstruct(m.session_in_a_dataset)"
        }
@@ -9587,7 +9575,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2041,
+        "line": 2046,
         "spelling": "stimulus_presentation",
         "text": "handedOn = {'stimulus_presentation', 'daqmetadatareader_epochdata_ingested', ..."
        }
@@ -10583,12 +10571,12 @@
         "text": "&& ~contains(b, '\"syncrule\"')"
        },
        {
-        "line": 125,
+        "line": 126,
         "spelling": "syncrule",
         "text": "case 'syncrule'"
        },
        {
-        "line": 128,
+        "line": 129,
         "spelling": "syncrule",
         "text": "if isfield(b, 'syncrule') && isstruct(b.syncrule) && isscalar(b.syncrule)"
        }

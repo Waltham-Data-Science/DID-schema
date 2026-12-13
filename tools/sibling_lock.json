@@ -5,13 +5,13 @@
         "DID-matlab": {
             "url": "https://github.com/VH-Lab/DID-matlab.git",
             "head_ref": "V2",
-            "head": "09c94c41731d23e2db417512bc5de7004fdf0f95",
+            "head": "e38f6becde039e0013011b6cbbd51d2d71de8ec7",
             "main": "c2fd31e492f992ee2a236b3095a42167ce33192b"
         },
         "NDI-matlab": {
             "url": "https://github.com/VH-Lab/NDI-matlab.git",
             "head_ref": "V2",
-            "head": "1c455250e8117ad449f9b8b6bbce7d049b62bf74",
+            "head": "44cf67bd4156fa7b67b5bff09cb09597e31e7aee",
             "main": "169893422fe76afeebeb55ac1068261f1bc16646"
         },
         "NDIcalc-vis-matlab": {
