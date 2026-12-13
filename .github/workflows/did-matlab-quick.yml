@@ -75,11 +75,19 @@ jobs:
         # DID-matlab's test-builder.yml and test-migrators-quick.yml assemble
         # it; without it those tests error with useNestedSchema:noNestedSchema
         # (DID-matlab Test code run 48536552203 on this branch). did-schema
-        # main is nested until the switch (#414 step 8).
+        # main is flat since the switch merged (#539, 2c6cc40e, 2026-12-12), so
+        # the nested set is read at the last main commit before it, 8f79be1d
+        # (nested layout, keeps the configuration classes), as DID-matlab's
+        # workflows read it since VH-Lab/DID-matlab#645; its
+        # tools/check_nested_schema_set.sh fails the step otherwise.
         run: |
-          git clone -q --depth 1 https://github.com/Waltham-Data-Science/did-schema.git did-schema-main
+          git init -q did-schema-main
+          git -C did-schema-main fetch -q --depth 1 https://github.com/Waltham-Data-Science/did-schema.git 8f79be1d89607dc2fad7d185f39eeab88784b45d
+          git -C did-schema-main checkout -q FETCH_HEAD
+          mkdir -p "${GITHUB_WORKSPACE}/eta-schemas-nested"
           python3 tools/assemble_schema_set.py did-schema-main/schemas "${GITHUB_WORKSPACE}/eta-schemas-nested"
-          echo "DENOMINATOR: $(ls "${GITHUB_WORKSPACE}/eta-schemas-nested" | wc -l) nested schema file(s) from did-schema main@$(git -C did-schema-main rev-parse --short HEAD)"
+          bash tools/check_nested_schema_set.sh "${GITHUB_WORKSPACE}/eta-schemas-nested"
+          echo "DENOMINATOR: $(ls "${GITHUB_WORKSPACE}/eta-schemas-nested" | wc -l) nested schema file(s) from did-schema@$(git -C did-schema-main rev-parse --short HEAD)"
           echo "DID_NESTED_SCHEMA_PATH=${GITHUB_WORKSPACE}/eta-schemas-nested" >> "$GITHUB_ENV"
 
       - name: Check out NDI-matlab's v1 templates at the locked main
