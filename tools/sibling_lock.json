@@ -1,17 +1,17 @@
 {
     "why": "The chain regenerates committed artifacts against NDI-matlab and DID-matlab. Their refs move without any change here (NDI origin/main gained .m files twice on 2026-10-23), so the chain builds and checks against these exact commits. Moving them is a deliberate commit (tools/sibling_lock.py --update). Decided by Jess Haley, 2026-10-23, in conversation. NDIcalc-vis-matlab joins the lock at the commit the tuning templates are read from (Jess Haley's decision of 2026-10-27, did_v2_go_forward_class_audit.md [lock NDIcalc-vis-matlab]); it has no V2 line, so its head and main are the same commit.",
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "siblings": {
         "DID-matlab": {
             "url": "https://github.com/VH-Lab/DID-matlab.git",
             "head_ref": "V2",
-            "head": "5aa516209e85e487dd6f968cc47b01ada08eaebb",
+            "head": "09c94c41731d23e2db417512bc5de7004fdf0f95",
             "main": "c2fd31e492f992ee2a236b3095a42167ce33192b"
         },
         "NDI-matlab": {
             "url": "https://github.com/VH-Lab/NDI-matlab.git",
             "head_ref": "V2",
-            "head": "968c925513c962524f52b4c48f3bd75059643c5e",
+            "head": "1c455250e8117ad449f9b8b6bbce7d049b62bf74",
             "main": "169893422fe76afeebeb55ac1068261f1bc16646"
         },
         "NDIcalc-vis-matlab": {
