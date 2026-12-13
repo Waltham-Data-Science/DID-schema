@@ -783,7 +783,7 @@
             ]
           },
           "target_only_reached_via": {},
-          "cited_classes_matching_no_ledger_row": 1,
+          "cited_classes_matching_no_ledger_row": 0,
           "spelling_near_misses": []
         },
         "census": {
@@ -820,10 +820,10 @@
               "cited_by_classes": []
             }
           ],
-          "classes_citing": 90,
-          "citations_total": 118,
+          "classes_citing": 89,
+          "citations_total": 116,
           "citations_unresolved": [],
-          "lines_cited": 69,
+          "lines_cited": 68,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -3640,6 +3640,14 @@
               "tag": "documents without base carry",
               "date": "2026-10-27",
               "anchor": "Decided by Jess Haley, 2026-10-27 [documents without base"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 1566,
+              "kind": "Decided by",
+              "tag": "purpose class",
+              "date": "2026-10-27",
+              "anchor": "Decided by Jess Haley, 2026-10-27 [purpose class]: ("
             },
             {
               "document": "did_v2_go_forward_class_audit.md",

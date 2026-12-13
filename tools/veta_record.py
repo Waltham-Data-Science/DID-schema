@@ -200,6 +200,11 @@ CARRIED_AS_V1 = {
 # tree today. validate_v_eta.py fails if one comes back: re-adding a retired
 # name is a decision, made by deleting it from this set in the same change.
 RETIRED_CLASSES = {
+    # retire class deleted 2026-12-13 ([purpose retires], Jess Haley, 2026-12-11,
+    # did_v2_go_forward_class_audit.md; [retired classes leave V2]): a study's or
+    # dataset's purpose is a term assertion on that entity. Its last sibling
+    # reader, DID-matlab deriveSessionMembership, stopped reading it (DID-matlab #656).
+    "purpose",
     # persist class retired 2026-12-11 ([receptive field value retires], Jess Haley,
     # did_v2_go_forward_class_audit.md): the empty `receptive_field` value kind retires
     # into `receptive_field_calculation`, which holds the Hartley reverse-correlation

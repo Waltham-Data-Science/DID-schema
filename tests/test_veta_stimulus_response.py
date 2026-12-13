@@ -641,7 +641,11 @@ def test_isspike_is_left_alone_and_the_inert_spelling_is_counted():
     # [receptive field value retires] (Jess Haley): the empty receptive_field
     # value kind retired into receptive_field_calculation. It declared no inert
     # `min`/`max`; the list stays empty.
-    assert walked == 84, f"schema count moved; re-derive the inert set ({walked})"
+    # FORTY-SEVENTH MOVEMENT, re-derived not bumped: 84 -> 83 on 2026-12-13,
+    # [purpose retires] (Jess Haley, 2026-12-11) and [retired classes leave V2]:
+    # the retire class purpose deleted once DID-matlab stopped reading it. It
+    # declared no inert `min`/`max`; the list stays empty.
+    assert walked == 83, f"schema count moved; re-derive the inert set ({walked})"
     assert sorted(inert) == []
 
 

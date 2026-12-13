@@ -334,19 +334,21 @@ export function buildTopicTree(
     buildCategory(t, ""),
   );
 
-  // Display order: the "meta" category first, "base" leaf second, then the
-  // remaining top-level categories alphabetized. Any other root leaves slot
-  // in alphabetically alongside categories after base.
+  // Display order: the "meta" category first, the root class leaf `document`
+  // second (it was `base` before [flat document layout is the target],
+  // did-schema #414), then the remaining top-level categories alphabetized.
+  // Any other root leaves slot in alphabetically alongside categories after
+  // it.
   const metaCategory = rootCategories.find((n) => n.label === "meta") ?? null;
-  const baseLeaf = rootLeaves.find((n) => n.label === "base") ?? null;
+  const rootLeaf = rootLeaves.find((n) => n.label === "document") ?? null;
   const remaining: TreeNode[] = [
     ...rootCategories.filter((n) => n !== metaCategory),
-    ...rootLeaves.filter((n) => n !== baseLeaf),
+    ...rootLeaves.filter((n) => n !== rootLeaf),
   ].sort((a, b) => a.label.localeCompare(b.label));
 
   const roots: TreeNode[] = [];
   if (metaCategory) roots.push(metaCategory);
-  if (baseLeaf) roots.push(baseLeaf);
+  if (rootLeaf) roots.push(rootLeaf);
   roots.push(...remaining);
 
   const uncategorized = entries

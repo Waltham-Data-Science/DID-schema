@@ -324,3 +324,5 @@ RE-DERIVED 2026-12-12 (ndi_m_files and ndi_templates, the lock's NDI `main` move
 RE-DERIVED 2026-12-02 (relative_time_reference and absolute_time_reference retired, [old time classes retire as the new value lands], did_v2_go_forward_class_audit.md, did-schema #306; `check_prose_counts` re-derives all nouns): **85 distinct V_eta class names** (was 87; -2: absolute_time_reference, relative_time_reference). Re-derive with `check_prose_counts`, do not quote these directly.
 
 RE-DERIVED 2026-12-11 (receptive_field retired into receptive_field_calculation, [receptive field value retires], did_v2_go_forward_class_audit.md, did-schema #535; `check_prose_counts` re-derives all nouns): **84 distinct V_eta class names** (was 85; -1: receptive_field). Re-derive with `check_prose_counts`, do not quote these directly.
+
+RE-DERIVED 2026-12-13 (the retire class purpose deleted, [purpose retires] and [retired classes leave V2], did_v2_go_forward_class_audit.md, did-schema #535; `check_prose_counts` re-derives all nouns): **83 distinct V_eta class names** (was 84; -1: purpose). Re-derive with `check_prose_counts`, do not quote these directly.

@@ -1068,20 +1068,6 @@
                 "epoch_map_pattern"
             ]
         },
-        "purpose": {
-            "type": "ontology_term",
-            "meaning": "The 'why' of the interactions a purpose document is for, as a term.",
-            "status": "Decided: name ([naming review limited to flagged names]); Proposed (not decided): meaning, type",
-            "decided": {
-                "name": {
-                    "tag": "naming review limited to flagged names",
-                    "what": "field names equal to class names stay"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)"
-            ]
-        },
         "reader_string": {
             "type": "char",
             "meaning": "An acquisition reader's reader or file-type string.",
