@@ -1353,13 +1353,15 @@
       "node": "CHEBI:32599",
       "definition": "A magnesium salt having sulfate as the counterion.",
       "status": "decided",
-      "decided": "Jess Haley, 2026-10-19",
-      "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
+      "decided": "Jess Haley, 2026-10-19; its `equivalent` NCIm:C1572489 (Marder's v1 bath node, \"magnesium sulfate anhydrous\"): Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md (\"magnesium sulfate CHEBI:32599\")",
+      "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley); Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
       "factor": false,
-      "equivalent": [],
+      "equivalent": [
+        "NCIm:C1572489"
+      ],
       "synonyms": []
     },
     {
@@ -17932,6 +17934,180 @@
       "status": "decided",
       "decided": "Jess Haley, 2026-12-11 [stimulus marker signal terms], did_v2_go_forward_class_audit.md: the value of the stimulus marker signal assertion, parent EMPTY:0000586; minted in Waltham-Data-Science/empty-ontology #63 (draft, not yet merged)",
       "first_used_in": "PRED: the rayolab_intanseries stimulus rig (DID-matlab +migrators_j/daqsystem.m)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "calcium dichloride",
+      "node": "CHEBI:3312",
+      "definition": "",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0006686, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"calcium dichloride\", not obsolete; ChEBI states no definition)",
+      "first_used_in": "Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0006686"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "magnesium dichloride",
+      "node": "CHEBI:6636",
+      "definition": "A magnesium salt comprising of two chlorine atoms bound to a magnesium atom.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0024472, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"magnesium dichloride\", not obsolete)",
+      "first_used_in": "Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0024472"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "tetrodotoxin",
+      "node": "CHEBI:9506",
+      "definition": "A quinazoline alkaloid that is a marine toxin isolated from fish such as puffer fish. It has been shown to exhibit potential neutotoxicity due to its ability to block voltage-gated sodium channels.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0039705, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"tetrodotoxin\", not obsolete)",
+      "first_used_in": "Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json); Birren (NDI-matlab +setup/+conv/+birren/birren_mixtures.txt) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0039705"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "tris",
+      "node": "CHEBI:9754",
+      "definition": "A primary amino compound that is <em>tert</em>-butylamine in which one hydrogen attached to each methyl group is replaced by a hydroxy group. A compound widely used as a biological buffer substance in the pH range 7—9; p<em>K</em><small><sub>a</sub></small> = 8.3 at 20 °C; p<em>K</em><small><sub>a</sub></small> = 7.82 at 37 °C.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0041175, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"tris\", not obsolete)",
+      "first_used_in": "Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0041175"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "tetraethylammonium chloride",
+      "node": "CHEBI:78161",
+      "definition": "A quarternary ammonium chloride salt in which the cation has four ethyl substituents around the central nitrogen.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0145330, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"tetraethylammonium chloride\", not obsolete)",
+      "first_used_in": "Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0145330"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "maleic acid",
+      "node": "CHEBI:18300",
+      "definition": "A butenedioic acid in which the double bond has <i>cis</i>- (<i>Z</i>)-configuration.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0220874, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"maleic acid\", not obsolete)",
+      "first_used_in": "Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0220874"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "picrotoxin",
+      "node": "CHEBI:134126",
+      "definition": "A mixture consisting of equimolar amounts of picrotoxinin and picrotin found in the climbing plant <em>Anamirta cocculus</em>.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0031890, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"picrotoxin\", not obsolete)",
+      "first_used_in": "Dabrowska (NDI-matlab +setup/+conv/+dabrowska/dabrowska_mixtures.json); Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0031890"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "L-ascorbic acid",
+      "node": "CHEBI:29073",
+      "definition": "The <small>L</small>-enantiomer of ascorbic acid and conjugate acid of <small>L</small>-ascorbate.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0003968, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"L-ascorbic acid\", not obsolete)",
+      "first_used_in": "Dabrowska (NDI-matlab +setup/+conv/+dabrowska/dabrowska_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0003968"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "2-amino-5-phosphonopentanoic acid",
+      "node": "CHEBI:138644",
+      "definition": "The 5-phosphono derivative of 2-aminopentanoic acid; acts as an <em>N</em>-methyl-<small>D</small>-aspartate receptor antagonist.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0045858, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"2-amino-5-phosphonopentanoic acid\", not obsolete)",
+      "first_used_in": "Dabrowska (NDI-matlab +setup/+conv/+dabrowska/dabrowska_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0045858"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "6-Cyano-7-nitroquinoxaline-2,3-dione",
+      "node": "CHEBI:34468",
+      "definition": "",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: the v1 bath mixture-table chemical NCIm:C0099122, written under its ChEBI node with its NCIm node as the equivalent. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-12: label \"6-Cyano-7-nitroquinoxaline-2,3-dione\", not obsolete; ChEBI states no definition)",
+      "first_used_in": "Dabrowska (NDI-matlab +setup/+conv/+dabrowska/dabrowska_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [
+        "NCIm:C0099122"
+      ],
+      "synonyms": []
+    },
+    {
+      "name": "crustacean cardioactive peptide",
+      "node": "NCIm:C0286028",
+      "definition": "",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-11-30 [bath chemicals take ChEBI], did_v2_go_forward_class_audit.md: \"a chemical with no ChEBI node (... Marder's crustacean cardioactive peptide) keeps its NCIm node\". Evidence: NCI EVS (api-evsrest.nci.nih.gov, ncim C0286028, checked 2026-12-12: name \"crustacean cardioactive peptide\", active); EBI OLS4 ChEBI search \"crustacean cardioactive peptide\" and \"cardioactive peptide\": 0 hits",
+      "first_used_in": "Marder (NDI-matlab +setup/+conv/+marder/marder_mixtures.json) v1 stimulus_bath mixture tables; DID-matlab did2.convert.bathTermCorrections",
       "obsolete": false,
       "number_unit": false,
       "canonical_unit": false,
