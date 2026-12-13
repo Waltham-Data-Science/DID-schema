@@ -89,7 +89,10 @@ LEDGER_MD = os.path.join(REPO_ROOT, "docs", "generated", "did_v2_coverage_ledger
 # (did-schema #522, 2026-12-09), which adds the four calculator classes no
 # migrator names: hartley_reverse_correlation, reverse_correlation,
 # speed_tuning_bootstrap and speedtuning_bootstrap_calc.
-V1_UNIVERSE = 120
+# 122: NDI-matlab main added the v1 templates imageFieldRegistration and
+# imageROI (16989342); the lock's NDI main moved to it on 2026-12-12
+# (did-schema #546).
+V1_UNIVERSE = 122
 
 # The completion rungs, written out here rather than imported so a change to
 # coverage.py's tuple is a test failure and not a silent redefinition. A FIFTH
@@ -713,10 +716,16 @@ class TestTheCommittedLedger(unittest.TestCase):
         # class to `document` ([flat document layout is the target]), so `base`
         # now has a decided target, `document`, that no migrator emits: it is a
         # build-ahead row (test_the_build_ahead_rows_are_named), not untouched.
+        # 10 -> 12 on 2026-12-12: the lock's NDI main moved to 16989342
+        # (did-schema #546), which added the v1 templates `imageFieldRegistration`
+        # and `imageROI`. Nothing is built for either: no migrator, no
+        # noMigratorCarryRows row (DID-matlab quarantines them), no target. 0 in
+        # all six corpora; carry-or-quarantine and the home are did-schema #548.
         self.assertEqual(cap["genuinely_untouched_rows"], [
             "animalsubject", "calculator",
             "demoNDISeries", "demoNDISeriesMixed",
             "hartley_reverse_correlation",
+            "imageFieldRegistration", "imageROI",
             "imageStack_parameters", "mock",
             "reverse_correlation", "speed_tuning_bootstrap",
             "speedtuning_bootstrap_calc"])
@@ -1256,7 +1265,9 @@ class TestMutationsRedden(unittest.TestCase):
         # test_the_untouched_rows_are_the_ones_we_expect
         # 10 since 2026-12-10: `base` became a build-ahead row (decided target
         # `document`, the flat switch)
-        self.assertEqual(rollup["capped"]["genuinely_untouched"], 10,
+        # 12 since 2026-12-12: the lock's NDI main gained `imageFieldRegistration`
+        # and `imageROI` (did-schema #546, #548)
+        self.assertEqual(rollup["capped"]["genuinely_untouched"], 12,
                          "precondition: eight rows have nothing built and "
                          "nothing excused. Nine until `generic_file` was "
                          "credited to did2.convert.foldGenericFiles (OPEN_WORK "
