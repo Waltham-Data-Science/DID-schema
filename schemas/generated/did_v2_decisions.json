@@ -2454,8 +2454,8 @@
           "DID-matlab:convert"
         ],
         "packages_missing": [],
-        "files_read": 601,
-        "lines_read": 120767,
+        "files_read": 603,
+        "lines_read": 120858,
         "classes_queried": 7,
         "classes_emitted_as_document_class": 6,
         "unresolved_mint_sites": [
@@ -2470,7 +2470,7 @@
           "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
           "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
           "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:44 (v1Class)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:46 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:80 (className)",
@@ -2509,12 +2509,12 @@
           ]
         },
         "files_read_by_group": {
-          "per_document_migrator": 257,
+          "per_document_migrator": 259,
           "batch_post_pass": 344
         },
         "lines_read_by_group": {
-          "per_document_migrator": 58347,
-          "batch_post_pass": 62420
+          "per_document_migrator": 58436,
+          "batch_post_pass": 62422
         },
         "classes_emitted_as_document_class_by_group": {
           "per_document_migrator": 6,
@@ -2553,7 +2553,7 @@
             "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
             "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
             "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
-            "DID-matlab:convert/+roundtrip/private/demoInverse.m:44 (v1Class)",
+            "DID-matlab:convert/+roundtrip/private/demoInverse.m:46 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:80 (className)",
@@ -2572,7 +2572,7 @@
           "+migrators_e"
         ],
         "n_files_excluded_by_package": {
-          "+migrators_j": 185
+          "+migrators_j": 187
         },
         "n_files_excluded_v_zeta": 0,
         "files_excluded_v_zeta": [],
@@ -2651,7 +2651,7 @@
           "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
           "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
           "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
-          "DID-matlab:convert/epochMint.m:4462 (named)",
+          "DID-matlab:convert/epochMint.m:4464 (named)",
           "DID-matlab:convert/resolveEpochProbemap.m:4013 (named)",
           "DID-matlab:convert/resolveEpochProbemap.m:770 (named)"
         ],
@@ -2699,7 +2699,7 @@
               "DID-matlab:convert/acquisitionConfigurationClass.m:24 (named)",
               "DID-matlab:convert/acquisitionConfigurationClass.m:25 (named)",
               "DID-matlab:convert/acquisitionConfigurationNames.m:17 (named)",
-              "DID-matlab:convert/epochMint.m:4462 (named)",
+              "DID-matlab:convert/epochMint.m:4464 (named)",
               "DID-matlab:convert/resolveEpochProbemap.m:4013 (named)",
               "DID-matlab:convert/resolveEpochProbemap.m:770 (named)"
             ],
@@ -3025,13 +3025,12 @@
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
-          "2 consuming reference(s) (2 batch post-pass)"
+          "1 consuming reference(s) (1 batch post-pass)"
         ],
         "migrator_file": null,
-        "n_consuming_refs": 2,
+        "n_consuming_refs": 1,
         "consuming_refs": [
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:42 (guard)"
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)"
         ],
         "n_emitted_class_refs": 0,
         "emitted_class_refs": [],
@@ -3044,7 +3043,7 @@
         "named_refs": [
           "DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)"
         ],
-        "n_comment_mentions": 31,
+        "n_comment_mentions": 32,
         "comment_mentions": [
           "DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)",
           "DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)",
@@ -3074,10 +3073,9 @@
             ]
           },
           "batch_post_pass": {
-            "n_consuming_refs": 2,
+            "n_consuming_refs": 1,
             "consuming_refs": [
-              "DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)",
-              "DID-matlab:convert/+roundtrip/private/demoInverse.m:42 (guard)"
+              "DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)"
             ],
             "n_emitted_class_refs": 0,
             "emitted_class_refs": [],
@@ -3087,7 +3085,7 @@
             "named_refs": [
               "DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)"
             ],
-            "n_comment_mentions": 14,
+            "n_comment_mentions": 15,
             "comment_mentions": [
               "DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)",
               "DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)",
