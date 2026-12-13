@@ -87,6 +87,20 @@ tool takes from the report and REQUIRES, since a document at the right shape
 that does not validate is not done either). Corpus-proof (ladder stage 4) is
 reported as pending: this tool does not measure it.
 
+SHARDED CORPORA (did-schema#554). A large corpus runs as N shards (DID-matlab
+`tools/shard_corpus.py`), each writing its own `<corpus>-summary.json` whose
+`sample` block names `shard_index` and `shard_count`. Reports are grouped by
+corpus name and the shard reports of one corpus are MERGED into one assessment:
+counts are summed, class rows are the union (per-class counts summed), the
+layout is flat only if every shard says so, and the round trip is the sum of
+the shards' (a shard with none makes the corpus's LOSSLESS NOT MEASURED). Two
+files for the same corpus and the same shard (or two unsharded files for the
+same corpus, e.g. one report found under both `corpus-reports/` and
+`tests/corpus-reports/`) are copies: the first is kept and the rest are named
+as skipped. A sharded corpus missing any of its N shards is NOT MEASURED as a
+whole, never DONE. The denominator says how many report files were found, how
+many shard reports were merged and how many copies were skipped.
+
 THE TOOL DECIDES NOTHING AND WRITES NO SIGNATURE. It reads the signed record and
 reports. It prints its denominator first (Operating Rule 5).
 """
@@ -453,8 +467,11 @@ def flat_layout_for(rep):
 
 
 def read_report(path):
-    rep = json.loads(Path(path).read_text())
-    name = rep.get("corpus") or rep.get("name") or Path(path).stem.replace("-summary", "")
+    return parse_report(json.loads(Path(path).read_text()), path)
+
+
+def parse_report(rep, path):
+    name = _report_name(rep, path)
     sc = rep.get("source_census") or {}
     by_class = sc.get("by_class") or {}
     # per-class doc count (source census). value may be an int or a dict.
@@ -475,21 +492,172 @@ def read_report(path):
 
 
 def find_reports(roots):
-    out = []
+    """Every `*-summary.json` under the roots, in order, each path once. No
+    de-duplication by basename: every shard of a sharded corpus writes the
+    same basename (did-schema#554); copies are found by `group_reports`."""
+    out, seen = [], set()
     for root in roots:
         p = Path(root)
         if p.is_file() and p.name.endswith("-summary.json"):
-            out.append(p)
+            found = [p]
         elif p.is_dir():
-            out.extend(sorted(p.rglob("*-summary.json")))
-    # de-dup by basename, keep first
-    seen, uniq = set(), []
-    for p in out:
-        if p.name in seen:
-            continue
-        seen.add(p.name)
-        uniq.append(p)
-    return uniq
+            found = sorted(p.rglob("*-summary.json"))
+        else:
+            found = []
+        for f in found:
+            key = f.resolve()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(f)
+    return out
+
+
+def shard_of(rep):
+    """(shard_index, shard_count) from a report's `sample` block, or None for
+    an unsharded report."""
+    s = rep.get("sample") or {}
+    i, n = s.get("shard_index"), s.get("shard_count")
+    if i is None or n is None:
+        return None
+    return (int(i), int(n))
+
+
+def _report_name(rep, path):
+    return rep.get("corpus") or rep.get("name") or Path(path).stem.replace("-summary", "")
+
+
+def _sum_merge(a, b):
+    """Merge two report blocks: numbers add, dicts merge key by key, lists
+    concatenate, booleans AND; any other value keeps the first."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return bool(a) and bool(b)
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return a + b
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = dict(a)
+        for k, v in b.items():
+            out[k] = _sum_merge(out[k], v) if k in out else v
+        return out
+    if isinstance(a, list) and isinstance(b, list):
+        return a + b
+    return a
+
+
+def _merge_round_trips(rts):
+    """The round trip of a sharded corpus: the sum of its shards'. None when a
+    shard has none (that shard was not measured, so neither is the corpus)."""
+    if not rts or any(not rt for rt in rts):
+        return None
+    merged = {}
+    for rt in rts:
+        merged = _sum_merge(merged, {k: v for k, v in rt.items()
+                                     if k != "deferred_to_second_pass"})
+    dps = [rt.get("deferred_to_second_pass") for rt in rts]
+    if all(isinstance(dp, dict) for dp in dps):
+        dp_out, fields = {}, {}
+        for dp in dps:
+            dp_out = _sum_merge(dp_out, {k: v for k, v in dp.items() if k != "fields"})
+            fl = dp.get("fields") or []
+            if isinstance(fl, dict):
+                fl = [fl]
+            for f in fl:
+                key = (f.get("class_name"), f.get("path"))
+                if key in fields:
+                    fields[key]["sources"] = ((fields[key].get("sources") or 0)
+                                              + (f.get("sources") or 0))
+                else:
+                    fields[key] = dict(f)
+        dp_out["fields"] = list(fields.values())
+        merged["deferred_to_second_pass"] = dp_out
+    return merged
+
+
+def merge_reports(reps, paths=None):
+    """One report for a corpus run as shards: the fields this tool reads,
+    summed or unioned across the shard reports (did-schema#554)."""
+    paths = paths or [None] * len(reps)
+    census, total = {}, 0
+    quar = orph = frag = 0
+    for rep, path in zip(reps, paths):
+        _, c, clean, _ = parse_report(rep, path or "x-summary.json")
+        for k, v in c.items():
+            census[k] = census.get(k, 0) + (v or 0)
+        total += clean["total"] or 0
+        quar += clean["quarantine"] or 0
+        orph += clean["orphans"] or 0
+        frag += clean["fragments"] or 0
+    layouts = [rep.get("layout") for rep in reps]
+    layout = "flat" if all(lay == "flat" for lay in layouts) else next(
+        (lay for lay in layouts if lay != "flat"), None)
+    carried, rows = {}, []
+    for rep in reps:
+        cav = rep.get("carried_as_v1") or {}
+        carried = _sum_merge(carried, cav.get("by_class") or {})
+        for r in cav.get("register_rows") or []:
+            if r not in rows:
+                rows.append(r)
+    out = {
+        "corpus": _report_name(reps[0], paths[0] or "x-summary.json"),
+        "quarantine_count": quar,
+        "reference_integrity": {"orphan_count": orph},
+        "fragment_count": frag,
+        "source_census": {"total": total, "by_class": census},
+        "carried_as_v1": {"by_class": carried, "register_rows": rows},
+    }
+    if layout is not None:
+        out["layout"] = layout
+    rt = _merge_round_trips([rep.get("whole_batch_round_trip") for rep in reps])
+    if rt is not None:
+        out["whole_batch_round_trip"] = rt
+    return out
+
+
+def group_reports(paths):
+    """Group report files by corpus. Returns (corpora, skipped): corpora is a
+    list of dicts {name, rep, paths, shards, shard_count, missing, note};
+    skipped lists (path, reason) for copies not assessed."""
+    groups = {}
+    for p in paths:
+        rep = json.loads(Path(p).read_text())
+        groups.setdefault(_report_name(rep, p), []).append((p, rep))
+    corpora, skipped = [], []
+    for name, members in groups.items():
+        kept, keys = [], {}
+        for p, rep in members:
+            key = shard_of(rep)
+            if key in keys:
+                skipped.append((p, f"copy of {keys[key]} (corpus {name}, "
+                                   + (f"shard {key[0]} of {key[1]})" if key else "unsharded)")))
+                continue
+            keys[key] = p
+            kept.append((p, rep))
+        whole = [(p, r) for p, r in kept if shard_of(r) is None]
+        shards = [(p, r) for p, r in kept if shard_of(r) is not None]
+        for p, rep in whole:
+            corpora.append({"name": name, "rep": rep, "paths": [p], "shards": [],
+                            "shard_count": None, "missing": [], "note": ""})
+        if shards:
+            shards.sort(key=lambda pr: shard_of(pr[1]))
+            counts = sorted({shard_of(r)[1] for _, r in shards})
+            n = counts[-1]
+            have = [shard_of(r)[0] for _, r in shards]
+            missing = [i for i in range(n) if i not in have]
+            note = ""
+            if len(counts) > 1:
+                note = f"shard reports disagree on the shard count ({counts})"
+            if whole:
+                note = (note + "; " if note else "") + (
+                    "an unsharded report for this corpus is assessed separately")
+            corpora.append({"name": name,
+                            "rep": merge_reports([r for _, r in shards],
+                                                 [p for p, _ in shards]),
+                            "paths": [p for p, _ in shards], "shards": have,
+                            "shard_count": n, "missing": missing, "note": note,
+                            "no_round_trip": [shard_of(r)[0] for _, r in shards
+                                              if not r.get("whole_batch_round_trip")],
+                            "inconsistent": len(counts) > 1})
+    return corpora, skipped
 
 
 def corpus_counts(rep):
@@ -510,21 +678,41 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
     ledger = load_ledger(ledger_path)
     register = load_carry_register(register_path)
     ledger_norm = {norm(k): v for k, v in ledger.items()}
-    reports = find_reports(roots)
-    print(f"DENOMINATOR: {len(roots)} root(s) named, {len(reports)} corpus "
-          f"report(s) found; {len(ledger)} ledger rows")
-    if not reports:
+    files = find_reports(roots)
+    corpora, skipped = group_reports(files) if files else ([], [])
+    sharded = [c for c in corpora if c["shard_count"]]
+    n_merged = sum(len(c["paths"]) for c in sharded)
+    print(f"DENOMINATOR: {len(roots)} root(s) named, {len(files)} corpus "
+          f"report file(s) found; {n_merged} shard report(s) merged into "
+          f"{len(sharded)} sharded corpus(es); {len(skipped)} copy(ies) skipped; "
+          f"{len(corpora)} corpus assessment(s); {len(ledger)} ledger rows")
+    for p, why in skipped:
+        print(f"  skipped {p}: {why}")
+    if not corpora:
         print("*** NO CORPUS REPORTS FOUND -- DONE is a per-corpus measure and "
               "needs the reports a real run uploads. Nothing to assess.")
         return 2
     any_gap = False
-    for rp in reports:
-        corpus, census, clean, rep = read_report(rp)
+    for co in corpora:
+        rep = co["rep"]
+        corpus, census, clean, rep = parse_report(rep, co["paths"][0])
         if only and corpus not in only:
             continue
+        partial = bool(co["shard_count"]) and (bool(co["missing"]) or co.get("inconsistent"))
         present = sorted(c for c, n in census.items() if (n or 0) > 0)
         print(f"\n================ corpus {corpus} "
               f"({len(present)} v1 class(es), {clean['total']} doc(s)) ================")
+        if co["shard_count"]:
+            print(f"  SHARDS: {len(co['shards'])} of {co['shard_count']} shard report(s) "
+                  f"merged (shard(s) {', '.join(map(str, co['shards']))}); counts summed, "
+                  f"class rows unioned"
+                  + (f"; MISSING shard(s) {co['missing']}: the corpus is NOT MEASURED "
+                     f"as a whole" if co["missing"] else "")
+                  + (f"; shard(s) {co['no_round_trip']} carry no round trip"
+                     if co.get("no_round_trip") else "")
+                  + (f"; {co['note']}" if co["note"] else ""))
+        elif co["note"]:
+            print(f"  NOTE: {co['note']}")
         integrity = (clean["quarantine"] == 0 and clean["orphans"] == 0 and clean["fragments"] == 0)
         print(f"  INTEGRITY (nothing quarantined, orphaned or fragmented): "
               f"quarantine {clean['quarantine']}, "
@@ -538,6 +726,8 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
               f"{flat_detail} -> {'PASS' if flat else 'FAIL'}")
         if not integrity or loss_state == "FAIL" or not flat:
             generic = "NOT DONE"
+        elif partial:
+            generic = "NOT MEASURED (not every shard was found)"
         elif loss_state == "PASS":
             generic = "DONE"
         else:
@@ -562,8 +752,10 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         # SECOND_PASS is not a failure (the decided shape is built + e2e-green),
         # but this DID-only report cannot confirm it -- so a corpus with any
         # SECOND_PASS class is done only PENDING the NDI e2e for those.
-        done = integrity and n_fail == 0
-        if done and n_sp:
+        done = integrity and n_fail == 0 and not partial
+        if integrity and n_fail == 0 and partial:
+            verdict = "NOT MEASURED (not every shard was found)"
+        elif done and n_sp:
             verdict = "DONE on the DID side; PENDING the NDI e2e for the second-pass class(es)"
         elif done:
             verdict = "DONE on the DID side (pending stage-4 corpus-proof)"

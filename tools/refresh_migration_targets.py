@@ -293,14 +293,74 @@ def _local_literals(func):
     literals down a switch; each one is a real target. A var that is additionally
     assigned a non-literal is recorded as ambiguous, so it degrades to `dyn`
     rather than silently reporting a subset."""
+    lits, murky, calls = _local_bindings(func)
+    return lits, murky | set(calls)
+
+
+# `f(...)` / `did2.convert.<pkg>.<fn>(...)` as the WHOLE right-hand side.
+_CALL_RHS = re.compile(
+    r"^\s*(?P<callee>did2\.convert\.(?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*|[A-Za-z_]\w*)"
+    r"\s*(?:\(|;|$)")
+_MULTI_LHS = re.compile(r"^\s*\[(?P<outs>[^\]]*)\]\s*$")
+
+
+def _call_rhs(rhs, rhs_code, func):
+    """The callee when the WHOLE right-hand side is one function call, else
+    None. `f(x) + 1` is not output #1 of f; a bare name with no parentheses
+    is a call only when it is `did2.convert.`-qualified (a bare `x = y` is a
+    variable copy); a name that is a parameter of `func` is a variable."""
+    cm = _CALL_RHS.match(rhs_code)
+    if not cm:
+        return None
+    callee = cm.group("callee")
+    if callee in func.params:
+        return None
+    after = cm.end("callee")
+    rest = rhs_code[after:]
+    if rest.lstrip().startswith("("):
+        _args, end = _top_level_args(rhs, rhs_code, after + rest.index("("))
+        tail = rhs_code[end + 1:]
+    elif callee.startswith("did2.convert."):
+        tail = rest
+    else:
+        return None
+    if tail.strip().rstrip(";").strip():
+        return None
+    return callee
+
+
+def _local_bindings(func):
+    """(lits, murky, calls) for one function.
+
+    lits / murky as `_local_literals`, except that a var assigned from a
+    function call (`kind = f(x)`, `[cells, kind] = did2.convert.dateValue(t)`)
+    is in neither: it is in `calls` as {var: [(callee, output index), ...]},
+    so a caller that can resolve the callee reads the literal the callee
+    returns (did-schema#554: `metadata_editor`'s release date takes its value
+    kind from output #2 of `did2.convert.dateValue`). A var also assigned
+    anything else non-literal stays in `murky`."""
     lits = collections.defaultdict(set)
     murky = set()
+    calls = collections.defaultdict(list)
     for text, _spans in SB.logical_statements(func.lines):
         code, _ = SB.split_matlab_line(text)
         eq = SB.assignment_split(code)
         if eq is None:
             continue
         lhs, rhs = text[:eq], text[eq + 1:]
+        rhs_code = code[eq + 1:]
+        cm = _call_rhs(rhs, rhs_code, func)
+        mm = _MULTI_LHS.match(lhs)
+        if mm:
+            outs = [o.strip() for o in re.split(r"[,\s]+", mm.group("outs").strip()) if o.strip()]
+            for k, o in enumerate(outs):
+                if not re.fullmatch(r"[A-Za-z_]\w*", o):
+                    continue
+                if cm:
+                    calls[o].append((cm, k))
+                else:
+                    murky.add(o)
+            continue
         m = _IDENT_ONLY.match(lhs)
         if not m:
             continue
@@ -308,9 +368,11 @@ def _local_literals(func):
         lm = _LIT.match(rhs.rstrip().rstrip(";"))
         if lm:
             lits[name].add(lm.group(1))
+        elif cm:
+            calls[name].append((cm, 0))
         else:
             murky.add(name)
-    return lits, murky
+    return lits, murky, dict(calls)
 
 
 def _arg_syms(src, func, lits, murky):
@@ -366,15 +428,17 @@ def _resolve_symbol(sym, func, lits, murky):
     return [(DYN, sym)]
 
 
-def analyse_function(func, known, imported=None):
-    """(direct emissions, calls) for one function.
+def analyse_function(func, known, imported=None, local_literals=None):
+    """(direct emissions, calls) for one function. `local_literals` is
+    (lits, murky) when the caller has resolved call outputs already
+    (`Analyser.locals_for`); otherwise `_local_literals(func)`.
 
     direct : [(symbol, line_no)] where symbol is (LIT, name) / (PARAM, i) /
              (DYN, why)
     calls  : [(callee_name, [arg_source, ...], line_no)]
     """
     imported = imported or {}
-    lits, murky = _local_literals(func)
+    lits, murky = local_literals or _local_literals(func)
     direct, calls = [], []
     for text, spans in SB.logical_statements(func.lines):
         code, _ = SB.split_matlab_line(text)
@@ -637,6 +701,7 @@ class Analyser:
         self._file_cache = {}
         self._fn_cache = {}
         self._import_cache = {}
+        self._locals_cache = {}
 
     def imports(self, path):
         if path not in self._import_cache:
@@ -676,6 +741,71 @@ class Analyser:
             return None
         return self.private.get(pkg, {}).get(name)
 
+    def _callee_func(self, callee, path, pkg):
+        """The Func a callee named in an assignment binds to, or None."""
+        if callee.startswith("did2.convert."):
+            parts = callee.split(".")[2:]
+            if parts and parts[0].startswith("migrators"):
+                return self.resolve_name("pkg:+" + "/+".join(parts[:-1]) + "/" + parts[-1],
+                                         path, pkg)
+            cand = convert_member_path(parts)
+            return self.resolve_name(FILEREF + cand, path, pkg) \
+                if cand and os.path.isfile(cand) else None
+        imp = self.imports(path).get(callee)
+        if imp is not None and callee not in self.file_funcs(path)[1]:
+            return self.resolve_name(imp, path, pkg)
+        return self.resolve_name(callee, path, pkg)
+
+    def locals_for(self, func, pkg, stack=frozenset()):
+        """(lits, murky) for `func`, with each var assigned from a call read
+        through the callee: when output #k of the callee is a var the callee
+        assigns only literals (followed the same way, through further calls),
+        those literals are the var's. Anything else (a callee not found, an
+        output assigned a non-literal, an output that is also a parameter, a
+        recursion) leaves the var murky, so it still reads as unresolved:
+        absence never becomes a value."""
+        key = (func.path, func.name)
+        if key in self._locals_cache:
+            return self._locals_cache[key]
+        if key in stack:
+            return None
+        stack = stack | {key}
+        lits, murky, calls = _local_bindings(func)
+        lits = {k: set(v) for k, v in lits.items()}
+        murky = set(murky)
+        for var, sites in calls.items():
+            got, ok = set(), True
+            for callee, idx in sites:
+                vals = self.output_literals(callee, idx, func.path, pkg, stack)
+                if vals is None:
+                    ok = False
+                    break
+                got |= vals
+            if ok and got:
+                lits.setdefault(var, set()).update(got)
+            else:
+                murky.add(var)
+        res = (lits, murky)
+        self._locals_cache[key] = res
+        return res
+
+    def output_literals(self, callee, idx, path, pkg, stack):
+        """{literal, ...} that output #idx of `callee` can be, or None when it
+        cannot be read as literals only."""
+        f = self._callee_func(callee, path, pkg)
+        if f is None or idx >= len(f.outs):
+            return None
+        out = f.outs[idx]
+        if out in f.params or out == "varargout":
+            return None
+        loc = self.locals_for(f, pkg, stack)
+        if loc is None:
+            return None
+        lits, murky = loc
+        if out in murky or out not in lits:
+            return None
+        return set(lits[out])
+
     def analyse(self, func, pkg, stack):
         """{(kind, value)} emission symbols of `func`, params unsubstituted,
         plus [(why, path:line)] unresolved sites."""
@@ -685,8 +815,9 @@ class Analyser:
         if key in self._fn_cache:
             return self._fn_cache[key]
         stack = stack | {key}
+        loc = self.locals_for(func, pkg) or _local_literals(func)
         direct, calls = analyse_function(func, self._callable_names(func.path, pkg),
-                                         self.imports(func.path))
+                                         self.imports(func.path), loc)
         out, unresolved = set(), []
         for sym, line in direct:
             if sym[0] == DYN:
@@ -713,7 +844,7 @@ class Analyser:
                 continue
             sub, subunres = self.analyse(callee, pkg, stack)
             unresolved.extend(subunres)
-            lits, murky = _local_literals(func)
+            lits, murky = loc
             where = f'{_rel(func.path)}:{line}'
 
             def _param(idx, what, args=args, callee=callee, where=where,
