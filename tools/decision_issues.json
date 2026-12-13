@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-12T22:21:46Z",
+    "fetched_at": "2026-12-13T07:44:11Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -297,9 +297,9 @@
         },
         "waltham-data-science/did-schema#503": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-13T05:54:22Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "NDIcalc-vis-matlab lock move: targets for speed_tuning_bootstrap and speedtuning_bootstrap_calc"
         },
         "waltham-data-science/did-schema#522": {

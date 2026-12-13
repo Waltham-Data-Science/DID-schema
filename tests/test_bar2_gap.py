@@ -330,3 +330,129 @@ def test_round_trip_batch_pass_credited_by_the_ledger_is_at_decided():
     v, d = B.verdict_for("archive", _row("yes", decided=["time_reference"]),
                          docs=7, batch=7, register=_REGISTER)
     assert v == "AT_DECIDED" and "7 of 7 converted by a DID batch pass" in d
+
+
+# ---- SHARDED CORPORA (did-schema#554) ----------------------------------------
+# Every shard of a sharded corpus writes the same `<corpus>-summary.json`; the
+# tool used to de-dup by basename and so assessed one shard of twelve.
+def _write_shard(tmp, i, n, census, layout="flat", rt=None, name="Sh"):
+    d = Path(tmp) / f"report-shard{i}-of-{n}" / "corpus-reports"
+    d.mkdir(parents=True, exist_ok=True)
+    rep = {
+        "corpus": name, "quarantine_count": 0, "fragment_count": 0,
+        "reference_integrity": {"orphan_count": 0},
+        "source_census": {"total": sum(census.values()),
+                          "by_class": {k: {"total_docs": v} for k, v in census.items()}},
+        "sample": {"corpus": name, "shard_index": i, "shard_count": n},
+    }
+    if layout is not None:
+        rep["layout"] = layout
+    if rt is not None:
+        rep["whole_batch_round_trip"] = rt
+    p = d / f"{name}-summary.json"
+    p.write_text(json.dumps(rep))
+    return p
+
+
+def _shard_ledger(tmp):
+    return _ledger(tmp, [
+        _row("yes", decided=["subject"]) | {"v1_class": "subject"},
+        _row("no", targets=["widget_old"],
+             decided=["widget_new"]) | {"v1_class": "widget"},
+    ])
+
+
+def test_every_shard_of_a_sharded_corpus_is_assessed(tmp_path, capsys):
+    # The gap is only in shard 2: assessing shard 0 alone reads DONE.
+    led = _shard_ledger(tmp_path)
+    for i in range(3):
+        census = {"subject": 2}
+        if i == 2:
+            census["widget"] = 5
+        _write_shard(tmp_path, i, 3, census)
+    rc = B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert rc == 1, out
+    assert ("3 corpus report file(s) found; 3 shard report(s) merged into "
+            "1 sharded corpus(es); 0 copy(ies) skipped; 1 corpus assessment(s)") in out
+    assert "corpus Sh (2 v1 class(es), 11 doc(s))" in out
+    assert "SHARDS: 3 of 3 shard report(s) merged" in out
+    assert "SUPERSEDED  widget" in out
+    assert out.count("================ corpus Sh") == 1
+
+
+def test_a_sharded_corpus_missing_a_shard_is_not_measured(tmp_path, capsys):
+    led = _shard_ledger(tmp_path)
+    _write_shard(tmp_path, 0, 3, {"subject": 2})
+    _write_shard(tmp_path, 2, 3, {"subject": 2})
+    rc = B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "MISSING shard(s) [1]" in out
+    assert "every class at decided shape): NOT MEASURED (not every shard was found)" in out
+    assert "DONE on the DID side" not in out
+
+
+def test_a_copy_of_a_report_is_skipped_and_named(tmp_path, capsys):
+    # DID-matlab's corpus workflows pass both corpus-reports/ and
+    # tests/corpus-reports/: one report found twice is one corpus.
+    led = _shard_ledger(tmp_path)
+    a = tmp_path / "a"
+    b = tmp_path / "b"
+    a.mkdir()
+    b.mkdir()
+    _write(a, "C", {"subject": 3})
+    _write(b, "C", {"subject": 3})
+    rc = B.run([str(a), str(b)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "2 corpus report file(s) found" in out
+    assert "1 copy(ies) skipped; 1 corpus assessment(s)" in out
+    assert "copy of" in out and "(corpus C, unsharded)" in out
+    assert out.count("================ corpus C") == 1
+
+
+def test_shard_round_trips_are_summed():
+    rt0 = _rt()["whole_batch_round_trip"]
+    rt1 = _rt(ids_accepted_lost=2)["whole_batch_round_trip"]
+    rt0["deferred_to_second_pass"] = {
+        "sources": 1, "sources_ok": 1, "values": 2,
+        "fields": [{"class_name": "element", "path": "p", "sources": 1}]}
+    rt1["deferred_to_second_pass"] = {
+        "sources": 2, "sources_ok": 2, "values": 3,
+        "fields": [{"class_name": "element", "path": "p", "sources": 2}]}
+    rep = B.merge_reports([{"corpus": "X", "whole_batch_round_trip": rt0},
+                           {"corpus": "X", "whole_batch_round_trip": rt1}])
+    st, detail = B.lossless_for(rep)
+    assert st == "PASS"
+    assert "20 v1 source(s) inspected" in detail
+    assert "3 id(s) lost by a recorded decision" in detail
+    assert "5 value(s) deferred to the second pass on 3 source(s)" in detail
+    assert "element p x3" in detail
+
+
+def test_a_shard_without_a_round_trip_makes_the_corpus_not_measured():
+    rep = B.merge_reports([{"corpus": "X", **_rt()}, {"corpus": "X"}])
+    assert B.lossless_for(rep)[0] == "NOT MEASURED"
+
+
+def test_one_nested_shard_makes_the_corpus_not_flat():
+    flat = {"corpus": "X", "layout": "flat"}
+    assert B.flat_layout_for(B.merge_reports([flat, flat]))[0] is True
+    assert B.flat_layout_for(B.merge_reports([flat, {"corpus": "X"}]))[0] is False
+    assert B.flat_layout_for(B.merge_reports([flat, {"corpus": "X", "layout": "nested"}]))[0] is False
+
+
+def test_shard_counts_and_carried_rows_are_summed_and_unioned():
+    def rep(q, census, carried, rows):
+        return {"corpus": "X", "quarantine_count": q,
+                "reference_integrity": {"orphan_count": 1}, "fragment_count": 0,
+                "source_census": {"by_class": census},
+                "carried_as_v1": {"by_class": carried, "register_rows": rows}}
+    m = B.merge_reports([rep(1, {"a": 2}, {"a": 1}, ["carry-1"]),
+                         rep(0, {"a": 3, "b": 4}, {"a": 2, "b": 1}, ["carry-1", "carry-2"])])
+    _, census, clean, _ = B.parse_report(m, "X-summary.json")
+    assert census == {"a": 5, "b": 4}
+    assert clean == {"quarantine": 1, "orphans": 2, "fragments": 0, "total": 9}
+    assert m["carried_as_v1"] == {"by_class": {"a": 3, "b": 1},
+                                  "register_rows": ["carry-1", "carry-2"]}
