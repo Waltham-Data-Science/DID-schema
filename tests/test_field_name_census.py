@@ -344,11 +344,10 @@ def test_the_decided_renames_are_built_into_the_class_files():
     c, _ = _census(REPO)
     renamed = {n: r["renamed_from"] for n, r in rows.items() if r.get("renamed_from")}
     assert renamed, "no renamed row was read"
-    # One rename is held, by name: `acquisition_reader.reader_string -> format`
-    # waits on the open file-format question (format only, or format plus the NDR
-    # reader; Jess Haley, 2026-12-10), so its row keeps `target_name`. Any other
-    # row with a `target_name` is a rename recorded and not built.
-    held = {"reader_string"}
+    # The one rename held, `acquisition_reader.reader_string -> format`, left
+    # with its class ([configuration shape removed], Jess Haley, 2026-12-15).
+    # Any row with a `target_name` is a rename recorded and not built.
+    held = set()
     assert sorted(n for n, r in rows.items() if r.get("target_name")) == sorted(held), \
         "a rename is recorded, not built"
     old = {o for olds in renamed.values() for o in olds}

@@ -95,10 +95,7 @@
       "carried": [],
       "second_pass": [],
       "how": "RENAMED to `acquisition_metadata_reader`, keeping its id. The v1 name encodes the daq layer rather than what the document is.",
-      "flags": "BUILT (migrators_j/daqmetadatareader.m): emits `acquisition_metadata_reader` (base.id preserved) plus a `software` entity for the implementation class -- 1 -> 2, 1 -> 1, or a guarded passthrough. NOT VERIFIED BY EXECUTION (the migrator's own header says so: there is no MATLAB in the authoring environment). Ground truth is unambiguous here -- template, schema and writer agree, and the schema declares `depends_on: [ ]` EXPLICITLY, which is the measured source of this class's invented `daqsystem_id` edge (empty on 100% of its 59 corpus documents). RENAMED 2026-09-29 (#73 review item 65, jess; signed by the [spatial_transcriptomics_family] sign-off in did_v2_spatial_transcriptomics_plan.md, which agrees the #73 review items 1-71; amends the signed [daq configuration] name): the decided target is `epoch_parameter_reader` (`metadata_file_pattern` -> `file_pattern`). The migrator still emits `acquisition_metadata_reader` until DID-matlab moves (PR #76 checklist); the name is in coverage.py KNOWN_NON_VETA until then. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the migrator now emits the decided `epoch_parameter_reader` (`did2.build.document('epoch_parameter_reader', ...)`, migrators_j/daqmetadatareader.m:127); the sentence above about `acquisition_metadata_reader` is superseded.",
-      "decided_targets": [
-        "epoch_parameter_reader"
-      ]
+      "flags": "BUILT (migrators_j/daqmetadatareader.m): emits `acquisition_metadata_reader` (base.id preserved) plus a `software` entity for the implementation class -- 1 -> 2, 1 -> 1, or a guarded passthrough. NOT VERIFIED BY EXECUTION (the migrator's own header says so: there is no MATLAB in the authoring environment). Ground truth is unambiguous here -- template, schema and writer agree, and the schema declares `depends_on: [ ]` EXPLICITLY, which is the measured source of this class's invented `daqsystem_id` edge (empty on 100% of its 59 corpus documents). RENAMED 2026-09-29 (#73 review item 65, jess; signed by the [spatial_transcriptomics_family] sign-off in did_v2_spatial_transcriptomics_plan.md, which agrees the #73 review items 1-71; amends the signed [daq configuration] name): the decided target is `epoch_parameter_reader` (`metadata_file_pattern` -> `file_pattern`). The migrator still emits `acquisition_metadata_reader` until DID-matlab moves (PR #76 checklist); the name is in coverage.py KNOWN_NON_VETA until then. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the migrator now emits the decided `epoch_parameter_reader` (`did2.build.document('epoch_parameter_reader', ...)`, migrators_j/daqmetadatareader.m:127); the sentence above about `acquisition_metadata_reader` is superseded."
     },
     "daqmetadatareader_epochdata_ingested": {
       "carried": [],
@@ -172,10 +169,7 @@
       "carried": [],
       "second_pass": [],
       "how": "Becomes `acquisition_configuration` (`acquisition_system` until Jess Haley's decision of 2026-11-19 [acquisition configuration renamed], did_v2_standing_wiring_plan.md; an entity when this row was written), preserving BOTH `base.id` and `base.name`. The name is preserved because it is a JOIN KEY, not a label: epochprobemap device strings and every syncrule's `daqsystem1_name`/`_2_name` match on it BY STRING, so dropping it would silently break probe-to-device attribution.",
-      "flags": "SIGNED AND BUILT 2026-08-12, AND THIS ROW SAID THE OPPOSITE UNTIL THEN. It read \"BUILT BUT GUARDED, AND ON EVERY REAL did_v1 DOCUMENT IT IS A PASSTHROUGH TODAY ... Nothing converts until a team call names a home for it\" -- true when written, and contradicted by its own `targets` the moment the edge landed, because refresh_migration_targets.py owns `targets` and says in its own words that this prose is not touched by it. The team call was made (option A): `acquisition_system` gains a SECOND software edge, `software_id -> software`, optional, and the guard in migrators_j/daqsystem.m is DELETED. `ndi_daqsystem_class` ('ndi.daq.system.mfdaq' / '.image') now folds to a `software` entity through jSoftware, the same route its three siblings take -- it is the OBJECT-RECONSTRUCTION KEY read by ndi_document2ndi_object via a CONSTRUCTED field name, which is why a literal grep called it dead. The edge is OPTIONAL because NDI's template sets no mustbenotempty and jSoftware returns [] for an empty name, so the no-software path is real; #37 is armed, so a required edge here would quarantine those documents. EXPECTED CORPUS MOVEMENT, none of it measured here: `unconverted_by_class.daqsystem` -> 0; `acquisition_system` appears on real data for the first time; and the TOTAL document count RISES, because this is now a 1->2 fold. The figure on record is 178 daqsystem across FOUR corpora (did_v2_daq_family_decisions.md:359, Soph 96) -- QUOTED, NOT MEASURED, and a stale lower bound: six corpora run today and no corpus report exists in this repo. Watch `software_id` BY NAME in silentLoss rather than reading quarantine=0 as success.",
-      "decided_targets": [
-        "acquisition_configuration"
-      ]
+      "flags": "SIGNED AND BUILT 2026-08-12, AND THIS ROW SAID THE OPPOSITE UNTIL THEN. It read \"BUILT BUT GUARDED, AND ON EVERY REAL did_v1 DOCUMENT IT IS A PASSTHROUGH TODAY ... Nothing converts until a team call names a home for it\" -- true when written, and contradicted by its own `targets` the moment the edge landed, because refresh_migration_targets.py owns `targets` and says in its own words that this prose is not touched by it. The team call was made (option A): `acquisition_system` gains a SECOND software edge, `software_id -> software`, optional, and the guard in migrators_j/daqsystem.m is DELETED. `ndi_daqsystem_class` ('ndi.daq.system.mfdaq' / '.image') now folds to a `software` entity through jSoftware, the same route its three siblings take -- it is the OBJECT-RECONSTRUCTION KEY read by ndi_document2ndi_object via a CONSTRUCTED field name, which is why a literal grep called it dead. The edge is OPTIONAL because NDI's template sets no mustbenotempty and jSoftware returns [] for an empty name, so the no-software path is real; #37 is armed, so a required edge here would quarantine those documents. EXPECTED CORPUS MOVEMENT, none of it measured here: `unconverted_by_class.daqsystem` -> 0; `acquisition_system` appears on real data for the first time; and the TOTAL document count RISES, because this is now a 1->2 fold. The figure on record is 178 daqsystem across FOUR corpora (did_v2_daq_family_decisions.md:359, Soph 96) -- QUOTED, NOT MEASURED, and a stale lower bound: six corpora run today and no corpus report exists in this repo. Watch `software_id` BY NAME in silentLoss rather than reading quarantine=0 as success."
     },
     "dataset_remote": {
       "carried": [],
@@ -315,10 +309,7 @@
       "carried": [],
       "second_pass": [],
       "how": "Becomes `epoch_file_pattern`, `base.id` preserved. Its two EVAL'd parameter strings become declared pattern lists (`data_file_pattern`, `epoch_map_pattern`) plus `epoch_map_format`, and the implementation class name becomes a `software_id` edge.",
-      "flags": "BUILT (migrators_j/filenavigator.m): 1 -> 1 or 1 -> 2 -- `epoch_file_pattern` with base.id preserved, plus a `software` entity for the implementation class, with a guarded-passthrough branch. `directory` is NOT a did_v1 source and is unaffected. FIELD RENAMED 2026-09-29 (#73 review item 65, jess; signed by the [spatial_transcriptomics_family] sign-off in did_v2_spatial_transcriptomics_plan.md, which agrees the #73 review items 1-71): `data_file_pattern` -> `file_pattern` (the pattern groups ALL the epoch's files, the stimulus .tsv included).",
-      "decided_targets": [
-        "epoch_file_pattern"
-      ]
+      "flags": "BUILT (migrators_j/filenavigator.m): 1 -> 1 or 1 -> 2 -- `epoch_file_pattern` with base.id preserved, plus a `software` entity for the implementation class, with a guarded-passthrough branch. `directory` is NOT a did_v1 source and is unaffected. FIELD RENAMED 2026-09-29 (#73 review item 65, jess; signed by the [spatial_transcriptomics_family] sign-off in did_v2_spatial_transcriptomics_plan.md, which agrees the #73 review items 1-71): `data_file_pattern` -> `file_pattern` (the pattern groups ALL the epoch's files, the stimulus .tsv included)."
     },
     "filter": {
       "carried": [],
@@ -1031,19 +1022,13 @@
       "carried": [],
       "second_pass": [],
       "how": "Becomes `clock_alignment_policy`, `base.id` preserved. It earns its existence on MEMBERSHIP -- which rules are in force together -- rather than on carrying data of its own.",
-      "flags": "BUILT (migrators_j/syncgraph.m): 1 -> 1 or 2 -- `clock_alignment_policy` (base.id preserved) plus a `software` entity when the source names an implementation, with a guarded-passthrough branch.",
-      "decided_targets": [
-        "clock_alignment_policy"
-      ]
+      "flags": "BUILT (migrators_j/syncgraph.m): 1 -> 1 or 2 -- `clock_alignment_policy` (base.id preserved) plus a `software` entity when the source names an implementation, with a guarded-passthrough branch."
     },
     "syncrule": {
       "carried": [],
       "second_pass": [],
       "how": "Becomes `clock_alignment_configuration`, `base.id` preserved. Its `parameters` bag is DECLARED rather than bagged -- it is the union of four closed sets, not free-form -- and the two devices it names become the role-named `input_id` (v1 `daqsystem1`) and `output_id` (v1 `daqsystem2`) edges ([sync configuration edges are input and output]; `from_acquisition_system_id` / `to_acquisition_system_id` until 2026-11-11), with the trigger channels as method parameters and no `acquisition_channels` documents (Jess Haley 2026-10-27 [sync configuration links its rigs], [sync rule direction is recorded], did_v2_go_forward_class_audit.md; replaces the UNORDERED `acquisition_channels_#` pair).",
-      "flags": "DID-matlab #276 (6017f60, after the locked DID-matlab head) writes the from/to rig edges and no `acquisition_channels` documents; `targets` (generated at the lock) drops `acquisition_channels` when the lock moves past it. At the locked head: BUILT (migrators_j/syncrule.m): 1 -> 3 or 4 -- `clock_alignment_configuration` (base.id preserved), its TWO `acquisition_channels` documents (EXACTLY 2, UNORDERED), and a `software` entity when the source names an implementation, with a guarded-passthrough branch. `syncrule_id_#` is un-tightened back to NDI's optional.",
-      "decided_targets": [
-        "clock_alignment_configuration"
-      ]
+      "flags": "DID-matlab #276 (6017f60, after the locked DID-matlab head) writes the from/to rig edges and no `acquisition_channels` documents; `targets` (generated at the lock) drops `acquisition_channels` when the lock moves past it. At the locked head: BUILT (migrators_j/syncrule.m): 1 -> 3 or 4 -- `clock_alignment_configuration` (base.id preserved), its TWO `acquisition_channels` documents (EXACTLY 2, UNORDERED), and a `software` entity when the source names an implementation, with a guarded-passthrough branch. `syncrule_id_#` is un-tightened back to NDI's optional."
     },
     "syncrule_mapping": {
       "carried": [],

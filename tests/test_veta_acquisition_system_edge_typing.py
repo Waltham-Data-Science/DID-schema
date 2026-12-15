@@ -108,10 +108,10 @@ def test_the_target_class_exists_in_the_built_set():
     assert supers == ["document"], f"{TARGET} is ⊂ {supers}"
     # no maturity_level ([one folder, final classes only])
     assert "maturity_level" not in d["document_class"]
-    # the configuration the edge named before is retired ([DAQ setup is
-    # statements about the rig]): its file is in retiring/
-    assert RETIRED_TARGET in entries
-    assert "/retiring/" in entries[RETIRED_TARGET]["path"], entries[RETIRED_TARGET]["path"]
+    # the configuration the edge named before retired ([DAQ setup is
+    # statements about the rig]) and left V2 ([configuration shape removed],
+    # Jess Haley, 2026-12-15): no file holds it
+    assert RETIRED_TARGET not in entries
 
 
 def test_the_edge_is_typed_at_acquisition_system_specifically():

@@ -521,31 +521,6 @@
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
         },
-        "file_patterns": {
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "file_pattern -> file_patterns; epoch_parameter_reader.file_regex -> file_patterns (a one-entry list)"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ],
-            "renamed_from": [
-                "file_pattern",
-                "file_regex"
-            ],
-            "text_kind": "file_pattern",
-            "type": "string",
-            "meaning": "Which files a component takes, as declared patterns: the files that make up one epoch (an epoch file pattern) or the epoch file a parameter reader parses.",
-            "status": "Decided: name ([field renames for consistency]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
-            "open": "Proposed (not decided): two rows merged by the renames of [field renames for consistency] (`file_pattern`, and `epoch_parameter_reader.file_regex` as a one-entry list); the merged meaning's wording is for the meaning review ([field meanings reviewed in batches])."
-        },
         "fill_value": {
             "type": "char",
             "meaning": "What every position of a missing chunk of a sampled body holds.",
@@ -1020,68 +995,6 @@
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
-            ]
-        },
-        "probe_map_class": {
-            "type": "char",
-            "meaning": "How to parse an epoch's probe-map file.",
-            "status": "Decided: name ([field renames for consistency]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
-            "text_kind": "code_class",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "epoch_map_format -> probe_map_class (the name is Jess Haley's change of 2026-12-10, [probe map class name], replacing probe_map_format; that line is on did-schema #532)"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ],
-            "renamed_from": [
-                "epoch_map_format"
-            ]
-        },
-        "probe_map_patterns": {
-            "type": "string",
-            "meaning": "Which of an epoch's files is the probe-map file.",
-            "status": "Decided: name ([field renames for consistency]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
-            "text_kind": "file_pattern",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "epoch_map_pattern -> probe_map_patterns"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ],
-            "renamed_from": [
-                "epoch_map_pattern"
-            ]
-        },
-        "reader_string": {
-            "type": "char",
-            "meaning": "An acquisition reader's reader or file-type string.",
-            "status": "Decided: name ([field renames for consistency]); Proposed (not decided): meaning, type",
-            "target_name": "format",
-            "open": "Proposed (not decided): the target `format` is already the row of a body's container format (a file-format term). Whether that row's one meaning covers an acquisition reader's file format, and the shared row's wording, is for the meaning review ([field meanings reviewed in batches]). The type becomes `ontology_term` with the rename.",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "acquisition_reader.reader_string -> format, a file-format term (EDAM where it exists, else a new EMPTY term; code maps the term to NDR's reader string, siblings first)"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "redundant": {
