@@ -445,9 +445,9 @@
       },
       "by_stage_reached": {
         "0": 20,
-        "1": 27,
+        "1": 21,
         "2": 16,
-        "3": 59,
+        "3": 65,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -461,9 +461,8 @@
         },
         "2": {
           "not measured": 33,
-          "yes": 75,
-          "n/a": 8,
-          "no": 6
+          "yes": 81,
+          "n/a": 8
         },
         "3": {
           "not measured": 33,
@@ -477,22 +476,16 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 75,
+        "2": 81,
         "3": 63,
         "4": 0
       },
       "capped": {
         "denominator": 122,
-        "rows": 8,
+        "rows": 2,
         "row_names": [
           "base",
-          "daqmetadatareader",
-          "daqreader_ndr",
-          "daqsystem",
-          "ensemble",
-          "filenavigator",
-          "syncgraph",
-          "syncrule"
+          "ensemble"
         ],
         "highest_rung_satisfied_independently_histogram": {
           "0": 18,
@@ -656,15 +649,15 @@
         "why_the_join_moves_none_of_them": "a decision citation names a decision LINE, not a per-class target list. The join can say a class is decided; it cannot say WHAT it becomes. Naming a target from it would be inventing one"
       },
       "anomalies": {
-        "total": 8,
-        "classes": 8,
+        "total": 2,
+        "classes": 2,
         "by_kind": {
-          "over_failed": 8
+          "over_failed": 2
         },
         "by_stage": {
           "1": 0,
           "2": 2,
-          "3": 6,
+          "3": 0,
           "4": 0
         },
         "rows": [
@@ -677,60 +670,12 @@
             "v1_class": "base"
           },
           {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed",
-            "v1_class": "daqmetadatareader"
-          },
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed",
-            "v1_class": "daqreader_ndr"
-          },
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed",
-            "v1_class": "daqsystem"
-          },
-          {
             "stage": 2,
             "stage_name": "its decided target classes EXIST in the build",
             "satisfied_over": 1,
             "satisfied_over_name": "a migrator CONSUMES it",
             "kind": "over_failed",
             "v1_class": "ensemble"
-          },
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed",
-            "v1_class": "filenavigator"
-          },
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed",
-            "v1_class": "syncgraph"
-          },
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed",
-            "v1_class": "syncrule"
           }
         ]
       },
@@ -850,9 +795,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1412,
+          "accepted_lines": 1415,
           "accepted_lines_by_kind": {
-            "Decided by": 1292,
+            "Decided by": 1295,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10060,9 +10005,33 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3202,
               "kind": "Decided by",
-              "tag": "configuration shape removed",
+              "tag": "field meanings batch 4a",
               "date": "2026-12-15",
-              "anchor": "Decided by Jess Haley, 2026-12-15 [configuration shape"
+              "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4a]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3204,
+              "kind": "Decided by",
+              "tag": "field meanings batch 4b",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3206,
+              "kind": "Decided by",
+              "tag": "four pipeline divergences accepted",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [four pipeline"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3208,
+              "kind": "Decided by",
+              "tag": "metadata_editor flag text updated",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [metadata_editor flag"
             },
             {
               "document": "did_v2_image_model_plan.md",
@@ -13102,10 +13071,10 @@
       "target_gap": false,
       "build_state": {
         "schema_targets_named": 1,
-        "schema_targets_built": [],
-        "schema_targets_missing": [
+        "schema_targets_built": [
           "epoch_parameter_reader"
         ],
+        "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
@@ -13171,10 +13140,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -13185,8 +13154,8 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "no",
-            "why": "`build_state.schema_targets_missing` names `epoch_parameter_reader` -- 1 of 1 decided target class(es) are absent from the built V_eta set"
+            "state": "yes",
+            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
@@ -13201,17 +13170,9 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed"
-          }
-        ],
+        "anomalies": [],
         "highest_rung_satisfied_independently": 3,
-        "capped": true,
+        "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
@@ -13945,11 +13906,10 @@
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
+          "acquisition_reader",
           "entity (software)"
         ],
-        "schema_targets_missing": [
-          "acquisition_reader"
-        ],
+        "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
@@ -14015,10 +13975,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -14029,8 +13989,8 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "no",
-            "why": "`build_state.schema_targets_missing` names `acquisition_reader` -- 1 of 2 decided target class(es) are absent from the built V_eta set"
+            "state": "yes",
+            "why": "all 2 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
@@ -14045,17 +14005,9 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed"
-          }
-        ],
+        "anomalies": [],
         "highest_rung_satisfied_independently": 3,
-        "capped": true,
+        "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
@@ -14091,10 +14043,10 @@
       "target_gap": false,
       "build_state": {
         "schema_targets_named": 1,
-        "schema_targets_built": [],
-        "schema_targets_missing": [
+        "schema_targets_built": [
           "acquisition_configuration"
         ],
+        "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
@@ -14160,10 +14112,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -14174,8 +14126,8 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "no",
-            "why": "`build_state.schema_targets_missing` names `acquisition_configuration` -- 1 of 1 decided target class(es) are absent from the built V_eta set"
+            "state": "yes",
+            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
@@ -14190,17 +14142,9 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed"
-          }
-        ],
+        "anomalies": [],
         "highest_rung_satisfied_independently": 3,
-        "capped": true,
+        "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
@@ -16074,10 +16018,10 @@
       "target_gap": false,
       "build_state": {
         "schema_targets_named": 1,
-        "schema_targets_built": [],
-        "schema_targets_missing": [
+        "schema_targets_built": [
           "epoch_file_pattern"
         ],
+        "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
@@ -16143,10 +16087,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -16157,8 +16101,8 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "no",
-            "why": "`build_state.schema_targets_missing` names `epoch_file_pattern` -- 1 of 1 decided target class(es) are absent from the built V_eta set"
+            "state": "yes",
+            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
@@ -16173,17 +16117,9 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed"
-          }
-        ],
+        "anomalies": [],
         "highest_rung_satisfied_independently": 3,
-        "capped": true,
+        "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
@@ -18827,7 +18763,7 @@
       "carried": [],
       "second_pass": [],
       "how": "opaque metadata_structure blob decomposes into first-class entities connected by directed_relations (has_author, affiliated_with, funded_by, issued_by, cites, documented_by)",
-      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]); the generated `assertion + date` reads a site the derivation cannot resolve. | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]). | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
@@ -25266,10 +25202,10 @@
       "target_gap": false,
       "build_state": {
         "schema_targets_named": 1,
-        "schema_targets_built": [],
-        "schema_targets_missing": [
+        "schema_targets_built": [
           "clock_alignment_policy"
         ],
+        "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [
@@ -25341,10 +25277,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -25355,8 +25291,8 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "no",
-            "why": "`build_state.schema_targets_missing` names `clock_alignment_policy` -- 1 of 1 decided target class(es) are absent from the built V_eta set"
+            "state": "yes",
+            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
@@ -25371,17 +25307,9 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed"
-          }
-        ],
+        "anomalies": [],
         "highest_rung_satisfied_independently": 3,
-        "capped": true,
+        "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
@@ -25415,10 +25343,10 @@
       "target_gap": false,
       "build_state": {
         "schema_targets_named": 1,
-        "schema_targets_built": [],
-        "schema_targets_missing": [
+        "schema_targets_built": [
           "clock_alignment_configuration"
         ],
+        "schema_targets_missing": [],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [
@@ -25486,10 +25414,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -25500,8 +25428,8 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "no",
-            "why": "`build_state.schema_targets_missing` names `clock_alignment_configuration` -- 1 of 1 decided target class(es) are absent from the built V_eta set"
+            "state": "yes",
+            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
@@ -25516,17 +25444,9 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [
-          {
-            "stage": 3,
-            "stage_name": "the migrator emits THE DECIDED targets",
-            "satisfied_over": 2,
-            "satisfied_over_name": "its decided target classes EXIST in the build",
-            "kind": "over_failed"
-          }
-        ],
+        "anomalies": [],
         "highest_rung_satisfied_independently": 3,
-        "capped": true,
+        "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
