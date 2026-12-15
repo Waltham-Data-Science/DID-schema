@@ -344,8 +344,9 @@ Plan documents are under `docs/` (`docs/plans/`, `docs/generated/`,
 name there (`tools/doc_paths.py`). The
 `deprecated/` v1 tombstones were deleted ([carried v1 validates against NDI
 templates]): a document carried whole as v1 is checked against NDI's v1
-templates; the classes carried as v1 are `CARRIED_AS_V1` in
-`tools/veta_record.py`.
+templates; the classes carried whole as v1 are the carry register's
+`awaiting_home` whole-document rows that say always (`carried_as_v1` in
+`tools/veta_record.py`; [the carry register lists v1 passthroughs]).
 
 **To change a class:**
 

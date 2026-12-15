@@ -247,6 +247,11 @@ def test_every_no_target_row_states_why_or_renders_as_a_gap():
         explicit = ("DISSOLVES" in cell or "DISPUTED" in cell
                     # [carried v1 validates against NDI templates]: no V2 class
                     or "CARRIED AS v1" in cell
+                    # [the carry register lists v1 passthroughs] (Jess Haley,
+                    # 2026-12-15): carried whole as v1 by a named carry row,
+                    # with its verdict (not done / deferred / not measured)
+                    or re.search(r"CARRIED WHOLE AS v1\*\* \(carry-\d{3}, awaiting its "
+                                 r"v2 home\): \*\*(NOT DONE|deferred|not measured)\*\*", cell)
                     or "NO TARGET AND NO DISSOLUTION RECORDED" in cell
                     or "unmapped" in cell
                     # test/demo scaffolding and pre-V_zeta dissolutions carry
