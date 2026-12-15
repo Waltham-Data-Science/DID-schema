@@ -307,7 +307,7 @@ DENOMINATOR: 89 class(es) cite 116 decision line(s); 0 citation(s) do not resolv
 | `dataset_session_info` | consumed by migrator (no tombstone) | no target recorded | [fit classes kept; session list rebuilt]. "Decided by Jess Haley, 2026-10-27 [fit classes kept" (did_v2_go_forward_class_audit.md:1510). |
 | `distance_metadata` | consumed by migrator (no tombstone) | no target recorded | [distance and its metadata are one statement]. "Decided by Jess Haley, 2026-11-10 [distance and its" (did_v2_go_forward_class_audit.md:2133).; [reshaped retire classes carried]. "Decided by Jess Haley, 2026-10-29 [reshaped retire classes" (did_v2_go_forward_class_audit.md:1650). |
 | `element` | consumed by migrator (no tombstone) | 10 of 10 | [raw recording observation]. "TEAM-SIGN-OFF [raw recording observation]" (did_v2_recording_observation_plan.md:99).; [epoch files as data bodies]. "Decided by Jess Haley, 2026-10-21 [epoch files as data" (did_v2_recording_observation_plan.md:115). |
-| `element_epoch` | consumed by migrator (no tombstone) | no target recorded | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884). |
+| `element_epoch` | consumed by migrator (no tombstone) | 3 of 3 | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884). |
 | `ensemble` | UNMAPPED (needs a V_eta home) | 3 of 3 | [ensemble]. "TEAM-SIGN-OFF [ensemble]: jess, 2026-08-06 -- per-neuron" (did_v2_ensemble_plan.md:10). |
 | `epochclocktimes` | no V_eta home, no migrator -- UNVERIFIED | 1 of 1 | [epochclocktimes]. "TEAM-SIGN-OFF [epochclocktimes]" (did_v2_time_reference_family_plan.md:181).; [epoch extent -- row #113]. "TEAM-SIGN-OFF [epoch extent -- row #113]" (did_v2_OPEN_WORK.md:878). |
 | `epochfiles_ingested` | consumed by migrator (no tombstone) | 1 of 1 | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884).; [epoch files as data bodies]. "Decided by Jess Haley, 2026-10-21 [epoch files as data" (did_v2_recording_observation_plan.md:115). |
@@ -384,7 +384,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1415 decision line(s) accepted, 2 rejected; 68 cited by a class, 1347 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1418 decision line(s) accepted, 2 rejected; 68 cited by a class, 1350 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1541,6 +1541,9 @@ field). If one decides a class's disposition, that class should cite it.
 - field meanings batch 4b. "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b]" (did_v2_go_forward_class_audit.md:3204).
 - four pipeline divergences accepted. "Decided by Jess Haley, 2026-12-15 [four pipeline" (did_v2_go_forward_class_audit.md:3206).
 - metadata_editor flag text updated. "Decided by Jess Haley, 2026-12-15 [metadata_editor flag" (did_v2_go_forward_class_audit.md:3208).
+- idQuery for lookups that may see v1 ids. "Decided by Jess Haley, 2026-12-15 [idQuery for lookups that" (did_v2_go_forward_class_audit.md:3210).
+- no nested v2 governs stored documents. "Decided by Jess Haley, 2026-12-15 [no nested v2 governs" (did_v2_go_forward_class_audit.md:3212).
+- element_epoch decided targets. "Decided by Jess Haley, 2026-12-15 [element_epoch decided" (did_v2_go_forward_class_audit.md:3214).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
