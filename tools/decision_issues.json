@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-15T22:41:34Z",
+    "fetched_at": "2026-12-15T23:54:47Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -164,10 +164,17 @@
         },
         "vh-lab/ndi-matlab#1415": {
             "author": "jesshaley",
+            "closed_at": "2026-12-15T22:49:53Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Haley import: lawn detection methods as standalone method documents"
+        },
+        "vh-lab/ndi-matlab#1424": {
+            "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
-            "title": "Haley import: lawn detection methods as standalone method documents"
+            "title": "Haley row #160: cite [Haley lawn method placement]"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
