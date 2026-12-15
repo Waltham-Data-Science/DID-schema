@@ -2308,7 +2308,7 @@
       "fields": [
         "the whole document"
       ],
-      "when": "always in DID's pass 1: decomposed by NDI's second pass ([second pass reads control stimuli from v1]), as stimulus_presentation is (carry-045)",
+      "when": "always in DID's pass 1: decomposed by NDI's second pass ([second pass reads control stimuli from v1]), as stimulus_presentation is (carry-045); a record whose control rule is not the decided one ([presentation and control method terms] (2)) stays carried whole after the second pass too, and the run reports it by id as deferred ([other control rules stay v1], [corpora first])",
       "kind": "not_modelled",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -3201,9 +3201,9 @@
       "id": "carry-202",
       "v1_class": "control_stimulus_ids",
       "fields": [
-        "control_stimulus_ids.control_stimulus_id_method.<method, controlid or controlid_value>"
+        "control_stimulus_ids.control_stimulus_id_method.method"
       ],
-      "when": "a v1 `control_stimulus_ids` whose `control_stimulus_id_method` holds `method`, `controlid` or `controlid_value` (every one of the 1,428 control records in B, 20211116 and Soph): the control record converts, and each of the three fields is not written as a method parameter with a name-only variable but held in the run's migration report as a carried field and counted, its v1 value kept exactly (B's `psuedorandom` included) (NDI-matlab +migrate/+internal/stimulusPresentationToItem.m controlCalculation)",
+      "when": "a v1 `control_stimulus_ids` with the decided control rule ([presentation and control method terms] (2): method pseudorandom, controlid isblank, controlid_value 1) whose `method` is spelled other than \"pseudorandom\": B's and Dab's \"psuedorandom\", 2,484 of the 2,670 control records in the six corpora (20211116 11, B 1,242, Dab 1,242, JH 0, PRED 0, Soph 175; every one holds the decided rule). The control record converts to its calculation, and the `method` field is held in the run's migration report as a carried field and counted, its v1 value kept exactly (NDI-matlab +migrate/+internal/stimulusPresentationToItem.m controlCalculation). A record with any other rule is not converted ([other control rules stay v1]): it stays carried whole (carry-152).",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -3212,7 +3212,7 @@
       "homes": [
         "the control pairing calculation's method term \"same-repetition control trial pairing\" (EMPTY:0000578) and its one parameter, `control stimulus kind` (EMPTY:0000583) = \"blank screen\" (EMPTY:0000575): [presentation and control method terms] (Jess Haley, 2026-12-11), which replaces the drafted \"control stimulus pairing\" and the two control-marker variables of Waltham-Data-Science/did-schema#500"
       ],
-      "decides": "nothing left: the terms are decided ([presentation and control method terms]); the fields stay carried until NDI-matlab writes them",
+      "decides": "nothing left: the terms are decided ([presentation and control method terms]); only a `method` spelled other than \"pseudorandom\" stays carried, so the v1 record rebuilds exactly",
       "resolved_by": "NDI-matlab's control pairing calculation writing the decided method term and `control stimulus kind` parameter in place of the three carried fields (Waltham-Data-Science/did-schema#89)",
       "kind_basis": "decided",
       "scope": "field"
