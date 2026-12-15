@@ -795,9 +795,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1412,
+          "accepted_lines": 1413,
           "accepted_lines_by_kind": {
-            "Decided by": 1292,
+            "Decided by": 1293,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9997,13 +9997,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3200,
               "kind": "Decided by",
+              "tag": "Haley lawn methods are method documents",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [Haley lawn methods are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3202,
+              "kind": "Decided by",
               "tag": "median filter is Wikidata's",
               "date": "2026-12-15",
               "anchor": "Decided by Jess Haley, 2026-12-15 [median filter is"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3202,
+              "line": 3204,
               "kind": "Decided by",
               "tag": "imageROI and imageFieldRegistration carry as v1",
               "date": "2026-12-15",

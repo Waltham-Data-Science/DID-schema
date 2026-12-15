@@ -384,7 +384,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1412 decision line(s) accepted, 2 rejected; 68 cited by a class, 1344 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1413 decision line(s) accepted, 2 rejected; 68 cited by a class, 1345 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1536,8 +1536,9 @@ field). If one decides a class's disposition, that class should cite it.
 - clock shift is in om:second-Time. "Decided by Jess Haley, 2026-12-12 [clock shift is in" (did_v2_go_forward_class_audit.md:3194).
 - a clock mapping points at its own device pair. "Decided by Jess Haley, 2026-12-12 [a clock mapping points" (did_v2_go_forward_class_audit.md:3196).
 - unnamed devices carry as v1. "Decided by Jess Haley, 2026-12-12 [unnamed devices carry as" (did_v2_go_forward_class_audit.md:3198).
-- median filter is Wikidata's. "Decided by Jess Haley, 2026-12-15 [median filter is" (did_v2_go_forward_class_audit.md:3200).
-- imageROI and imageFieldRegistration carry as v1. "Decided by Jess Haley, 2026-12-15 [imageROI and" (did_v2_go_forward_class_audit.md:3202).
+- Haley lawn methods are method documents. "Decided by Jess Haley, 2026-12-15 [Haley lawn methods are" (did_v2_go_forward_class_audit.md:3200).
+- median filter is Wikidata's. "Decided by Jess Haley, 2026-12-15 [median filter is" (did_v2_go_forward_class_audit.md:3202).
+- imageROI and imageFieldRegistration carry as v1. "Decided by Jess Haley, 2026-12-15 [imageROI and" (did_v2_go_forward_class_audit.md:3204).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
