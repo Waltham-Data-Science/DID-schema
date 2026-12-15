@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-13T07:44:11Z",
+    "fetched_at": "2026-12-15T21:53:59Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -56,6 +56,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Relation endpoint types (child_types/parent_types) are never checked"
+        },
+        "vh-lab/did-matlab#660": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "A migrated calculation with no v1 app block writes no software"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -320,7 +327,7 @@
             "author": "jesshaley",
             "closed_at": null,
             "state": "open",
-            "state_reason": null,
+            "state_reason": "reopened",
             "title": "Generic migration: every v1 class gets a settled v2 home, every v2 class defensible"
         },
         "waltham-data-science/did-schema#89": {
