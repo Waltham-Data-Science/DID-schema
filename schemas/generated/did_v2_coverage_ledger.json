@@ -801,9 +801,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1410,
+          "accepted_lines": 1412,
           "accepted_lines_by_kind": {
-            "Decided by": 1290,
+            "Decided by": 1292,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9998,6 +9998,22 @@
               "tag": "unnamed devices carry as v1",
               "date": "2026-12-12",
               "anchor": "Decided by Jess Haley, 2026-12-12 [unnamed devices carry as"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3200,
+              "kind": "Decided by",
+              "tag": "session query keeps its meaning",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [session query keeps its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3202,
+              "kind": "Decided by",
+              "tag": "the carry register lists v1 passthroughs",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [the carry register lists"
             },
             {
               "document": "did_v2_image_model_plan.md",

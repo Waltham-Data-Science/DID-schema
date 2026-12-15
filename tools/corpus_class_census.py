@@ -46,7 +46,7 @@ def load(path=None):
     with open(path) as fh:
         blob = json.load(fh)
     if not isinstance(blob, dict) or not isinstance(blob.get("corpora"), dict):
-        raise ValueError(f"{path} exists but carries no `corpora` map")
+        raise TypeError(f"{path} exists but carries no `corpora` map")
     return blob
 
 
@@ -129,7 +129,7 @@ def main(argv=None):
         blob = {
             "what": ("Per corpus, the number of v1 documents of each "
                      "`document_class.class_name` (tools/corpus_class_census.py)."),
-            "measured": datetime.date.today().isoformat(),
+            "measured": datetime.datetime.now(tz=datetime.timezone.utc).date().isoformat(),
             "corpora": corpora,
         }
         with open(a.out, "w") as fh:
