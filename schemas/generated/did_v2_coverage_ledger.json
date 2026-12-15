@@ -167,6 +167,12 @@
       ],
       "rows_naming_a_pass": [
         {
+          "v1_class": "daqmetadatareader",
+          "passes": [
+            "resolveClockAlignment"
+          ]
+        },
+        {
           "v1_class": "daqmetadatareader_epochdata_ingested",
           "passes": [
             "epochMint"
@@ -272,12 +278,6 @@
           ]
         },
         {
-          "v1_class": "syncrule",
-          "passes": [
-            "resolveClockAlignment"
-          ]
-        },
-        {
           "v1_class": "syncrule_mapping",
           "passes": [
             "epochMint"
@@ -306,6 +306,12 @@
         }
       ],
       "unattributed_or_nothing": [
+        {
+          "v1_class": "daqmetadatareader",
+          "passes": [
+            "resolveClockAlignment"
+          ]
+        },
         {
           "v1_class": "daqmetadatareader_epochdata_ingested",
           "passes": [
@@ -345,7 +351,7 @@
           ]
         },
         {
-          "v1_class": "syncrule",
+          "v1_class": "syncgraph",
           "passes": [
             "resolveClockAlignment"
           ]
@@ -445,9 +451,9 @@
       },
       "by_stage_reached": {
         "0": 20,
-        "1": 21,
+        "1": 27,
         "2": 16,
-        "3": 65,
+        "3": 59,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -460,13 +466,14 @@
           "no": 20
         },
         "2": {
-          "not measured": 33,
-          "yes": 81,
-          "n/a": 8
+          "not measured": 38,
+          "yes": 75,
+          "n/a": 8,
+          "no": 1
         },
         "3": {
-          "not measured": 33,
-          "yes": 63,
+          "not measured": 38,
+          "yes": 58,
           "no": 18,
           "n/a": 8
         },
@@ -476,22 +483,23 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 81,
-        "3": 63,
+        "2": 75,
+        "3": 58,
         "4": 0
       },
       "capped": {
         "denominator": 122,
-        "rows": 2,
+        "rows": 3,
         "row_names": [
           "base",
+          "daqreader_ndr",
           "ensemble"
         ],
         "highest_rung_satisfied_independently_histogram": {
           "0": 18,
-          "1": 23,
+          "1": 28,
           "2": 18,
-          "3": 63,
+          "3": 58,
           "4": 0
         },
         "genuinely_untouched": 12,
@@ -596,13 +604,15 @@
       },
       "no_target_recorded": {
         "denominator": 122,
-        "rows": 41,
+        "rows": 46,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
           "binnedspikeratevm",
           "calculator",
           "control_stimulus_ids",
+          "daqmetadatareader",
+          "daqsystem",
           "dataset_session_info",
           "demoNDI",
           "demoNDIMock",
@@ -611,6 +621,7 @@
           "distance_metadata",
           "element_epoch",
           "epochid",
+          "filenavigator",
           "geneExpression",
           "hartley_reverse_correlation",
           "imageCollection",
@@ -636,6 +647,8 @@
           "stimulus_response",
           "stimulus_response_scalar_parameters",
           "subjectmeasurement",
+          "syncgraph",
+          "syncrule",
           "treatment_transfer",
           "vmneuralresponseresiduals",
           "vmspikesummary"
@@ -649,15 +662,15 @@
         "why_the_join_moves_none_of_them": "a decision citation names a decision LINE, not a per-class target list. The join can say a class is decided; it cannot say WHAT it becomes. Naming a target from it would be inventing one"
       },
       "anomalies": {
-        "total": 2,
-        "classes": 2,
+        "total": 3,
+        "classes": 3,
         "by_kind": {
-          "over_failed": 2
+          "over_failed": 3
         },
         "by_stage": {
           "1": 0,
           "2": 2,
-          "3": 0,
+          "3": 1,
           "4": 0
         },
         "rows": [
@@ -668,6 +681,14 @@
             "satisfied_over_name": "a migrator CONSUMES it",
             "kind": "over_failed",
             "v1_class": "base"
+          },
+          {
+            "stage": 3,
+            "stage_name": "the migrator emits THE DECIDED targets",
+            "satisfied_over": 2,
+            "satisfied_over_name": "its decided target classes EXIST in the build",
+            "kind": "over_failed",
+            "v1_class": "daqreader_ndr"
           },
           {
             "stage": 2,
@@ -795,9 +816,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1415,
+          "accepted_lines": 1416,
           "accepted_lines_by_kind": {
-            "Decided by": 1295,
+            "Decided by": 1296,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10005,13 +10026,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3202,
               "kind": "Decided by",
+              "tag": "configuration shape removed",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [configuration shape"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3204,
+              "kind": "Decided by",
               "tag": "field meanings batch 4a",
               "date": "2026-12-15",
               "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4a]"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3204,
+              "line": 3206,
               "kind": "Decided by",
               "tag": "field meanings batch 4b",
               "date": "2026-12-15",
@@ -10019,7 +10048,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3206,
+              "line": 3208,
               "kind": "Decided by",
               "tag": "four pipeline divergences accepted",
               "date": "2026-12-15",
@@ -10027,7 +10056,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3208,
+              "line": 3210,
               "kind": "Decided by",
               "tag": "metadata_editor flag text updated",
               "date": "2026-12-15",
@@ -13058,10 +13087,8 @@
         "epoch_parameter_reader",
         "assertion"
       ],
-      "decided_targets": [
-        "epoch_parameter_reader"
-      ],
-      "decided_targets_source": "curated_targets_file",
+      "decided_targets": [],
+      "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -13070,14 +13097,14 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 1,
-        "schema_targets_built": [
-          "epoch_parameter_reader"
-        ],
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
-        "batch_pass_consumers": [],
+        "batch_pass_consumers": [
+          "resolveClockAlignment"
+        ],
         "batch_pass_emits": {},
         "batch_pass_emits_decided_targets": false,
         "helper_consumers": [],
@@ -13140,9 +13167,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -13154,14 +13181,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
           },
           {
             "stage": 4,
@@ -13171,7 +13198,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 1,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -13906,10 +13933,11 @@
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
-          "acquisition_reader",
           "entity (software)"
         ],
-        "schema_targets_missing": [],
+        "schema_targets_missing": [
+          "acquisition_reader"
+        ],
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
@@ -13975,10 +14003,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
-        "blocked_by_state": "not measured",
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
+        "blocked_by_state": "no",
         "ladder": [
           {
             "stage": 1,
@@ -13989,8 +14017,8 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 2 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "no",
+            "why": "`build_state.schema_targets_missing` names `acquisition_reader` -- 1 of 2 decided target class(es) are absent from the built V_eta set"
           },
           {
             "stage": 3,
@@ -14005,9 +14033,17 @@
             "why": "*** NOT MEASURED *** -- no corpus report root was supplied (pass --corpus-reports DIR or set V_ETA_CORPUS_REPORTS)"
           }
         ],
-        "anomalies": [],
+        "anomalies": [
+          {
+            "stage": 3,
+            "stage_name": "the migrator emits THE DECIDED targets",
+            "satisfied_over": 2,
+            "satisfied_over_name": "its decided target classes EXIST in the build",
+            "kind": "over_failed"
+          }
+        ],
         "highest_rung_satisfied_independently": 3,
-        "capped": false,
+        "capped": true,
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
@@ -14030,10 +14066,8 @@
         "assertion",
         "directed_relation"
       ],
-      "decided_targets": [
-        "acquisition_configuration"
-      ],
-      "decided_targets_source": "curated_targets_file",
+      "decided_targets": [],
+      "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -14042,12 +14076,10 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 1,
-        "schema_targets_built": [
-          "acquisition_configuration"
-        ],
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -14112,9 +14144,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -14126,14 +14158,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
           },
           {
             "stage": 4,
@@ -14143,7 +14175,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 1,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -16005,10 +16037,8 @@
         "entity",
         "assertion"
       ],
-      "decided_targets": [
-        "epoch_file_pattern"
-      ],
-      "decided_targets_source": "curated_targets_file",
+      "decided_targets": [],
+      "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -16017,12 +16047,10 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 1,
-        "schema_targets_built": [
-          "epoch_file_pattern"
-        ],
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -16087,9 +16115,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -16101,14 +16129,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
           },
           {
             "stage": 4,
@@ -16118,7 +16146,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 1,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -25189,10 +25217,8 @@
         "assertion + text",
         "entity"
       ],
-      "decided_targets": [
-        "clock_alignment_policy"
-      ],
-      "decided_targets_source": "curated_targets_file",
+      "decided_targets": [],
+      "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -25201,21 +25227,15 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 1,
-        "schema_targets_built": [
-          "clock_alignment_policy"
-        ],
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [
           "resolveClockAlignment"
         ],
-        "batch_pass_emits": {
-          "resolveClockAlignment": [
-            "clock_alignment_policy"
-          ]
-        },
+        "batch_pass_emits": {},
         "batch_pass_emits_decided_targets": false,
         "helper_consumers": [],
         "helper_emits": {},
@@ -25277,9 +25297,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -25291,14 +25311,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
           },
           {
             "stage": 4,
@@ -25308,7 +25328,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 1,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -25330,10 +25350,8 @@
         "entity",
         "directed_relation"
       ],
-      "decided_targets": [
-        "clock_alignment_configuration"
-      ],
-      "decided_targets_source": "curated_targets_file",
+      "decided_targets": [],
+      "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "emitted",
       "no_target_reason": null,
@@ -25342,16 +25360,12 @@
       "no_target_signoff": null,
       "target_gap": false,
       "build_state": {
-        "schema_targets_named": 1,
-        "schema_targets_built": [
-          "clock_alignment_configuration"
-        ],
+        "schema_targets_named": 0,
+        "schema_targets_built": [],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
-        "batch_pass_consumers": [
-          "resolveClockAlignment"
-        ],
+        "batch_pass_consumers": [],
         "batch_pass_emits": {},
         "batch_pass_emits_decided_targets": false,
         "helper_consumers": [],
@@ -25414,9 +25428,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
+        "reached": 1,
+        "reached_name": "a migrator CONSUMES it",
+        "blocked_by": 2,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -25428,14 +25442,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "yes",
-            "why": "all 1 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "not measured",
+            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
           },
           {
             "stage": 4,
@@ -25445,7 +25459,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 1,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
