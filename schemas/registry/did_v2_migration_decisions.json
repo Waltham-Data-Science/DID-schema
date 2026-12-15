@@ -514,7 +514,7 @@
       "carried": [],
       "second_pass": [],
       "how": "opaque metadata_structure blob decomposes into first-class entities connected by directed_relations (has_author, affiliated_with, funded_by, issued_by, cites, documented_by)",
-      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]); the generated `assertion + date` reads a site the derivation cannot resolve. | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
+      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]). | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
       "decided_targets": [
         "directed_relation",
         "assertion + datetime",
