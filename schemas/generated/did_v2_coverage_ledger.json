@@ -795,9 +795,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1414,
+          "accepted_lines": 1415,
           "accepted_lines_by_kind": {
-            "Decided by": 1294,
+            "Decided by": 1295,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -9997,13 +9997,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3200,
               "kind": "Decided by",
+              "tag": "Haley lawn methods are method documents",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [Haley lawn methods are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3202,
+              "kind": "Decided by",
               "tag": "field meanings batch 4a",
               "date": "2026-12-15",
               "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4a]"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3202,
+              "line": 3204,
               "kind": "Decided by",
               "tag": "field meanings batch 4b",
               "date": "2026-12-15",
@@ -10011,7 +10019,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3204,
+              "line": 3206,
               "kind": "Decided by",
               "tag": "four pipeline divergences accepted",
               "date": "2026-12-15",
@@ -10019,7 +10027,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3206,
+              "line": 3208,
               "kind": "Decided by",
               "tag": "metadata_editor flag text updated",
               "date": "2026-12-15",

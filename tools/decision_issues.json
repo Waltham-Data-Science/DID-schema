@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-15T21:50:04Z",
+    "fetched_at": "2026-12-15T22:41:34Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -161,6 +161,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Dab tetanus method parameters: register frequency and duration terms (did-schema #89)"
+        },
+        "vh-lab/ndi-matlab#1415": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Haley import: lawn detection methods as standalone method documents"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
