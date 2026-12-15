@@ -189,7 +189,8 @@ DECLARED_DIVERGENCES = {
         "the pass's own header says. CONSEQUENCE: the six-corpus gate "
         "measures DID-matlab's pass; NDI's copy is exercised by NDI's unit "
         "tests (TestOntologyLabelSubjects) and e2e, not by the six-corpus "
-        "gate."),
+        "gate."
+        " Accepted: Jess Haley, 2026-12-15 [four pipeline divergences accepted] (did_v2_go_forward_class_audit.md)."),
     "carryUnnamedEntities": (
         "NDI ONLY. did2.convert.carryUnnamedEntities carries whole as v1 an "
         "entity no interaction in its session names, with the assertions "
@@ -200,7 +201,8 @@ DECLARED_DIVERGENCES = {
         "membership is stated. The harness runs no NDI second pass, so it "
         "cannot run it at the decided point. CONSEQUENCE: exercised by "
         "DID-matlab's unit tests (testCarryUnnamedEntities) and NDI's e2e, "
-        "not by the six-corpus gate."),
+        "not by the six-corpus gate."
+        " Accepted: Jess Haley, 2026-12-15 [four pipeline divergences accepted] (did_v2_go_forward_class_audit.md)."),
     "sessionLedger": (
         "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. did2.convert.sessionLedger "
         "holds, outside the documents, the session of each v2 body emitted "
@@ -212,7 +214,8 @@ DECLARED_DIVERGENCES = {
         "start of the outermost run (+ndi/+migrate/local.m) and to read it in "
         "ndi.migrate.internal.sessionOf. It transforms no document. "
         "CONSEQUENCE: none for coverage; the ledger is corpus-exercised "
-        "inside the batch passes."),
+        "inside the batch passes."
+        " Accepted: Jess Haley, 2026-12-15 [four pipeline divergences accepted] (did_v2_go_forward_class_audit.md)."),
     "softwareComponent": (
         "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. "
         "did2.convert.softwareComponent maps a v1 `app` name and version to "
@@ -223,7 +226,8 @@ DECLARED_DIVERGENCES = {
         "jSoftwareFromApp.m). It transforms no document on its own. "
         "CONSEQUENCE: the table is corpus-exercised through the migrators; "
         "NDI's appSoftware call site is exercised by NDI's unit tests and "
-        "e2e, not by the six-corpus gate."),
+        "e2e, not by the six-corpus gate."
+        " Accepted: Jess Haley, 2026-12-15 [four pipeline divergences accepted] (did_v2_go_forward_class_audit.md)."),
 }
 
 

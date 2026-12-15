@@ -323,6 +323,24 @@ def test_the_live_registry_holds_no_row_for_mock_once_demo_retires():
     assert "mock" in c["registry"]["retiring_only_without_row"]
 
 
+def test_a_retiring_only_text_kind_needs_no_row_but_stays_in_the_closed_set(tmp_path):
+    """[field meanings batch 4a] (1) (Jess Haley, 2026-12-15): rows that only
+    retiring/ classes declare leave the registry, as [field meanings batch 3]
+    (2) has a row leave when its class retires. E5 then has no row to compare
+    a retiring class's `text_kind` with; it still holds that text_kind to the
+    closed set, and still compares every other declaration with its row."""
+    t = _base_tree()
+    t["retiring/old.json"] = _cls("old", [dict(_field("pat", "string"), text_kind="file_pattern"),
+                                         dict(_field("bad", "string"), text_kind="regex")],
+                                  ["base"])
+    t["method.json"]["fields"].append(dict(_field("cls"), text_kind="code_class"))
+    rows = {"cls": {"type": "char", "meaning": "x", "text_kind": "file_path"}}
+    c, _ = _census(_tree(tmp_path, t, {"names": rows}))
+    got = {(x["class"], x["name"]) for x in c["text_kind_mismatch"]}
+    assert got == {("old", "bad"), ("method", "cls")}
+    assert {"pat", "bad"} <= set(c["registry"]["retiring_only_without_row"])
+
+
 def test_the_live_registry_records_targets_only_where_a_resolving_decision_names_them():
     with open(os.path.join(REPO, "schemas", "registry", FNC.REGISTRY_NAME)) as fh:
         rows = json.load(fh)["names"]
@@ -344,11 +362,12 @@ def test_the_decided_renames_are_built_into_the_class_files():
     c, _ = _census(REPO)
     renamed = {n: r["renamed_from"] for n, r in rows.items() if r.get("renamed_from")}
     assert renamed, "no renamed row was read"
-    # One rename is held, by name: `acquisition_reader.reader_string -> format`
-    # waits on the open file-format question (format only, or format plus the NDR
-    # reader; Jess Haley, 2026-12-10), so its row keeps `target_name`. Any other
-    # row with a `target_name` is a rename recorded and not built.
-    held = {"reader_string"}
+    # No rename is held. `acquisition_reader.reader_string -> format` was held
+    # (its row kept `target_name`) until [field meanings batch 4a] (Jess Haley,
+    # 2026-12-15) removed the row: `acquisition_reader` retires and the reader's
+    # format is an assertion about the rig ([DAQ setup is statements about the
+    # rig]). A row with a `target_name` is a rename recorded and not built.
+    held = set()
     assert sorted(n for n, r in rows.items() if r.get("target_name")) == sorted(held), \
         "a rename is recorded, not built"
     old = {o for olds in renamed.values() for o in olds}

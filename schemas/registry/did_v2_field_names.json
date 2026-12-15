@@ -2,7 +2,7 @@
     "_comment": [
         "The field-name registry of the flat document layout (did-schema #414; Decided by Jess Haley, 2026-11-30 [flat document layout is the target], did_v2_go_forward_class_audit.md: 'each field name meaning one thing everywhere (a field-name registry and gate)').",
         "One row per top-level field name: its one `type` and its one `meaning`. `value` is the role field, typed per value kind. The envelope keys `document_class`, `depends_on` and `files` are not fields and have no row; a field may not take one of their names.",
-        "A row is Proposed (not decided) unless a decision names it. A row a decision names has a `status` that names each aspect a decision settled, with the tag of its line, and lists every other aspect (`name`, `meaning`, `type`, and `text_kind` where the row has one) as Proposed (not decided), e.g. `Decided: meaning ([field meanings batch 2]); Proposed (not decided): name, type` (tools/field_name_census.py `row_status`; the census reports a status that says otherwise). `decided` lists each aspect a decision settled (`name`, `meaning`, `text_kind`, `constraints`, `type`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). No meaning is confirmed by a status: the meanings are confirmed or rewritten by the team about ten at a time ([field meanings reviewed in batches]); a meaning is decided only where `decided.meaning` says so. [field meanings batch 1], [field meanings batch 2] and [field meanings batch 3] (Jess Haley, 2026-12-11) decided the meanings they name; a row whose meaning none of them, and no other line, names keeps its meaning Proposed (not decided).",
+        "A row is Proposed (not decided) unless a decision names it. A row a decision names has a `status` that names each aspect a decision settled, with the tag of its line, and lists every other aspect (`name`, `meaning`, `type`, and `text_kind` where the row has one) as Proposed (not decided), e.g. `Decided: meaning ([field meanings batch 2]); Proposed (not decided): name, type` (tools/field_name_census.py `row_status`; the census reports a status that says otherwise). `decided` lists each aspect a decision settled (`name`, `meaning`, `text_kind`, `constraints`, `type`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). No meaning is confirmed by a status: the meanings are confirmed or rewritten by the team about ten at a time ([field meanings reviewed in batches]); a meaning is decided only where `decided.meaning` says so. [field meanings batch 1], [field meanings batch 2] and [field meanings batch 3] (Jess Haley, 2026-12-11), and [field meanings batch 4a] and [field meanings batch 4b] (Jess Haley, 2026-12-15), decided the meanings they name; a row whose meaning none of them, and no other line, names keeps its meaning Proposed (not decided).",
         "`renamed_from` lists the names a row had before the decided renames ([field renames for consistency], [timestamps, entity_type and text_kind], [document_creation_timestamp]); on the flat-switch branch (did-schema #414) the class files hold the decided names, and DID-matlab and NDI-matlab read and write the new names when the schema says \"layout\": \"flat\" (siblings first, CLAUDE.md section 3). `text_kind` is the decided closed marker of a text field with a known syntax (file_path, file_pattern, code_class, curie, hash; [timestamps, entity_type and text_kind]), also declared on the field in its class file.",
         "Read by tools/field_name_census.py (report-only): a tree name with no row, a row naming no tree name, a row whose type is not the tree's, the recorded targets and text kinds, and a decided aspect whose tag does not resolve are reported, not failed."
     ],
@@ -209,17 +209,22 @@
         },
         "content_hash": {
             "type": "char",
-            "meaning": "A hash of a body's payload bytes as stored.",
-            "status": "Decided: text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): name, meaning, type",
+            "meaning": "A hash of a body's stored bytes (after `compression`), computed with the algorithm `hash_algorithm` names.",
+            "status": "Decided: meaning ([field meanings batch 4a]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): name, type",
             "text_kind": "hash",
             "decided": {
                 "text_kind": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 4a",
+                    "what": "the meaning reads \"A hash of a body's stored bytes (after `compression`), computed with the algorithm `hash_algorithm` names.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-15 [field meanings batch 4a] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "contrast_sensitivity": {
@@ -368,16 +373,21 @@
         },
         "document_creation_timestamp": {
             "type": "timestamp",
-            "meaning": "When the document was created, UTC, ISO 8601.",
-            "status": "Decided: name ([document_creation_timestamp]); Proposed (not decided): meaning, type",
+            "meaning": "When the document was created, UTC, ISO 8601; a migrated document keeps its v1 source document's creation time, else the time the migration ran.",
+            "status": "Decided: name ([document_creation_timestamp]), meaning ([field meanings batch 4a]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "document_creation_timestamp",
                     "what": "renamed `document_creation_timestamp`, so that in a flat document it does not read as when the entity was made (this later line renames what [timestamps, entity_type and text_kind] kept)"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 4a",
+                    "what": "the meaning reads \"When the document was created, UTC, ISO 8601; a migrated document keeps its v1 source document's creation time, else the time the migration ran.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-15 [field meanings batch 4a] (did_v2_go_forward_class_audit.md)"
             ],
             "renamed_from": [
                 "creation_timestamp"
@@ -448,16 +458,21 @@
         },
         "file_creation_timestamp": {
             "type": "timestamp",
-            "meaning": "When a body's payload file was created, if the source recorded it.",
-            "status": "Decided: name ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
+            "meaning": "When the file a body's bytes came from was created, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone.",
+            "status": "Decided: name ([timestamps, entity_type and text_kind]), meaning ([field meanings batch 4b]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "file_created -> file_creation_timestamp"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 4b",
+                    "what": "the meaning reads \"When the file a body's bytes came from was created, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b] (did_v2_go_forward_class_audit.md)"
             ],
             "renamed_from": [
                 "file_created"
@@ -465,16 +480,21 @@
         },
         "file_modification_timestamp": {
             "type": "timestamp",
-            "meaning": "When a body's payload file was last modified, if the source recorded it.",
-            "status": "Decided: name ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
+            "meaning": "When the file a body's bytes came from was last modified, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone.",
+            "status": "Decided: name ([timestamps, entity_type and text_kind]), meaning ([field meanings batch 4b]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "file_modified -> file_modification_timestamp"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 4b",
+                    "what": "the meaning reads \"When the file a body's bytes came from was last modified, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b] (did_v2_go_forward_class_audit.md)"
             ],
             "renamed_from": [
                 "file_modified"
@@ -482,16 +502,21 @@
         },
         "file_name": {
             "type": "char",
-            "meaning": "A body's payload's original file name, if any.",
-            "status": "Decided: name ([field renames for consistency]); Proposed (not decided): meaning, type",
+            "meaning": "The name (not the path) of the file a body's bytes came from, if they came from one.",
+            "status": "Decided: name ([field renames for consistency]), meaning ([field meanings batch 4b]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "field renames for consistency",
                     "what": "filename -> file_name"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 4b",
+                    "what": "the meaning reads \"The name (not the path) of the file a body's bytes came from, if they came from one.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b] (did_v2_go_forward_class_audit.md)"
             ],
             "renamed_from": [
                 "filename"
@@ -520,31 +545,6 @@
                 "Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths] (did_v2_go_forward_class_audit.md)",
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
             ]
-        },
-        "file_patterns": {
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "file_pattern -> file_patterns; epoch_parameter_reader.file_regex -> file_patterns (a one-entry list)"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ],
-            "renamed_from": [
-                "file_pattern",
-                "file_regex"
-            ],
-            "text_kind": "file_pattern",
-            "type": "string",
-            "meaning": "Which files a component takes, as declared patterns: the files that make up one epoch (an epoch file pattern) or the epoch file a parameter reader parses.",
-            "status": "Decided: name ([field renames for consistency]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
-            "open": "Proposed (not decided): two rows merged by the renames of [field renames for consistency] (`file_pattern`, and `epoch_parameter_reader.file_regex` as a one-entry list); the merged meaning's wording is for the meaning review ([field meanings reviewed in batches])."
         },
         "fill_value": {
             "type": "char",
@@ -1020,68 +1020,6 @@
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
-            ]
-        },
-        "probe_map_class": {
-            "type": "char",
-            "meaning": "How to parse an epoch's probe-map file.",
-            "status": "Decided: name ([field renames for consistency]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
-            "text_kind": "code_class",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "epoch_map_format -> probe_map_class (the name is Jess Haley's change of 2026-12-10, [probe map class name], replacing probe_map_format; that line is on did-schema #532)"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ],
-            "renamed_from": [
-                "epoch_map_format"
-            ]
-        },
-        "probe_map_patterns": {
-            "type": "string",
-            "meaning": "Which of an epoch's files is the probe-map file.",
-            "status": "Decided: name ([field renames for consistency]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
-            "text_kind": "file_pattern",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "epoch_map_pattern -> probe_map_patterns"
-                },
-                "text_kind": {
-                    "tag": "timestamps, entity_type and text_kind",
-                    "what": "text fields with a known syntax carry a closed `text_kind` marker"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
-            ],
-            "renamed_from": [
-                "epoch_map_pattern"
-            ]
-        },
-        "reader_string": {
-            "type": "char",
-            "meaning": "An acquisition reader's reader or file-type string.",
-            "status": "Decided: name ([field renames for consistency]); Proposed (not decided): meaning, type",
-            "target_name": "format",
-            "open": "Proposed (not decided): the target `format` is already the row of a body's container format (a file-format term). Whether that row's one meaning covers an acquisition reader's file format, and the shared row's wording, is for the meaning review ([field meanings reviewed in batches]). The type becomes `ontology_term` with the rename.",
-            "decided": {
-                "name": {
-                    "tag": "field renames for consistency",
-                    "what": "acquisition_reader.reader_string -> format, a file-format term (EDAM where it exists, else a new EMPTY term; code maps the term to NDR's reader string, siblings first)"
-                }
-            },
-            "decision": [
-                "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "redundant": {

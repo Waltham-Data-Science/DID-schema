@@ -795,9 +795,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1412,
+          "accepted_lines": 1415,
           "accepted_lines_by_kind": {
-            "Decided by": 1292,
+            "Decided by": 1295,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10005,9 +10005,33 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3202,
               "kind": "Decided by",
-              "tag": "notes are not storage covers every notes field",
+              "tag": "field meanings batch 4a",
               "date": "2026-12-15",
-              "anchor": "Decided by Jess Haley, 2026-12-15 [notes are not storage"
+              "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4a]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3204,
+              "kind": "Decided by",
+              "tag": "field meanings batch 4b",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3206,
+              "kind": "Decided by",
+              "tag": "four pipeline divergences accepted",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [four pipeline"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3208,
+              "kind": "Decided by",
+              "tag": "metadata_editor flag text updated",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [metadata_editor flag"
             },
             {
               "document": "did_v2_image_model_plan.md",
@@ -18739,7 +18763,7 @@
       "carried": [],
       "second_pass": [],
       "how": "opaque metadata_structure blob decomposes into first-class entities connected by directed_relations (has_author, affiliated_with, funded_by, issued_by, cites, documented_by)",
-      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]); the generated `assertion + date` reads a site the derivation cannot resolve. | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]). | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",
