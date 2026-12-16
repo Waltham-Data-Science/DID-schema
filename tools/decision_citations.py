@@ -276,12 +276,16 @@ CITATIONS = {
     # too, but names only `ontologyLabelSubjects`, so it is not cited.
     "ontologyLabel": [(_GFA, "v1 passthroughs accepted"),
                       (_GFA, "labels are a field on what they label"),
-                      (_GFA, "ontologyLabel row split")],
+                      (_GFA, "ontologyLabel row split"),
+                      # the JH dataset map is its settled v2 home (carry-096)
+                      (_GFA, "settled-by-map covers distance and labels")],
     "ontologyTableRow": [(_GFA, "table rows carried as v1")],
     "binnedspikeratevm": [(_GFA, "unbuilt spike classes carry as needs home"),
                           (_GFA, "voltage-to-firing-rate writers found")],
     "distance_metadata": [(_GFA, "distance and its metadata are one statement"),
-                          (_GFA, "reshaped retire classes carried")],
+                          (_GFA, "reshaped retire classes carried"),
+                          # the JH dataset map is its settled v2 home (carry-147)
+                          (_GFA, "settled-by-map covers distance and labels")],
     # [five emitted sets confirmed] withdrew its item 5 "as already decided by
     # [v1 passthroughs accepted] and [purpose written by the dataset map]".
     # [a class only a dataset map can settle is settled by the map]: Dab's map

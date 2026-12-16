@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T04:10:10Z",
+    "fetched_at": "2026-12-16T04:36:07Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -70,6 +70,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Lightsheet store body: NGFF name, type and .zattrs checksum out of notes, into the migration report"
+        },
+        "vh-lab/did-matlab#669": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-16T03:42:16Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Session membership stores no software class: migrator and round trip"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -178,9 +185,9 @@
         },
         "vh-lab/ndi-matlab#1399": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T04:20:53Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Second pass: keep the term check on during migration (or decide that it may stay off)"
         },
         "vh-lab/ndi-matlab#1415": {
@@ -210,6 +217,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Haley row #160: cite [Haley lawn method placement]"
+        },
+        "vh-lab/ndi-matlab#1428": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-16T03:30:54Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Session membership stores no software class: reader, then writers"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
@@ -399,6 +413,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Build [class documentation follows field meanings 4a and 4b] and [CLAUDE.md strict modes] (2026-12-16)"
+        },
+        "waltham-data-science/did-schema#578": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Build [kind-cell meanings by template] (2026-12-16)"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",

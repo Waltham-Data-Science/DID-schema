@@ -80,7 +80,10 @@ VERDICT per (corpus, v1 class present in it)
                a decision line names that dataset map as the class's home (Jess
                Haley, 2026-12-15, did_v2_go_forward_class_audit.md [a class only
                a dataset map can settle is settled by the map]; Dab's
-               openminds_stimulus, carry-165). For generic migration the class
+               openminds_stimulus, carry-165; and, by [settled-by-map covers
+               distance and labels], 2026-12-16, JH's distance_metadata,
+               carry-147, and ontologyLabel, carry-096, which this verdict
+               takes before the second-pass overlay). For generic migration the class
                counts as settled by the map, and it is listed as awaiting that
                map. It is not at decided shape in this report (the map has not
                run), so a corpus holding one is not DONE here.
@@ -362,6 +365,18 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
     if hb:
         return (hb["kind"], hb["why"])
     sp = next((v for k, v in SECOND_PASS.items() if norm(k) == nc), None)
+    if sp and docs and carried >= docs and not batch:
+        # Every document carried by rows that a dataset map settles in this
+        # corpus: the map, not the second pass, is the class's home here (Jess
+        # Haley, 2026-12-16 [settled-by-map covers distance and labels]: JH's
+        # ontologyLabel, carry-096). A DID-only report names no such row for a
+        # second-pass class, so this changes nothing there.
+        settled = map_settlement(v1_class, corpus, present_rows, register or {})
+        if settled:
+            m, rows = settled
+            return (SETTLED_BY_MAP,
+                    (f"{carried} of {docs} carried as v1, awaiting {m}: "
+                     f"settled by the map, its v2 home ({rows})"))
     if sp:
         detail = (f"decomposed by {sp['assembler']} -> {sp['emits']}; "
                   f"NOT visible in a DID-only corpus report -- {sp['e2e']}")

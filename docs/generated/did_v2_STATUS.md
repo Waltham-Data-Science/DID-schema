@@ -261,7 +261,7 @@ DENOMINATOR: 1 open class(es); 0 cite a decision line that exists. The decision 
 
 ## Every decision citation
 
-DENOMINATOR: 89 class(es) cite 117 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 89 class(es) cite 119 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -281,7 +281,7 @@ DENOMINATOR: 89 class(es) cite 117 decision line(s); 0 citation(s) do not resolv
 | `daqreader_ndr` | consumed by migrator (no tombstone) | no target recorded | [daq configuration]. "TEAM-SIGN-OFF [daq configuration]" (did_v2_daq_family_decisions.md:489). |
 | `daqsystem` | consumed by migrator (no tombstone) | no target recorded | [daq configuration]. "TEAM-SIGN-OFF [daq configuration]" (did_v2_daq_family_decisions.md:489). |
 | `dataset_session_info` | consumed by migrator (no tombstone) | no target recorded | [fit classes kept; session list rebuilt]. "Decided by Jess Haley, 2026-10-27 [fit classes kept" (did_v2_go_forward_class_audit.md:1510). |
-| `distance_metadata` | consumed by migrator (no tombstone) | no target recorded | [distance and its metadata are one statement]. "Decided by Jess Haley, 2026-11-10 [distance and its" (did_v2_go_forward_class_audit.md:2133).; [reshaped retire classes carried]. "Decided by Jess Haley, 2026-10-29 [reshaped retire classes" (did_v2_go_forward_class_audit.md:1650). |
+| `distance_metadata` | consumed by migrator (no tombstone) | no target recorded | [distance and its metadata are one statement]. "Decided by Jess Haley, 2026-11-10 [distance and its" (did_v2_go_forward_class_audit.md:2133).; [reshaped retire classes carried]. "Decided by Jess Haley, 2026-10-29 [reshaped retire classes" (did_v2_go_forward_class_audit.md:1650).; [settled-by-map covers distance and labels]. "Decided by Jess Haley, 2026-12-16 [settled-by-map covers" (did_v2_go_forward_class_audit.md:3292). |
 | `element` | consumed by migrator (no tombstone) | 10 of 10 | [raw recording observation]. "TEAM-SIGN-OFF [raw recording observation]" (did_v2_recording_observation_plan.md:99).; [epoch files as data bodies]. "Decided by Jess Haley, 2026-10-21 [epoch files as data" (did_v2_recording_observation_plan.md:115). |
 | `element_epoch` | consumed by migrator (no tombstone) | 3 of 3 | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884). |
 | `ensemble` | UNMAPPED (needs a V_eta home) | 3 of 3 | [ensemble]. "TEAM-SIGN-OFF [ensemble]: jess, 2026-08-06 -- per-neuron" (did_v2_ensemble_plan.md:10). |
@@ -310,7 +310,7 @@ DENOMINATOR: 89 class(es) cite 117 decision line(s); 0 citation(s) do not resolv
 | `ngrid` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [image / ngrid]. "TEAM-SIGN-OFF [image / ngrid]: jess@walthamdatascience.com" (did_v2_image_model_plan.md:154). |
 | `oneepoch` | consumed by migrator (no tombstone) | no target recorded | [oneepoch is a redundant calculation]. "Decided by Jess Haley, 2026-10-27 [oneepoch is a redundant" (did_v2_go_forward_class_audit.md:1564).; [oneepoch method is data combination]. "Decided by Jess Haley, 2026-10-29 [oneepoch method is data" (did_v2_go_forward_class_audit.md:1616).; [global-clock oneepoch carried with its element]. "Decided by Jess Haley, 2026-10-30 [global-clock oneepoch" (did_v2_go_forward_class_audit.md:1756).; [oneepoch waits for a dataset]. "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a" (did_v2_go_forward_class_audit.md:2542). |
 | `ontologyImage` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
-| `ontologyLabel` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [labels are a field on what they label]. "Decided by Jess Haley, 2026-10-27 [labels are a field on" (did_v2_go_forward_class_audit.md:1514).; [ontologyLabel row split]. "Decided by Jess Haley, 2026-10-27 [ontologyLabel row" (did_v2_go_forward_class_audit.md:1516). |
+| `ontologyLabel` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [labels are a field on what they label]. "Decided by Jess Haley, 2026-10-27 [labels are a field on" (did_v2_go_forward_class_audit.md:1514).; [ontologyLabel row split]. "Decided by Jess Haley, 2026-10-27 [ontologyLabel row" (did_v2_go_forward_class_audit.md:1516).; [settled-by-map covers distance and labels]. "Decided by Jess Haley, 2026-12-16 [settled-by-map covers" (did_v2_go_forward_class_audit.md:3292). |
 | `ontologyTableRow` | consumed by migrator (no tombstone) | no target recorded | [table rows carried as v1]. "Decided by Jess Haley, 2026-10-30 [table rows carried as" (did_v2_go_forward_class_audit.md:1676). |
 | `openminds` | consumed by migrator (no tombstone) | no target recorded | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
 | `openminds_stimulus` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [purpose written by the dataset map]. "Decided by Jess Haley, 2026-11-09 [purpose written by the" (did_v2_go_forward_class_audit.md:2069).; [five emitted sets confirmed]. "Decided by Jess Haley, 2026-12-10 [five emitted sets" (did_v2_go_forward_class_audit.md:2981).; [a class only a dataset map can settle is settled by the map]. "Decided by Jess Haley, 2026-12-15 [a class only a dataset" (did_v2_go_forward_class_audit.md:3220). |
@@ -360,7 +360,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1432 decision line(s) accepted, 2 rejected; 69 cited by a class, 1363 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1432 decision line(s) accepted, 2 rejected; 70 cited by a class, 1362 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1530,9 +1530,8 @@ field). If one decides a class's disposition, that class should cite it.
 - other control rules stay v1. "Decided by Jess Haley, 2026-12-15 [other control rules stay" (did_v2_go_forward_class_audit.md:3232).
 - relation endpoints checked on build. "Decided by Jess Haley, 2026-12-15 [relation endpoints" (did_v2_go_forward_class_audit.md:3234).
 - calculation with no app writes no software. "Decided by Jess Haley, 2026-12-15 [calculation with no app" (did_v2_go_forward_class_audit.md:3236).
-- class documentation follows field meanings 4a and 4b. "Decided by Jess Haley, 2026-12-16 [class documentation" (did_v2_go_forward_class_audit.md:3238).
-- CLAUDE.md strict modes. "Decided by Jess Haley, 2026-12-16 [CLAUDE.md strict modes]" (did_v2_go_forward_class_audit.md:3240).
-- term check stays on in NDI's second pass. "Decided by Jess Haley, 2026-12-16 [term check stays on in" (did_v2_go_forward_class_audit.md:3242).
+- kind-cell meanings by template. "Decided by Jess Haley, 2026-12-16 [kind-cell meanings by" (did_v2_go_forward_class_audit.md:3238).
+- session membership stores no software class. "Decided by Jess Haley, 2026-12-16 [session membership" (did_v2_go_forward_class_audit.md:3290).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
