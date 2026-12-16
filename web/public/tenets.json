@@ -1,8 +1,8 @@
 {
  "classes_index": [
-  "acquisition_configuration",
   "acquisition_epoch",
   "acquisition_layout",
+  "acquisition_system",
   "app",
   "binaryseries_parameters",
   "binding_registry_meta",
@@ -64,11 +64,13 @@
   "zarr"
  ],
  "denominator": {
-  "classes_in_the_built_set": 21,
+  "classes_in_the_built_set": 19,
   "classes_that_are_v1_sources": 26,
   "classes_vouched_only_by_the_cited_plan": [
    "acquisition_epoch",
    "acquisition_layout",
+   "acquisition_system",
+   "clock_alignment_policy",
    "contrasttuning_calc",
    "dataset",
    "intensity_observation",
@@ -159,12 +161,12 @@
   },
   {
    "after": [
-    "acquisition_configuration"
+    "acquisition_system"
    ],
-   "after_built": [
-    "acquisition_configuration"
+   "after_built": [],
+   "after_not_built": [
+    "acquisition_system"
    ],
-   "after_not_built": [],
    "before": [
     "daqsystem"
    ],
@@ -176,8 +178,8 @@
     "quote": ">    and `session`. It is NOT `\u2282 subject`: T1's bare subject is the thing statements are"
    },
    "class_registers": {
-    "acquisition_configuration": [
-     "built"
+    "acquisition_system": [
+     "named_in_cited_plan"
     ],
     "daqsystem": [
      "v1_source",
@@ -185,7 +187,9 @@
     ]
    },
    "note": "The tenet is doing negative work here -- it is the reason a class was kept OFF the subject spine.",
-   "plan_only_classes": [],
+   "plan_only_classes": [
+    "acquisition_system"
+   ],
    "tenet": "T1"
   },
   {
@@ -317,13 +321,12 @@
   },
   {
    "after": [
-    "acquisition_configuration",
+    "acquisition_system",
     "software"
    ],
-   "after_built": [
-    "acquisition_configuration"
-   ],
+   "after_built": [],
    "after_not_built": [
+    "acquisition_system",
     "software"
    ],
    "before": [
@@ -338,8 +341,8 @@
     "quote": "earns subjecthood only when it is a thing-in-itself\") does not license minting one."
    },
    "class_registers": {
-    "acquisition_configuration": [
-     "built"
+    "acquisition_system": [
+     "named_in_cited_plan"
     ],
     "daqreader": [
      "v1_source",
@@ -355,6 +358,7 @@
    },
    "note": "Path S in its refusing mode -- the test is whether the structure is a thing-in-itself, not whether a name exists for it.",
    "plan_only_classes": [
+    "acquisition_system",
     "software"
    ],
    "tenet": "T5"
@@ -994,11 +998,11 @@
     "relative_time_reference"
    ],
    "after_built": [
-    "clock_alignment_policy",
     "calculation",
     "item"
    ],
    "after_not_built": [
+    "clock_alignment_policy",
     "relative_time_reference"
    ],
    "before": [
@@ -1017,7 +1021,6 @@
      "named_in_cited_plan"
     ],
     "clock_alignment_policy": [
-     "built",
      "named_in_cited_plan"
     ],
     "item": [
@@ -1034,6 +1037,7 @@
    },
    "note": "Built schema-side 2026-09-25; DID-matlab's depends_on must gain a position before a repeated name can be stored.",
    "plan_only_classes": [
+    "clock_alignment_policy",
     "relative_time_reference"
    ],
    "tenet": "T15"
