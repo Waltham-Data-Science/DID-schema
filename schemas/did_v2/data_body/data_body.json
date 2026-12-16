@@ -498,7 +498,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Original filename of the payload, if any. Renamed from `filename`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "documentation": "The name (not the path) of the file a body's bytes came from, if they came from one (Jess Haley 2026-12-15 [field meanings batch 4b], did_v2_go_forward_class_audit.md). Renamed from `filename`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -571,7 +571,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the payload file was created, if the source recorded it. Named file_* so it is never confused with the document's own timestamp. Renamed from `file_created`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
+            "documentation": "When the file a body's bytes came from was created, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone (Jess Haley 2026-12-15 [field meanings batch 4b], did_v2_go_forward_class_audit.md). Named file_* so it is never confused with the document's own timestamp. Renamed from `file_created`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -584,7 +584,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the payload file was last modified, if the source recorded it. Renamed from `file_modified`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
+            "documentation": "When the file a body's bytes came from was last modified, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone (Jess Haley 2026-12-15 [field meanings batch 4b], did_v2_go_forward_class_audit.md). Renamed from `file_modified`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {

@@ -36,7 +36,7 @@
                 "node": "schema:dateCreated",
                 "name": "dateCreated"
             },
-            "documentation": "UTC timestamp of document creation, ISO 8601. Renamed from `datestamp` 2026-08-13: `datestamp` named the container rather than the content (T13), and `_timestamp` is the kind word because every existing `_time` field in V_eta is a numeric offset or duration, not an instant. Renamed from `creation_timestamp`: Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md).",
+            "documentation": "When the document was created, UTC, ISO 8601; a migrated document keeps its v1 source document's creation time, else the time the migration ran (Jess Haley 2026-12-15 [field meanings batch 4a], did_v2_go_forward_class_audit.md). Renamed from `datestamp` 2026-08-13: `datestamp` named the container rather than the content (T13), and `_timestamp` is the kind word because every existing `_time` field in V_eta is a numeric offset or duration, not an instant. Renamed from `creation_timestamp`: Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         }
     ]

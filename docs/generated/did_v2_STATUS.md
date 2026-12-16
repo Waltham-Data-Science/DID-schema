@@ -384,7 +384,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1422 decision line(s) accepted, 2 rejected; 69 cited by a class, 1353 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1425 decision line(s) accepted, 2 rejected; 69 cited by a class, 1356 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1547,6 +1547,9 @@ field). If one decides a class's disposition, that class should cite it.
 - notes are not storage covers every notes field. "Decided by Jess Haley, 2026-12-15 [notes are not storage" (did_v2_go_forward_class_audit.md:3216).
 - combined corpus run refuses Soph. "Decided by Jess Haley, 2026-12-15 [combined corpus run" (did_v2_go_forward_class_audit.md:3220).
 - Haley lawn method placement. "Decided by Jess Haley, 2026-12-15 [Haley lawn method" (did_v2_go_forward_class_audit.md:3222).
+- class documentation follows field meanings 4a and 4b. "Decided by Jess Haley, 2026-12-16 [class documentation" (did_v2_go_forward_class_audit.md:3224).
+- CLAUDE.md strict modes. "Decided by Jess Haley, 2026-12-16 [CLAUDE.md strict modes]" (did_v2_go_forward_class_audit.md:3226).
+- term check stays on in NDI's second pass. "Decided by Jess Haley, 2026-12-16 [term check stays on in" (did_v2_go_forward_class_audit.md:3228).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
