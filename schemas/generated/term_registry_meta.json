@@ -1658,15 +1658,12 @@
             "node": "NCIT:C120538",
             "definition": "A measurement of the number of cells per unit volume or area.",
             "status": "decided",
-            "decided": "Jess Haley, 2026-10-20 (Haley import audit)",
+            "decided": "Jess Haley, 2026-10-20 (Haley import audit); its unit fields removed 2026-12-16 as a mechanical fix (did-schema#535 audit P2; Proposed (not decided)): it is the variable of a cell count (NDI-matlab +setup/+conv/+haley/seedingDocuments.m), not a unit, as [unit offsets when needed] did for om:RelativeHumidity",
             "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
             "obsolete": false,
             "number_unit": false,
-            "canonical_unit": {
-                "node": "NCIT:C120538",
-                "name": "Cell Density"
-            },
-            "factor": 1,
+            "canonical_unit": false,
+            "factor": false,
             "equivalent": [],
             "synonyms": []
         },
@@ -3444,10 +3441,10 @@
             "obsolete": false,
             "number_unit": false,
             "canonical_unit": {
-                "node": "NCIT:C64572",
-                "name": "Microgram per Milliliter"
+                "node": "om:gramPerLitre",
+                "name": "gram per litre"
             },
-            "factor": 1,
+            "factor": 0.001,
             "equivalent": [],
             "synonyms": []
         },
@@ -3461,10 +3458,10 @@
             "obsolete": false,
             "number_unit": false,
             "canonical_unit": {
-                "node": "NCIT:C69175",
-                "name": "Microliter per Milliliter"
+                "node": "NCIT:C105495",
+                "name": "Liter Per Liter"
             },
-            "factor": 1,
+            "factor": 0.001,
             "equivalent": [],
             "synonyms": []
         },
@@ -15627,8 +15624,11 @@
             "first_used_in": "Hunsberger (NDI-matlab +setup/+conv/+hunsberger; mixture_table ontologyUnit)",
             "obsolete": false,
             "number_unit": false,
-            "canonical_unit": false,
-            "factor": false,
+            "canonical_unit": {
+                "node": "om:gramPerGram",
+                "name": "gram per gram"
+            },
+            "factor": 1e-06,
             "equivalent": [],
             "synonyms": []
         },
