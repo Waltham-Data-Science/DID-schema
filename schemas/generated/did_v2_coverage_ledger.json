@@ -836,9 +836,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1429,
+          "accepted_lines": 1432,
           "accepted_lines_by_kind": {
-            "Decided by": 1309,
+            "Decided by": 1312,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10177,6 +10177,30 @@
               "tag": "calculation with no app writes no software",
               "date": "2026-12-15",
               "anchor": "Decided by Jess Haley, 2026-12-15 [calculation with no app"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3238,
+              "kind": "Decided by",
+              "tag": "class documentation follows field meanings 4a and 4b",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [class documentation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3240,
+              "kind": "Decided by",
+              "tag": "CLAUDE.md strict modes",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [CLAUDE.md strict modes]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3242,
+              "kind": "Decided by",
+              "tag": "term check stays on in NDI's second pass",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [term check stays on in"
             },
             {
               "document": "did_v2_image_model_plan.md",
