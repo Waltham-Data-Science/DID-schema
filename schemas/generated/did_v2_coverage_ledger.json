@@ -825,9 +825,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1439,
+          "accepted_lines": 1442,
           "accepted_lines_by_kind": {
-            "Decided by": 1319,
+            "Decided by": 1322,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10230,6 +10230,30 @@
               "tag": "questions are about meaning",
               "date": "2026-12-16",
               "anchor": "Decided by Jess Haley, 2026-12-16 [questions are about"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3308,
+              "kind": "Decided by",
+              "tag": "map work of 535 belongs to the imports",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [map work of 535 belongs"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3310,
+              "kind": "Decided by",
+              "tag": "stimulus response with no app writes no software",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [stimulus response with"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3312,
+              "kind": "Decided by",
+              "tag": "a series of counts is one block",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [a series of counts is"
             },
             {
               "document": "did_v2_image_model_plan.md",
