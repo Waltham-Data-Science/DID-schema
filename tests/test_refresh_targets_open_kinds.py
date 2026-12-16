@@ -62,7 +62,7 @@ def _analyse(monkeypatch, conv):
 
 
 def test_an_unread_kind_of_a_literal_class_leaves_that_class_open(tmp_path, monkeypatch):
-    _rmt_, an, names, unresolved = _analyse(monkeypatch, _tree(tmp_path))
+    _mod, an, names, unresolved = _analyse(monkeypatch, _tree(tmp_path))
     assert "time_reference" in names, names
     assert unresolved, "the kind is still an unresolved site"
     assert an.open_kinds["faketreat"] == ["manipulation"]

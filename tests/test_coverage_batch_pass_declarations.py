@@ -579,16 +579,26 @@ class TestTheRenameJoin(unittest.TestCase):
         # `session_relative_reference` may be credited to
         # `resolveSessionAnchors` by it. Once 36 rows emitted it; since
         # DID-matlab #528 (measurement and subjectmeasurement carry their
-        # numbers) only `treatment` does, among a dozen other targets. The
-        # several-owner case is covered by
+        # numbers) only `treatment` did, and since refresh_migration_targets
+        # drops a name no emitting site can produce from a row whose only
+        # unread site is a value kind, none does (treatment's migrator writes
+        # no session_relative_reference). The several-owner case is covered by
         # test_a_target_claimed_by_several_rows_never_joins; this checks that
-        # the live emitters, however many, are not credited.
+        # the live emitters, however many, are not credited, and with none,
+        # that no row of the whole ledger is credited to the pass at all
+        # (the over-credit could then only be an error).
         emitters = [r["v1_class"] for r in rows
                     if "session_relative_reference" in (r.get("targets") or [])]
         print(f"emitters of session_relative_reference: {len(emitters)}")
-        self.assertGreaterEqual(len(emitters), 1,
-                                "no row emits session_relative_reference: the "
-                                "check below would inspect nothing")
+        self.assertGreater(len(rows), 0, "no ledger rows: the check would inspect nothing")
+        if not emitters:
+            credited = [r["v1_class"] for r in rows
+                        if "resolveSessionAnchors" in
+                        (r["build_state"].get("batch_pass_consumers") or [])]
+            print(f"rows credited to resolveSessionAnchors: {len(credited)} of {len(rows)}")
+            self.assertEqual(credited, [],
+                             "a row is credited to resolveSessionAnchors although "
+                             "no row emits the anchor it consumes")
         for cn in emitters:
             self.assertNotIn(
                 "resolveSessionAnchors",
