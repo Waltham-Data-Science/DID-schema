@@ -103,32 +103,12 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     assert SP.class_path("acquisition_system") is None
     # [DAQ setup is statements about the rig] and [clock alignment setup is
     # statements about the rigs] (Jess Haley 2026-12-10): the configuration
-    # classes retire; their files stay loadable in retiring/ until the
-    # siblings' readers no longer name them, and what follows reads them there
+    # classes retired; they left V2 once the siblings' writers and tests had
+    # gone ([configuration shape removed], 2026-12-15), and with them the
+    # checks of their edges that stood here
     for retired in ("acquisition_configuration", "clock_alignment_configuration"):
-        assert SP.family(SP.class_path(retired)) == "retiring", retired
-    rig = _load(SP.class_path("acquisition_configuration"))
-    # Jess Haley 2026-10-22 [required acquisition edges]: ndi.daq.system cannot be
-    # built without its reader and file pattern, so those two are required; the
-    # rest stay optional (a minimal rig is a name, a reader and a file pattern)
-    # ... and Jess Haley 2026-11-19 [device id required and named by the rig] (1):
-    # the device it reads the files of is required too
-    req = {e["name"] for e in rig["depends_on"] if e["mustBeNonEmpty"]}
-    assert req == {"reader_id", "epoch_file_pattern_id", "device_id"}, req
-    cac = _load(SP.class_path("clock_alignment_configuration"))
-    # Jess Haley 2026-10-27 [sync configuration links its rigs]
-    # (did_v2_go_forward_class_audit.md): the configuration links its two rigs
-    # directly, role-named, and no longer points at `acquisition_channels`.
-    cac_edges = {e["name"]: e for e in cac["depends_on"]}
-    assert "acquisition_channels_id" not in cac_edges
-    # Jess Haley 2026-11-19 [a rig's clock belongs to its device]: both ends
-    # name the device entity; the configuration target was admitted until the
-    # siblings moved (DID-matlab #532, NDI-matlab #1311).
-    for name in ("input_id", "output_id"):
-        assert cac_edges[name]["must_refer_to_document_class"] == "entity"
-    dev = next(e for e in rig["depends_on"] if e["name"] == "device_id")
-    assert dev["must_refer_to_document_class"] == "entity" and dev["mustBeNonEmpty"] is True
-    assert "[acquisition system is a device entity]" in dev["documentation"]
+        assert SP.class_path(retired) is None, retired
+        assert retired in RETIRED_CLASSES, retired
 INDEX = _load(SP.INDEX)
 
 
@@ -415,9 +395,9 @@ def test_entity_genus():
     # [DAQ setup is statements about the rig])
     assert dr["parent_id"]["must_refer_to_document_class"].split(",") == [
         "entity", "statement", "value"], dr["parent_id"]
-    # acquisition_configuration (acquisition_system until [acquisition
-    # configuration renamed]) is configuration, not an entity (sec. 8)
-    assert "entity" not in _chain("acquisition_configuration")
+    # acquisition_configuration, configuration and not an entity (sec. 8),
+    # left V2 ([configuration shape removed], Jess Haley, 2026-12-15)
+    assert "acquisition_configuration" not in RECORDS
 
 
 def _local_id(cls):
@@ -455,7 +435,9 @@ def test_local_identifier_required_on_subject_and_session_optional_elsewhere():
     # each configuration class with a name declares `name`; V2 `base.name` is
     # deleted (Jess Haley, [v1 name goes to the class's own name field] and
     # [base.name kept until retire classes leave], did_v2_go_forward_class_audit.md)
-    for e in ("entity", "acquisition_configuration", "method"):
+    # (acquisition_configuration left V2 with [configuration shape removed],
+    # 2026-12-15)
+    for e in ("entity", "method"):
         names = [f["name"] for f in RECORDS[e][1]["fields"]]
         assert "name" in names, f"{e} should declare its own `name` (#73 item 54)"
         assert not {"full_name", "title", "label"} & set(names), names
@@ -606,14 +588,15 @@ def test_conditions_and_method_parameters_are_one_entry():
     for cls, fld in (("statement", "conditions"), ("data_body", "conditions"),
                      ("interaction", "method.parameters"),
                      ("method", "parameters"),
-                     ("relation", "method.parameters"),
-                     ("clock_alignment_configuration", "method.parameters")):
+                     ("relation", "method.parameters")):
+        # (clock_alignment_configuration's copy left V2 with [configuration
+        # shape removed], 2026-12-15)
         fields = RECORDS[cls][1]["fields"]
         for part in fld.split("."):
             f = next(x for x in fields if x["name"] == part)
             fields = f.get("fields", [])
         shapes[(cls, fld)] = [(x["name"], x["type"]) for x in f["fields"]]
-    assert len(shapes) == 6
+    assert len(shapes) == 5
     assert len({tuple(v) for v in shapes.values()}) == 1, shapes
     # A covariate is the same entry plus `along` and `cyclic`, holding one value
     # per position (data_body plan AMENDMENT 6): every condition sub-field is on
@@ -1083,23 +1066,11 @@ def test_daqreader_ndr_de_encoded():
     assert "daqreader_ndr" not in RECORDS
     assert "daqreader" not in RECORDS
     assert "daqreader" in veta_record.RETIRED_CLASSES
-    dr = {f["name"]: f for f in RECORDS["acquisition_reader"][1]["fields"]}
-    assert dr.get("reader_string", {}).get("mustBeNonEmpty") is False
-    # INVERTED 2026-08-10, not updated. This asserted that `file_extension` is
-    # CARRIED onto daqreader -- the behaviour the signed daq-configuration
-    # decision deletes ("the invented `file_extension` and `metadata_names` are
-    # DELETED"). The test was written from the same premise as the code, so it
-    # could only ever confirm it; the fix is to assert the opposite, the same way
-    # the three `epochid` tests had to be inverted rather than edited.
-    #
-    # "Invented" is measured: across 1,002 .m files and every template/schema on
-    # NDI origin/main, `file_extension` and `metadata_names` each have ZERO hits.
-    # No real document carries either, so dropping the declaration cannot trip
-    # `undeclaredField` -- and declaring a field no document has is the
-    # wrong-assumed-shape defect that produced ~2,078 quarantines.
-    assert "file_extension" not in dr, (
-        "file_extension is deleted by the signed decision; it has 0 hits in NDI")
-    assert "ndr_reader_string" not in dr and "ndi_daqreader_ndr_class" not in dr
+    # `acquisition_reader`, where the de-encoded field lived, left V2
+    # ([configuration shape removed], Jess Haley, 2026-12-15): the v1 reader's
+    # id goes to its rig's format assertion, and no class holds reader_string
+    assert "acquisition_reader" not in RECORDS
+    assert "acquisition_reader" in veta_record.RETIRED_CLASSES
 
 
 def test_mfdaq_ingested_de_encoded():
@@ -2723,17 +2694,10 @@ DID_CLOCKTYPE_NODES = {
     "exp_global_time": ("EMPTY:0000405", "experiment global time"),
 }
 
-# Every field that carries the vocabulary. Gate 1 of the clock-alignment sign-off
-# says clock_alignment_configuration.clock "must use the same four" as the time
-# model -- so both are listed and the test compares them to each other, not each
-# to a separate expectation.
-# 2026-12-02 ([old time classes retire as the new value lands], Jess Haley):
-# relative_time_reference left with its `value.clock`, and a time carries no
-# clock term ([time readings have no clock term]); the four terms stay
-# registered and clock_alignment_configuration.clock is the one carrier left.
-_CLOCKTYPE_FIELDS = [
-    ("clock_alignment_configuration", ("clock",)),
-]
+# The four clock terms stay registered; their last carrier,
+# clock_alignment_configuration.clock, left V2 with the class ([configuration
+# shape removed], Jess Haley, 2026-12-15), and with it the two tests of that
+# field's binding.
 
 
 def _field_at(record, path):
@@ -2804,74 +2768,6 @@ def test_ndi_clocktype_transcription_matches_ndi():
     assert found == NDI_CLOCKTYPES, (
         f"NDI_CLOCKTYPES is stale. clocktype.m now validates {sorted(found)}; "
         f"the constant says {sorted(NDI_CLOCKTYPES)}")
-
-
-def test_clock_fields_are_ontology_terms_bound_to_the_same_four():
-    """#67 CHANGE 3: `clock` is an ontology_term, not a bare char -- `relation`
-    beside it already is one and `variable` is one everywhere.
-
-    Both carriers share ONE binding, which is what gate 1 of the clock-alignment
-    sign-off actually asks for; asserting each against its own copy of the list
-    would let them drift apart while both tests stayed green.
-    """
-    seen = []
-    for cls, path in _CLOCKTYPE_FIELDS:
-        assert cls in RECORDS, f"{cls} is not in the built schema set"
-        _tier, d = RECORDS[cls]
-        fld = _field_at(d, path)
-        where = cls + "." + ".".join(path)
-        assert fld["type"] == "ontology_term", f"{where} is {fld['type']!r}"
-        # the named-type expansion must have given it the {node, name} cell
-        assert [f["name"] for f in fld.get("fields", [])] == ["node", "name"], where
-        assert fld["blank_value"] == {"node": "", "name": ""}, where
-        b = fld["constraints"]["binding"]
-        assert b["root"] == "did_clocktype", where
-        assert b["strength"] == "required", where
-        # values are NodeRefs, not bare strings -- the field is a {node, name}
-        # cell, so a bare "utc" cannot say which half it is. Same rule the
-        # registry already states (test_subject_statement_bindings_well_formed).
-        assert [v["name"] for v in b["values"]] == [DID_CLOCKTYPE_NODES[t][1] for t in DID_CLOCKTYPE_TERMS], where
-        assert all(set(v) == {"node", "name"} for v in b["values"]), where
-        # maxLength was a char-cell constraint and has no meaning on a NodeRef
-        assert "maxLength" not in fld["constraints"], where
-        seen.append(b)
-    assert len(seen) == len(_CLOCKTYPE_FIELDS) == 1
-    assert all(b == seen[0] for b in seen), (
-        "the did_clocktype carriers have diverged; gate 1 of the "
-        "clock-alignment sign-off requires the SAME four")
-    assert "relative_time_reference" not in RECORDS
-
-
-def test_clocktype_nodes_are_the_registered_terms():
-    """INVERTED 2026-10-31 ([clock terms get nodes], built by did-schema after
-    DID-matlab f510a050 (#314) and NDI-matlab 86038a21 (#1106) compare clock
-    nodes). The nodes are no longer EMPTY: [census terms] T4 decided utc ->
-    wikidata:Q1536 and minted EMPTY:0000403-0000405 (empty-ontology 25188df),
-    registered in did_v2_term_registry.json. What this test used to say, kept
-    for the record: the nodes were EMPTY deliberately.
-
-    An NDI-side CURIE would be `NDIC:<identifier>` (NDI writes
-    ['NDIC:' int2str(item.Identifier)] in +setup/+conv/+marder/
-    temptable2stimulusparameters.m:25 and +setup/+stimulus/+vhlab/
-    add_stimulus_approach.m:51). The table those identifiers come from,
-    ndi_common/controlled_vocabulary/NDIC.txt, was removed from NDI-matlab in
-    commit 2c19bf24c ("moved to ndi-ontology-matlab") and its last in-tree
-    revision holds no clock terms. So there is no authority in scope that can
-    assign one, and an invented integer would be a fabricated CURIE.
-
-    This test exists so that when the nodes ARE minted, the minting is a
-    deliberate edit with a real source -- not a value that appeared.
-    """
-    checked = 0
-    for cls, path in _CLOCKTYPE_FIELDS:
-        _tier, d = RECORDS[cls]
-        b = _field_at(d, path)["constraints"]["binding"]
-        assert len(b["values"]) == 4, cls
-        assert [(v["node"], v["name"]) for v in b["values"]] == [
-            DID_CLOCKTYPE_NODES[t] for t in DID_CLOCKTYPE_TERMS], cls
-        checked += len(b["values"])
-    assert checked == 4, (
-        f"expected 4 nodes (4 terms x 1 carrier since 2026-12-02); inspected {checked}")
 
 
 def test_retiring_epoch_clock_fields_untouched_by_67():
@@ -3764,7 +3660,9 @@ def test_repeated_edges_are_numbered_families():
                     bad.append((name, n, "repeated V_eta edge declares no `ordered`"))
                 if not n.endswith("_id"):
                     bad.append((name, n, "edge is not a noun ending _id"))
-    assert veta_multi >= 10, f"only {veta_multi} repeated V_eta edges seen"
+    # 9 since the clock alignment policy's rule list left V2 ([configuration
+    # shape removed], 2026-12-15)
+    assert veta_multi >= 9, f"only {veta_multi} repeated V_eta edges seen"
     assert not bad, bad
 
 
@@ -3775,8 +3673,9 @@ def test_t15_ordered_flags_match_the_table():
     ordered = sorted((c, d["name"]) for c, (_, s) in RECORDS.items()
                      for d in s.get("depends_on", [])
                      if d.get("multiple") and d.get("ordered"))
+    # the sync policy's rule list left V2 with the policy ([configuration shape
+    # removed], Jess Haley, 2026-12-15)
     assert ordered == [
-        ("clock_alignment_policy", "clock_alignment_configuration_id"),
         ("data", "key_id"),
         ("dose", "ingredient_id"),   # 2026-10-21 [dose per ingredient]
         ("formulation", "ingredient_id"),
@@ -3853,7 +3752,6 @@ def test_inline_method_has_the_document_shape():
         "term", "numeric", "source_numeric", "tolerance", "count", "text",
         "logical"]
     assert params["mustBeScalar"] is False and inline["mustBeScalar"] is True
-    assert inline == shape("clock_alignment_configuration")
     assert inline == shape("relation")
 
 

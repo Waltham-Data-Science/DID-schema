@@ -41,18 +41,6 @@
             "meaning": "The lower end of a directed relation's parent-to-child link: the finer, subordinate or derived side.",
             "status": "Proposed (not decided)"
         },
-        "clock_alignment_configuration_id": {
-            "classes": [
-                "clock_alignment_policy"
-            ],
-            "must_refer_to": {
-                "clock_alignment_policy": [
-                    "clock_alignment_configuration"
-                ]
-            },
-            "meaning": "A clock alignment rule a policy applies (retiring with both classes, [clock alignment setup is statements about the rigs]).",
-            "status": "Proposed (not decided)"
-        },
         "clock_owner_id": {
             "classes": [
                 "interaction",
@@ -83,18 +71,6 @@
                 ]
             },
             "meaning": "The coordinate system a document's coordinates are in.",
-            "status": "Proposed (not decided)"
-        },
-        "device_id": {
-            "classes": [
-                "acquisition_configuration"
-            ],
-            "must_refer_to": {
-                "acquisition_configuration": [
-                    "entity"
-                ]
-            },
-            "meaning": "The device entity (the rig itself) whose files an acquisition configuration reads.",
             "status": "Proposed (not decided)"
         },
         "device_alignment_id": {
@@ -129,18 +105,6 @@
             "meaning": "The entity a document is about or scoped to: the entity a statement describes, the one entity a method's settings apply to, or the dataset (else session) a migration record migrated.",
             "status": "Proposed (not decided)"
         },
-        "epoch_file_pattern_id": {
-            "classes": [
-                "acquisition_configuration"
-            ],
-            "must_refer_to": {
-                "acquisition_configuration": [
-                    "epoch_file_pattern"
-                ]
-            },
-            "meaning": "The epoch file pattern an acquisition configuration uses (retiring with both classes, [DAQ setup is statements about the rig]).",
-            "status": "Proposed (not decided)"
-        },
         "epoch_id": {
             "classes": [
                 "directed_relation",
@@ -159,18 +123,6 @@
                 ]
             },
             "meaning": "The recording epoch (an entity of type recording epoch) a document is scoped to or was made for.",
-            "status": "Proposed (not decided)"
-        },
-        "epoch_parameter_reader_id": {
-            "classes": [
-                "acquisition_configuration"
-            ],
-            "must_refer_to": {
-                "acquisition_configuration": [
-                    "epoch_parameter_reader"
-                ]
-            },
-            "meaning": "A reader of an epoch's parameter files that an acquisition configuration uses.",
             "status": "Proposed (not decided)"
         },
         "formulation_id": {
@@ -224,8 +176,7 @@
         "input_id": {
             "classes": [
                 "calculation",
-                "clock_alignment",
-                "clock_alignment_configuration"
+                "clock_alignment"
             ],
             "must_refer_to": {
                 "calculation": [
@@ -233,9 +184,6 @@
                 ],
                 "clock_alignment": [
                     "time_reference"
-                ],
-                "clock_alignment_configuration": [
-                    "entity"
                 ]
             },
             "meaning": "What goes in: a calculation's sources, or the timeline (or rig) a clock alignment or its rule maps from.",
@@ -338,15 +286,11 @@
         },
         "output_id": {
             "classes": [
-                "clock_alignment",
-                "clock_alignment_configuration"
+                "clock_alignment"
             ],
             "must_refer_to": {
                 "clock_alignment": [
                     "time_reference"
-                ],
-                "clock_alignment_configuration": [
-                    "entity"
                 ]
             },
             "meaning": "What comes out: the timeline (or rig) a clock alignment or its rule maps onto.",
@@ -415,18 +359,6 @@
             "meaning": "The bought product or lot (an entity) a chemical or formulation came from.",
             "status": "Proposed (not decided)"
         },
-        "reader_id": {
-            "classes": [
-                "acquisition_configuration"
-            ],
-            "must_refer_to": {
-                "acquisition_configuration": [
-                    "acquisition_reader"
-                ]
-            },
-            "meaning": "The acquisition reader an acquisition configuration acquires through.",
-            "status": "Proposed (not decided)"
-        },
         "referent_id": {
             "classes": [
                 "coordinate_system"
@@ -465,35 +397,11 @@
         },
         "software_id": {
             "classes": [
-                "acquisition_configuration",
-                "acquisition_reader",
-                "clock_alignment_configuration",
-                "clock_alignment_policy",
-                "epoch_file_pattern",
-                "epoch_parameter_reader",
                 "interaction",
                 "method",
                 "migration"
             ],
             "must_refer_to": {
-                "acquisition_configuration": [
-                    "entity"
-                ],
-                "acquisition_reader": [
-                    "entity"
-                ],
-                "clock_alignment_configuration": [
-                    "entity"
-                ],
-                "clock_alignment_policy": [
-                    "entity"
-                ],
-                "epoch_file_pattern": [
-                    "entity"
-                ],
-                "epoch_parameter_reader": [
-                    "entity"
-                ],
                 "interaction": [
                     "entity"
                 ],

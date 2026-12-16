@@ -25,7 +25,9 @@ class TestNoDuplicateJsonKeys(unittest.TestCase):
     def test_every_schema_json_has_unique_keys(self):
         files = sorted((ROOT / "schemas").rglob("*.json"))
         # denominator first: a scan that read nothing proves nothing
-        self.assertGreater(len(files), 100, f"only {len(files)} JSON files found under schemas/")
+        # 97 after the six configuration classes left (2026-12-15,
+        # [configuration shape removed]); the floor is a sanity check
+        self.assertGreater(len(files), 90, f"only {len(files)} JSON files found under schemas/")
         bad = []
         for path in files:
             try:
