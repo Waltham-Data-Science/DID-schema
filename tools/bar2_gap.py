@@ -155,6 +155,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -1024,6 +1025,13 @@ def class_rows_of(cav):
     return out
 
 
+def _awaited(detail):
+    """The map a SETTLED_BY_MAP detail says its documents await ("awaiting
+    the Dab map"), without the row's count or the text after it."""
+    m = re.search(r"awaiting (.+?)(?: x\d+)?(?:[:;)]|$)", detail)
+    return m.group(1) if m else "?"
+
+
 def corpus_counts(rep):
     """(carried by class, batch-pass by class, carry rows used, class rows),
     normalised. Carried is the round trip's `stored_as_v1_by_class`
@@ -1124,8 +1132,7 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
               f"{len(sbm) + len(car) + len(wfd) + len(mal)} v1 class(es) carried "
               f"as v1 in this corpus; "
               f"{len(sbm)} settled by a dataset map, awaiting it"
-              + (" (" + "; ".join(f"{c} {n} doc(s): awaiting "
-                                  + d.split("awaiting ", 1)[1].split(":", 1)[0].split(")", 1)[0]
+              + (" (" + "; ".join(f"{c} {n} doc(s): awaiting {_awaited(d)}"
                                   for c, n, d in sbm) + ")" if sbm else "")
               + f"; {len(wfd)} waiting for a dataset ([corpora first])"
               + (" (" + ", ".join(c for c, _, _ in wfd) + ")" if wfd else "")

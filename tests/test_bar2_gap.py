@@ -791,3 +791,11 @@ def test_jh_openminds_is_assembled_by_the_second_pass():
     v, d = B.verdict_for("openminds", None, docs=8, carried=8,
                          present_rows=[], register=B.load_carry_register(), corpus="JH")
     assert v == "SECOND_PASS" and "strainAssembly" in d
+
+
+def test_the_awaited_map_is_read_without_the_row_count():
+    assert B._awaited("1 of 9 carried as v1, each under a row the done definition "
+                      "accounts for (carry-191 needs_mapping [t], awaiting the Dab map x1); "
+                      "the other 8: AT_DECIDED") == "the Dab map"
+    assert B._awaited("635 of 635 carried as v1, awaiting the Dab map: settled by the "
+                      "map") == "the Dab map"
