@@ -208,6 +208,13 @@ def carried_as_v1(register=None):
 # tree today. validate_v_eta.py fails if one comes back: re-adding a retired
 # name is a decision, made by deleting it from this set in the same change.
 RETIRED_CLASSES = {
+    # persist class retired 2026-12-16 ([contrast sensitivity is its calculator's
+    # shape], Jess Haley, did_v2_go_forward_class_audit.md; did-schema #591): the
+    # `contrast_sensitivity` value kind, used only by contrast_sensitivity_calculation,
+    # retires into it; the calculation takes `value` directly and declares the
+    # `contrast_sensitivity` cell itself, as the other named calculators declare
+    # their results ([one real class per calculator]).
+    "contrast_sensitivity",
     # retire classes deleted 2026-12-15 ([configuration shape removed], Jess
     # Haley, 2026-12-15, did_v2_go_forward_class_audit.md; [retired classes
     # leave V2] steps (1)-(3)): the configuration shape retired by [DAQ setup

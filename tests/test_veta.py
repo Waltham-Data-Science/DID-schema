@@ -2014,23 +2014,32 @@ _VALUE_SLOT_EXCEPTIONS = set()
 def _data_type_composites():
     # a value kind is a class of the `value` family folder that takes `value`
     # directly (validate_v_eta R14); a class elsewhere that takes it is not a
-    # kind (test_only_the_receptive_field_calculation_takes_value_outside_the_kinds)
+    # kind (test_only_two_calculators_take_value_outside_the_kinds)
     for name, (tier, d) in RECORDS.items():
         chain = [s["class_name"] for s in d["document_class"].get("superclasses", [])]
         if "value" in chain and tier == "value":
             yield name, d
 
 
-def test_only_the_receptive_field_calculation_takes_value_outside_the_kinds():
+def test_only_two_calculators_take_value_outside_the_kinds():
     # [receptive field value retires] (Jess Haley, 2026-12-11): the empty
     # `receptive_field` kind retired into `receptive_field_calculation`, which
     # takes `value` directly (its result is always in data bodies) and declares
-    # no cell of its own
+    # no cell of its own; it declares its two result planes and their axes by
+    # rule ([receptive field result declared], 2026-12-16).
+    # [contrast sensitivity is its calculator's shape] (Jess Haley, 2026-12-16,
+    # did-schema#591): the `contrast_sensitivity` kind retired into
+    # `contrast_sensitivity_calculation`, which takes `value` directly and
+    # declares the cell itself, named for the calculator.
     outside = sorted(name for name, (tier, d) in RECORDS.items()
                      if tier != "value" and "value" in
                      [s["class_name"] for s in d["document_class"].get("superclasses", [])])
-    assert outside == ["receptive_field_calculation"]
+    assert outside == ["contrast_sensitivity_calculation", "receptive_field_calculation"]
     assert RECORDS["receptive_field_calculation"][1]["fields"] == []
+    assert [r["name"] for r in RECORDS["receptive_field_calculation"][1]["rules"]] == [
+        "receptive_field_planes"]
+    assert [f["name"] for f in RECORDS["contrast_sensitivity_calculation"][1]["fields"]] == [
+        "contrast_sensitivity"]
 
 
 def test_data_type_composites_expose_one_value_slot():
