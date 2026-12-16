@@ -345,8 +345,9 @@ Plan documents are under `docs/` (`docs/plans/`, `docs/generated/`,
 name there (`tools/doc_paths.py`). The
 `deprecated/` v1 tombstones were deleted ([carried v1 validates against NDI
 templates]): a document carried whole as v1 is checked against NDI's v1
-templates; the classes carried as v1 are `CARRIED_AS_V1` in
-`tools/veta_record.py`.
+templates; the classes carried whole as v1 are the carry register's
+`awaiting_home` whole-document rows that say always (`carried_as_v1` in
+`tools/veta_record.py`; [the carry register lists v1 passthroughs]).
 
 **To change a class:**
 
@@ -494,10 +495,11 @@ or the status board.
   class(es)" for 20211116, B, Dab, JH and Soph. The classes [v1 passthroughs accepted]
   kept as v1 now each need a settled v2 home ([generic migration means every
   class is settled], #535), so a corpus holding one is not done.
-- **`BindingConformance` is disarmed by default.** DID-matlab
-  `+did2/+schema/cache.m` reads it with `envFlag('DID_ENFORCE_BINDING_CONFORMANCE')`,
-  so it is on only when set. `RequiredDependencies`, `NonVacuousFields` and
-  `TermRegistry` are armed by default (`~envFlagIsOff(...)`).
+- **Strict modes.** DID-matlab `cache.m` arms RequiredDependencies,
+  NonVacuousFields, BindingConformance (since #631, 2026-12-10), TermRegistry,
+  RetiredClasses, ValueInlineOrBody, QuantityShape, UnitBindings and
+  RelationEndpointTypes (since #662, 2026-12-16) by default; only a negative
+  environment value turns one off.
 - **The value rule (`value_inline_or_body`) is decided, not signed**
   (`did_v2_data_body_model_plan.md`, AMENDMENT 5).
 - **NDI `+daq/reader.m` reads `document_properties.epochid.epochid`** for

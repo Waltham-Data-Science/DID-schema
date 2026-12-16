@@ -160,46 +160,67 @@ _DELETE_UNUSED_LEAVES = {
     "volume_assertion",
 }
 
-# v1 classes CARRIED WHOLE AS v1, with no v2 class: their did-schema tombstones
-# were deleted (Decided by Jess Haley, 2026-10-27 [carried v1 validates against
-# NDI templates], did_v2_go_forward_class_audit.md: "a document carried whole as
-# v1 is validated against NDI-matlab's v1 templates ... then all
-# `schemas/did_v2/deprecated/` tombstones and V2 `base.name` are deleted"). Each
-# has no migrator: DID-matlab v1_to_v2 passes it through unchanged, counted as
-# passthrough_unvalidated_no_schema, never quarantined. Keyed by the v1 class
-# name as the coverage ledger spells it; the value is the one-line account.
-# coverage.py reads it as a decided passthrough; ndi_required_stamp.py as the
-# cause `carried_as_v1`, not the genuine hole.
-#
-# WHAT IS DECIDED ABOUT THEM NOW (2026-12-11). Carrying a class in its v1 shape
-# is no longer an end state: [generic migration means every class is settled]
-# (Jess Haley, 2026-12-10) requires a settled v2 home for every v1 class and
-# replaces [v1 passthroughs accepted]; [corpora first] (Jess Haley, 2026-12-11,
-# did-schema#535) applies that to the v1 classes the corpora contain, and a class
-# absent from the corpora gets its v2 home later, its documents staying readable
-# in v1 and reported by the run. None of the three below has a writer in NDI
-# (did-schema#535 verification of carried.md, NDI-matlab main 55ac72c0); whether
-# a corpus holds one is not measured here. So each is a deferred home, not a
-# settled passthrough. The run's report of deferred documents by id is
-# DID-matlab's build of [corpora first] (pending).
-CARRIED_AS_V1 = {
-    "projectvar": ("passes through unchanged as v1 for now: no v2 home until real "
-                   "documents exist to model its untyped `data` field against "
-                   "(deferred, [corpora first]; a settled home is owed by "
-                   "[generic migration means every class is settled])"),
-    "stimulus_parameter_table": ("passes through unchanged as v1 for now: no "
-                                 "writer in NDI and one untyped string[] field, "
-                                 "so nothing to model against (deferred, "
-                                 "[corpora first])"),
-    "imageCollection": ("passes through unchanged as v1 for now: no writer in "
-                        "NDI, nothing establishes its content (deferred, "
-                        "[corpora first])"),
-}
+# v1 classes CARRIED WHOLE AS v1 by decision: the carry register's rows, not a
+# list kept here. Decided by Jess Haley, 2026-12-15 [the carry register lists v1
+# passthroughs] (did_v2_go_forward_class_audit.md; did-schema #534 item 5): the
+# `CARRIED_AS_V1` list that stood here (3 classes) is deleted, and the tools
+# derive the list from schemas/registry/did_v2_carry_register.json: every row
+# whose `when` starts "always", one of whose `fields` is the whole document, and
+# whose kind is `awaiting_home`. A class the corpora hold is then not done
+# ([generic migration means every class is settled] (2)); one they do not hold
+# is deferred ([corpora first]). coverage.py reads it as a carried class (its
+# corpus verdict from tools/corpus_class_census.json); ndi_required_stamp.py as
+# the cause `carried_as_v1`, not the genuine hole.
+CARRY_REGISTER_PATH = ("schemas", "registry", "did_v2_carry_register.json")
+
+
+def carried_as_v1(register=None):
+    """{v1_class: row} for the classes the carry register carries whole as v1.
+
+    REGISTER is the parsed register (a dict with `rows`); None reads it from
+    the repository. A row counts when all of these hold, read from the row:
+      * its `when` starts "always" (not a conditional carry);
+      * one of its `fields` is the whole document;
+      * its kind is `awaiting_home` (v2 should hold it and does not yet).
+    A class with two such rows keeps the first (register order). The row is
+    returned as the register holds it (`id`, `decision`, `issue`, `home`, ...).
+    """
+    if register is None:
+        import json
+        import os
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            *CARRY_REGISTER_PATH)
+        with open(path) as fh:
+            register = json.load(fh)
+    out = {}
+    for r in (register or {}).get("rows", []):
+        if not isinstance(r, dict):
+            continue
+        if (str(r.get("when", "")).startswith("always")
+                and any("whole document" in str(f) for f in r.get("fields", []))
+                and r.get("kind") == "awaiting_home"
+                and r.get("v1_class") and r.get("v1_class") != "*"):
+            out.setdefault(r["v1_class"], r)
+    return out
+
 
 # EVERY class name the builder deleted (os.remove'd) and that is not in the
 # tree today. validate_v_eta.py fails if one comes back: re-adding a retired
 # name is a decision, made by deleting it from this set in the same change.
 RETIRED_CLASSES = {
+    # retire classes deleted 2026-12-15 ([configuration shape removed], Jess
+    # Haley, 2026-12-15, did_v2_go_forward_class_audit.md; [retired classes
+    # leave V2] steps (1)-(3)): the configuration shape retired by [DAQ setup
+    # is statements about the rig] and [clock alignment setup is statements
+    # about the rigs] (2026-12-10). The siblings' writers and tests went first
+    # (DID-matlab #666, NDI-matlab #1420); a rig is its device entity and the
+    # facts stated about it.
+    "acquisition_configuration",
+    "acquisition_reader",
+    "epoch_file_pattern",
+    "epoch_parameter_reader",
+    "clock_alignment_configuration",
+    "clock_alignment_policy",
     # retire class deleted 2026-12-13 ([purpose retires], Jess Haley, 2026-12-11,
     # did_v2_go_forward_class_audit.md; [retired classes leave V2]): a study's or
     # dataset's purpose is a term assertion on that entity. Its last sibling

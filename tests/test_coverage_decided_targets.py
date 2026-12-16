@@ -252,6 +252,11 @@ def test_every_no_target_row_states_why_or_renders_as_a_gap():
                     # citation, re-checked by check_decision_citations()
                     or ("SETTLED BY A DATASET MAP" in cell
                         and r.get("no_target_signoff"))
+                    # [the carry register lists v1 passthroughs] (Jess Haley,
+                    # 2026-12-15): carried whole as v1 by a named carry row,
+                    # with its verdict (not done / deferred / not measured)
+                    or re.search(r"CARRIED WHOLE AS v1\*\* \(carry-\d{3}, awaiting its "
+                                 r"v2 home\): \*\*(NOT DONE|deferred|not measured)\*\*", cell)
                     or "NO TARGET AND NO DISSOLUTION RECORDED" in cell
                     or "unmapped" in cell
                     # test/demo scaffolding and pre-V_zeta dissolutions carry
