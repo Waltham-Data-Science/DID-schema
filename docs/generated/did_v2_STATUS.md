@@ -285,7 +285,7 @@ DENOMINATOR: 7 open class(es); 0 cite a decision line that exists. The decision 
 
 ## Every decision citation
 
-DENOMINATOR: 89 class(es) cite 116 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 89 class(es) cite 117 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -337,7 +337,7 @@ DENOMINATOR: 89 class(es) cite 116 decision line(s); 0 citation(s) do not resolv
 | `ontologyLabel` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [labels are a field on what they label]. "Decided by Jess Haley, 2026-10-27 [labels are a field on" (did_v2_go_forward_class_audit.md:1514).; [ontologyLabel row split]. "Decided by Jess Haley, 2026-10-27 [ontologyLabel row" (did_v2_go_forward_class_audit.md:1516). |
 | `ontologyTableRow` | consumed by migrator (no tombstone) | no target recorded | [table rows carried as v1]. "Decided by Jess Haley, 2026-10-30 [table rows carried as" (did_v2_go_forward_class_audit.md:1676). |
 | `openminds` | consumed by migrator (no tombstone) | no target recorded | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
-| `openminds_stimulus` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [purpose written by the dataset map]. "Decided by Jess Haley, 2026-11-09 [purpose written by the" (did_v2_go_forward_class_audit.md:2069).; [five emitted sets confirmed]. "Decided by Jess Haley, 2026-12-10 [five emitted sets" (did_v2_go_forward_class_audit.md:2981). |
+| `openminds_stimulus` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [purpose written by the dataset map]. "Decided by Jess Haley, 2026-11-09 [purpose written by the" (did_v2_go_forward_class_audit.md:2069).; [five emitted sets confirmed]. "Decided by Jess Haley, 2026-12-10 [five emitted sets" (did_v2_go_forward_class_audit.md:2981).; [a class only a dataset map can settle is settled by the map]. "Decided by Jess Haley, 2026-12-15 [a class only a dataset" (did_v2_go_forward_class_audit.md:3210). |
 | `oridirtuning_calc` | consumed by migrator (no tombstone) | 3 of 3 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `probe_geometry` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
@@ -384,7 +384,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1415 decision line(s) accepted, 2 rejected; 68 cited by a class, 1347 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1418 decision line(s) accepted, 2 rejected; 69 cited by a class, 1349 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1541,6 +1541,8 @@ field). If one decides a class's disposition, that class should cite it.
 - field meanings batch 4b. "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b]" (did_v2_go_forward_class_audit.md:3204).
 - four pipeline divergences accepted. "Decided by Jess Haley, 2026-12-15 [four pipeline" (did_v2_go_forward_class_audit.md:3206).
 - metadata_editor flag text updated. "Decided by Jess Haley, 2026-12-15 [metadata_editor flag" (did_v2_go_forward_class_audit.md:3208).
+- combined corpus run refuses Soph. "Decided by Jess Haley, 2026-12-15 [combined corpus run" (did_v2_go_forward_class_audit.md:3212).
+- Haley lawn method placement. "Decided by Jess Haley, 2026-12-15 [Haley lawn method" (did_v2_go_forward_class_audit.md:3214).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

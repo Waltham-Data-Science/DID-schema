@@ -1,5 +1,5 @@
 {
-  "description": "The carry register (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md [carry register], with the kind `needs_mapping` from [one correct reading]): every reason the generic migration carries a v1 document whole as v1 is one row here, so that a carry is never read as \"V2 is missing a field\". A row names the v1 class (`*` for a reason that can hit any class, [renames carry is temporary]), its field(s), when the carry happens, its kind and the decision (document and tag). Kinds: `awaiting_home` (v2 should model it; `open_work` names the OPEN_WORK row, which must be open ([awaiting home is tracked]), and `home` says what the home is), `needs_mapping` (the v1 document admits several readings; `homes`, `decides`, `resolved_by` name the v2 homes, what decides between them and the dataset map entry that resolves it), `not_modelled` (v2 models it elsewhere or not at all, by design; `do_not` is the line a class must not contradict: `class` must not declare any of `fields`), `malformed` (input no writer produces). A row may carry `scope` (did_v2_standing_wiring_plan.md [one-field carry in the migration report], Jess Haley, 2026-11-19): absent or `document`, the document is carried whole as v1; `field`, the document converts and only the one field the row names is held in the run's migration report, in its carried-fields list {document_id, class, field, value, carry, reason}, citing the row; a field-scoped row is kind `needs_mapping` and names exactly one field. Checked by tools/check_carry_register.py. Every carry note a migrator writes is to cite its row (Build pending: DID-matlab, NDI-matlab). `kind_basis`: `stated` when the decision line gives the kind; `decided` when Claude read it from the line and the team confirmed it ([carry register kinds], [carry register kinds 2]); `proposed` when Claude read it and the team has not confirmed it (Proposed, not decided).",
+  "description": "The carry register (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md [carry register], with the kind `needs_mapping` from [one correct reading]): every reason the generic migration carries a v1 document whole as v1 is one row here, so that a carry is never read as \"V2 is missing a field\". A row names the v1 class (`*` for a reason that can hit any class, [renames carry is temporary]), its field(s), when the carry happens, its kind and the decision (document and tag). Kinds: `awaiting_home` (v2 should model it; `open_work` names the OPEN_WORK row, which must be open ([awaiting home is tracked]), and `home` says what the home is), `needs_mapping` (the v1 document admits several readings; `homes`, `decides`, `resolved_by` name the v2 homes, what decides between them and the dataset map entry that resolves it), `not_modelled` (v2 models it elsewhere or not at all, by design; `do_not` is the line a class must not contradict: `class` must not declare any of `fields`), `malformed` (input no writer produces). A `needs_mapping` row whose v1 class only a dataset map can settle, where its decision line names that map as the class's home, carries `settled_by_map` {map, corpora} (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md [a class only a dataset map can settle is settled by the map]): the class counts as settled by that map for generic migration in the named corpora, and the run reports its documents by id as awaiting that map. A row may carry `scope` (did_v2_standing_wiring_plan.md [one-field carry in the migration report], Jess Haley, 2026-11-19): absent or `document`, the document is carried whole as v1; `field`, the document converts and only the one field the row names is held in the run's migration report, in its carried-fields list {document_id, class, field, value, carry, reason}, citing the row; a field-scoped row is kind `needs_mapping` and names exactly one field. Checked by tools/check_carry_register.py. Every carry note a migrator writes is to cite its row (Build pending: DID-matlab, NDI-matlab). `kind_basis`: `stated` when the decision line gives the kind; `decided` when Claude read it from the line and the team confirmed it ([carry register kinds], [carry register kinds 2]); `proposed` when Claude read it and the team has not confirmed it (Proposed, not decided).",
   "kinds": [
     "awaiting_home",
     "needs_mapping",
@@ -2535,14 +2535,23 @@
       "fields": [
         "the whole document"
       ],
-      "when": "always in DID's pass 1 (DID-matlab openminds_stimulus.m), past its guards: the document is carried whole as v1 and handed on to NDI's second pass (ndi.migrate.internal.sliceTetanus), which reads it toward interaction_purpose. Until DID-matlab #355 it passed through with no note, stamped did_v2 and validated against the V_eta tombstone.",
-      "kind": "awaiting_home",
+      "when": "always in DID's pass 1 (DID-matlab openminds_stimulus.m), past its guards: the document is carried whole as v1. A Dab before/after optogenetic tetanus label (EMPTY:0000220 / EMPTY:0000221, by node, else by name, the test ndi.setup.conv.dabrowska.sliceTetanus applies; Dab holds 635: 180 before, 455 after) is noted '[carry-165] needs_mapping: awaiting the Dab map', and the run's migration report lists it by id with why \"awaiting the Dab map\". Any other approach label (no corpus holds one) is noted as needing a dataset map ([corpora first]). Until DID-matlab #355 it passed through with no note, stamped did_v2 and validated against the V_eta tombstone; until 2026-12-15 its row was awaiting_home ([v1 passthroughs accepted]).",
+      "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "v1 passthroughs accepted"
+        "tag": "a class only a dataset map can settle is settled by the map"
       },
-      "issue": "Waltham-Data-Science/did-schema#234",
-      "home": "none in the generic migration: a `purpose` is written only by a dataset's own map or import ([purpose written by the dataset map]); the Dabrowska map drops these labels as derivable (2026-10-21 decision 4)",
+      "homes": [
+        "Dab: one optogenetic tetanus manipulation per slice recording run, timed relative to the run's last \"before\" epoch, written by Dab's dataset map (ndi.setup.conv.dabrowska.sliceTetanus); the labels themselves are not stored ([tetanus labels are not stored], [sliceTetanus to Dab map])"
+      ],
+      "decides": "the dataset the label belongs to: only that dataset's map knows what the label says about its recordings; Dab's labels are rebuilt by Dab's map",
+      "resolved_by": "the Dab dataset map (VH-Lab/NDI-matlab#1041)",
+      "settled_by_map": {
+        "map": "the Dab map",
+        "corpora": [
+          "Dab"
+        ]
+      },
       "kind_basis": "proposed"
     },
     {

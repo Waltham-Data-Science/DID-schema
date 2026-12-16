@@ -284,9 +284,12 @@ CITATIONS = {
                           (_GFA, "reshaped retire classes carried")],
     # [five emitted sets confirmed] withdrew its item 5 "as already decided by
     # [v1 passthroughs accepted] and [purpose written by the dataset map]".
+    # [a class only a dataset map can settle is settled by the map]: Dab's map
+    # is its settled v2 home (carry-165).
     "openminds_stimulus": [(_GFA, "v1 passthroughs accepted"),
                            (_GFA, "purpose written by the dataset map"),
-                           (_GFA, "five emitted sets confirmed")],
+                           (_GFA, "five emitted sets confirmed"),
+                           (_GFA, "a class only a dataset map can settle is settled by the map")],
     "simple_calc": [(_GFA, "simple_calc carries as needs home")],
     # carry-139 cites [one folder, final classes only], which names no class.
     "site2channelmap": [(_GFA, "site map waits with contact geometry")],
