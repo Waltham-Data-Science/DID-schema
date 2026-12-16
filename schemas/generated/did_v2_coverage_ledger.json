@@ -83,6 +83,25 @@
           "stage_reached": 3
         },
         {
+          "v1_class": "element_epoch",
+          "emits": {
+            "epochMint": [
+              "time_reference"
+            ],
+            "resolveEpochProbemap": [
+              "observation + time",
+              "opaque_body",
+              "time_reference"
+            ]
+          },
+          "decided_targets": [
+            "observation + time",
+            "opaque_body",
+            "time_reference"
+          ],
+          "stage_reached": 3
+        },
+        {
           "v1_class": "epochfiles_ingested",
           "emits": {
             "resolveEpochProbemap": [
@@ -383,17 +402,13 @@
     "with_migrator": 96,
     "gaps": 8,
     "no_target": {
-      "rows_naming_no_target": 40,
+      "rows_naming_no_target": 39,
       "by_reason": {
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "settled_by_map": 1,
         "unrecorded": 29
       },
-      "settled_by_map": [
-        "openminds_stimulus"
-      ],
       "target_gaps": [
         "SpikeInterfaceSortingOutputs",
         "animalsubject",
@@ -404,7 +419,6 @@
         "demoNDISeries",
         "demoNDISeriesMixed",
         "distance_metadata",
-        "element_epoch",
         "geneExpression",
         "hartley_reverse_correlation",
         "imageFieldRegistration",
@@ -414,6 +428,7 @@
         "ontologyLabel",
         "ontologyTableRow",
         "openminds",
+        "openminds_stimulus",
         "reverse_correlation",
         "site2channelmap",
         "speed_tuning_bootstrap",
@@ -448,9 +463,9 @@
       },
       "by_stage_reached": {
         "0": 20,
-        "1": 21,
+        "1": 20,
         "2": 16,
-        "3": 65,
+        "3": 66,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -463,13 +478,13 @@
           "no": 20
         },
         "2": {
-          "not measured": 33,
-          "yes": 81,
+          "not measured": 32,
+          "yes": 82,
           "n/a": 8
         },
         "3": {
-          "not measured": 33,
-          "yes": 63,
+          "not measured": 32,
+          "yes": 64,
           "no": 18,
           "n/a": 8
         },
@@ -479,8 +494,8 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 81,
-        "3": 63,
+        "2": 82,
+        "3": 64,
         "4": 0
       },
       "capped": {
@@ -492,9 +507,9 @@
         ],
         "highest_rung_satisfied_independently_histogram": {
           "0": 18,
-          "1": 23,
+          "1": 22,
           "2": 18,
-          "3": 63,
+          "3": 64,
           "4": 0
         },
         "genuinely_untouched": 12,
@@ -599,7 +614,7 @@
       },
       "no_target_recorded": {
         "denominator": 122,
-        "rows": 41,
+        "rows": 40,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
@@ -612,7 +627,6 @@
           "demoNDISeries",
           "demoNDISeriesMixed",
           "distance_metadata",
-          "element_epoch",
           "epochid",
           "geneExpression",
           "hartley_reverse_correlation",
@@ -707,8 +721,8 @@
           "proposed (not decided)": 33
         },
         "signed_by": {
-          "cited by the class": 75,
-          "checked transcription on the row": 14
+          "cited by the class": 76,
+          "checked transcription on the row": 13
         },
         "join": {
           "rows_inspected": 122,
@@ -824,9 +838,9 @@
             }
           ],
           "classes_citing": 89,
-          "citations_total": 117,
+          "citations_total": 116,
           "citations_unresolved": [],
-          "lines_cited": 69,
+          "lines_cited": 68,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -10038,19 +10052,27 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
+              "line": 3210,
+              "kind": "Decided by",
+              "tag": "idQuery for lookups that may see v1 ids",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [idQuery for lookups that"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
               "line": 3212,
               "kind": "Decided by",
-              "tag": "combined corpus run refuses Soph",
+              "tag": "no nested v2 governs stored documents",
               "date": "2026-12-15",
-              "anchor": "Decided by Jess Haley, 2026-12-15 [combined corpus run"
+              "anchor": "Decided by Jess Haley, 2026-12-15 [no nested v2 governs"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3214,
               "kind": "Decided by",
-              "tag": "Haley lawn method placement",
+              "tag": "element_epoch decided targets",
               "date": "2026-12-15",
-              "anchor": "Decided by Jess Haley, 2026-12-15 [Haley lawn method"
+              "anchor": "Decided by Jess Haley, 2026-12-15 [element_epoch decided"
             },
             {
               "document": "did_v2_image_model_plan.md",
@@ -15171,18 +15193,26 @@
       "nonprod": false,
       "gap": false,
       "targets": [],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "observation + time",
+        "opaque_body",
+        "time_reference"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "unrecorded",
-      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_reason": null,
+      "no_target_reason_label": null,
       "no_target_account": null,
       "no_target_signoff": null,
-      "target_gap": true,
+      "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 3,
+        "schema_targets_built": [
+          "observation + time",
+          "opaque_body",
+          "time_reference"
+        ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
@@ -15200,10 +15230,10 @@
             "time_reference"
           ]
         },
-        "batch_pass_emits_decided_targets": false,
+        "batch_pass_emits_decided_targets": true,
         "helper_consumers": [],
         "helper_emits": {},
-        "helper_emits_decided_targets": false,
+        "helper_emits_decided_targets": true,
         "emitted_by_migrator": null,
         "emitted_by_targets": [],
         "emitted_by_emits_decided_targets": false
@@ -15211,7 +15241,7 @@
       "carried": [],
       "second_pass": [],
       "how": "HANDED ON AS v1 IN PASS 1 (DID-matlab 71a83a26, #481, step (1) of [retired classes leave V2], did_v2_go_forward_class_audit.md): the migrator (migrators_j/element_epoch.m) checks the clocks and depends_on as before and returns the document unchanged; DID-matlab v1_to_v2 lists it in HAND_ON_CLASSES, so it is stamped did_v1 and never validated against v2. It is no longer renamed to the retire class `acquisition_epoch`. Its V2 home is the dissolution built by the batch pass did2.convert.resolveEpochProbemap (one observation of the element per epoch, its relative_time_reference onto the epoch, the .vhsb as its data body), which reads the v1 clocks through did2.convert.elementEpochClockRecords; a source the pass does not dissolve is carried as its v1 source at the end of the batch.",
-      "target_flags": "pass-1 hand-on, no V2 emission in pass 1 (read at the locked DID-matlab head f79dd21a); before #481 this row was an in-place class rename element_epoch -> acquisition_epoch.",
+      "target_flags": "decided_targets follow [element_epoch decided targets] (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md), under TEAM-SIGN-OFF [epoch] (did_v2_epoch_plan.md), [epoch dissolution before merge] (did_v2_epoch_plan.md), [epoch files as data bodies] and [spike trains as epoch bodies] (did_v2_recording_observation_plan.md): one observation of the element per epoch, with its modality's value kind (`time` for a spike train, the one kind the batch pass did2.convert.resolveEpochProbemap declares for element_epoch: `BATCH-PASS-EMITS: element_epoch -> document: observation+time, opaque_body, time_reference`), its epoch file as an `opaque_body`, and its clock as a `time_reference`. | pass-1 hand-on, no V2 emission in pass 1 (read at the locked DID-matlab head f79dd21a); before #481 this row was an in-place class rename element_epoch -> acquisition_epoch.",
       "decided_by_citation": {
         "document": "did_v2_epoch_plan.md",
         "tag": "epoch",
@@ -15261,9 +15291,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -15275,14 +15305,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 3 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "yes",
+            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.epochMint` -> `time_reference`; `did2.convert.resolveEpochProbemap` -> `observation + time`, `opaque_body`, `time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
           },
           {
             "stage": 4,
@@ -15292,7 +15322,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -20029,14 +20059,11 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "settled_by_map",
-      "no_target_reason_label": "SETTLED BY A DATASET MAP -- no generic v2 target; a decision line names the map as its home, and the run reports its documents as awaiting it",
-      "no_target_account": "SETTLED BY A DATASET MAP ([a class only a dataset map can settle is settled by the map]): its v2 home is the Dab map (Dab); the generic run carries its documents as v1 (carry-165) and reports them by id as awaiting the Dab map.",
-      "no_target_signoff": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "signoff_fragment": "[a class only a dataset map can settle is settled by the map]"
-      },
-      "target_gap": false,
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_account": null,
+      "no_target_signoff": null,
+      "target_gap": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -20109,19 +20136,6 @@
           "why": null,
           "matched_name": "openminds_stimulus",
           "matched_on": "v1_class"
-        },
-        {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "a class only a dataset map can settle is settled by the map",
-          "resolved": true,
-          "line": 3210,
-          "kind": "Decided by",
-          "decision": "\"Yes to all three\" (to Claude's batch; this line records item 1 of three) `openminds_stimulus` (Dab, 635 documents: 455 \"after optogenetic tetanus\" EMPTY:0000221, 180 \"before\" EMPTY:0000220; carry-165) has its settled v2 home in Dab's dataset map, per [tetanus labels are not stored] and [sliceTetanus to Dab map]; the generic run reports Dab's 635 by id as \"awaiting the Dab map\", not as a carried v1 class with no home. The definition of done for generic migration ([generic migration means every class is settled], as amended by [corpora first]) gains one sentence: a corpus class that only a dataset map can settle, where a decision line names that map as its home, counts as settled by the map, and the generic run reports its documents by id as awaiting that map. Build pending: did-schema (carry-165 as a needs_mapping row settled by the Dab map; tools/bar2_gap.py and tools/coverage.py count such a class as settled by the map and list it as awaiting the map; CLAUDE.md's definition cites this line), DID-matlab (carry-165's note and the run's report say \"awaiting the Dab map\"; VH-Lab/DID-matlab PR 668). Tracked in: Waltham-Data-Science/did-schema#535.",
-          "anchor": "Decided by Jess Haley, 2026-12-15 [a class only a dataset",
-          "matches": 1,
-          "why": null,
-          "matched_name": "openminds_stimulus",
-          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -20129,9 +20143,18 @@
         "state": "decided",
         "signoff": {
           "document": "did_v2_go_forward_class_audit.md",
-          "signoff_fragment": "[a class only a dataset map can settle is settled by the map]"
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "openminds_stimulus",
+          "matched_on": "v1_class"
         },
-        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [v1 passthroughs accepted] (as `openminds_stimulus`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1088. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,

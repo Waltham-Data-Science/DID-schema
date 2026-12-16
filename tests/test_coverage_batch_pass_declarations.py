@@ -404,9 +404,15 @@ class TestTheCommittedLedger(unittest.TestCase):
             # and declared the archive pass (resolveEpochProbemap reads every
             # archive, writes its clocks as `time_reference` and its files as
             # `opaque_body`, then retires it).
-            ["daqreader_mfdaq_epochdata_ingested", "element", "epochfiles_ingested",
-             "fileReference", "generic_file", "stimulus_bath",
-             "stimulus_response_scalar_parameters_basic"])
+            # EIGHT since 2026-12-15: element_epoch JOINED. [element_epoch
+            # decided targets] (Jess Haley, did_v2_go_forward_class_audit.md)
+            # records its decided targets as `observation + time`,
+            # `opaque_body` and `time_reference`, which resolveEpochProbemap
+            # declares for it (`BATCH-PASS-EMITS: element_epoch -> document:
+            # observation+time, opaque_body, time_reference`).
+            ["daqreader_mfdaq_epochdata_ingested", "element", "element_epoch",
+             "epochfiles_ingested", "fileReference", "generic_file",
+             "stimulus_bath", "stimulus_response_scalar_parameters_basic"])
 
     def test_a_dormant_pass_credited_nothing(self):
         named = {e["v1_class"] for e in self.bp["unattributed_or_nothing"]}
