@@ -75,6 +75,16 @@ VERDICT per (corpus, v1 class present in it)
                recorded, or the pass's declaration does not name the class), so
                this is NOT MEASURED -- never AT_DECIDED, never SUPERSEDED.
 
+  SETTLED_BY_MAP  the corpus carries the class's documents as v1 by carry
+               register rows that all carry `settled_by_map` naming THIS corpus:
+               a decision line names that dataset map as the class's home (Jess
+               Haley, 2026-12-15, did_v2_go_forward_class_audit.md [a class only
+               a dataset map can settle is settled by the map]; Dab's
+               openminds_stimulus, carry-165). For generic migration the class
+               counts as settled by the map, and it is listed as awaiting that
+               map. It is not at decided shape in this report (the map has not
+               run), so a corpus holding one is not DONE here.
+
 WHY CARRIED AND BATCH_PASS EXIST (2026-12-08). Until then the verdict was read
 from the ledger's per-document migrator emission alone. A class the migrator
 hands on and a batch pass converts read "the migrator emits nothing" (SUPERSEDED)
@@ -289,6 +299,32 @@ def carry_rows_for(v1_class, present_rows, register):
     return own, anyc
 
 
+def map_settlement(v1_class, corpus, present_rows, register):
+    """(map, rows text) when the carry rows this report used that name the
+    class all carry `settled_by_map` naming CORPUS ([a class only a dataset map
+    can settle is settled by the map], Jess Haley, 2026-12-15); else None. A
+    class with no row of its own, or any row of its own without the key, or a
+    corpus the key does not name, is not settled by a map."""
+    if not corpus:
+        return None
+    nc = norm(v1_class)
+    own = [register[rid] for rid in present_rows or []
+           if rid in register and norm(register[rid].get("v1_class", "")) == nc]
+    if not own:
+        return None
+    maps = []
+    for r in own:
+        sbm = r.get("settled_by_map")
+        if not (isinstance(sbm, dict) and corpus in (sbm.get("corpora") or [])
+                and sbm.get("map")):
+            return None
+        if sbm["map"] not in maps:
+            maps.append(sbm["map"])
+    rows = "; ".join(f"{r['id']} {r.get('kind', '?')} [{(r.get('decision') or {}).get('tag', '')}]"
+                     for r in own)
+    return (" and ".join(maps), rows)
+
+
 def corpus_split(v1_class, docs, carried, batch, present_rows, register):
     """(verdict, detail) from what the CORPUS did with the class, or None when the
     corpus carried none of it and no batch pass is measured on it."""
@@ -312,7 +348,7 @@ def corpus_split(v1_class, docs, carried, batch, present_rows, register):
 
 
 def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
-                present_rows=None, register=None):
+                present_rows=None, register=None, corpus=None):
     """Return (verdict, detail) for one v1 class using the ledger row and, when
     given, what the corpus did with it (`docs` in the census, `carried` stored as
     v1, `batch` compared after a batch pass).
@@ -348,6 +384,14 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
                 if v2 == AT:
                     return (AT, (f"{batch} of {docs} converted by a DID batch pass "
                                  f"and rebuilt clean in the round trip; {d2}"))
+            if v == "CARRIED" and not batch and rest <= 0:
+                settled = map_settlement(v1_class, corpus, present_rows,
+                                         register or {})
+                if settled:
+                    m, rows = settled
+                    return (SETTLED_BY_MAP,
+                            (f"{carried} of {docs} carried as v1, awaiting {m}: "
+                             f"settled by the map, its v2 home ({rows})"))
             if v == "CARRIED" and batch:
                 d += (f"; {batch} converted by a DID batch pass and rebuilt clean "
                       f"in the round trip (shape NOT checked here)")
@@ -390,7 +434,12 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
 
 
 AT = "AT_DECIDED"
-FAIL_KINDS = ("CARRIED", "BATCH_PASS", "SUPERSEDED", "HUSK", "BRIDGE", "UNDECIDED")
+SETTLED_BY_MAP = "SETTLED_BY_MAP"
+# SETTLED_BY_MAP is settled for generic migration, but not at decided shape in
+# a report taken before the map runs: the corpus is not DONE here while one
+# remains, and it is listed apart from CARRIED.
+FAIL_KINDS = ("CARRIED", SETTLED_BY_MAP, "BATCH_PASS", "SUPERSEDED", "HUSK",
+              "BRIDGE", "UNDECIDED")
 
 
 def lossless_for(rep):
@@ -739,9 +788,25 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         for c in present:
             row = ledger_norm.get(norm(c))
             v, detail = verdict_for(c, row, census[c], carried_n.get(norm(c), 0),
-                                    batch_n.get(norm(c), 0), rows_used, register)
+                                    batch_n.get(norm(c), 0), rows_used, register,
+                                    corpus=corpus)
             name = row["v1_class"] if row else c   # readable name when matched
             buckets.setdefault(v, []).append((name, census[c], detail))
+        # SETTLED v2 HOMES: point (2) of generic migration's done ([generic
+        # migration means every class is settled], amended by [corpora first]
+        # and [a class only a dataset map can settle is settled by the map]).
+        # Reported; not folded into the GENERIC MIGRATION verdict above, whose
+        # point (2) is tracked in Waltham-Data-Science/did-schema#535.
+        sbm, car = buckets[SETTLED_BY_MAP], buckets["CARRIED"]
+        print(f"  SETTLED v2 HOMES (generic migration point 2): "
+              f"{len(sbm) + len(car)} v1 class(es) carried as v1 in this corpus; "
+              f"{len(sbm)} settled by a dataset map, awaiting it"
+              + (" (" + "; ".join(f"{c} {n} doc(s): awaiting "
+                                  + d.split("awaiting ", 1)[1].split(":", 1)[0]
+                                  for c, n, d in sbm) + ")" if sbm else "")
+              + f"; {len(car)} carried by other register rows (CARRIED below; "
+                "whether each has a settled home is not judged here). Reported, "
+                "not folded into the GENERIC MIGRATION verdict (did-schema#535)")
         n_at = len(buckets[AT])
         n_sp = len(buckets["SECOND_PASS"])
         n_fail = sum(len(buckets[k]) for k in FAIL_KINDS)

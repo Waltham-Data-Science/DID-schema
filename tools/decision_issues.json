@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T01:03:03Z",
+    "fetched_at": "2026-12-16T01:23:04Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -189,6 +189,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Cite [idQuery for lookups that may see v1 ids] in ndi.v2.idQuery's help"
+        },
+        "vh-lab/ndi-matlab#1424": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-16T00:30:38Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Haley row #160: cite [Haley lawn method placement]"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",

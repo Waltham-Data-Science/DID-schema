@@ -244,3 +244,42 @@ def test_the_register_holds_the_spike_interface_sorting_row():
     assert r["issue"] == "Waltham-Data-Science/did-schema#286" and "open_work" not in r
     assert r["decision"] == {"document": "did_v2_go_forward_class_audit.md",
                              "tag": "spike interface sorting carried as v1"}
+
+
+# ---- settled_by_map (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md
+# [a class only a dataset map can settle is settled by the map]) -------------
+
+SBM = {"map": "the Dab map", "corpora": ["Dab"]}
+
+
+def test_a_needs_mapping_row_may_name_the_map_that_settles_it():
+    assert ccr.check_shape(reg(row("needs_mapping", settled_by_map=dict(SBM)))) == []
+
+
+def test_settled_by_map_on_another_kind_or_a_field_row_fails():
+    for r in (row("awaiting_home", settled_by_map=dict(SBM)),
+              row("malformed", settled_by_map=dict(SBM)),
+              row("needs_mapping", scope="field", settled_by_map=dict(SBM))):
+        fails = ccr.check_shape(reg(r))
+        assert any("`settled_by_map` is only for a whole-document needs_mapping row"
+                   in f for f in fails), fails
+
+
+def test_settled_by_map_needs_a_map_and_corpora():
+    for bad in ("the Dab map", {"map": "the Dab map"}, {"map": "", "corpora": ["Dab"]},
+                {"map": "the Dab map", "corpora": []},
+                {"map": "the Dab map", "corpora": ["Dab"], "extra": 1}):
+        fails = ccr.check_shape(reg(row("needs_mapping", settled_by_map=bad)))
+        assert any("`settled_by_map` is not {map, corpora}" in f for f in fails), (bad, fails)
+
+
+def test_carry_165_is_settled_by_the_dab_map():
+    import json
+    with open(ccr.REGISTER) as fh:
+        d = json.load(fh)
+    r = next(x for x in d["rows"] if x["id"] == "carry-165")
+    assert r["v1_class"] == "openminds_stimulus"
+    assert r["kind"] == "needs_mapping"
+    assert r["settled_by_map"] == {"map": "the Dab map", "corpora": ["Dab"]}
+    assert r["decision"]["tag"] == ("a class only a dataset map can settle is "
+                                    "settled by the map")
