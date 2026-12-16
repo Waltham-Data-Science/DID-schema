@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T03:55:26Z",
+    "fetched_at": "2026-12-16T04:36:07Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -182,6 +182,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Dab tetanus method parameters: register frequency and duration terms (did-schema #89)"
+        },
+        "vh-lab/ndi-matlab#1399": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-16T04:20:53Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Second pass: keep the term check on during migration (or decide that it may stay off)"
         },
         "vh-lab/ndi-matlab#1415": {
             "author": "jesshaley",
@@ -399,6 +406,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Rewrite the in-memory nested working shapes flat (DID did2.build rule checks, NDI second pass, pipeline readers)"
+        },
+        "waltham-data-science/did-schema#575": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Build [class documentation follows field meanings 4a and 4b] and [CLAUDE.md strict modes] (2026-12-16)"
         },
         "waltham-data-science/did-schema#578": {
             "author": "jesshaley",
