@@ -825,9 +825,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1445,
+          "accepted_lines": 1447,
           "accepted_lines_by_kind": {
-            "Decided by": 1325,
+            "Decided by": 1327,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10278,6 +10278,22 @@
               "tag": "statements have a display name",
               "date": "2026-12-16",
               "anchor": "Decided by Jess Haley, 2026-12-16 [statements have a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3320,
+              "kind": "Decided by",
+              "tag": "value leaves settled by named cells",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [value leaves settled by"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3322,
+              "kind": "Decided by",
+              "tag": "no layout rewrite pass",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [no layout rewrite pass]"
             },
             {
               "document": "did_v2_image_model_plan.md",
