@@ -70,6 +70,15 @@ person's.)*
   "approved" or "signed" for something a team member did not say — not from a
   summary, an agent's report, an inference, or a "they would agree". If unsure,
   ask.
+- **Ask the team about meaning, not mechanics.** *(2026-12-16, Jess Haley,
+  `did_v2_go_forward_class_audit.md` [questions are about meaning].)* Claude
+  asks the team only what a v2 document means, what counts as done, or what is
+  dropped. A mechanical choice a build makes inside a decision (a key's name or
+  shape, where a tool reads its input, a report label, transcribing a decided
+  shape into a registry column) is the builder's. The PR body states it as
+  "Builder's choice: ...", and the team catches it in review. It is not written
+  "Proposed (not decided)", not queued as a question, and never written as
+  "Decided by".
 - **The PR merge is the ratification.** Every `Decided by` line reaches `main`
   only through a PR the team reviews and merges, so a mis-attributed decision is
   caught in the diff.
