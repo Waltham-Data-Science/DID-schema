@@ -413,12 +413,10 @@
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "settled_by_map": 3,
-        "unrecorded": 27
+        "settled_by_map": 1,
+        "unrecorded": 29
       },
       "settled_by_map": [
-        "distance_metadata",
-        "ontologyLabel",
         "openminds_stimulus"
       ],
       "target_gaps": [
@@ -430,12 +428,14 @@
         "demoNDIMock",
         "demoNDISeries",
         "demoNDISeriesMixed",
+        "distance_metadata",
         "geneExpression",
         "hartley_reverse_correlation",
         "imageFieldRegistration",
         "imageROI",
         "imageStack_parameters",
         "oneepoch",
+        "ontologyLabel",
         "ontologyTableRow",
         "openminds",
         "reverse_correlation",
@@ -738,8 +738,8 @@
           "proposed (not decided)": 33
         },
         "signed_by": {
-          "cited by the class": 73,
-          "checked transcription on the row": 16
+          "cited by the class": 75,
+          "checked transcription on the row": 14
         },
         "join": {
           "rows_inspected": 122,
@@ -829,9 +829,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1426,
+          "accepted_lines": 1424,
           "accepted_lines_by_kind": {
-            "Decided by": 1306,
+            "Decided by": 1304,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -855,9 +855,9 @@
             }
           ],
           "classes_citing": 89,
-          "citations_total": 119,
+          "citations_total": 117,
           "citations_unresolved": [],
-          "lines_cited": 70,
+          "lines_cited": 69,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -10127,17 +10127,9 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3226,
               "kind": "Decided by",
-              "tag": "kind-cell meanings by template",
+              "tag": "field meanings batch 5",
               "date": "2026-12-16",
-              "anchor": "Decided by Jess Haley, 2026-12-16 [kind-cell meanings by"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3278,
-              "kind": "Decided by",
-              "tag": "session membership stores no software class",
-              "date": "2026-12-16",
-              "anchor": "Decided by Jess Haley, 2026-12-16 [session membership"
+              "anchor": "Decided by Jess Haley, 2026-12-16 [field meanings batch 5]"
             },
             {
               "document": "did_v2_image_model_plan.md",
@@ -14817,14 +14809,11 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "settled_by_map",
-      "no_target_reason_label": "SETTLED BY A DATASET MAP -- no generic v2 target; a decision line names the map as its home, and the run reports its documents as awaiting it",
-      "no_target_account": "SETTLED BY A DATASET MAP ([distance and its metadata are one statement]): its v2 home is the JH dataset map (JH); the generic run carries its documents as v1 (carry-147) and reports them by id as awaiting the JH dataset map.",
-      "no_target_signoff": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "signoff_fragment": "[distance and its metadata are one statement]"
-      },
-      "target_gap": false,
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_account": null,
+      "no_target_signoff": null,
+      "target_gap": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -14884,19 +14873,6 @@
           "why": null,
           "matched_name": "distance_metadata",
           "matched_on": "v1_class"
-        },
-        {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "settled-by-map covers distance and labels",
-          "resolved": true,
-          "line": 3280,
-          "kind": "Decided by",
-          "decision": "\"Yes to all three\" (to Claude's batch; this line records item 3 of three: of the classes in Waltham-Data-Science/did-schema#535's box 2, \"a settled v2 home for each class now carried as v1\", four are in the corpora: `openminds_stimulus` (Dab 635, settled by [a class only a dataset map can settle is settled by the map]), `distance_metadata` (JH 2,078; carry-147, home recorded by [distance and its metadata are one statement] and [patch distances are the Haley statements]), `ontologyLabel` (JH 7,007; carry-096, home recorded by [labels are a field on what they label]) and `openminds` (JH 8; its leftovers carry-092 and carry-094, `awaiting_home`)) [a class only a dataset map can settle is settled by the map] also covers `distance_metadata` and `ontologyLabel`: their recorded homes are filled by the JH dataset map, so each counts as settled by that map and the generic run reports its documents by id as awaiting it. Waltham-Data-Science/did-schema#535's box 2 narrows to \"openminds leftovers on JH\" (carry-092, carry-094), ticked once an NDI JH run reports 0 `fragments_retained` or the leftovers get a home. Build pending: did-schema (carry-147 and carry-096 get `settled_by_map` naming the JH dataset map, corpora [\"JH\"]; #535's box 2 text). Tracked in: Waltham-Data-Science/did-schema#535.",
-          "anchor": "Decided by Jess Haley, 2026-12-16 [settled-by-map covers",
-          "matches": 1,
-          "why": null,
-          "matched_name": "distance_metadata",
-          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -14904,9 +14880,18 @@
         "state": "decided",
         "signoff": {
           "document": "did_v2_go_forward_class_audit.md",
-          "signoff_fragment": "[distance and its metadata are one statement]"
+          "tag": "distance and its metadata are one statement",
+          "resolved": true,
+          "line": 2133,
+          "kind": "Decided by",
+          "decision": "(\"A\", to Claude's question on `distance_metadata`, carry-147, did-schema #234; it is written only by NDI-matlab's v1 Haley import, `+setup/+conv/+haley/doImport.m`: ends A (the subject) and B (patch table rows), units NCIT:C48367 pixels, edge `element_id` to the distance element) as [position and its metadata are one statement] does for position: carry-147 is `needs_mapping` with carry-063, and the distance and its metadata become one statement where the dataset map names the distance element (A and B as its two ends, the unit from `units`); the generic migration does not guess. Built: did-schema (carry-147 re-kinded); DID-matlab e6ce6b30 (#440, the note cites `needs_mapping`).",
+          "anchor": "Decided by Jess Haley, 2026-11-10 [distance and its",
+          "matches": 1,
+          "why": null,
+          "matched_name": "distance_metadata",
+          "matched_on": "v1_class"
         },
-        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [distance and its metadata are one statement] (as `distance_metadata`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2133. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,
@@ -19579,14 +19564,11 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "settled_by_map",
-      "no_target_reason_label": "SETTLED BY A DATASET MAP -- no generic v2 target; a decision line names the map as its home, and the run reports its documents as awaiting it",
-      "no_target_account": "SETTLED BY A DATASET MAP ([labels are a field on what they label]): its v2 home is the JH dataset map (JH); the generic run carries its documents as v1 (carry-096) and reports them by id as awaiting the JH dataset map.",
-      "no_target_signoff": {
-        "document": "did_v2_go_forward_class_audit.md",
-        "signoff_fragment": "[labels are a field on what they label]"
-      },
-      "target_gap": false,
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_account": null,
+      "no_target_signoff": null,
+      "target_gap": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -19662,19 +19644,6 @@
           "why": null,
           "matched_name": "ontologyLabel",
           "matched_on": "v1_class"
-        },
-        {
-          "document": "did_v2_go_forward_class_audit.md",
-          "tag": "settled-by-map covers distance and labels",
-          "resolved": true,
-          "line": 3280,
-          "kind": "Decided by",
-          "decision": "\"Yes to all three\" (to Claude's batch; this line records item 3 of three: of the classes in Waltham-Data-Science/did-schema#535's box 2, \"a settled v2 home for each class now carried as v1\", four are in the corpora: `openminds_stimulus` (Dab 635, settled by [a class only a dataset map can settle is settled by the map]), `distance_metadata` (JH 2,078; carry-147, home recorded by [distance and its metadata are one statement] and [patch distances are the Haley statements]), `ontologyLabel` (JH 7,007; carry-096, home recorded by [labels are a field on what they label]) and `openminds` (JH 8; its leftovers carry-092 and carry-094, `awaiting_home`)) [a class only a dataset map can settle is settled by the map] also covers `distance_metadata` and `ontologyLabel`: their recorded homes are filled by the JH dataset map, so each counts as settled by that map and the generic run reports its documents by id as awaiting it. Waltham-Data-Science/did-schema#535's box 2 narrows to \"openminds leftovers on JH\" (carry-092, carry-094), ticked once an NDI JH run reports 0 `fragments_retained` or the leftovers get a home. Build pending: did-schema (carry-147 and carry-096 get `settled_by_map` naming the JH dataset map, corpora [\"JH\"]; #535's box 2 text). Tracked in: Waltham-Data-Science/did-schema#535.",
-          "anchor": "Decided by Jess Haley, 2026-12-16 [settled-by-map covers",
-          "matches": 1,
-          "why": null,
-          "matched_name": "ontologyLabel",
-          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -19682,9 +19651,18 @@
         "state": "decided",
         "signoff": {
           "document": "did_v2_go_forward_class_audit.md",
-          "signoff_fragment": "[labels are a field on what they label]"
+          "tag": "v1 passthroughs accepted",
+          "resolved": true,
+          "line": 1088,
+          "kind": "Decided by",
+          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
+          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
+          "matches": 1,
+          "why": null,
+          "matched_name": "ontologyLabel",
+          "matched_on": "v1_class"
         },
-        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
+        "why": "the class cites `did_v2_go_forward_class_audit.md` [v1 passthroughs accepted] (as `ontologyLabel`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1088. Re-resolved on every build (tools/decision_citations.py)"
       },
       "stage": {
         "unclassifiable": false,

@@ -49,7 +49,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The alignment relation, as a term. Bound (preferred) to the `clock_alignment` rows of binding_registry_meta.relation_bindings, from which the allowed values are generated (Jess Haley 2026-10-22 [clock alignment relation bound]): today the one kind did2.convert.resolveClockAlignment's bodies write, \"temporally aligned with\", which passes nothing (T17). Its node is EMPTY:0000440 \"temporally aligned with\" (registered, decided: Jess Haley 2026-11-10 [culture and alignment nodes]): a MAPPING predicate, not an OWL-Time interval relation, so it does not reuse the OWL-Time interval binding of the retired relative_time_reference.",
+            "documentation": "The alignment relation, as a term; one of the `relation_bindings` rows for its class (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md). Bound (preferred) to the `clock_alignment` rows of binding_registry_meta.relation_bindings, from which the allowed values are generated (Jess Haley 2026-10-22 [clock alignment relation bound]): today the one kind did2.convert.resolveClockAlignment's bodies write, \"temporally aligned with\", which passes nothing (T17). Its node is EMPTY:0000440 \"temporally aligned with\" (registered, decided: Jess Haley 2026-11-10 [culture and alignment nodes]): a MAPPING predicate, not an OWL-Time interval relation, so it does not reuse the OWL-Time interval binding of the retired relative_time_reference.",
             "constraints": {
                 "binding": {
                     "root": "did_relation_clock_alignment",
