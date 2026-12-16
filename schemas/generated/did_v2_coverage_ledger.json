@@ -458,8 +458,8 @@
       "by_stage_reached": {
         "0": 20,
         "1": 17,
-        "2": 18,
-        "3": 67,
+        "2": 19,
+        "3": 66,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -480,8 +480,8 @@
         },
         "3": {
           "not measured": 32,
-          "yes": 63,
-          "no": 20,
+          "yes": 62,
+          "no": 21,
           "n/a": 7
         },
         "4": {
@@ -491,7 +491,7 @@
       "per_stage_satisfied_independently": {
         "1": 102,
         "2": 83,
-        "3": 63,
+        "3": 62,
         "4": 0
       },
       "capped": {
@@ -504,8 +504,8 @@
         "highest_rung_satisfied_independently_histogram": {
           "0": 18,
           "1": 21,
-          "2": 20,
-          "3": 63,
+          "2": 21,
+          "3": 62,
           "4": 0
         },
         "genuinely_untouched": 15,
@@ -26689,16 +26689,9 @@
         "manipulation + temperature",
         "manipulation + dose",
         "manipulation + term",
-        "observation + term",
-        "session_relative_reference",
-        "absolute_time_reference",
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "relative_time_reference",
-        "assertion + term",
-        "directed_relation",
-        "entity",
         "time_reference"
       ],
       "decided_targets": [
@@ -26731,7 +26724,7 @@
           "time_reference"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -26803,10 +26796,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
-        "blocked_by_state": "not measured",
+        "reached": 2,
+        "reached_name": "its decided target classes EXIST in the build",
+        "blocked_by": 3,
+        "blocked_by_state": "no",
         "ladder": [
           {
             "stage": 1,
@@ -26823,8 +26816,8 @@
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "no",
+            "why": "the decided target(s) `manipulation + temperature`, `manipulation + dose`, `formulation`, `chemical`, `manipulation + term`, `observation + term`, `time_reference` are not all among what the migrator emits today (`manipulation + temperature`, `manipulation + dose`, `manipulation + term`, `chemical`, `formulation`, `manipulation + formulation`, `time_reference`). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -26834,7 +26827,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 2,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
