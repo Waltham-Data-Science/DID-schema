@@ -653,6 +653,13 @@ EDGES = [
          "truth; it exits early if the file is absent.",
          "tools/check_migrator_vocabulary.py", r"did_v2_ndi_ground_truth\.json"),
 
+    Edge("ndi_ground_truth", "coverage",
+         "schemas/generated/did_v2_ndi_ground_truth.json",
+         "the ledger gives every ground-truth class a row and counts those with "
+         "no registry row against it (did-schema #522); run before the ground "
+         "truth and it counts the previous NDI read.",
+         "tools/coverage.py", r"did_v2_ndi_ground_truth\.json"),
+
     Edge("ndi_ground_truth", "check_tombstones",
          "schemas/generated/did_v2_ndi_ground_truth.json",
          "every tombstone row is a comparison against the NDI template captured "
