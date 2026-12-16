@@ -473,7 +473,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "settled-by-map covers distance and labels",
           "resolved": true,
-          "line": 3282,
+          "line": 3288,
           "kind": "Decided by",
           "why": null
         }
@@ -1265,7 +1265,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "settled-by-map covers distance and labels",
           "resolved": true,
-          "line": 3282,
+          "line": 3288,
           "kind": "Decided by",
           "why": null
         }

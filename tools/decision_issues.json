@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T02:35:40Z",
+    "fetched_at": "2026-12-16T03:54:51Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -59,16 +59,16 @@
         },
         "vh-lab/did-matlab#661": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T02:44:20Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Lightsheet store body: NGFF name, type and .zattrs checksum out of notes, into the migration report"
         },
         "vh-lab/did-matlab#669": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T03:42:16Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Session membership stores no software class: migrator and round trip"
         },
         "vh-lab/ndi-matlab#1018": {
@@ -185,9 +185,9 @@
         },
         "vh-lab/ndi-matlab#1416": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T02:44:22Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "lightsheetPyramid: read the NGFF name and type from the store's .zattrs, not from notes"
         },
         "vh-lab/ndi-matlab#1421": {
@@ -206,9 +206,9 @@
         },
         "vh-lab/ndi-matlab#1428": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T03:30:54Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Session membership stores no software class: reader, then writers"
         },
         "waltham-data-science/did-schema#212": {
@@ -339,9 +339,9 @@
         },
         "waltham-data-science/did-schema#500": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T03:30:48Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Control-rule fields (method, controlid, controlid_value) are written without term nodes"
         },
         "waltham-data-science/did-schema#503": {
