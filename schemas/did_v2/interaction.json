@@ -77,7 +77,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "HOW it was done: `term` the technique and `parameters` the settings it ran with. The same block inline (here) and on a standalone `method` document (did_v2_method_plan.md, 2026-10-21). Used alone when the method and its settings have no name and id of their own in the source; otherwise the statement points at a `method` document by `method_id`, and an inline block beside it may only ADD settings only this run had, with an empty `term` and no variable the shared document also has (rule `method_shared_and_own`; Jess Haley 2026-10-22 [method shared plus own], replacing \"never both\", team 2026-08-09).",
+            "documentation": "HOW it was done: `term` the technique and `parameters` the settings it ran with. The same block inline (here) and on a standalone `method` document (did_v2_method_plan.md, 2026-10-21). Used alone when the method and its settings have no name and id of their own in the source; otherwise the statement points at a `method` document by `method_id` (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md), and an inline block beside it may only ADD settings only this run had, with an empty `term` and no variable the shared document also has (rule `method_shared_and_own`; Jess Haley 2026-10-22 [method shared plus own], replacing \"never both\", team 2026-08-09).",
             "constraints": {},
             "fields": [
                 {
@@ -485,7 +485,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional: the interaction's own moment, an inline time ([shared time for a moment in its own right]: inline for a record's own moment, never both with `time_reference_id`, rule time_shared_or_inline). Its edges are the interaction's own `frame_id`, `origin_id` and `clock_owner_id` ([frame lives on the time]: an inline time carries its own). The same rules as a shared time apply to it. It declares `repeat` and `clock_tolerance` as the shared time does (Jess Haley 2026-12-02 [inline times declare repeat and clock tolerance]).",
+            "documentation": "Optional: the interaction's own moment, an inline time (meaning confirmed, Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md; [shared time for a moment in its own right]: inline for a record's own moment, never both with `time_reference_id`, rule time_shared_or_inline). Its edges are the interaction's own `frame_id`, `origin_id` and `clock_owner_id` ([frame lives on the time]: an inline time carries its own). The same rules as a shared time apply to it. It declares `repeat` and `clock_tolerance` as the shared time does (Jess Haley 2026-12-02 [inline times declare repeat and clock tolerance]).",
             "constraints": {},
             "fields": [
                 {

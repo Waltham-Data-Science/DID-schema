@@ -114,7 +114,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The time ([time fields are value start and end], Jess Haley 2026-12-01): `start` and `end`, each one reading. Both absent: a time with no numbers, during its frame ([no epoch is during the session]). It replaces `relative_time_reference` and `absolute_time_reference`, retired in the same change (Jess Haley 2026-12-02 [old time classes retire as the new value lands]). Ids: a shared time that migration folds (a session time, an epoch's time per clock) gets an id derived from its content (session and clock), so re-running migration gives the same id; folded v1 ids go in the migration report (Jess Haley 2026-12-02 [shared times have content-derived ids], [migration reports folded ids]).",
+            "documentation": "The time ([time fields are value start and end], Jess Haley 2026-12-01; Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md): `start` and `end`, each one reading. Both absent: a time with no numbers, during its frame ([no epoch is during the session]). It replaces `relative_time_reference` and `absolute_time_reference`, retired in the same change (Jess Haley 2026-12-02 [old time classes retire as the new value lands]). Ids: a shared time that migration folds (a session time, an epoch's time per clock) gets an id derived from its content (session and clock), so re-running migration gives the same id; folded v1 ids go in the migration report (Jess Haley 2026-12-02 [shared times have content-derived ids], [migration reports folded ids]).",
             "constraints": {},
             "fields": [
                 {
