@@ -32,6 +32,15 @@ read as "v2 is missing a field". This checks, and fails on any of:
       carried-fields list {document_id, class, field, value, carry, reason}.
       A field-scoped row is kind `needs_mapping` (as the decision states) and
       its `fields` is exactly one name; any other `scope` value FAILS.
+      A row may also carry `settled_by_map` {map, corpora} (Jess Haley,
+      2026-12-15, did_v2_go_forward_class_audit.md [a class only a dataset
+      map can settle is settled by the map]): its class only a dataset map
+      can settle, its decision line names that map as the class's home, so
+      generic migration counts the class as settled by the map in the named
+      corpora (bar2_gap.py, coverage.py) and the run reports its documents
+      by id as awaiting that map. Only on a whole-document `needs_mapping`
+      row; `map` is text naming the map ("the Dab map"), `corpora` a
+      non-empty list of corpus names. Anything else FAILS.
   C2  a row's `v1_class` that is not a v1 source class of the coverage ledger
       (schemas/generated/did_v2_coverage_ledger.json), nor an NDIcalc-vis-matlab
       template class the ground truth read at the locked commit
@@ -83,7 +92,7 @@ KINDS = ["awaiting_home", "needs_mapping", "not_modelled", "malformed"]
 BASES = ("stated", "decided", "proposed")
 COMMON = {"id", "v1_class", "fields", "when", "kind", "kind_basis", "decision"}
 SCOPES = ("document", "field")
-OPTIONAL = {"scope"}
+OPTIONAL = {"scope", "settled_by_map"}
 BY_KIND = {
     "awaiting_home": {"home"},
     "needs_mapping": {"homes", "decides", "resolved_by"},
@@ -109,6 +118,23 @@ def _load(path):
 
 def _text(v):
     return isinstance(v, str) and bool(v.strip())
+
+
+def _check_settled_by_map(r, where, kind, scope):
+    """C1 for `settled_by_map` ([a class only a dataset map can settle is
+    settled by the map]): a whole-document needs_mapping row, {map, corpora}."""
+    out = []
+    tag = "([a class only a dataset map can settle is settled by the map])"
+    if kind != "needs_mapping" or scope != "document":
+        out.append(f"C1 {where}: `settled_by_map` is only for a whole-document "
+                   f"needs_mapping row, not kind {kind}, scope {scope} {tag}")
+    v = r["settled_by_map"]
+    if not (isinstance(v, dict) and set(v) == {"map", "corpora"}
+            and _text(v["map"]) and isinstance(v["corpora"], list) and v["corpora"]
+            and all(_text(c) for c in v["corpora"])):
+        out.append(f"C1 {where}: `settled_by_map` is not {{map, corpora}} with a "
+                   f"map name and a non-empty list of corpus names {tag}")
+    return out
 
 
 def check_shape(reg):
@@ -163,6 +189,8 @@ def check_shape(reg):
             if not (isinstance(r["fields"], list) and len(r["fields"]) == 1):
                 out.append(f"C1 {where}: a field-scoped row names exactly one field, "
                            f"not {r['fields']!r}")
+        if "settled_by_map" in r:
+            out += _check_settled_by_map(r, where, kind, scope)
         if r["kind_basis"] not in BASES:
             out.append(f"C1 {where}: kind_basis {r['kind_basis']!r}, not one of {BASES}")
         d = r["decision"]
