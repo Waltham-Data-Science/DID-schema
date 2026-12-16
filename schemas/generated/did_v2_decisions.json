@@ -1345,7 +1345,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "a class only a dataset map can settle is settled by the map",
           "resolved": true,
-          "line": 3218,
+          "line": 3220,
           "kind": "Decided by",
           "why": null
         }
@@ -2403,7 +2403,7 @@
         ],
         "packages_missing": [],
         "files_read": 600,
-        "lines_read": 118790,
+        "lines_read": 118992,
         "classes_queried": 1,
         "classes_emitted_as_document_class": 0,
         "unresolved_mint_sites": [
@@ -2455,8 +2455,8 @@
           "batch_post_pass": 341
         },
         "lines_read_by_group": {
-          "per_document_migrator": 57431,
-          "batch_post_pass": 61359
+          "per_document_migrator": 57564,
+          "batch_post_pass": 61428
         },
         "classes_emitted_as_document_class_by_group": {
           "per_document_migrator": 0,

@@ -308,7 +308,7 @@
         "text": "if ~isstruct(body) || ~isfield(body, 'base') || ~isstruct(body.base)"
        },
        {
-        "line": 4688,
+        "line": 4690,
         "spelling": "base",
         "text": "if ~isfield(b, 'base') || ~isstruct(b.base) || ~isscalar(b.base) ..."
        }
@@ -645,37 +645,37 @@
         "text": "if ~isfield(b, 'base') && isfield(b, 'id')"
        },
        {
-        "line": 1509,
+        "line": 1510,
         "spelling": "base",
         "text": "&& isfield(body, 'base') && ~did2.convert.isEmptyBlock(body.ndi_document);"
        },
        {
-        "line": 1713,
+        "line": 1714,
         "spelling": "base",
         "text": "if ~isfield(body, 'base') || ~isstruct(body.base) || ~isscalar(body.base)"
        },
        {
-        "line": 1739,
+        "line": 1740,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isscalar(body.base) ..."
        },
        {
-        "line": 1971,
+        "line": 1972,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'session_id') ..."
        },
        {
-        "line": 2198,
+        "line": 2199,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'session_id')"
        },
        {
-        "line": 2208,
+        "line": 2209,
         "spelling": "base",
         "text": "if ~isfield(m, 'base') || ~isstruct(m.base) || ~isfield(m.base, 'session_id') ..."
        },
        {
-        "line": 2351,
+        "line": 2352,
         "spelling": "base",
         "text": "if isstruct(body) && isscalar(body) && ~isfield(body, 'base') && isfield(body, 'id')"
        }
@@ -1214,7 +1214,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2058,
+        "line": 2059,
         "spelling": "control_stimulus_ids",
         "text": "'control_stimulus_ids', 'openminds_stimulus'};"
        }
@@ -1463,7 +1463,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2057,
+        "line": 2058,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "handedOn = {'stimulus_presentation', 'daqmetadatareader_epochdata_ingested', ..."
        }
@@ -1757,16 +1757,12 @@
      "data_type",
      "dimension_order",
      "dimension_size",
-     "frames_per_segment",
      "frametimes",
      "metadata",
-     "num_frames",
-     "num_segments",
-     "segment_codec"
+     "num_frames"
     ],
     "files": [
-     "frames.bin",
-     "frames_seg.bin_#"
+     "frames.bin"
     ],
     "path": "src/ndi/ndi_common/database_documents/ingestion/daqreader_image_epochdata_ingested.json @origin/main",
     "raw_fields": [
@@ -1774,12 +1770,9 @@
      "data_type",
      "dimension_order",
      "dimension_size",
-     "frames_per_segment",
      "frametimes",
      "metadata",
-     "num_frames",
-     "num_segments",
-     "segment_codec"
+     "num_frames"
     ],
     "schema_document_form": "flat",
     "superclasses": [
@@ -2238,17 +2231,17 @@
       "site_count": 3,
       "sites": [
        {
-        "line": 2189,
+        "line": 2190,
         "spelling": "dataset_session_info",
         "text": "isList = cellfun(@(c) ischar(c) && strcmp(c, 'dataset_session_info'), cls);"
        },
        {
-        "line": 2193,
+        "line": 2194,
         "spelling": "dataset_session_info",
         "text": "if isfield(body, 'dataset_session_info') && isstruct(body.dataset_session_info) ..."
        },
        {
-        "line": 2194,
+        "line": 2195,
         "spelling": "dataset_session_info",
         "text": "&& isfield(body.dataset_session_info, 'dataset_session_info')"
        }
@@ -2921,7 +2914,7 @@
         "text": "if strcmp(className, 'element') && ~carried"
        },
        {
-        "line": 1906,
+        "line": 1907,
         "spelling": "element",
         "text": "e = find(done & strcmp(ids, elementId) & strcmp(cls, 'element'), 1);"
        }
@@ -3027,7 +3020,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 4763,
+        "line": 4765,
         "spelling": "element_epoch",
         "text": "tf = strcmp(className, 'acquisition_epoch') || (strcmp(className, 'element_epoch') ..."
        }
@@ -3237,7 +3230,7 @@
         "text": "LATER_STEP_CLASSES = {'ensemble', 'generic_file'};"
        },
        {
-        "line": 1594,
+        "line": 1595,
         "spelling": "ensemble",
         "text": "if strcmp(r.class_name, 'ensemble')"
        }
@@ -5626,7 +5619,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 1963,
+        "line": 1964,
         "spelling": "metadata_editor",
         "text": "isForm = cellfun(@(c) ischar(c) && strcmp(c, 'metadata_editor'), cls);"
        }
@@ -6600,7 +6593,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2058,
+        "line": 2059,
         "spelling": "openminds_stimulus",
         "text": "'control_stimulus_ids', 'openminds_stimulus'};"
        }
@@ -7677,12 +7670,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 2203,
+        "line": 2204,
         "spelling": "session_in_a_dataset",
         "text": "if ~strcmp(cls{j}, 'session_in_a_dataset')"
        },
        {
-        "line": 2210,
+        "line": 2211,
         "spelling": "session_in_a_dataset",
         "text": "|| ~isfield(m, 'session_in_a_dataset') || ~isstruct(m.session_in_a_dataset)"
        }
@@ -9577,7 +9570,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 2057,
+        "line": 2058,
         "spelling": "stimulus_presentation",
         "text": "handedOn = {'stimulus_presentation', 'daqmetadatareader_epochdata_ingested', ..."
        }
