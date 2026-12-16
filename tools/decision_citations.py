@@ -176,7 +176,11 @@ CITATIONS = {
     "daqmetadatareader_epochdata_ingested": [("did_v2_ingested_payload_findings.md", "daq ingested payloads")],
     "daqreader_image_epochdata_ingested": [("did_v2_ingested_payload_findings.md", "daq ingested payloads"),
                                            _REC_2026_10_21],
-    "syncgraph": [("did_v2_clock_alignment_cluster_plan.md", "sync configuration")],
+    # "a v1 `syncgraph` keeps no id ...: its rule list is rebuilt as the
+    # session's rig relations" -- the no-target (dissolved) record in
+    # coverage.py NO_TARGET_BY_DECISION cites this line.
+    "syncgraph": [("did_v2_clock_alignment_cluster_plan.md", "sync configuration"),
+                  (_GFA, "rig v1 ids by own file; syncgraph rebuilt")],
     "syncrule": [("did_v2_clock_alignment_cluster_plan.md", "sync configuration")],
     "syncrule_mapping": [("did_v2_clock_alignment_cluster_plan.md", "sync mapping")],
     "filenavigator": [("did_v2_daq_family_decisions.md", "file navigation")],

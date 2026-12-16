@@ -18117,6 +18117,34 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "surround color",
+            "node": "EMPTY:0000590",
+            "definition": "A color of the annulus that surrounds the central disc of a center-surround stimulus at full contrast; the color shown lies between it and the mean of the center and surround colors, as the stimulus's contrast sets.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-07 [center-surround and polygon rows], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md row T59, defined the same way as T58); minted in empty-ontology #66",
+            "first_used_in": "NDI-matlab stimulus recipe for NewStim stimuli (stimulusRecipe.m)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "foreground color",
+            "node": "EMPTY:0000591",
+            "definition": "A color of the figure of a polygon stimulus at full contrast; the color shown lies between it and the mean of the foreground and background colors, as the stimulus's contrast sets.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-07 [center-surround and polygon rows], did_v2_go_forward_class_audit.md (STIMULUS_PARAMETER_TERMS.md row T64, defined the same way as T58); minted in empty-ontology #66",
+            "first_used_in": "NDI-matlab stimulus recipe for NewStim stimuli (stimulusRecipe.m)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }
