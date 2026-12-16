@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-15T22:42:13Z",
+    "fetched_at": "2026-12-16T00:21:25Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -164,10 +164,17 @@
         },
         "vh-lab/ndi-matlab#1415": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-15T22:49:53Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Haley import: lawn detection methods as standalone method documents"
+        },
+        "vh-lab/ndi-matlab#1421": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-16T00:02:34Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Cite [idQuery for lookups that may see v1 ids] in ndi.v2.idQuery's help"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
@@ -330,12 +337,26 @@
             "state_reason": "reopened",
             "title": "Generic migration: every v1 class gets a settled v2 home, every v2 class defensible"
         },
+        "waltham-data-science/did-schema#556": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Switch-window read-throughs still in DID-matlab and NDI-matlab V2: a list"
+        },
         "waltham-data-science/did-schema#565": {
             "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
             "title": "Remove the configuration shape: writers, tests and the six retired configuration classes"
+        },
+        "waltham-data-science/did-schema#569": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Rewrite the in-memory nested working shapes flat (DID did2.build rule checks, NDI second pass, pipeline readers)"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
