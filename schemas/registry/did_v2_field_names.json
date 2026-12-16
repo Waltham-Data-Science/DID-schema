@@ -2,7 +2,7 @@
     "_comment": [
         "The field-name registry of the flat document layout (did-schema #414; Decided by Jess Haley, 2026-11-30 [flat document layout is the target], did_v2_go_forward_class_audit.md: 'each field name meaning one thing everywhere (a field-name registry and gate)').",
         "One row per top-level field name: its one `type` and its one `meaning`. `value` is the role field, typed per value kind. The envelope keys `document_class`, `depends_on` and `files` are not fields and have no row; a field may not take one of their names.",
-        "A row is Proposed (not decided) unless a decision names it. A row a decision names has a `status` that names each aspect a decision settled, with the tag of its line, and lists every other aspect (`name`, `meaning`, `type`, and `text_kind` where the row has one) as Proposed (not decided), e.g. `Decided: meaning ([field meanings batch 2]); Proposed (not decided): name, type` (tools/field_name_census.py `row_status`; the census reports a status that says otherwise). `decided` lists each aspect a decision settled (`name`, `meaning`, `text_kind`, `constraints`, `type`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). No meaning is confirmed by a status: the meanings are confirmed or rewritten by the team about ten at a time ([field meanings reviewed in batches]); a meaning is decided only where `decided.meaning` says so. [field meanings batch 1], [field meanings batch 2] and [field meanings batch 3] (Jess Haley, 2026-12-11), and [field meanings batch 4a] and [field meanings batch 4b] (Jess Haley, 2026-12-15), decided the meanings they name; a row whose meaning none of them, and no other line, names keeps its meaning Proposed (not decided).",
+        "A row is Proposed (not decided) unless a decision names it. A row a decision names has a `status` that names each aspect a decision settled, with the tag of its line, and lists every other aspect (`name`, `meaning`, `type`, and `text_kind` where the row has one) as Proposed (not decided), e.g. `Decided: meaning ([field meanings batch 2]); Proposed (not decided): name, type` (tools/field_name_census.py `row_status`; the census reports a status that says otherwise). `decided` lists each aspect a decision settled (`name`, `meaning`, `text_kind`, `constraints`, `type`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). No meaning is confirmed by a status: the meanings are confirmed or rewritten by the team about ten at a time ([field meanings reviewed in batches]); a meaning is decided only where `decided.meaning` says so. [field meanings batch 1], [field meanings batch 2] and [field meanings batch 3] (Jess Haley, 2026-12-11), [field meanings batch 4a] and [field meanings batch 4b] (Jess Haley, 2026-12-15), and [field meanings batch 5] (Jess Haley, 2026-12-16), decided the meanings they name; a row whose meaning none of them, and no other line, names keeps its meaning Proposed (not decided).",
         "`renamed_from` lists the names a row had before the decided renames ([field renames for consistency], [timestamps, entity_type and text_kind], [document_creation_timestamp]); on the flat-switch branch (did-schema #414) the class files hold the decided names, and DID-matlab and NDI-matlab read and write the new names when the schema says \"layout\": \"flat\" (siblings first, CLAUDE.md section 3). `text_kind` is the decided closed marker of a text field with a known syntax (file_path, file_pattern, code_class, curie, hash; [timestamps, entity_type and text_kind]), also declared on the field in its class file.",
         "Read by tools/field_name_census.py (report-only): a tree name with no row, a row naming no tree name, a row whose type is not the tree's, the recorded targets and text kinds, and a decided aspect whose tag does not resolve are reported, not failed."
     ],
@@ -303,16 +303,21 @@
         },
         "data_type": {
             "type": "char",
-            "meaning": "The element type of a value's bytes when they are a plain array.",
-            "status": "Decided: constraints ([timestamps, entity_type and text_kind]); Proposed (not decided): name, meaning, type",
+            "meaning": "The element type of a value's bytes when they are a plain array (a `sampled_body`'s, or an untyped inline array's); an `opaque_body` needs none, its `format` says the encoding.",
+            "status": "Decided: meaning ([field meanings batch 5]), constraints ([timestamps, entity_type and text_kind]); Proposed (not decided): name, type",
             "decided": {
                 "constraints": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "`data_type` stays a closed list"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"The element type of a value's bytes when they are a plain array (a `sampled_body`'s, or an untyped inline array's); an `opaque_body` needs none, its `format` says the encoding.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "datetime": {
@@ -423,16 +428,21 @@
         },
         "entity_type": {
             "type": "ontology_term",
-            "meaning": "What kind of entity an entity is (organism, culture, tissue, device, session, dataset, group, ...).",
-            "status": "Decided: name ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
+            "meaning": "What kind of entity an entity is: one term from the closed `entity_type` list (organism, cell culture, tissue, cell, Group, device, Session, Data Set, Person, software, \u2026); a finer kind is a term assertion about it (T1).",
+            "status": "Decided: name ([timestamps, entity_type and text_kind]), meaning ([field meanings batch 5]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "entity.type -> entity_type (NDI and DID code first)"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"What kind of entity an entity is: one term from the closed `entity_type` list (organism, cell culture, tissue, cell, Group, device, Session, Data Set, Person, software, \u2026); a finer kind is a term assertion about it (T1).\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ],
             "renamed_from": [
                 "type"
@@ -646,8 +656,8 @@
         },
         "global_identifiers": {
             "type": "string",
-            "meaning": "Identifiers an entity is known by outside the dataset, each a registered CURIE.",
-            "status": "Decided: name ([field renames for consistency]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
+            "meaning": "Identifiers an entity is known by outside the dataset, each a CURIE with a registered prefix, or a full IRI where no prefix exists.",
+            "status": "Decided: name ([field renames for consistency]), meaning ([field meanings batch 5]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): type",
             "text_kind": "curie",
             "decided": {
                 "name": {
@@ -657,11 +667,16 @@
                 "text_kind": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"Identifiers an entity is known by outside the dataset, each a CURIE with a registered prefix, or a full IRI where no prefix exists.\""
                 }
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ],
             "renamed_from": [
                 "global_identifier"
@@ -837,16 +852,21 @@
         },
         "method": {
             "type": "structure",
-            "meaning": "How the document's content was produced: `term` the technique and `parameters` the settings (the {term, parameters} block, T16).",
-            "status": "Decided: name ([naming review limited to flagged names]); Proposed (not decided): meaning, type",
+            "meaning": "How the document's content was produced: `term` the technique and `parameters` the settings (the {term, parameters} block, T16); inline when the method has no name of its own in the source; otherwise the document points at a `method` document by `method_id`.",
+            "status": "Decided: name ([naming review limited to flagged names]), meaning ([field meanings batch 5]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "naming review limited to flagged names",
                     "what": "field names equal to class names stay"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"How the document's content was produced: `term` the technique and `parameters` the settings (the {term, parameters} block, T16); inline when the method has no name of its own in the source; otherwise the document points at a `method` document by `method_id`.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "model_fit": {
@@ -865,44 +885,59 @@
         },
         "name": {
             "type": "char",
-            "meaning": "A display name for people; need not be unique.",
-            "status": "Decided: constraints ([one meaning per name, per-class constraints]); Proposed (not decided): name, meaning, type",
+            "meaning": "A display name for people; need not be unique; not an identifier: an entity's `local_identifier` is.",
+            "status": "Decided: meaning ([field meanings batch 5]), constraints ([one meaning per name, per-class constraints]); Proposed (not decided): name, type",
             "decided": {
                 "constraints": {
                     "tag": "one meaning per name, per-class constraints",
                     "what": "one meaning and one type across classes; each class sets its own required-ness and constraints"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"A display name for people; need not be unique; not an identifier: an entity's `local_identifier` is.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "notes": {
             "type": "char",
-            "meaning": "Optional free text: v2's one free-text field, a last resort after every place a term can go.",
-            "status": "Decided: constraints ([one meaning per name, per-class constraints]); Proposed (not decided): name, meaning, type",
+            "meaning": "Optional free text: v2's one free-text field, a last resort after every place a term can go; prose for people: no code writes data into it or reads data from it.",
+            "status": "Decided: meaning ([field meanings batch 5]), constraints ([one meaning per name, per-class constraints]); Proposed (not decided): name, type",
             "decided": {
                 "constraints": {
                     "tag": "one meaning per name, per-class constraints",
                     "what": "one meaning and one type across classes; each class sets its own required-ness and constraints"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"Optional free text: v2's one free-text field, a last resort after every place a term can go; prose for people: no code writes data into it or reads data from it.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "order": {
             "type": "integer",
-            "meaning": "An optional ordinal for an ordered relation.",
-            "status": "Decided: name ([timestamps, entity_type and text_kind]); Proposed (not decided): meaning, type",
+            "meaning": "An optional position in an ordered relation, counted from 0; -1 (the blank) means unordered.",
+            "status": "Decided: name ([timestamps, entity_type and text_kind]), meaning ([field meanings batch 5]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "`order` kept"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"An optional position in an ordered relation, counted from 0; -1 (the blank) means unordered.\""
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "orientation_direction_tuning": {
@@ -941,15 +976,20 @@
         "parameters": {
             "type": "structure",
             "meaning": "A method document's settings: the same list as an inline `method.parameters`.",
-            "status": "Decided: name ([standalone method keeps term and parameters]); Proposed (not decided): meaning, type",
+            "status": "Decided: name ([standalone method keeps term and parameters]), meaning ([field meanings batch 5]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "standalone method keeps term and parameters",
                     "what": "a standalone method document keeps `term` and `parameters`, identical to the inline method block (T16)"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning is confirmed as written"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [standalone method keeps term and parameters] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "ph": {
@@ -1056,8 +1096,8 @@
         },
         "relation": {
             "type": "ontology_term",
-            "meaning": "The relation a relation document states, as a term.",
-            "status": "Decided: name ([naming review limited to flagged names]), constraints ([one meaning per name, per-class constraints]); Proposed (not decided): meaning, type",
+            "meaning": "The relation a relation document states, as a term; one of the `relation_bindings` rows for its class.",
+            "status": "Decided: name ([naming review limited to flagged names]), meaning ([field meanings batch 5]), constraints ([one meaning per name, per-class constraints]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "naming review limited to flagged names",
@@ -1066,11 +1106,16 @@
                 "constraints": {
                     "tag": "one meaning per name, per-class constraints",
                     "what": "one meaning and one type across classes; each class sets its own required-ness and constraints"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"The relation a relation document states, as a term; one of the `relation_bindings` rows for its class.\""
                 }
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [one meaning per name, per-class constraints] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "repeat": {
@@ -1295,15 +1340,20 @@
         "time_reference": {
             "type": "structure",
             "meaning": "An interaction's own moment, an inline time: its `value` holds `start` and `end` as a shared `time_reference` does; never beside a `time_reference_id` (did-schema #306).",
-            "status": "Decided: name ([field meanings batch 1]); Proposed (not decided): meaning, type",
+            "status": "Decided: name ([field meanings batch 1]), meaning ([field meanings batch 5]); Proposed (not decided): type",
             "decided": {
                 "name": {
                     "tag": "field meanings batch 1",
                     "what": "the field keeps its name: a seventh field named like a class, beside the six [naming review limited to flagged names] keeps (data_body, now `external`; method, purpose, relation, term, value)"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning is confirmed as written"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 1] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "tuning_curve": {
@@ -1322,8 +1372,8 @@
         },
         "value": {
             "type": "per value kind",
-            "meaning": "Superseded as the role field by the kind cells ([a quantity cell is named for its kind]: a statement's cell is a field named for its value kind); still declared by `demo` and by `time_reference` (its `start` and `end` cells).",
-            "status": "Decided: name ([naming review limited to flagged names]), type ([demo takes a number value kind]); Proposed (not decided): meaning",
+            "meaning": "A time_reference's time: `start` and `end`, each one reading; both absent is a time with no numbers, during its frame.",
+            "status": "Decided: name ([naming review limited to flagged names]), meaning ([field meanings batch 5]), type ([demo takes a number value kind])",
             "role": true,
             "open": "Proposed (not decided): `time_reference.value` (the time, `start` and `end` cells: [time fields are value start and end]) is declared by a class that is not a value kind; it replaced the `value` of the retired `absolute_time_reference` and `relative_time_reference` on 2026-12-02 ([old time classes retire as the new value lands], #306). (`demo.value` is decided: [demo takes a number value kind].)",
             "decided": {
@@ -1334,11 +1384,16 @@
                 "type": {
                     "tag": "demo takes a number value kind",
                     "what": "`demo.value` stays `value`, and `demo` takes a number value kind so `value` means one thing on every class"
+                },
+                "meaning": {
+                    "tag": "field meanings batch 5",
+                    "what": "the meaning reads \"A time_reference's time: `start` and `end`, each one reading; both absent is a time with no numbers, during its frame.\""
                 }
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [naming review limited to flagged names] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [demo takes a number value kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [demo takes a number value kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "variable": {
