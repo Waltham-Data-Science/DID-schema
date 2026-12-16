@@ -83,6 +83,25 @@
           "stage_reached": 3
         },
         {
+          "v1_class": "element_epoch",
+          "emits": {
+            "epochMint": [
+              "time_reference"
+            ],
+            "resolveEpochProbemap": [
+              "observation + time",
+              "opaque_body",
+              "time_reference"
+            ]
+          },
+          "decided_targets": [
+            "observation + time",
+            "opaque_body",
+            "time_reference"
+          ],
+          "stage_reached": 3
+        },
+        {
           "v1_class": "epochfiles_ingested",
           "emits": {
             "resolveEpochProbemap": [
@@ -383,12 +402,12 @@
     "with_migrator": 96,
     "gaps": 8,
     "no_target": {
-      "rows_naming_no_target": 40,
+      "rows_naming_no_target": 39,
       "by_reason": {
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "unrecorded": 30
+        "unrecorded": 29
       },
       "target_gaps": [
         "SpikeInterfaceSortingOutputs",
@@ -400,7 +419,6 @@
         "demoNDISeries",
         "demoNDISeriesMixed",
         "distance_metadata",
-        "element_epoch",
         "geneExpression",
         "hartley_reverse_correlation",
         "imageFieldRegistration",
@@ -445,9 +463,9 @@
       },
       "by_stage_reached": {
         "0": 20,
-        "1": 21,
+        "1": 20,
         "2": 16,
-        "3": 65,
+        "3": 66,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -460,13 +478,13 @@
           "no": 20
         },
         "2": {
-          "not measured": 33,
-          "yes": 81,
+          "not measured": 32,
+          "yes": 82,
           "n/a": 8
         },
         "3": {
-          "not measured": 33,
-          "yes": 63,
+          "not measured": 32,
+          "yes": 64,
           "no": 18,
           "n/a": 8
         },
@@ -476,8 +494,8 @@
       },
       "per_stage_satisfied_independently": {
         "1": 102,
-        "2": 81,
-        "3": 63,
+        "2": 82,
+        "3": 64,
         "4": 0
       },
       "capped": {
@@ -489,9 +507,9 @@
         ],
         "highest_rung_satisfied_independently_histogram": {
           "0": 18,
-          "1": 23,
+          "1": 22,
           "2": 18,
-          "3": 63,
+          "3": 64,
           "4": 0
         },
         "genuinely_untouched": 12,
@@ -596,7 +614,7 @@
       },
       "no_target_recorded": {
         "denominator": 122,
-        "rows": 41,
+        "rows": 40,
         "row_names": [
           "SpikeInterfaceSortingOutputs",
           "animalsubject",
@@ -609,7 +627,6 @@
           "demoNDISeries",
           "demoNDISeriesMixed",
           "distance_metadata",
-          "element_epoch",
           "epochid",
           "geneExpression",
           "hartley_reverse_correlation",
@@ -795,9 +812,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1413,
+          "accepted_lines": 1420,
           "accepted_lines_by_kind": {
-            "Decided by": 1293,
+            "Decided by": 1300,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10005,13 +10022,69 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3202,
               "kind": "Decided by",
+              "tag": "field meanings batch 4a",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4a]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3204,
+              "kind": "Decided by",
+              "tag": "field meanings batch 4b",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [field meanings batch 4b]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3206,
+              "kind": "Decided by",
+              "tag": "four pipeline divergences accepted",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [four pipeline"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3208,
+              "kind": "Decided by",
+              "tag": "metadata_editor flag text updated",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [metadata_editor flag"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3210,
+              "kind": "Decided by",
+              "tag": "idQuery for lookups that may see v1 ids",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [idQuery for lookups that"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3212,
+              "kind": "Decided by",
+              "tag": "no nested v2 governs stored documents",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [no nested v2 governs"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3214,
+              "kind": "Decided by",
+              "tag": "element_epoch decided targets",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [element_epoch decided"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3216,
+              "kind": "Decided by",
               "tag": "median filter is Wikidata's",
               "date": "2026-12-15",
               "anchor": "Decided by Jess Haley, 2026-12-15 [median filter is"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3204,
+              "line": 3218,
               "kind": "Decided by",
               "tag": "imageROI and imageFieldRegistration carry as v1",
               "date": "2026-12-15",
@@ -15136,18 +15209,26 @@
       "nonprod": false,
       "gap": false,
       "targets": [],
-      "decided_targets": [],
-      "decided_targets_source": null,
+      "decided_targets": [
+        "observation + time",
+        "opaque_body",
+        "time_reference"
+      ],
+      "decided_targets_source": "curated_targets_file",
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "unrecorded",
-      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+      "no_target_reason": null,
+      "no_target_reason_label": null,
       "no_target_account": null,
       "no_target_signoff": null,
-      "target_gap": true,
+      "target_gap": false,
       "build_state": {
-        "schema_targets_named": 0,
-        "schema_targets_built": [],
+        "schema_targets_named": 3,
+        "schema_targets_built": [
+          "observation + time",
+          "opaque_body",
+          "time_reference"
+        ],
         "schema_targets_missing": [],
         "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
@@ -15165,10 +15246,10 @@
             "time_reference"
           ]
         },
-        "batch_pass_emits_decided_targets": false,
+        "batch_pass_emits_decided_targets": true,
         "helper_consumers": [],
         "helper_emits": {},
-        "helper_emits_decided_targets": false,
+        "helper_emits_decided_targets": true,
         "emitted_by_migrator": null,
         "emitted_by_targets": [],
         "emitted_by_emits_decided_targets": false
@@ -15176,7 +15257,7 @@
       "carried": [],
       "second_pass": [],
       "how": "HANDED ON AS v1 IN PASS 1 (DID-matlab 71a83a26, #481, step (1) of [retired classes leave V2], did_v2_go_forward_class_audit.md): the migrator (migrators_j/element_epoch.m) checks the clocks and depends_on as before and returns the document unchanged; DID-matlab v1_to_v2 lists it in HAND_ON_CLASSES, so it is stamped did_v1 and never validated against v2. It is no longer renamed to the retire class `acquisition_epoch`. Its V2 home is the dissolution built by the batch pass did2.convert.resolveEpochProbemap (one observation of the element per epoch, its relative_time_reference onto the epoch, the .vhsb as its data body), which reads the v1 clocks through did2.convert.elementEpochClockRecords; a source the pass does not dissolve is carried as its v1 source at the end of the batch.",
-      "target_flags": "pass-1 hand-on, no V2 emission in pass 1 (read at the locked DID-matlab head f79dd21a); before #481 this row was an in-place class rename element_epoch -> acquisition_epoch.",
+      "target_flags": "decided_targets follow [element_epoch decided targets] (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md), under TEAM-SIGN-OFF [epoch] (did_v2_epoch_plan.md), [epoch dissolution before merge] (did_v2_epoch_plan.md), [epoch files as data bodies] and [spike trains as epoch bodies] (did_v2_recording_observation_plan.md): one observation of the element per epoch, with its modality's value kind (`time` for a spike train, the one kind the batch pass did2.convert.resolveEpochProbemap declares for element_epoch: `BATCH-PASS-EMITS: element_epoch -> document: observation+time, opaque_body, time_reference`), its epoch file as an `opaque_body`, and its clock as a `time_reference`. | pass-1 hand-on, no V2 emission in pass 1 (read at the locked DID-matlab head f79dd21a); before #481 this row was an in-place class rename element_epoch -> acquisition_epoch.",
       "decided_by_citation": {
         "document": "did_v2_epoch_plan.md",
         "tag": "epoch",
@@ -15226,9 +15307,9 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 1,
-        "reached_name": "a migrator CONSUMES it",
-        "blocked_by": 2,
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
         "blocked_by_state": "not measured",
         "ladder": [
           {
@@ -15240,14 +15321,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "yes",
+            "why": "all 3 decided target class(es) are present in the built V_eta set (`build_state.schema_targets_missing` is empty AND `schema_targets_named` is non-zero)"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "yes",
+            "why": "the migrator named after this class does not emit the decided target(s), but `build_state.batch_pass_emits` records the DID BATCH POST-PASS(es) `did2.convert.epochMint` -> `time_reference`; `did2.convert.resolveEpochProbemap` -> `observation + time`, `opaque_body`, `time_reference` DECLARING the emission. A declared emission is a fact about code the pass's own header states; it is NOT a corpus proof"
           },
           {
             "stage": 4,
@@ -15257,7 +15338,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 1,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -18747,7 +18828,7 @@
       "carried": [],
       "second_pass": [],
       "how": "opaque metadata_structure blob decomposes into first-class entities connected by directed_relations (has_author, affiliated_with, funded_by, issued_by, cites, documented_by)",
-      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]); the generated `assertion + date` reads a site the derivation cannot resolve. | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
+      "target_flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]). | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
       "decided_by_citation": null,
       "decision_citations": [],
       "governance_gap": "no decision citation names this class",

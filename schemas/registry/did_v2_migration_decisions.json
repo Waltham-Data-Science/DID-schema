@@ -258,7 +258,12 @@
       "carried": [],
       "second_pass": [],
       "how": "HANDED ON AS v1 IN PASS 1 (DID-matlab 71a83a26, #481, step (1) of [retired classes leave V2], did_v2_go_forward_class_audit.md): the migrator (migrators_j/element_epoch.m) checks the clocks and depends_on as before and returns the document unchanged; DID-matlab v1_to_v2 lists it in HAND_ON_CLASSES, so it is stamped did_v1 and never validated against v2. It is no longer renamed to the retire class `acquisition_epoch`. Its V2 home is the dissolution built by the batch pass did2.convert.resolveEpochProbemap (one observation of the element per epoch, its relative_time_reference onto the epoch, the .vhsb as its data body), which reads the v1 clocks through did2.convert.elementEpochClockRecords; a source the pass does not dissolve is carried as its v1 source at the end of the batch.",
-      "flags": "pass-1 hand-on, no V2 emission in pass 1 (read at the locked DID-matlab head f79dd21a); before #481 this row was an in-place class rename element_epoch -> acquisition_epoch."
+      "flags": "decided_targets follow [element_epoch decided targets] (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md), under TEAM-SIGN-OFF [epoch] (did_v2_epoch_plan.md), [epoch dissolution before merge] (did_v2_epoch_plan.md), [epoch files as data bodies] and [spike trains as epoch bodies] (did_v2_recording_observation_plan.md): one observation of the element per epoch, with its modality's value kind (`time` for a spike train, the one kind the batch pass did2.convert.resolveEpochProbemap declares for element_epoch: `BATCH-PASS-EMITS: element_epoch -> document: observation+time, opaque_body, time_reference`), its epoch file as an `opaque_body`, and its clock as a `time_reference`. | pass-1 hand-on, no V2 emission in pass 1 (read at the locked DID-matlab head f79dd21a); before #481 this row was an in-place class rename element_epoch -> acquisition_epoch.",
+      "decided_targets": [
+        "observation + time",
+        "opaque_body",
+        "time_reference"
+      ]
     },
     "ensemble": {
       "carried": [],
@@ -514,7 +519,7 @@
       "carried": [],
       "second_pass": [],
       "how": "opaque metadata_structure blob decomposes into first-class entities connected by directed_relations (has_author, affiliated_with, funded_by, issued_by, cites, documented_by)",
-      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]); the generated `assertion + date` reads a site the derivation cannot resolve. | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
+      "flags": "decided_targets confirmed ([five emitted sets confirmed], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; did-schema#522). The release date is an `assertion + datetime` (DID-matlab `+entities/entityDoc.m`, did2.convert.dateValue, [the date leaf becomes datetime]). | per-subject projections (experimental_approach) not persisted; reads PascalCase fields by design",
       "decided_targets": [
         "directed_relation",
         "assertion + datetime",

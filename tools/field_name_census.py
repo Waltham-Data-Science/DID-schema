@@ -452,16 +452,23 @@ def census(classes, registry=None, edge_registry=None):
         for n, cs in sorted(seen.items()):
             if len(cs) > 1:
                 chain_duplicates.append({"class": cn, "name": n, "declared_by": cs})
-    # E5: a class file's text_kind against the registry row's
+    # E5: a class file's text_kind against the registry row's. A name only
+    # retiring/ classes declare, with no row, has no row to compare with: its
+    # row left the registry with its class ([field meanings batch 3] (2),
+    # [field meanings batch 4a] (1)); its text_kind is still held to the
+    # closed set.
     text_kind_mismatch = []
     rows = (registry or {}).get("names", {}) if isinstance(registry, dict) else {}
     for name, ds in sorted(decls.items()):
+        rowless_retiring = name not in rows and bool(ds) and all(
+            (classes.get(d["class"]) or {}).get("family") == "retiring" for d in ds)
         for cn in sorted({d["class"] for d in ds}):
             for f in fields_of(classes, cn):
                 if f["name"] != name or "text_kind" not in f:
                     continue
                 want = (rows.get(name) or {}).get("text_kind")
-                if f["text_kind"] not in TEXT_KINDS or (rows and f["text_kind"] != want):
+                if f["text_kind"] not in TEXT_KINDS or (
+                        rows and not rowless_retiring and f["text_kind"] != want):
                     text_kind_mismatch.append({"class": cn, "name": name,
                                                "text_kind": f["text_kind"], "registry": want})
 
