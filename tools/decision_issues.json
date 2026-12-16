@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T15:21:04Z",
+    "fetched_at": "2026-12-16T17:34:17Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -423,10 +423,17 @@
         },
         "waltham-data-science/did-schema#578": {
             "author": "jesshaley",
+            "closed_at": "2026-12-16T16:26:09Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Build [kind-cell meanings by template] (2026-12-16)"
+        },
+        "waltham-data-science/did-schema#589": {
+            "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
-            "title": "Build [kind-cell meanings by template] (2026-12-16)"
+            "title": "Corpus carries blocking done (2026-12-16 round)"
         },
         "waltham-data-science/did-schema#593": {
             "author": "jesshaley",
@@ -434,6 +441,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Build [stimulus response with no app writes no software] and [a series of counts is one block]"
+        },
+        "waltham-data-science/did-schema#597": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Build [statements have a display name]"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
