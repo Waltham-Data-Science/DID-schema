@@ -547,3 +547,115 @@ def test_jh_distance_and_labels_are_settled_by_the_jh_map_in_jh_only():
     v, _ = B.verdict_for("ontologyLabel", None, docs=3, carried=2,
                          present_rows=["carry-096"], register=reg, corpus="JH")
     assert v == "SECOND_PASS"
+
+
+# ---- [not migrated by decision is accounted] (Jess Haley, 2026-12-16,
+# did-schema#554 item 3): a source a decision reports as not migrated counts as
+# accounted when the round trip lists it by id with its decision; its count is
+# printed on its own line, 0 included, and "not measured" when absent. -------
+
+_SG_DECISION = "[rig v1 ids by own file; syncgraph rebuilt] (Jess Haley, 2026-12-11)"
+
+
+def _nm_rt(ids, decision=_SG_DECISION, cls="syncgraph", compared=10):
+    """A round trip shaped like DID-matlab wholeBatch's: the not-migrated
+    sources are counted and listed in accepted_losses with path "(the v1 id)"."""
+    rep = _rt(sources_inspected=compared + len(ids), sources_compared=compared,
+              sources_ok=compared, sources_not_migrated_by_decision=len(ids),
+              not_migrated_by_decision_by_class={cls: len(ids)} if ids else {})
+    rep["whole_batch_round_trip"]["accepted_losses"] = [
+        {"name": "sync graph rebuilt as device relations", "decision": decision,
+         "source_id": i, "class_name": cls, "path": "(the v1 id)"} for i in ids]
+    return rep
+
+
+def _nm_report(tmp, name, rep):
+    rep = dict(rep, corpus=name, quarantine_count=0, fragment_count=0,
+               reference_integrity={"orphan_count": 0},
+               source_census={"by_class": {}}, layout="flat")
+    (Path(tmp) / f"{name}-summary.json").write_text(json.dumps(rep))
+
+
+def test_not_migrated_listed_with_decisions_is_accounted(tmp_path, capsys):
+    # B on round 2026-12-13: 13 syncgraphs, 13 neither compared nor changed,
+    # read NOT MEASURED before this decision
+    rep = _nm_rt([f"sg{i}" for i in range(13)])
+    assert B.not_migrated_for(rep)[:2] == ("ACCOUNTED", 13)
+    st, detail = B.lossless_for(rep)
+    assert st == "PASS", detail
+    assert "neither compared nor changed" not in detail
+    _nm_report(tmp_path, "NM", rep)
+    B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
+    out = capsys.readouterr().out
+    line = [ln for ln in out.splitlines() if "NOT MIGRATED BY A DECISION" in ln]
+    assert len(line) == 1 and "13 not migrated by decision (accounted)" in line[0]
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout): DONE" in out
+
+
+def test_not_migrated_one_without_decision_is_not_measured(tmp_path, capsys):
+    rep = _nm_rt(["sg0", "sg1", "sg2"])
+    rep["whole_batch_round_trip"]["accepted_losses"][1]["decision"] = ""
+    st, n, detail = B.not_migrated_for(rep)
+    assert (st, n) == ("NOT ACCOUNTED", 3) and "sg1" in detail
+    assert B.lossless_for(rep)[0] == "NOT MEASURED"
+    _nm_report(tmp_path, "NM", rep)
+    B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
+    out = capsys.readouterr().out
+    assert "3 not migrated by decision (NOT accounted" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT MEASURED" in out
+
+
+def test_not_migrated_listing_short_of_the_count_is_not_measured():
+    # counted but not every one listed by id: not accounted
+    rep = _nm_rt(["sg0", "sg1"])
+    rep["whole_batch_round_trip"]["accepted_losses"].pop()
+    assert B.not_migrated_for(rep)[0] == "NOT ACCOUNTED"
+    assert B.lossless_for(rep)[0] == "NOT MEASURED"
+    # a non-id accepted loss of the class does not list a source
+    rep = _nm_rt(["sg0"])
+    rep["whole_batch_round_trip"]["accepted_losses"][0]["path"] = "base.name"
+    assert B.not_migrated_for(rep)[0] == "NOT ACCOUNTED"
+
+
+def test_not_migrated_field_absent_is_not_measured_not_zero(tmp_path, capsys):
+    rep = _rt(sources_inspected=12)   # 2 neither compared nor changed, no count
+    assert B.not_migrated_for(rep)[0] == "NOT MEASURED"
+    assert B.not_migrated_for(rep)[1] is None
+    st, detail = B.lossless_for(rep)
+    assert st == "NOT MEASURED"
+    assert "not migrated by a decision: not measured" in detail
+    _nm_report(tmp_path, "NM", rep)
+    B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
+    out = capsys.readouterr().out
+    line = [ln for ln in out.splitlines() if "NOT MIGRATED BY A DECISION" in ln]
+    assert len(line) == 1 and "not measured" in line[0]
+    assert "0 not migrated" not in line[0]
+
+
+def test_not_migrated_zero_is_printed():
+    rep = _nm_rt([])
+    assert B.not_migrated_for(rep)[:2] == ("ACCOUNTED", 0)
+    assert B.not_migrated_line(rep).startswith("0 not migrated by decision (accounted)")
+    assert B.lossless_for(rep)[0] == "PASS"
+
+
+def test_not_migrated_single_entry_written_as_an_object():
+    # MATLAB jsonencode writes a one-element struct array as an object
+    rep = _nm_rt(["sg0"])
+    rt = rep["whole_batch_round_trip"]
+    rt["accepted_losses"] = rt["accepted_losses"][0]
+    assert B.not_migrated_for(rep)[:2] == ("ACCOUNTED", 1)
+
+
+def test_not_migrated_merges_across_shards_and_a_shard_without_it_is_not_measured(tmp_path):
+    rts = [_nm_rt(["a0"])["whole_batch_round_trip"],
+           _nm_rt(["b0", "b1"])["whole_batch_round_trip"]]
+    rts[0]["accepted_losses"] = rts[0]["accepted_losses"][0]   # one, as an object
+    for i, rt in enumerate(rts):
+        _write_shard(tmp_path, i, 2, {"subject": 1}, rt=rt)
+    corpora, _ = B.group_reports(B.find_reports([str(tmp_path)]))
+    assert B.not_migrated_for(corpora[0]["rep"])[:2] == ("ACCOUNTED", 3)
+    del rts[1]["sources_not_migrated_by_decision"]
+    _write_shard(tmp_path, 1, 2, {"subject": 1}, rt=rts[1])
+    corpora, _ = B.group_reports(B.find_reports([str(tmp_path)]))
+    assert B.not_migrated_for(corpora[0]["rep"])[0] == "NOT MEASURED"
