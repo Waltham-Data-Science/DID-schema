@@ -1230,6 +1230,31 @@ NO_TARGET_BY_DECISION = {
         ("DISSOLVED as a class: no v2 document is an `ngrid`. The block's "
         "contents go into the `sampled_body` of the document that carried it "
         "(hartley_calc, ontology_image, via jNgridBody).")),
+
+    # [rig v1 ids by own file; syncgraph rebuilt] (2) (Jess Haley, 2026-12-11):
+    # "a v1 `syncgraph` keeps no id ...: its rule list is rebuilt as the
+    # session's rig relations, its class name is not stored (T22) ... so
+    # nothing in v2 references it". No v2 document replaces it.
+    "syncgraph": (
+        NO_TARGET_DISSOLVED, "did_v2_go_forward_class_audit.md",
+        "a v1 `syncgraph` keeps no id",
+        ("DISSOLVED: a v1 `syncgraph` keeps no id and no v2 document is one. "
+        "Its rule list is rebuilt as the session's rig relations, and the "
+        "clock pass (did2.convert.resolveClockAlignment) removes it ([rig v1 "
+        "ids by own file; syncgraph rebuilt] (2), Jess Haley, 2026-12-11).")),
+
+    # [fit classes kept; session list rebuilt] (Jess Haley, 2026-10-27):
+    # "`dataset_session_info` ... is not retired and writes no V2 document:
+    # the round trip rebuilds it from the session entities' `included_in`
+    # relations to the dataset". One that does not rebuild exactly is carried
+    # whole as v1 (carry-118, conditional).
+    "dataset_session_info": (
+        NO_TARGET_DISSOLVED, "did_v2_go_forward_class_audit.md",
+        "is not retired and writes no V2 document",
+        ("WRITES NO v2 DOCUMENT: the session list is rebuilt from the session "
+        "entities' `included_in` relations to the dataset; one that does not "
+        "rebuild exactly is carried whole as v1 (carry-118) ([fit classes "
+        "kept; session list rebuilt], Jess Haley, 2026-10-27).")),
 }
 
 # The v1 classes CARRIED WHOLE AS v1 by decision: derived from the carry
