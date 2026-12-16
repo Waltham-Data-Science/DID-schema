@@ -1525,9 +1525,9 @@ field). If one decides a class's disposition, that class should cite it.
 - combined corpus run refuses Soph. "Decided by Jess Haley, 2026-12-15 [combined corpus run" (did_v2_go_forward_class_audit.md:3222).
 - Haley lawn method placement. "Decided by Jess Haley, 2026-12-15 [Haley lawn method" (did_v2_go_forward_class_audit.md:3224).
 - field meanings batch 5. "Decided by Jess Haley, 2026-12-16 [field meanings batch 5]" (did_v2_go_forward_class_audit.md:3226).
-- class documentation follows field meanings 4a and 4b. "Decided by Jess Haley, 2026-12-16 [class documentation" (did_v2_go_forward_class_audit.md:3228).
-- CLAUDE.md strict modes. "Decided by Jess Haley, 2026-12-16 [CLAUDE.md strict modes]" (did_v2_go_forward_class_audit.md:3230).
-- term check stays on in NDI's second pass. "Decided by Jess Haley, 2026-12-16 [term check stays on in" (did_v2_go_forward_class_audit.md:3232).
+- session query keeps its meaning. "Decided by Jess Haley, 2026-12-15 [session query keeps its" (did_v2_go_forward_class_audit.md:3228).
+- the carry register lists v1 passthroughs. "Decided by Jess Haley, 2026-12-15 [the carry register lists" (did_v2_go_forward_class_audit.md:3230).
+- other control rules stay v1. "Decided by Jess Haley, 2026-12-15 [other control rules stay" (did_v2_go_forward_class_audit.md:3232).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

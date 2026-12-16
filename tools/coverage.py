@@ -1153,6 +1153,7 @@ NO_TARGET_UNRECORDED = "unrecorded"    # THE GAP -- no reason, no target
 # its home is a dataset map a decision line names ([a class only a dataset map
 # can settle is settled by the map], Jess Haley, 2026-12-15)
 NO_TARGET_SETTLED_BY_MAP = "settled_by_map"
+NO_TARGET_CARRIED = "carried"          # carried whole as v1, awaiting a v2 home
 
 NO_TARGET_REASON_LABEL = {
     NO_TARGET_DISSOLVED:
@@ -1166,6 +1167,9 @@ NO_TARGET_REASON_LABEL = {
     NO_TARGET_SETTLED_BY_MAP:
         "SETTLED BY A DATASET MAP -- no generic v2 target; a decision line names "
         "the map as its home, and the run reports its documents as awaiting it",
+    NO_TARGET_CARRIED:
+        ("CARRIED WHOLE AS v1 by an awaiting_home carry register row -- no v2 "
+         "home yet, not settled"),
 }
 
 # class -> (reason, plan document, fragment that must appear on its sign-off
@@ -1228,30 +1232,63 @@ NO_TARGET_BY_DECISION = {
         "(hartley_calc, ontology_image, via jNgridBody).")),
 }
 
-# [carried v1 validates against NDI templates] (Jess Haley, 2026-10-27): the
-# v1 classes whose tombstone was deleted and that are carried whole as v1, from
-# the one list in tools/veta_record.py. A decided passthrough, not a gap.
-def _carried_as_v1():
+# The v1 classes CARRIED WHOLE AS v1 by decision: derived from the carry
+# register (Jess Haley, 2026-12-15 [the carry register lists v1 passthroughs],
+# did_v2_go_forward_class_audit.md; tools/veta_record.py carried_as_v1): every
+# `awaiting_home` row whose `when` starts "always" and whose fields are the
+# whole document. Each is reported "not done" when a corpus holds it
+# ([generic migration means every class is settled] (2)) and "deferred" when
+# none does ([corpora first]), from tools/corpus_class_census.json.
+def _load_tool(name):
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        "_veta_record", os.path.join(HERE, "veta_record.py"))
-    rec = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(rec)
-    return rec.CARRIED_AS_V1
+        "_" + name, os.path.join(HERE, name + ".py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _carried_as_v1():
+    return _load_tool("veta_record").carried_as_v1()
+
+
+CORPUS_CENSUS = _load_tool("corpus_class_census")
+CARRIED_AS_V1_ROWS = _carried_as_v1()
+_CENSUS = CORPUS_CENSUS.load()
 
 
 def _carried_as_v1_row(row):
     """A ledger row whose class is carried whole as v1 by decision: a decided
-    passthrough with no v2 decided target (its tombstone was deleted)."""
+    passthrough with no v2 decided target."""
     return (row.get("no_target_reason") == NO_TARGET_PASSTHROUGH
             and not row.get("decided_targets"))
 
 
-for _cn, _account in _carried_as_v1().items():
-    NO_TARGET_BY_DECISION[_cn] = (
-        NO_TARGET_PASSTHROUGH, "did_v2_go_forward_class_audit.md",
-        "all `schemas/did_v2/deprecated/` tombstones and V2 `base.name` are deleted",
-        "CARRIED WHOLE AS v1 (its tombstone was deleted): " + _account + ".")
+def carried_whole_as_v1(v1_class, census=None):
+    """The carried-as-v1 record of one class, or None when the register does
+    not carry it whole: its carry row, the corpora that hold it, and the
+    verdict -- `not done` (a corpus holds it), `deferred` (no corpus does) or
+    `not measured` (no usable census)."""
+    row = CARRIED_AS_V1_ROWS.get(v1_class)
+    if row is None:
+        return None
+    census = CORPUS_CENSUS.load() if census is None else census
+    state, held = CORPUS_CENSUS.presence(v1_class, census)
+    verdict = {CORPUS_CENSUS.HELD: "not done", CORPUS_CENSUS.ABSENT: "deferred"}.get(
+        state, "not measured")
+    why = {
+        "not done": ("held by " + ", ".join(f"{c} ({n:,})" for c, n in sorted(held.items()))
+                     + ": a v1 class the corpora contain needs a settled v2 home "
+                     "([generic migration means every class is settled] (2))"),
+        "deferred": ("no corpus holds it: it stays readable in v1 and the run "
+                     "reports it by id ([corpora first])"),
+        "not measured": "no corpus census was read (tools/corpus_class_census.json)",
+    }[verdict]
+    return {"carry_row": row["id"], "kind": row.get("kind"),
+            "decision": row.get("decision"), "corpora": state, "held_by": held,
+            "census_denominator": CORPUS_CENSUS.denominator(census),
+            "verdict": verdict, "why": why}
+
 
 
 # [a class only a dataset map can settle is settled by the map] (Jess Haley,
@@ -1974,9 +2011,22 @@ def build_ledger():
         # governs the second one whatever the first says.
         no_target_cite, no_target_account = None, None
         entry = NO_TARGET_BY_DECISION.get(cn) or NO_TARGET_BY_DECISION.get(sn)
+        carried_row = CARRIED_AS_V1_ROWS.get(cn) or CARRIED_AS_V1_ROWS.get(sn)
         if entry:
             no_target_reason, plan, frag, no_target_account = entry
             no_target_cite = {"document": plan, "signoff_fragment": frag}
+        elif carried_row and not (targets or decided_targets):
+            # [the carry register lists v1 passthroughs] (Jess Haley,
+            # 2026-12-15): carried whole as v1 by an `awaiting_home` carry row.
+            # NOT a settled passthrough ([generic migration means every class
+            # is settled]) and not an unrecorded gap: the row says why. It
+            # names no target, so rungs 2 and 3 stay unmeasured; no rung is
+            # `n/a` for it. Its verdict (not done / deferred) is
+            # `carried_whole_as_v1`.
+            no_target_reason = NO_TARGET_CARRIED
+            no_target_account = "CARRIED WHOLE AS v1 (%s, kind awaiting_home): %s." % (
+                carried_row["id"],
+                str(carried_row.get("home") or "no v2 home yet").rstrip("."))
         elif decided_targets and (target_keys(decided_targets, veta)
                                   == target_keys([cn if cn in veta else vname], veta)):
             # Its decided target IS itself: a deliberate passthrough, which is
@@ -2141,6 +2191,11 @@ def build_ledger():
             "second_pass": second_pass,
             "how": how,
             "target_flags": tflags,
+            # [the carry register lists v1 passthroughs] (Jess Haley, 2026-12-15):
+            # carried whole as v1 by an `awaiting_home` carry row, and whether
+            # that is `not done` (a corpus holds it) or `deferred` (none does)
+            "carried_whole_as_v1": (carried_whole_as_v1(cn, _CENSUS)
+                                    or carried_whole_as_v1(sn, _CENSUS)),
         })
     # THE DERIVED COLUMNS, added last because they read the finished row. Each
     # is a function of fields already on that row -- there is no list here to
@@ -3314,6 +3369,7 @@ def _summary(rows):
             "by_reason": {k: sum(1 for r in rows if r.get("no_target_reason") == k)
                           for k in (NO_TARGET_DISSOLVED, NO_TARGET_DISPUTED,
                                     NO_TARGET_PASSTHROUGH, NO_TARGET_SETTLED_BY_MAP,
+                                    NO_TARGET_CARRIED,
                                     NO_TARGET_UNRECORDED)},
             "settled_by_map": sorted(
                 r["v1_class"] for r in rows
@@ -3324,7 +3380,38 @@ def _summary(rows):
             r["v1_class"] for r in rows
             if r.get("decided_targets_source") == "signoff_transcription"),
         "stage_rollup": _stage_rollup(rows, CORPUS_SCAN),
+        "carried_whole_as_v1": _carried_rollup(rows),
     }
+
+
+def _carried_rollup(rows):
+    """The classes carried whole as v1 ([the carry register lists v1
+    passthroughs]), by verdict, denominator first: the register's rows, the
+    ledger rows they match, and the corpora read."""
+    cw = [r for r in rows if r.get("carried_whole_as_v1")]
+    by = {v: sorted(r["v1_class"] for r in cw
+                    if r["carried_whole_as_v1"]["verdict"] == v)
+          for v in ("not done", "deferred", "not measured")}
+    return {
+        "register_rows": len(CARRIED_AS_V1_ROWS),
+        "ledger_rows": len(cw),
+        "register_classes_with_no_ledger_row": sorted(
+            set(CARRIED_AS_V1_ROWS) - {r["v1_class"] for r in cw}),
+        "census_denominator": CORPUS_CENSUS.denominator(_CENSUS),
+        "by_verdict": by,
+        "held_by": {r["v1_class"]: r["carried_whole_as_v1"]["held_by"] for r in cw
+                    if r["carried_whole_as_v1"]["held_by"]},
+    }
+
+
+def _carried_clause(cw):
+    """'**CARRIED WHOLE AS v1** (carry-NNN, awaiting its v2 home): **deferred** -- why'."""
+    if not cw:
+        return "**CARRIED WHOLE AS v1**, awaiting its v2 home"
+    return "{w}**CARRIED WHOLE AS v1** ({row}, awaiting its v2 home): **{v}** -- {why}".format(
+        w="⚠ " if cw["verdict"] != "deferred" else "", row=cw["carry_row"],
+        v=cw["verdict"].upper() if cw["verdict"] == "not done" else cw["verdict"],
+        why=cw["why"])
 
 
 def _no_target_cell(r):
@@ -3340,6 +3427,8 @@ def _no_target_cell(r):
         return "· **DISSOLVES** -- no target class, per `{}`".format((r.get("no_target_signoff") or {}).get("document"))
     if reason == NO_TARGET_DISPUTED:
         return "· ⚠ **DISPUTED** -- the record states two dispositions; see `{}`".format((r.get("no_target_signoff") or {}).get("document"))
+    if reason == NO_TARGET_CARRIED:
+        return "· " + _carried_clause(r.get("carried_whole_as_v1"))
     if reason == NO_TARGET_PASSTHROUGH:
         doc = (r.get("no_target_signoff") or {}).get("document")
         if doc and not r.get("decided_targets"):
@@ -3566,8 +3655,36 @@ def _stage_rollup_md(s):
                                                   sr["decision_claimed_but_unchecked"])),
             "",
         ]
+    out += _carried_md(s.get("carried_whole_as_v1"))
     out += _governance_md(sr["governance"])
     return out
+
+
+def _carried_md(c):
+    """The classes carried whole as v1, by verdict, denominator first
+    ([the carry register lists v1 passthroughs], Jess Haley, 2026-12-15)."""
+    if not c:
+        return []
+    by = c["by_verdict"]
+
+    def names(v):
+        return ", ".join("`" + n + "`" for n in by[v]) or "none"
+    return [
+        "**Carried whole as v1: {n} class(es)**, from {reg} `awaiting_home` carry "
+        "register row(s) whose `when` says always ({miss}); corpora read: {den}. "
+        "**Not done** (a corpus holds it; [generic migration means every class "
+        "is settled] (2)): {nd} -- {nds}. **Deferred** (no corpus holds it; "
+        "[corpora first]): {d} -- {ds}. Not measured: {nm}.".format(
+            n=c["ledger_rows"], reg=c["register_rows"],
+            miss=("every one has a ledger row" if not c["register_classes_with_no_ledger_row"]
+                  else "no ledger row: " + ", ".join(
+                      "`" + x + "`" for x in c["register_classes_with_no_ledger_row"])),
+            den=c["census_denominator"],
+            nd=len(by["not done"]), nds=names("not done"),
+            d=len(by["deferred"]), ds=names("deferred"),
+            nm=len(by["not measured"])),
+        "",
+    ]
 
 
 def _governance_md(g):
@@ -3747,8 +3864,10 @@ def write_ledger(veta, v1, rows):
         "the class today), **{disp} DISPUTED**, **{pt} signed passthroughs** whose "
         "decided target is the class itself, **{sbm} settled by a dataset map** "
         "whose decision line names the map as the class's home, awaiting it{sbmlist}, "
-        "and **{gap} with NO TARGET AND NO "
-        "DISSOLUTION RECORDED**{gaplist}. Only the last is a missing record; the "
+        "**{car} carried whole as v1** by an "
+        "`awaiting_home` carry register row (no v2 home yet; see \"Carried whole "
+        "as v1\" for each one's not done / deferred), and **{gap} with NO TARGET "
+        "AND NO DISSOLUTION RECORDED**{gaplist}. Only the last is a missing record; the "
         "blank rows not otherwise accounted for are test/demo scaffolding or "
         "pre-V_zeta dissolutions, already labelled in the disposition column. A "
         "blank cell is no longer expressible: a row with no target must carry a "
@@ -3757,6 +3876,7 @@ def write_ledger(veta, v1, rows):
             dis=s["no_target"]["by_reason"][NO_TARGET_DISSOLVED],
             disp=s["no_target"]["by_reason"][NO_TARGET_DISPUTED],
             pt=s["no_target"]["by_reason"][NO_TARGET_PASSTHROUGH],
+            car=s["no_target"]["by_reason"][NO_TARGET_CARRIED],
             gap=s["no_target"]["by_reason"][NO_TARGET_UNRECORDED],
             sbm=s["no_target"]["by_reason"][NO_TARGET_SETTLED_BY_MAP],
             sbmlist=(" (" + ", ".join(f"`{c}`"
@@ -3852,6 +3972,8 @@ def write_ledger(veta, v1, rows):
                 tgt += " · **but is SIGNED TO DISSOLVE** -- no target class"
             elif r.get("no_target_reason") == NO_TARGET_DISPUTED:
                 tgt += " · ⚠ **DISPUTED disposition**"
+        if r.get("carried_whole_as_v1") and "**CARRIED WHOLE AS v1** (" not in tgt:
+            tgt += " · " + _carried_clause(r["carried_whole_as_v1"])
         # THE ACCOUNT, IN THE TABLE. This footer used to say "see
         # did_v2_migration_targets.json for the per-class `how`" -- which is to say,
         # the one field that answers the question was in a different file, behind
@@ -4100,11 +4222,12 @@ def main():
               f"{os.path.relpath(LEDGER_JSON, SCHEMA_ROOT)} ({len(v1)} v1 classes"
               + (f", {s['gaps']} UNMAPPED" if s["gaps"] else "") + ")")
         nt = s["no_target"]
-        print('  no-target census: DENOMINATOR %d rows, %d naming no target -- %d dissolved, %d DISPUTED, %d settled by a dataset map, %d GAP%s (+%d self-target passthroughs, which do name a target)'
+        print('  no-target census: DENOMINATOR %d rows, %d naming no target -- %d dissolved, %d DISPUTED, %d settled by a dataset map, %d carried whole as v1, %d GAP%s (+%d self-target passthroughs, which do name a target)'
               % (s["total"], nt["rows_naming_no_target"],
                  nt["by_reason"][NO_TARGET_DISSOLVED],
                  nt["by_reason"][NO_TARGET_DISPUTED],
                  nt["by_reason"][NO_TARGET_SETTLED_BY_MAP],
+                 nt["by_reason"][NO_TARGET_CARRIED],
                  nt["by_reason"][NO_TARGET_UNRECORDED],
                  (" (" + ", ".join(nt["target_gaps"]) + ")")
                  if nt["target_gaps"] else "",
@@ -4112,6 +4235,13 @@ def main():
         _print_batch_pass_rollup(s["batch_pass"])
         _print_emitted_by_rollup(rows)
         _print_stage_rollup(s)
+        cw = s["carried_whole_as_v1"]
+        print("  carried whole as v1: DENOMINATOR %d register row(s), %d ledger row(s); "
+              "corpora read: %s" % (cw["register_rows"], cw["ledger_rows"],
+                                    cw["census_denominator"]))
+        for v in ("not done", "deferred", "not measured"):
+            print("      %-13s %2d  %s" % (v, len(cw["by_verdict"][v]),
+                                         ", ".join(cw["by_verdict"][v])))
     else:
         print("ledger: SKIPPED (NDI-matlab sibling not found)")
 
