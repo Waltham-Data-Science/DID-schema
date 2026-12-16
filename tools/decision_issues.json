@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T03:21:09Z",
+    "fetched_at": "2026-12-16T03:32:52Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -332,9 +332,9 @@
         },
         "waltham-data-science/did-schema#500": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T03:30:48Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Control-rule fields (method, controlid, controlid_value) are written without term nodes"
         },
         "waltham-data-science/did-schema#503": {
