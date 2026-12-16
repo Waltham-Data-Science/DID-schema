@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T00:15:46Z",
+    "fetched_at": "2026-12-16T00:38:55Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -56,6 +56,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Relation endpoint types (child_types/parent_types) are never checked"
+        },
+        "vh-lab/did-matlab#661": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Lightsheet store body: NGFF name, type and .zattrs checksum out of notes, into the migration report"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -169,6 +176,13 @@
             "state_reason": "completed",
             "title": "Haley import: lawn detection methods as standalone method documents"
         },
+        "vh-lab/ndi-matlab#1416": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "lightsheetPyramid: read the NGFF name and type from the store's .zattrs, not from notes"
+        },
         "vh-lab/ndi-matlab#1421": {
             "author": "jesshaley",
             "closed_at": "2026-12-16T00:02:34Z",
@@ -178,9 +192,9 @@
         },
         "vh-lab/ndi-matlab#1424": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T00:30:38Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Haley row #160: cite [Haley lawn method placement]"
         },
         "waltham-data-science/did-schema#212": {
