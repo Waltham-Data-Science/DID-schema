@@ -3481,6 +3481,38 @@
       "resolved_by": "a dataset import that needs the source record's checksum algorithm stored in a document",
       "kind_basis": "decided",
       "scope": "field"
+    },
+    {
+      "id": "carry-218",
+      "v1_class": "imageROI",
+      "fields": [
+        "the whole document (the class has no migrator)"
+      ],
+      "when": "always: a v1 `imageROI` (NDI-matlab main 16989342 `src/ndi/ndi_common/database_documents/data/imageROI.json`, added by VH-Lab/NDI-matlab#1370; written by ndi.setup.conv.vhlab.twophoton.importStackROIs: one region of interest's outline, centroid and pixels in one epoch of an imaging element) has no migrator, so it is carried whole as v1, the untouched v1 source, instead of being quarantined (DID-matlab +did2/+convert/noMigratorCarryRows.m, v1_to_v2.m); under [corpora first] it stays readable as v1 and the migration report lists it by id as deferred ('waits for its v2 home'). No corpus holds one (0 in all six).",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "imageROI and imageFieldRegistration carry as v1"
+      },
+      "issue": "Waltham-Data-Science/did-schema#548",
+      "home": "none: given when a dataset holds one ([corpora first]); a migrator written for the class replaces this row",
+      "kind_basis": "stated"
+    },
+    {
+      "id": "carry-219",
+      "v1_class": "imageFieldRegistration",
+      "fields": [
+        "the whole document (the class has no migrator)"
+      ],
+      "when": "always: a v1 `imageFieldRegistration` (NDI-matlab main 16989342 `src/ndi/ndi_common/database_documents/data/imageFieldRegistration.json`, added by VH-Lab/NDI-matlab#1370; written by ndi.setup.conv.vhlab.twophoton.importStackRegistration: one epoch's depth, its offset within a group of imaging fields and the drift of its first frame) has no migrator, so it is carried whole as v1, the untouched v1 source, instead of being quarantined (DID-matlab +did2/+convert/noMigratorCarryRows.m, v1_to_v2.m); under [corpora first] it stays readable as v1 and the migration report lists it by id as deferred ('waits for its v2 home'). No corpus holds one (0 in all six).",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "imageROI and imageFieldRegistration carry as v1"
+      },
+      "issue": "Waltham-Data-Science/did-schema#548",
+      "home": "none: given when a dataset holds one ([corpora first]); a migrator written for the class replaces this row",
+      "kind_basis": "stated"
     }
   ]
 }
