@@ -40,5 +40,5 @@ Kinds of entity (19, the values of entity.type in entity_type_bindings): organis
 
 ## NOT in the final set (by disposition)
 
-**retire (7):**
-`acquisition_configuration`, `acquisition_reader`, `clock_alignment_configuration`, `clock_alignment_policy`, `demo`, `epoch_file_pattern`, `epoch_parameter_reader`
+**retire (1):**
+`demo`

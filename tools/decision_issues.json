@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T00:38:55Z",
+    "fetched_at": "2026-12-16T01:23:04Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -364,6 +364,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Switch-window read-throughs still in DID-matlab and NDI-matlab V2: a list"
+        },
+        "waltham-data-science/did-schema#565": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Remove the configuration shape: writers, tests and the six retired configuration classes"
         },
         "waltham-data-science/did-schema#569": {
             "author": "jesshaley",
