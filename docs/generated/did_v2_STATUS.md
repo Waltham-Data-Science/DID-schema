@@ -14,8 +14,8 @@ else is **Proposed (not decided)**, whatever any prose says.
 
 | | count |
 |---|---|
-| target classes | 83 |
-| settled (persist) | 82 |
+| target classes | 84 |
+| settled (persist) | 83 |
 | `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 1 |
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |
@@ -360,7 +360,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1441 decision line(s) accepted, 2 rejected; 71 cited by a class, 1370 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1442 decision line(s) accepted, 2 rejected; 71 cited by a class, 1371 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1538,8 +1538,9 @@ field). If one decides a class's disposition, that class should cite it.
 - imageROI and imageFieldRegistration carry as v1. "Decided by Jess Haley, 2026-12-15 [imageROI and" (did_v2_go_forward_class_audit.md:3302).
 - not migrated by decision is accounted. "Decided by Jess Haley, 2026-12-16 [not migrated by decision" (did_v2_go_forward_class_audit.md:3304).
 - questions are about meaning. "Decided by Jess Haley, 2026-12-16 [questions are about" (did_v2_go_forward_class_audit.md:3306).
-- contrast sensitivity is its calculator's shape. "Decided by Jess Haley, 2026-12-16 [contrast sensitivity is" (did_v2_go_forward_class_audit.md:3308).
-- receptive field result declared. "Decided by Jess Haley, 2026-12-16 [receptive field result" (did_v2_go_forward_class_audit.md:3310).
+- map work of 535 belongs to the imports. "Decided by Jess Haley, 2026-12-16 [map work of 535 belongs" (did_v2_go_forward_class_audit.md:3308).
+- stimulus response with no app writes no software. "Decided by Jess Haley, 2026-12-16 [stimulus response with" (did_v2_go_forward_class_audit.md:3310).
+- a series of counts is one block. "Decided by Jess Haley, 2026-12-16 [a series of counts is" (did_v2_go_forward_class_audit.md:3312).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

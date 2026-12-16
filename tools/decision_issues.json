@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T15:17:46Z",
+    "fetched_at": "2026-12-16T16:16:39Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -434,6 +434,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Build [contrast sensitivity is its calculator's shape] and [receptive field result declared]"
+        },
+        "waltham-data-science/did-schema#593": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Build [stimulus response with no app writes no software] and [a series of counts is one block]"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
