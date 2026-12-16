@@ -56,7 +56,9 @@ def test_table_has_the_45_rows_split_31_and_14():
 
 
 def test_every_table_row_is_a_value_kind_class():
-    for k in _table():
+    rows = _table()
+    assert len(rows) == 45   # denominator
+    for k in rows:
         assert os.path.isfile(os.path.join(VALUE, f"{k}.json")), k
 
 

@@ -4,7 +4,7 @@
   "summary": {
     "classes": 90,
     "classes_citing": 89,
-    "citations": 117,
+    "citations": 119,
     "citations_unresolved": 0,
     "open_classes": 1,
     "by_state": {
@@ -466,6 +466,14 @@
           "tag": "reshaped retire classes carried",
           "resolved": true,
           "line": 1650,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "settled-by-map covers distance and labels",
+          "resolved": true,
+          "line": 3280,
           "kind": "Decided by",
           "why": null
         }
@@ -1250,6 +1258,14 @@
           "tag": "ontologyLabel row split",
           "resolved": true,
           "line": 1516,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "settled-by-map covers distance and labels",
+          "resolved": true,
+          "line": 3280,
           "kind": "Decided by",
           "why": null
         }
