@@ -7,8 +7,13 @@ templates, written out row by row in the table "Kind-cell meanings by template
 (2026-12-16)" right below the line, and each row's `type` is confirmed as it
 stands. These tests read the table and the registry independently: every row the
 registry says the tag decided holds the table's meaning and type, and every
-table row is either built that way or still holds the placeholder (the held
-`count` row, did-schema#578).
+table row is built that way, except `count`, whose meaning was held
+(did-schema#578) and then decided by its own line:
+
+Decided by Jess Haley, 2026-12-16 [count cell meaning]
+(did_v2_go_forward_class_audit.md): the `count` kind cell means "The
+document's `count` value: a whole number of things, in `count`, with whether it
+is approximate and its tolerance."
 """
 import json
 import os
@@ -21,6 +26,9 @@ VALUE = os.path.join(REPO, "schemas", "did_v2", "value")
 TAG = "kind-cell meanings by template"
 TITLE = "Kind-cell meanings by template (2026-12-16)"
 PLACEHOLDER = "The value cell of a document whose value kind is"
+COUNT_TAG = "count cell meaning"
+COUNT_MEANING = ("The document's `count` value: a whole number of things, in "
+                 "`count`, with whether it is approximate and its tolerance.")
 ROW = re.compile(r"^\| (\d+) \| `([a-z_]+)` \| `([a-z_]+)` \| ([AB]) \| (.+) \|$")
 
 
@@ -75,10 +83,26 @@ def test_registry_rows_match_the_table():
             assert any(f"[{TAG}]" in line for line in row["decision"]), k
             built.append(k)
         else:
-            assert row["meaning"].startswith(PLACEHOLDER), k
+            assert not row["meaning"].startswith(PLACEHOLDER), k
             held.append(k)
     assert held == ["count"], held
     assert len(built) == 44
+
+
+def test_count_row_has_its_own_decided_meaning():
+    """[count cell meaning] gives the held row its meaning; its type is the
+    one [kind-cell meanings by template] confirmed for all 45 rows."""
+    with open(AUDIT) as fh:
+        audit = fh.read()
+    assert f"Decided by Jess Haley, 2026-12-16 [{COUNT_TAG}]" in audit
+    assert f'means "{COUNT_MEANING}"' in audit
+    row = _registry()["count"]
+    assert row["meaning"] == COUNT_MEANING
+    assert row["type"] == _table()["count"]["type"] == "count"
+    assert row["decided"]["meaning"]["tag"] == COUNT_TAG
+    assert row["decided"]["type"]["tag"] == TAG
+    assert any(f"[{COUNT_TAG}]" in line for line in row["decision"])
+    assert any(f"[{TAG}]" in line for line in row["decision"])
 
 
 def test_no_other_row_cites_the_tag():

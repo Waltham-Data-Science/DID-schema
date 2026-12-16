@@ -351,16 +351,26 @@
         },
         "count": {
             "type": "count",
-            "meaning": "The value cell of a document whose value kind is `count`: how much or what, in the slots `count` declares.",
-            "status": "Decided: name ([a quantity cell is named for its kind]); Proposed (not decided): meaning, type",
+            "meaning": "The document's `count` value: a whole number of things, in `count`, with whether it is approximate and its tolerance.",
+            "status": "Decided: name ([a quantity cell is named for its kind]), meaning ([count cell meaning]), type ([kind-cell meanings by template])",
             "decided": {
                 "name": {
                     "tag": "a quantity cell is named for its kind",
                     "what": "a statement's quantity cell is a field named for its one value kind, not the role field `value`"
+                },
+                "meaning": {
+                    "tag": "count cell meaning",
+                    "what": "the meaning is the line's, in its words"
+                },
+                "type": {
+                    "tag": "kind-cell meanings by template",
+                    "what": "the type is confirmed as it stands"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [kind-cell meanings by template] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-16 [count cell meaning] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "covariates": {
