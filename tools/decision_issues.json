@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T03:54:51Z",
+    "fetched_at": "2026-12-16T03:55:26Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -56,6 +56,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Relation endpoint types (child_types/parent_types) are never checked"
+        },
+        "vh-lab/did-matlab#660": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-15T23:50:07Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "A migrated calculation with no v1 app block writes no software"
         },
         "vh-lab/did-matlab#661": {
             "author": "jesshaley",
