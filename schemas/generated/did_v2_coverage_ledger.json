@@ -829,9 +829,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1423,
+          "accepted_lines": 1424,
           "accepted_lines_by_kind": {
-            "Decided by": 1303,
+            "Decided by": 1304,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10125,7 +10125,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3224,
+              "line": 3226,
               "kind": "Decided by",
               "tag": "field meanings batch 5",
               "date": "2026-12-16",
