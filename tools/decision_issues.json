@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T00:38:55Z",
+    "fetched_at": "2026-12-16T02:23:16Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -52,9 +52,9 @@
         },
         "vh-lab/did-matlab#642": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T02:08:21Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Relation endpoint types (child_types/parent_types) are never checked"
         },
         "vh-lab/did-matlab#661": {
@@ -168,6 +168,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Dab tetanus method parameters: register frequency and duration terms (did-schema #89)"
+        },
+        "vh-lab/ndi-matlab#1399": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Second pass: keep the term check on during migration (or decide that it may stay off)"
         },
         "vh-lab/ndi-matlab#1415": {
             "author": "jesshaley",
@@ -371,6 +378,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Rewrite the in-memory nested working shapes flat (DID did2.build rule checks, NDI second pass, pipeline readers)"
+        },
+        "waltham-data-science/did-schema#575": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Build [class documentation follows field meanings 4a and 4b] and [CLAUDE.md strict modes] (2026-12-16)"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
