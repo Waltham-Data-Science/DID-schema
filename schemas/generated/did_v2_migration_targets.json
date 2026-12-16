@@ -76,9 +76,6 @@
     },
     "daqmetadatareader": {
       "targets": [
-        "assertion + text",
-        "entity",
-        "epoch_parameter_reader",
         "assertion"
       ],
       "target_completeness": {
@@ -95,9 +92,6 @@
     },
     "daqreader": {
       "targets": [
-        "acquisition_reader",
-        "assertion + text",
-        "entity",
         "assertion"
       ],
       "target_completeness": {
@@ -132,9 +126,6 @@
     },
     "daqreader_ndr": {
       "targets": [
-        "acquisition_reader",
-        "assertion + text",
-        "entity",
         "assertion"
       ],
       "target_completeness": {
@@ -144,10 +135,7 @@
     },
     "daqsystem": {
       "targets": [
-        "acquisition_system",
-        "assertion + text",
         "entity",
-        "acquisition_configuration",
         "assertion",
         "directed_relation"
       ],
@@ -258,9 +246,6 @@
     },
     "filenavigator": {
       "targets": [
-        "epoch_file_pattern",
-        "assertion + text",
-        "entity",
         "assertion"
       ],
       "target_completeness": {
@@ -883,21 +868,14 @@
       }
     },
     "syncgraph": {
-      "targets": [
-        "clock_alignment_policy",
-        "assertion + text",
-        "entity"
-      ],
+      "targets": [],
       "target_completeness": {
-        "state": "full",
+        "state": "carry_forward",
         "unresolved_sites": []
       }
     },
     "syncrule": {
       "targets": [
-        "clock_alignment_configuration",
-        "assertion + text",
-        "entity",
         "directed_relation"
       ],
       "target_completeness": {
