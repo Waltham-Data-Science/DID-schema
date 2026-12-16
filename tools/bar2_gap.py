@@ -19,6 +19,14 @@ workflows call it by path.
              loss, listed). A source a batch pass changed with no round-trip
              inverse was not checked, so it makes the corpus NOT MEASURED, as
              does a report with no round trip; NOT MEASURED is never PASS.
+             A source a decision reports as not migrated (the round trip's
+             `sources_not_migrated_by_decision`) is ACCOUNTED, not unmeasured,
+             when the report lists it by id with its decision; if a listed
+             source names no decision, or the listing does not match the
+             count, LOSSLESS stays NOT MEASURED. The count is printed on its
+             own line, 0 included, and "not measured" when the report lacks
+             the field (Jess Haley, 2026-12-16, did_v2_go_forward_class_audit.md
+             [not migrated by decision is accounted]; did-schema#554 item 3).
   FLAT LAYOUT every v2 document in the flat layout, with session membership
              stated (2026-12-01, Jess Haley, [flat layout is part of generic
              migration]: "generic migration is not complete until it is built").
@@ -457,6 +465,86 @@ FAIL_KINDS = ("CARRIED", SETTLED_BY_MAP, "BATCH_PASS", "SUPERSEDED", "HUSK",
               "BRIDGE", "UNDECIDED")
 
 
+ID_PATH = "(the v1 id)"
+
+
+def _entries(v):
+    """A report list as a list: MATLAB's jsonencode writes a one-element
+    struct array as an object and an empty one as []."""
+    if isinstance(v, dict):
+        return [v]
+    return [e for e in (v or []) if isinstance(e, dict)]
+
+
+def not_migrated_for(rep):
+    """NOT MIGRATED BY A DECISION (Jess Haley, 2026-12-16,
+    did_v2_go_forward_class_audit.md [not migrated by decision is accounted]).
+
+    DID-matlab `+did2/+convert/+roundtrip/wholeBatch.m` counts a source a
+    decision did not migrate (RESULT.not_migrated) in the round trip's
+    `sources_not_migrated_by_decision` and `not_migrated_by_decision_by_class`,
+    and lists it by id with its decision in `accepted_losses`, one entry
+    {name, decision, source_id, class_name, path: "(the v1 id)"} per source
+    (`noteAccepted`, before it skips the source's comparison). RESULT.not_migrated
+    itself is not written to the corpus report, so that listing is what this
+    reads.
+
+    Returns (state, count, detail):
+      ACCOUNTED     every counted source is listed by id with its decision:
+                    per class, the distinct ids listed with a decision equal
+                    the class's count, and no listed id of a counted class
+                    names no decision (count 0 is ACCOUNTED: nothing to list)
+      NOT ACCOUNTED a listed source names no decision, or the listing does not
+                    match the count
+      NOT MEASURED  the report has no round trip or no
+                    `sources_not_migrated_by_decision` (never 0)"""
+    rt = rep.get("whole_batch_round_trip") or {}
+    if not isinstance(rt, dict) or "sources_not_migrated_by_decision" not in rt:
+        return ("NOT MEASURED", None,
+                "the round trip reports no sources_not_migrated_by_decision")
+    n = rt.get("sources_not_migrated_by_decision") or 0
+    by_class = rt.get("not_migrated_by_decision_by_class") or {}
+    if not isinstance(by_class, dict):
+        by_class = {}
+    if not n:
+        return ("ACCOUNTED", 0, "none")
+    with_dec, without_dec = {}, {}
+    for e in _entries(rt.get("accepted_losses")):
+        cls, sid = e.get("class_name"), e.get("source_id")
+        if e.get("path") != ID_PATH or cls not in by_class or not sid:
+            continue
+        dec = e.get("decision")
+        bucket = with_dec if isinstance(dec, str) and dec.strip() else without_dec
+        bucket.setdefault(cls, set()).add(sid)
+    problems = []
+    if sum((v or 0) for v in by_class.values()) != n:
+        problems.append(f"not_migrated_by_decision_by_class {by_class} does not "
+                        f"sum to {n}")
+    for cls, k in sorted(by_class.items()):
+        listed = len(with_dec.get(cls, ()))
+        bare = sorted(without_dec.get(cls, set()))
+        if bare:
+            problems.append(f"{cls}: {len(bare)} listed with no decision "
+                            f"({', '.join(bare[:5])}{', ...' if len(bare) > 5 else ''})")
+        if listed != (k or 0):
+            problems.append(f"{cls}: {k} counted, {listed} listed by id with a decision")
+    if problems:
+        return ("NOT ACCOUNTED", n, "; ".join(problems))
+    return ("ACCOUNTED", n, f"each listed by id with its decision {by_class}")
+
+
+def not_migrated_line(rep):
+    """The done report's own line for NOT MIGRATED BY A DECISION, always
+    printed (Operating Rule 5: 0 is printed, an absent field is "not
+    measured")."""
+    st, n, detail = not_migrated_for(rep)
+    if st == "NOT MEASURED":
+        return f"not measured ({detail})"
+    if st == "ACCOUNTED":
+        return f"{n} not migrated by decision (accounted): {detail}"
+    return f"{n} not migrated by decision (NOT accounted: {detail})"
+
+
 def lossless_for(rep):
     """LOSSLESS from a corpus report's `whole_batch_round_trip` (DID-matlab
     +did2/+convert/+roundtrip/wholeBatch.m). Returns (state, detail) with state
@@ -499,15 +587,27 @@ def lossless_for(rep):
                      + (f" [{by}]" if by else ""))
     else:
         parts.append("deferred to the second pass: not reported")
-    unaccounted = inspected - compared - changed
+    # NOT MIGRATED BY A DECISION ([not migrated by decision is accounted]):
+    # accounted only when each is listed by id with its decision
+    nm_state, nm_n, _ = not_migrated_for(rep)
+    accounted = nm_n if nm_state == "ACCOUNTED" else 0
+    if nm_state == "NOT MEASURED":
+        parts.append("not migrated by a decision: not measured")
+    else:
+        parts.append(f"{nm_n} not migrated by a decision ("
+                     + ("accounted" if nm_state == "ACCOUNTED" else "NOT accounted")
+                     + ")")
+    unaccounted = inspected - compared - changed - accounted
     if unaccounted:
-        parts.append(f"{unaccounted} neither compared nor changed")
+        parts.append(f"{unaccounted} neither compared nor changed"
+                     + (" nor accounted as not migrated by a decision"
+                        if nm_state != "NOT MEASURED" else ""))
     # A lost id or a source that does not rebuild clean is a loss: FAIL. A
     # source a batch pass changed with no round-trip inverse, or one with no
     # inverse at all, was not checked: NOT MEASURED, never PASS and never FAIL.
     if lost or fails or ok_n != compared:
         return ("FAIL", "; ".join(parts))
-    if changed or noinv or unaccounted:
+    if changed or noinv or unaccounted or (nm_state == "NOT ACCOUNTED"):
         return ("NOT MEASURED", "; ".join(parts))
     return ("PASS", "; ".join(parts))
 
@@ -615,8 +715,15 @@ def _merge_round_trips(rts):
         return None
     merged = {}
     for rt in rts:
+        rt = dict(rt)
+        if "accepted_losses" in rt:   # one entry is written as an object
+            rt["accepted_losses"] = _entries(rt["accepted_losses"])
         merged = _sum_merge(merged, {k: v for k, v in rt.items()
                                      if k != "deferred_to_second_pass"})
+    # a count a shard does not report is not measured for the corpus, never
+    # the sum of the shards that do (Operating Rule 5)
+    if not all("sources_not_migrated_by_decision" in rt for rt in rts):
+        merged.pop("sources_not_migrated_by_decision", None)
     dps = [rt.get("deferred_to_second_pass") for rt in rts]
     if all(isinstance(dp, dict) for dp in dps):
         dp_out, fields = {}, {}
@@ -782,6 +889,8 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
               f"quarantine {clean['quarantine']}, "
               f"orphans {clean['orphans']}, fragments {clean['fragments']} "
               f"-> {'PASS' if integrity else 'FAIL'}")
+        print(f"  NOT MIGRATED BY A DECISION (listed by id with its decision): "
+              f"{not_migrated_line(rep)}")
         loss_state, loss_detail = lossless_for(rep)
         print(f"  LOSSLESS (every v1 document carried, converted or unchanged as v1): "
               f"{loss_detail} -> {loss_state}")

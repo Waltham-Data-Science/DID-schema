@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T04:36:07Z",
+    "fetched_at": "2026-12-16T07:34:02Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -386,6 +386,13 @@
             "state_reason": "reopened",
             "title": "Generic migration: every v1 class gets a settled v2 home, every v2 class defensible"
         },
+        "waltham-data-science/did-schema#554": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Done report: bar2_gap reads one shard of a sharded corpus; metadata_editor SUPERSEDED from a wrong generated target"
+        },
         "waltham-data-science/did-schema#556": {
             "author": "jesshaley",
             "closed_at": null,
@@ -409,9 +416,9 @@
         },
         "waltham-data-science/did-schema#575": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T05:03:20Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Build [class documentation follows field meanings 4a and 4b] and [CLAUDE.md strict modes] (2026-12-16)"
         },
         "waltham-data-science/did-schema#578": {
