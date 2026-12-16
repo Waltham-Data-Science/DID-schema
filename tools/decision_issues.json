@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T02:39:45Z",
+    "fetched_at": "2026-12-16T04:10:10Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -57,11 +57,18 @@
             "state_reason": "completed",
             "title": "Relation endpoint types (child_types/parent_types) are never checked"
         },
+        "vh-lab/did-matlab#660": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-15T23:50:07Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "A migrated calculation with no v1 app block writes no software"
+        },
         "vh-lab/did-matlab#661": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T02:44:20Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Lightsheet store body: NGFF name, type and .zattrs checksum out of notes, into the migration report"
         },
         "vh-lab/ndi-matlab#1018": {
@@ -185,9 +192,9 @@
         },
         "vh-lab/ndi-matlab#1416": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T02:44:22Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "lightsheetPyramid: read the NGFF name and type from the store's .zattrs, not from notes"
         },
         "vh-lab/ndi-matlab#1421": {
@@ -332,9 +339,9 @@
         },
         "waltham-data-science/did-schema#500": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T03:30:48Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Control-rule fields (method, controlid, controlid_value) are written without term nodes"
         },
         "waltham-data-science/did-schema#503": {
