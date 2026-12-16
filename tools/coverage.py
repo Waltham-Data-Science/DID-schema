@@ -74,6 +74,86 @@ TEMPLATE_SCAN = {"candidates": 0, "unreadable": 0, "unparseable": 0,
 NDICALC_SCAN = {"measured": False, "source": None, "candidates": 0,
                 "classes": 0, "added": [], "why": None}
 
+# THE NDI GROUND TRUTH (did-schema #522, "Ledger: list v1 classes with no
+# registry row"). Every class `tools/ndi_ground_truth.py` records -- NDI's
+# templates (`classes`) and NDIcalc-vis-matlab's (`ndicalc_vis_classes`) -- gets
+# a ledger row, and the rows whose class has no row in the migration-decision
+# registry are counted against that denominator, not left out. Before did-schema
+# #521, `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc` were missing
+# from the ledger this way.
+GROUND_TRUTH = os.path.join(SCHEMA_ROOT, "schemas", "generated",
+                            "did_v2_ndi_ground_truth.json")
+GROUND_TRUTH_SCAN = {"measured": False, "why": None, "classes": 0,
+                     "added": []}
+# The ground-truth classes with no registry row when this gate was added
+# (2026-12-16, did-schema main f131ff28, 12 of 122). A list that may only
+# shrink: a ground-truth class with no registry row that is NOT here fails
+# `coverage.py`; one listed here that has since gained a row is printed as
+# stale, to be removed. Each one's row reads "no registry row".
+KNOWN_NO_REGISTRY_ROW = frozenset({
+    "animalsubject", "calculator", "demoNDISeries", "demoNDISeriesMixed",
+    "hartley_reverse_correlation", "imageCollection", "imageFieldRegistration",
+    "imageROI", "mock", "reverse_correlation", "speed_tuning_bootstrap",
+    "speedtuning_bootstrap_calc",
+})
+
+
+def _class_key(name):
+    """Spelling-insensitive class key: case and underscores ignored (the
+    same match `v1_classes` part C uses for NDIcalc templates)."""
+    return str(name).replace("_", "").lower()
+
+
+def ground_truth_classes(path=None):
+    """{class_name: 'ndi' | 'ndicalc'} from the committed NDI ground truth,
+    or None with GROUND_TRUTH_SCAN["why"] saying why it could not be read."""
+    path = path or GROUND_TRUTH
+    try:
+        with open(path) as fh:
+            gt = json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        GROUND_TRUTH_SCAN.update(measured=False, why=f"{type(exc).__name__}: {exc}")
+        return None
+    out = {}
+    for c in gt.get("classes") or {}:
+        out[c] = "ndi"
+    for c in gt.get("ndicalc_vis_classes") or {}:
+        out.setdefault(c, "ndicalc")
+    GROUND_TRUTH_SCAN.update(measured=True, why=None, classes=len(out))
+    return out
+
+
+def registry_row_census(rows, gt_classes, known=KNOWN_NO_REGISTRY_ROW):
+    """Rule 5: of the ground-truth classes (the denominator), which have no
+    ledger row, and which have a ledger row but no registry row.
+
+    A ground-truth class is matched to its ledger row ignoring case and
+    underscores (`contrastsensitivity_calc` is the row
+    `contrast_sensitivity_calc`). `new` is the part of `without_registry_row`
+    not in `known`; `stale` is the part of `known` that now has a row."""
+    if gt_classes is None:
+        return {"measured": False, "why": GROUND_TRUTH_SCAN.get("why"),
+                "ground_truth_classes": None}
+    by_key = {_class_key(r["v1_class"]): r for r in rows}
+    no_ledger, no_registry = [], []
+    for c in sorted(gt_classes):
+        r = by_key.get(_class_key(c))
+        if r is None:
+            no_ledger.append(c)
+        elif not r.get("registry_row"):
+            no_registry.append(r["v1_class"])
+    no_registry = sorted(set(no_registry))
+    return {
+        "measured": True,
+        "why": None,
+        "ground_truth_classes": len(gt_classes),
+        "with_registry_row": len(gt_classes) - len(no_ledger) - len(no_registry),
+        "without_ledger_row": no_ledger,
+        "without_registry_row": no_registry,
+        "new": sorted(c for c in no_registry if c not in known),
+        "stale": sorted(c for c in known if c not in no_registry),
+    }
+
 
 def targets_map():
     """Curated did_v1 -> V_eta emitted-target map (schemas/registry/did_v2_migration_decisions.json,
@@ -1819,6 +1899,18 @@ def build_ledger():
     helper_declarations()
     veta = veta_index()
     v1 = v1_classes()
+    # D. Every class of the committed NDI ground truth gets a row, even one
+    #    the template reads above did not capture (did-schema #522). Matched
+    #    ignoring case and underscores, as part C is.
+    GROUND_TRUTH_SCAN["added"] = []
+    _gt = ground_truth_classes()
+    if v1 and _gt:
+        _held = {_class_key(c) for c in v1}
+        for _c, _src in sorted(_gt.items()):
+            if _class_key(_c) not in _held:
+                v1[_c] = f"NDI ground truth only ({_src}; no template read by coverage.py)"
+                _held.add(_class_key(_c))
+                GROUND_TRUTH_SCAN["added"].append(_c)
     migs = migrator_files()
     vz = vzeta_classes()
     tmap = targets_map()
@@ -2053,6 +2145,13 @@ def build_ledger():
             no_target_reason = None
         else:
             no_target_reason = NO_TARGET_UNRECORDED
+        # NO REGISTRY ROW (did-schema #522): nothing in
+        # did_v2_migration_decisions.json says what happens to this class. A
+        # reason recorded elsewhere (a carry row, a signed dissolution) stands;
+        # with none, the row is a gap, test scaffolding included.
+        registry_row = bool(tinfo)
+        if not registry_row and no_target_reason is None:
+            no_target_reason = NO_TARGET_UNRECORDED
 
         # ---- build state, SPLIT. Schema and migrator are different halves and
         # a single flag reads as neither. The authored `flags` prose says
@@ -2193,6 +2292,7 @@ def build_ledger():
             "no_target_account": no_target_account,
             "no_target_signoff": no_target_cite,
             "target_gap": no_target_reason == NO_TARGET_UNRECORDED,
+            "registry_row": registry_row,
             "build_state": build_state,
             "carried": carried,
             "second_pass": second_pass,
@@ -2219,6 +2319,7 @@ def build_ledger():
         r["governance_gap"] = governance_gap(r)
         r["governance"] = governance_state(r)
         r["stage"] = stage_ladder(r, CORPUS_SCAN)
+        r["stage"]["registry_row"] = r["registry_row"]
     # sanity: every named target class should exist in the built V_eta schema
     unknown = sorted({t for r in rows
                       for t in (r["targets"] + r["second_pass"] + r["decided_targets"])
@@ -3388,6 +3489,7 @@ def _summary(rows):
             if r.get("decided_targets_source") == "signoff_transcription"),
         "stage_rollup": _stage_rollup(rows, CORPUS_SCAN),
         "carried_whole_as_v1": _carried_rollup(rows),
+        "registry_rows": registry_row_census(rows, ground_truth_classes()),
     }
 
 
@@ -3469,6 +3571,8 @@ def _stage_cell(r):
     if st.get("unclassifiable"):
         return "⚠ **UNCLASSIFIABLE** -- " + str(st.get("unclassifiable_why", "?"))
     cell = f'**{st.get("reached")}** {STAGE_NAMES.get(st.get("reached"), "?")}'
+    if r.get("registry_row") is False:
+        cell = "⚠ **no registry row** · " + cell
     if st.get("blocked_by"):
         cell += (f' · stops at {st["blocked_by"]}'
                  f' ({st.get("blocked_by_state")})')
@@ -3843,6 +3947,28 @@ def _build_state_clause(r):
     return "⚑ " + schema + ". " + migr + "."
 
 
+def _registry_rows_md(rr):
+    """The ground-truth registry census, one paragraph, with its denominator
+    first (rule 5). NOT MEASURED when the ground truth could not be read."""
+    if not rr.get("measured"):
+        return ("**No-registry-row census.** NOT MEASURED -- the NDI ground truth "
+                "was not read (" + str(rr.get("why")) + ").")
+    def names(v):
+        return ", ".join(f"`{c}`" for c in v) if v else "none"
+    return ("**No-registry-row census.** DENOMINATOR: {n} v1 classes in the NDI "
+            "ground truth (`schemas/generated/did_v2_ndi_ground_truth.json`, NDI "
+            "and NDIcalc-vis-matlab templates). {w} have a row in "
+            "`schemas/registry/did_v2_migration_decisions.json`; **{r} have a "
+            "ledger row but NO REGISTRY ROW** ({rl}): nothing in the registry "
+            "says what happens to them, and their build stage reads \"no registry "
+            "row\". {l} have no ledger row ({ll}).".format(
+                n=rr["ground_truth_classes"], w=rr["with_registry_row"],
+                r=len(rr["without_registry_row"]),
+                rl=names(rr["without_registry_row"]),
+                l=len(rr["without_ledger_row"]),
+                ll=names(rr["without_ledger_row"])))
+
+
 def write_ledger(veta, v1, rows):
     s = _summary(rows)
     lines = [
@@ -3892,6 +4018,8 @@ def write_ledger(veta, v1, rows):
             gaplist=(" (" + ", ".join(f"`{c}`"
                                       for c in s["no_target"]["target_gaps"]) + ")"
                      if s["no_target"]["target_gaps"] else "")),
+        "",
+        _registry_rows_md(s["registry_rows"]),
         "",
     ]
     lines += _stage_rollup_md(s)
@@ -4249,8 +4377,42 @@ def main():
         for v in ("not done", "deferred", "not measured"):
             print("      %-13s %2d  %s" % (v, len(cw["by_verdict"][v]),
                                          ", ".join(cw["by_verdict"][v])))
+        if _print_registry_rows(s["registry_rows"]):
+            sys.exit("coverage: a v1 class in the NDI ground truth has no ledger "
+                     "row, or no registry row and is not in KNOWN_NO_REGISTRY_ROW.")
     else:
         print("ledger: SKIPPED (NDI-matlab sibling not found)")
+
+
+def _print_registry_rows(rr):
+    """Print the no-registry-row census, denominator first. Returns True when
+    it must fail: a ground-truth class with no ledger row, or with no registry
+    row and not in KNOWN_NO_REGISTRY_ROW."""
+    if not rr.get("measured"):
+        print("  no-registry-row census: NOT MEASURED -- " + str(rr.get("why")))
+        return False
+    gs = GROUND_TRUTH_SCAN
+    print("  no-registry-row census: DENOMINATOR %d v1 class(es) in the NDI ground "
+          "truth; %d with a registry row, %d with NO REGISTRY ROW, %d with no "
+          "ledger row; %d added to the ledger from the ground truth alone%s"
+          % (rr["ground_truth_classes"], rr["with_registry_row"],
+             len(rr["without_registry_row"]), len(rr["without_ledger_row"]),
+             len(gs.get("added") or []),
+             (" (" + ", ".join(gs["added"]) + ")") if gs.get("added") else ""))
+    print("      no registry row: " + (", ".join(rr["without_registry_row"]) or "none"))
+    if rr["stale"]:
+        print("      stale in KNOWN_NO_REGISTRY_ROW (now has a registry row; remove it): "
+              + ", ".join(rr["stale"]))
+    fail = False
+    if rr["without_ledger_row"]:
+        print("  FAIL: ground-truth class(es) with no ledger row: "
+              + ", ".join(rr["without_ledger_row"]))
+        fail = True
+    if rr["new"]:
+        print("  FAIL: ground-truth class(es) with no registry row, not in "
+              "KNOWN_NO_REGISTRY_ROW: " + ", ".join(rr["new"]))
+        fail = True
+    return fail
 
 
 if __name__ == "__main__":

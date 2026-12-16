@@ -415,7 +415,7 @@
         "passthrough": 0,
         "settled_by_map": 3,
         "carried": 19,
-        "unrecorded": 13
+        "unrecorded": 14
       },
       "settled_by_map": [
         "distance_metadata",
@@ -428,6 +428,7 @@
         "geneExpression",
         "hartley_reverse_correlation",
         "imageStack_parameters",
+        "mock",
         "oneepoch",
         "ontologyTableRow",
         "openminds",
@@ -11856,6 +11857,29 @@
         "not measured": []
       },
       "held_by": {}
+    },
+    "registry_rows": {
+      "measured": true,
+      "why": null,
+      "ground_truth_classes": 122,
+      "with_registry_row": 110,
+      "without_ledger_row": [],
+      "without_registry_row": [
+        "animalsubject",
+        "calculator",
+        "demoNDISeries",
+        "demoNDISeriesMixed",
+        "hartley_reverse_correlation",
+        "imageCollection",
+        "imageFieldRegistration",
+        "imageROI",
+        "mock",
+        "reverse_correlation",
+        "speed_tuning_bootstrap",
+        "speedtuning_bootstrap_calc"
+      ],
+      "new": [],
+      "stale": []
     }
   },
   "rows": [
@@ -11877,6 +11901,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-173, kind awaiting_home): none now: it waits for a dataset that holds one; no NDI second pass is built for it ([spike interface sorting carried as v1]).",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -11995,7 +12020,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -12016,6 +12042,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-158, kind awaiting_home): none decided: a migrator for the class, which replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -12096,7 +12123,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -12119,6 +12147,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -12233,7 +12262,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -12256,6 +12286,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -12334,7 +12365,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -12363,6 +12395,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -12465,7 +12498,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -12486,6 +12520,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-103, kind awaiting_home): none decided; its `app` block already has a v2 home ([run environment on interactions], [software_id is what produced the statement]).",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -12617,7 +12652,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -12638,6 +12674,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -12744,7 +12781,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -12770,6 +12808,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 4,
         "schema_targets_built": [
@@ -12881,7 +12920,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -12913,6 +12953,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 4,
         "schema_targets_built": [
@@ -12988,7 +13029,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13019,6 +13061,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -13093,7 +13136,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13124,6 +13168,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -13198,7 +13243,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13222,6 +13268,7 @@
         "signoff_fragment": "A v1 `control_stimulus_ids` document becomes no V2 document"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -13321,7 +13368,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13344,6 +13392,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -13452,7 +13501,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13475,6 +13525,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -13585,7 +13636,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13608,6 +13660,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -13714,7 +13767,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13739,6 +13793,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -13860,7 +13915,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -13887,6 +13943,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -14010,7 +14067,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14033,6 +14091,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -14148,7 +14207,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14171,6 +14231,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -14277,7 +14338,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14302,6 +14364,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -14408,7 +14471,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14435,6 +14499,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -14506,7 +14571,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14527,6 +14593,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -14633,7 +14700,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14654,6 +14722,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-210, kind awaiting_home): none: given when a dataset holds one ([corpora first]).",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -14734,7 +14803,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14755,6 +14825,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-211, kind awaiting_home): none: given when a dataset holds one ([corpora first]).",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -14835,7 +14906,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -14856,6 +14928,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-159, kind awaiting_home): none decided: a migrator for the class, which replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -14936,7 +15009,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -14957,6 +15031,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-160, kind awaiting_home): none decided: a migrator for the class, which replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -15037,7 +15112,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -15061,6 +15137,7 @@
         "signoff_fragment": "[distance and its metadata are one statement]"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -15184,7 +15261,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -15211,6 +15289,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -15284,7 +15363,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -15321,6 +15401,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 10,
         "schema_targets_built": [
@@ -15464,7 +15545,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -15489,6 +15571,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -15611,7 +15694,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -15636,6 +15720,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -15754,7 +15839,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -15777,6 +15863,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -15900,7 +15987,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -15928,6 +16016,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -16062,7 +16151,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -16086,6 +16176,7 @@
         "signoff_fragment": "epochid is DROPPED"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -16189,7 +16280,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -16212,6 +16304,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -16326,7 +16419,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -16349,6 +16443,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -16455,7 +16550,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -16483,6 +16579,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -16599,7 +16696,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -16622,6 +16720,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -16732,7 +16831,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -16753,6 +16853,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -16859,7 +16960,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -16890,6 +16992,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 4,
         "schema_targets_built": [
@@ -17001,7 +17104,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -17034,6 +17138,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -17146,7 +17251,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -17170,6 +17276,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -17286,7 +17393,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -17320,6 +17428,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -17432,7 +17541,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -17453,6 +17563,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -17521,7 +17632,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -17552,6 +17664,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 4,
         "schema_targets_built": [
@@ -17665,7 +17778,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -17686,6 +17800,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-161, kind awaiting_home): none decided: a migrator for the class, which replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -17817,7 +17932,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -17838,6 +17954,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-219, kind awaiting_home): none: given when a dataset holds one ([corpora first]); a migrator written for the class replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -17918,7 +18035,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -17939,6 +18057,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-218, kind awaiting_home): none: given when a dataset holds one ([corpora first]); a migrator written for the class replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -18019,7 +18138,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -18050,6 +18170,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 4,
         "schema_targets_built": [
@@ -18163,7 +18284,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -18184,6 +18306,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -18290,7 +18413,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -18320,6 +18444,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -18443,7 +18568,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -18473,6 +18599,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -18583,7 +18710,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -18613,6 +18741,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -18723,7 +18852,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -18748,6 +18878,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -18856,7 +18987,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -18887,6 +19019,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -18999,7 +19132,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -19026,6 +19160,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -19099,7 +19234,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -19132,6 +19268,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -19206,7 +19343,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -19222,11 +19360,12 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "unknown",
-      "no_target_reason": null,
-      "no_target_reason_label": null,
+      "no_target_reason": "unrecorded",
+      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
       "no_target_account": null,
       "no_target_signoff": null,
-      "target_gap": false,
+      "target_gap": true,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -19295,7 +19434,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -19330,6 +19470,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -19444,7 +19585,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -19468,6 +19610,7 @@
         "signoff_fragment": "is dissolved as a class"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -19565,7 +19708,8 @@
         "nothing_built": true,
         "nothing_satisfied": false,
         "only_excused": true,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -19586,6 +19730,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -19731,7 +19876,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -19762,6 +19908,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 4,
         "schema_targets_built": [
@@ -19877,7 +20024,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -19901,6 +20049,7 @@
         "signoff_fragment": "[labels are a field on what they label]"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -20040,7 +20189,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20061,6 +20211,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -20169,7 +20320,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20190,6 +20342,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -20308,7 +20461,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20333,6 +20487,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -20405,7 +20560,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20429,6 +20585,7 @@
         "signoff_fragment": "[a class only a dataset map can settle is settled by the map]"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -20565,7 +20722,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20590,6 +20748,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -20662,7 +20821,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20693,6 +20853,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -20805,7 +20966,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20836,6 +20998,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -20910,7 +21073,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -20934,6 +21098,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -21007,7 +21172,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -21038,6 +21204,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 4,
         "schema_targets_built": [
@@ -21151,7 +21318,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -21178,6 +21346,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -21289,7 +21458,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -21310,6 +21480,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-162, kind awaiting_home): none decided: a migrator for the class, which replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -21441,7 +21612,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -21469,6 +21641,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -21595,7 +21768,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -21616,6 +21790,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -21684,7 +21859,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -21709,6 +21885,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -21817,7 +21994,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -21844,6 +22022,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -21915,7 +22094,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -21936,6 +22116,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-104, kind awaiting_home): none: designed only if a real dataset ever holds one.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -22056,7 +22237,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -22077,6 +22259,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-139, kind awaiting_home): none decided.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -22195,7 +22378,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -22223,6 +22407,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -22331,7 +22516,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -22358,6 +22544,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -22470,7 +22657,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -22497,6 +22685,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -22609,7 +22798,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -22633,6 +22823,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -22742,7 +22933,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -22765,6 +22957,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -22873,7 +23066,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -22904,6 +23098,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -22978,7 +23173,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -23009,6 +23205,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -23083,7 +23280,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -23114,6 +23312,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -23188,7 +23387,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -23209,6 +23409,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -23328,7 +23529,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -23359,6 +23561,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -23433,7 +23636,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -23454,6 +23658,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-204, kind awaiting_home): none: given when a dataset holds one ([bootstrap speed tuning waits for a dataset], [corpora first]); the starting point is the proposal on Waltham-Data-Science/did-schema#503 (one calculation, the bootstrap fits as a `sampled_body`).",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -23585,7 +23790,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": false
       }
     },
     {
@@ -23606,6 +23812,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-102, kind awaiting_home): none now: designed from the first dataset that holds a `spike_clusters` ([spike clusters wait for a dataset]); its `app` block already has a v2 home ([run environment on interactions], [software_id is what produced the statement]).",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -23737,7 +23944,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -23765,6 +23973,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -23873,7 +24082,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -23901,6 +24111,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -24011,7 +24222,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -24044,6 +24256,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -24169,7 +24382,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -24198,6 +24412,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -24317,7 +24532,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -24338,6 +24554,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-140, kind awaiting_home): a manipulation whose value is the parameter's value: Decision A of did_v2_stimulus_parameter_plan.md (dissolve `stimulus_parameter` into a statement keyed by its term) stands, restated for T2; its build waits for a Marder dataset ([stimulus_parameter Decision A restated for T2]).",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -24456,7 +24673,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -24477,6 +24695,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-163, kind awaiting_home): none decided: a migrator for the class, which replaces this row.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -24608,7 +24827,8 @@
         "nothing_built": true,
         "nothing_satisfied": true,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -24637,6 +24857,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -24746,7 +24967,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -24770,6 +24992,7 @@
         "signoff_fragment": "stimulus_response and stimulus_response_scalar_parameters DELETE"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -24867,7 +25090,8 @@
         "nothing_built": true,
         "nothing_satisfied": false,
         "only_excused": true,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -24896,6 +25120,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -25006,7 +25231,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25030,6 +25256,7 @@
         "signoff_fragment": "stimulus_response and stimulus_response_scalar_parameters DELETE"
       },
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -25127,7 +25354,8 @@
         "nothing_built": true,
         "nothing_satisfied": false,
         "only_excused": true,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25150,6 +25378,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -25264,7 +25493,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25295,6 +25525,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -25369,7 +25600,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25395,6 +25627,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -25503,7 +25736,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25530,6 +25764,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 2,
         "schema_targets_built": [
@@ -25601,7 +25836,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25622,6 +25858,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -25728,7 +25965,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25749,6 +25987,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -25857,7 +26096,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -25880,6 +26120,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -25986,7 +26227,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26011,6 +26253,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -26121,7 +26364,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26152,6 +26396,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -26226,7 +26471,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26257,6 +26503,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -26331,7 +26578,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26375,6 +26623,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 7,
         "schema_targets_built": [
@@ -26495,7 +26744,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26532,6 +26782,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -26612,7 +26863,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26633,6 +26885,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": true,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -26741,7 +26994,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26772,6 +27026,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 3,
         "schema_targets_built": [
@@ -26884,7 +27139,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -26907,6 +27163,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -27047,7 +27304,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -27085,6 +27343,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 5,
         "schema_targets_built": [
@@ -27165,7 +27424,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -27186,6 +27446,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-141, kind awaiting_home): none decided.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -27317,7 +27578,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -27345,6 +27607,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -27455,7 +27718,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -27478,6 +27742,7 @@
       "no_target_account": null,
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 1,
         "schema_targets_built": [
@@ -27588,7 +27853,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     },
     {
@@ -27609,6 +27875,7 @@
       "no_target_account": "CARRIED WHOLE AS v1 (carry-142, kind awaiting_home): none decided.",
       "no_target_signoff": null,
       "target_gap": false,
+      "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -27740,7 +28007,8 @@
         "nothing_built": false,
         "nothing_satisfied": false,
         "only_excused": false,
-        "corpus_rung_state": "not measured"
+        "corpus_rung_state": "not measured",
+        "registry_row": true
       }
     }
   ]
