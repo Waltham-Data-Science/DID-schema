@@ -1526,7 +1526,13 @@
         "a slot of the labelled document: its method, a variable, a condition or a method parameter"
       ],
       "decides": "which slot of the labelled document the label fills; the v1 document does not say",
-      "resolved_by": "each dataset's map entry naming that slot (not yet written)",
+      "resolved_by": "each dataset's map entry naming that slot; for JH, the JH dataset map, which settles the class for generic migration (Jess Haley, 2026-12-16 [settled-by-map covers distance and labels]; tracked in Waltham-Data-Science/did-schema#535); not yet written",
+      "settled_by_map": {
+        "map": "the JH dataset map",
+        "corpora": [
+          "JH"
+        ]
+      },
       "kind_basis": "stated"
     },
     {
@@ -2253,7 +2259,13 @@
         "one statement of the distance between ends A and B in `units`, built where the dataset map names the distance element (carry-063)"
       ],
       "decides": "what the distance element is (carry-063); its metadata follows it",
-      "resolved_by": "the dataset map entry for that element type (carry-063; Jess Haley, 2026-11-10 [distance and its metadata are one statement])"
+      "resolved_by": "the dataset map entry for that element type (carry-063; Jess Haley, 2026-11-10 [distance and its metadata are one statement]); for JH, the JH dataset map ([patch distances are the Haley statements]), which settles the class for generic migration (Jess Haley, 2026-12-16 [settled-by-map covers distance and labels]; tracked in Waltham-Data-Science/did-schema#535)",
+      "settled_by_map": {
+        "map": "the JH dataset map",
+        "corpora": [
+          "JH"
+        ]
+      }
     },
     {
       "id": "carry-149",

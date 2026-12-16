@@ -1299,7 +1299,13 @@ def carried_whole_as_v1(v1_class, census=None):
 # row of which carries `settled_by_map` {map, corpora}. The transcription cites
 # each row's own decision line by its tag, which check_decision_citations()
 # re-checks; a class with any whole-document row without the key is not
-# settled by a map, and keeps whatever else the ledger says of it.
+# settled by a map, and keeps whatever else the ledger says of it. A
+# `malformed` row (input no writer produces) does not stand in the way: such a
+# document is one that does not migrate and is reported by id with its reason
+# (point (3) of [generic migration means every class is settled]), not a class
+# waiting for a home. This is what lets [settled-by-map covers distance and
+# labels] (Jess Haley, 2026-12-16) settle `ontologyLabel` (carry-096) beside
+# its malformed row carry-097. Proposed (not decided): reading point (3) so.
 def _settled_by_map(path=None):
     """{v1 class: (map, corpora, document, tag, row ids)} from the carry register."""
     try:
@@ -1309,7 +1315,8 @@ def _settled_by_map(path=None):
         return {}
     by_cls = {}
     for r in rows:
-        if isinstance(r, dict) and r.get("scope", "document") == "document":
+        if (isinstance(r, dict) and r.get("scope", "document") == "document"
+                and r.get("kind") != "malformed"):
             by_cls.setdefault(r.get("v1_class"), []).append(r)
     out = {}
     for cls, rs in by_cls.items():

@@ -517,3 +517,33 @@ def test_settled_by_map_is_listed_as_awaiting_and_the_corpus_is_not_done(tmp_pat
             "awaiting it (approach_label 2 doc(s): awaiting the Dab map); 0 carried by "
             "other register rows") in out
     assert "CARRIED 0" not in out and "SETTLED_BY_MAP 1" in out
+
+
+# ---- [settled-by-map covers distance and labels] (Jess Haley, 2026-12-16):
+# the committed register settles JH's distance_metadata and ontologyLabel by
+# the JH dataset map, in JH only. --------------------------------------------
+
+def test_jh_distance_and_labels_are_settled_by_the_jh_map_in_jh_only():
+    reg = B.load_carry_register()
+    assert len(reg) > 0   # denominator
+    for cls, rid, n in (("distance_metadata", "carry-147", 2078),
+                        ("ontologyLabel", "carry-096", 7007)):
+        v, d = B.verdict_for(cls, None, docs=n, carried=n, present_rows=[rid],
+                             register=reg, corpus="JH")
+        assert v == B.SETTLED_BY_MAP, cls
+        assert f"{n} of {n} carried as v1, awaiting the JH dataset map" in d, cls
+        v, _ = B.verdict_for(cls, None, docs=n, carried=n, present_rows=[rid],
+                             register=reg, corpus="Dab")
+        # not settled outside JH: what it was before (CARRIED, or the
+        # second-pass overlay for ontologyLabel)
+        assert v != B.SETTLED_BY_MAP, cls
+    # a JH label document carried as malformed is not settled by the map
+    v, _ = B.verdict_for("ontologyLabel", None, docs=2, carried=2,
+                         present_rows=["carry-096", "carry-097"], register=reg,
+                         corpus="JH")
+    assert v != B.SETTLED_BY_MAP
+    # a second-pass class with documents the report did not carry keeps the
+    # overlay
+    v, _ = B.verdict_for("ontologyLabel", None, docs=3, carried=2,
+                         present_rows=["carry-096"], register=reg, corpus="JH")
+    assert v == "SECOND_PASS"
