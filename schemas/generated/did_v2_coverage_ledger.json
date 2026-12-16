@@ -407,8 +407,12 @@
         "dissolved": 5,
         "disputed": 0,
         "passthrough": 3,
-        "unrecorded": 29
+        "settled_by_map": 1,
+        "unrecorded": 28
       },
+      "settled_by_map": [
+        "openminds_stimulus"
+      ],
       "target_gaps": [
         "SpikeInterfaceSortingOutputs",
         "animalsubject",
@@ -428,7 +432,6 @@
         "ontologyLabel",
         "ontologyTableRow",
         "openminds",
-        "openminds_stimulus",
         "reverse_correlation",
         "site2channelmap",
         "speed_tuning_bootstrap",
@@ -721,8 +724,8 @@
           "proposed (not decided)": 33
         },
         "signed_by": {
-          "cited by the class": 76,
-          "checked transcription on the row": 13
+          "cited by the class": 75,
+          "checked transcription on the row": 14
         },
         "join": {
           "rows_inspected": 122,
@@ -812,9 +815,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1419,
+          "accepted_lines": 1422,
           "accepted_lines_by_kind": {
-            "Decided by": 1299,
+            "Decided by": 1302,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -838,9 +841,9 @@
             }
           ],
           "classes_citing": 89,
-          "citations_total": 116,
+          "citations_total": 117,
           "citations_unresolved": [],
-          "lines_cited": 68,
+          "lines_cited": 69,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -10081,6 +10084,22 @@
               "tag": "notes are not storage covers every notes field",
               "date": "2026-12-15",
               "anchor": "Decided by Jess Haley, 2026-12-15 [notes are not storage"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3220,
+              "kind": "Decided by",
+              "tag": "combined corpus run refuses Soph",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [combined corpus run"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3222,
+              "kind": "Decided by",
+              "tag": "Haley lawn method placement",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [Haley lawn method"
             },
             {
               "document": "did_v2_image_model_plan.md",
@@ -20067,11 +20086,14 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "unrecorded",
-      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
-      "no_target_account": null,
-      "no_target_signoff": null,
-      "target_gap": true,
+      "no_target_reason": "settled_by_map",
+      "no_target_reason_label": "SETTLED BY A DATASET MAP -- no generic v2 target; a decision line names the map as its home, and the run reports its documents as awaiting it",
+      "no_target_account": "SETTLED BY A DATASET MAP ([a class only a dataset map can settle is settled by the map]): its v2 home is the Dab map (Dab); the generic run carries its documents as v1 (carry-165) and reports them by id as awaiting the Dab map.",
+      "no_target_signoff": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "signoff_fragment": "[a class only a dataset map can settle is settled by the map]"
+      },
+      "target_gap": false,
       "build_state": {
         "schema_targets_named": 0,
         "schema_targets_built": [],
@@ -20144,6 +20166,19 @@
           "why": null,
           "matched_name": "openminds_stimulus",
           "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "a class only a dataset map can settle is settled by the map",
+          "resolved": true,
+          "line": 3218,
+          "kind": "Decided by",
+          "decision": "\"Yes to all three\" (to Claude's batch; this line records item 1 of three) `openminds_stimulus` (Dab, 635 documents: 455 \"after optogenetic tetanus\" EMPTY:0000221, 180 \"before\" EMPTY:0000220; carry-165) has its settled v2 home in Dab's dataset map, per [tetanus labels are not stored] and [sliceTetanus to Dab map]; the generic run reports Dab's 635 by id as \"awaiting the Dab map\", not as a carried v1 class with no home. The definition of done for generic migration ([generic migration means every class is settled], as amended by [corpora first]) gains one sentence: a corpus class that only a dataset map can settle, where a decision line names that map as its home, counts as settled by the map, and the generic run reports its documents by id as awaiting that map. Build pending: did-schema (carry-165 as a needs_mapping row settled by the Dab map; tools/bar2_gap.py and tools/coverage.py count such a class as settled by the map and list it as awaiting the map; CLAUDE.md's definition cites this line), DID-matlab (carry-165's note and the run's report say \"awaiting the Dab map\"; VH-Lab/DID-matlab PR 668). Tracked in: Waltham-Data-Science/did-schema#535.",
+          "anchor": "Decided by Jess Haley, 2026-12-15 [a class only a dataset",
+          "matches": 1,
+          "why": null,
+          "matched_name": "openminds_stimulus",
+          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -20151,18 +20186,9 @@
         "state": "decided",
         "signoff": {
           "document": "did_v2_go_forward_class_audit.md",
-          "tag": "v1 passthroughs accepted",
-          "resolved": true,
-          "line": 1088,
-          "kind": "Decided by",
-          "decision": "these 13 classes stay as v1 documents for now: binnedspikeratevm, distance_metadata, oneepoch, openminds, openminds_stimulus, simple_calc, spike_clusters, spikewaves, stimulus_parameter, vmneuralresponseresiduals, vmspikesummary, SpikeInterfaceSortingOutputs, ontologyLabel; any corpus holding one is reported not done until that class is built (`openminds` and `stimulus_parameter` keep their decided targets) (answer \"K22 a\").",
-          "anchor": "Decided by Jess Haley, 2026-10-23 [v1 passthroughs",
-          "matches": 1,
-          "why": null,
-          "matched_name": "openminds_stimulus",
-          "matched_on": "v1_class"
+          "signoff_fragment": "[a class only a dataset map can settle is settled by the map]"
         },
-        "why": "the class cites `did_v2_go_forward_class_audit.md` [v1 passthroughs accepted] (as `openminds_stimulus`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:1088. Re-resolved on every build (tools/decision_citations.py)"
+        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
       },
       "stage": {
         "unclassifiable": false,
