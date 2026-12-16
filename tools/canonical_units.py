@@ -75,7 +75,8 @@ BOUND_UNIT_FIELDS = [
     ("statement", "conditions.unit"), ("data_body", "conditions.unit"),
     ("interaction", "method.parameters.unit"), ("method", "parameters.unit"),
     ("relation", "method.parameters.unit"),
-    ("clock_alignment_configuration", "method.parameters.unit"),
+    # `clock_alignment_configuration`'s copy left with the class (2026-12-15,
+    # [configuration shape removed])
     # `acquisition_epoch`'s copy left with the class (2026-11-19, [retired
     # classes leave V2] step 3)
     ("data", "covariates.unit"),

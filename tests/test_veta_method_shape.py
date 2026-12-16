@@ -53,8 +53,9 @@ def test_every_method_block_has_the_one_shape():
     assert classes == CLASS_COUNT, f"read {classes} classes, {CLASS_COUNT} registered"  # derived (tests/_class_count.py); was `> 100` until [handed-on are v1 as written], 2026-11-03
     assert document is not None, "no `method` document class in the built tree"
     assert [x[0] for x in document] == ["term", "parameters"]
-    assert {"interaction.method", "relation.method",
-            "clock_alignment_configuration.method"} <= set(sites), sorted(sites)
+    # (clock_alignment_configuration.method left V2 with its class,
+    # [configuration shape removed], Jess Haley, 2026-12-15)
+    assert {"interaction.method", "relation.method"} <= set(sites), sorted(sites)
     drifted = sorted(k for k, v in sites.items() if v != document)
     assert not drifted, (
         f"`method` blocks whose (name, type, constraints) shape differs from the "

@@ -208,6 +208,19 @@ def carried_as_v1(register=None):
 # tree today. validate_v_eta.py fails if one comes back: re-adding a retired
 # name is a decision, made by deleting it from this set in the same change.
 RETIRED_CLASSES = {
+    # retire classes deleted 2026-12-15 ([configuration shape removed], Jess
+    # Haley, 2026-12-15, did_v2_go_forward_class_audit.md; [retired classes
+    # leave V2] steps (1)-(3)): the configuration shape retired by [DAQ setup
+    # is statements about the rig] and [clock alignment setup is statements
+    # about the rigs] (2026-12-10). The siblings' writers and tests went first
+    # (DID-matlab #666, NDI-matlab #1420); a rig is its device entity and the
+    # facts stated about it.
+    "acquisition_configuration",
+    "acquisition_reader",
+    "epoch_file_pattern",
+    "epoch_parameter_reader",
+    "clock_alignment_configuration",
+    "clock_alignment_policy",
     # retire class deleted 2026-12-13 ([purpose retires], Jess Haley, 2026-12-11,
     # did_v2_go_forward_class_audit.md; [retired classes leave V2]): a study's or
     # dataset's purpose is a term assertion on that entity. Its last sibling

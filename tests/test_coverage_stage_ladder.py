@@ -1411,10 +1411,12 @@ class ConfirmedTargetsCase(unittest.TestCase):
         py = rows["pyraview"]
         self.assertEqual(py["stage"]["reached"], 3, f"pyraview: {py['stage']}")
         self.assertNotEqual(py.get("decided_targets_source"), "confirmed_emission")
-        # daqreader_ndr is back at stage 3: [daqreader_ndr confirmed set] (Jess
-        # Haley, 2026-10-31) re-confirmed its set as {acquisition_reader, entity
-        # (software)} after DID-matlab 77866d81 stopped writing `daqreader`.
-        for cls in ("daqreader_ndr", "session", "subject"):
+        # daqreader_ndr LEFT on 2026-12-15: its confirmed set ([daqreader_ndr
+        # confirmed set], Jess Haley, 2026-10-31: {acquisition_reader, entity
+        # (software)}) named `acquisition_reader`, which [configuration shape
+        # removed] deletes; the stated migrator writes a format assertion, and
+        # what it emits now is the team's to confirm.
+        for cls in ("session", "subject"):
             st = rows[cls]["stage"]
             self.assertEqual(
                 st["reached"], 3,
@@ -1435,7 +1437,7 @@ class ConfirmedTargetsCase(unittest.TestCase):
         path = os.path.join(REPO_ROOT, "schemas", "generated", "did_v2_coverage_ledger.json")
         with open(path) as fh:
             rows = {r["v1_class"]: r for r in json.load(fh)["rows"]}
-        for cls in ("daqreader_ndr", "element", "pyraview", "session", "subject"):
+        for cls in ("element", "pyraview", "session", "subject"):
             cite = (rows[cls]["governance"] or {}).get("signoff") or {}
             self.assertTrue(
                 cite.get("document"),

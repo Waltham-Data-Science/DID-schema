@@ -645,7 +645,11 @@ def test_isspike_is_left_alone_and_the_inert_spelling_is_counted():
     # [purpose retires] (Jess Haley, 2026-12-11) and [retired classes leave V2]:
     # the retire class purpose deleted once DID-matlab stopped reading it. It
     # declared no inert `min`/`max`; the list stays empty.
-    assert walked == 83, f"schema count moved; re-derive the inert set ({walked})"
+    # FORTY-EIGHTH MOVEMENT, re-derived not bumped: 83 -> 77 on 2026-12-15,
+    # [configuration shape removed] (Jess Haley): the six retired
+    # configuration classes deleted. None declared an inert `min`/`max`; the
+    # list stays empty.
+    assert walked == 77, f"schema count moved; re-derive the inert set ({walked})"
     assert sorted(inert) == []
 
 
