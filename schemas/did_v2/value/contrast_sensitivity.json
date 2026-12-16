@@ -1299,7 +1299,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Fit-less interpolated C50 per spatial frequency (v1 `fitless_interpolated_c50`). The contrast at half the maximum response (C50), named as on every other tuning class (`c50` until 2026-11-10, T11; Jess Haley 2026-11-10 [one spelling for the half-maximum point], did_v2_go_forward_class_audit.md).",
+                            "documentation": "Fit-less interpolated C50 per spatial frequency (v1 `fitless_interpolated_c50`). The contrast at half the maximum response (C50), named as on every other tuning class (`c50` until 2026-11-10, T11; Jess Haley 2026-11-10 [one spelling for the half-maximum point], did_v2_go_forward_class_audit.md). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
                             "constraints": {}
                         },
                         {
@@ -1344,7 +1344,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Bonferroni-corrected visual-response p per spatial frequency.",
+                            "documentation": "Bonferroni-corrected visual-response p per spatial frequency. Unit: none (one, om:one).",
                             "constraints": {}
                         },
                         {
@@ -1357,7 +1357,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Bonferroni-corrected response-varies p per spatial frequency.",
+                            "documentation": "Bonferroni-corrected response-varies p per spatial frequency. Unit: none (one, om:one).",
                             "constraints": {}
                         },
                         {
