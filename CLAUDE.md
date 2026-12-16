@@ -117,7 +117,8 @@ names: "Bar-1" there means integrity, "Bar-2" means done.)*
   shape; a v1 class absent from the corpora, or one that waits for a dataset,
   gets its home later, and until then its documents stay readable in v1 and
   the run reports them by id (amended 2026-12-11, Jess Haley, [corpora
-  first]); (3) a v1 document that does
+  first]; amended 2026-12-15, Jess Haley, [a class only a dataset map can
+  settle is settled by the map]); (3) a v1 document that does
   not migrate is one that is malformed or missing information: it stays
   readable in the original v1 dataset and the run reports it by id with the
   reason. A *publishable* v2 dataset is still a per-dataset import whose

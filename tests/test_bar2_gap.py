@@ -456,3 +456,64 @@ def test_shard_counts_and_carried_rows_are_summed_and_unioned():
     assert clean == {"quarantine": 1, "orphans": 2, "fragments": 0, "total": 9}
     assert m["carried_as_v1"] == {"by_class": {"a": 3, "b": 1},
                                   "register_rows": ["carry-1", "carry-2"]}
+
+
+# ---- SETTLED_BY_MAP (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md
+# [a class only a dataset map can settle is settled by the map]) -------------
+
+_MAP_REGISTER = dict(_REGISTER, **{
+    "carry-950": {"id": "carry-950", "v1_class": "approach_label", "kind": "needs_mapping",
+                  "decision": {"tag": "a class only a dataset map can settle is settled by the map"},
+                  "settled_by_map": {"map": "the Dab map", "corpora": ["Dab"]}},
+    "carry-951": {"id": "carry-951", "v1_class": "approach_label", "kind": "needs_mapping",
+                  "decision": {"tag": "approach labels need a map"}},
+})
+
+
+def test_a_class_a_decision_settles_by_a_map_is_settled_by_map_in_that_corpus():
+    v, d = B.verdict_for("approach_label", None, docs=635, carried=635,
+                         present_rows=["carry-950"], register=_MAP_REGISTER,
+                         corpus="Dab")
+    assert v == B.SETTLED_BY_MAP
+    assert "635 of 635 carried as v1, awaiting the Dab map" in d
+    assert "carry-950 needs_mapping" in d
+
+
+def test_settled_by_map_holds_only_in_the_corpora_it_names():
+    for corpus in ("B", None):
+        v, _ = B.verdict_for("approach_label", None, docs=3, carried=3,
+                             present_rows=["carry-950"], register=_MAP_REGISTER,
+                             corpus=corpus)
+        assert v == "CARRIED", corpus
+
+
+def test_a_class_also_carried_by_a_row_without_the_map_is_carried():
+    v, _ = B.verdict_for("approach_label", None, docs=4, carried=4,
+                         present_rows=["carry-950", "carry-951"],
+                         register=_MAP_REGISTER, corpus="Dab")
+    assert v == "CARRIED"
+
+
+def test_a_partly_carried_class_is_not_settled_by_the_map():
+    v, d = B.verdict_for("approach_label", _row("no", targets=["a"], decided=["b"]),
+                         docs=10, carried=4, present_rows=["carry-950"],
+                         register=_MAP_REGISTER, corpus="Dab")
+    assert v == "CARRIED" and "the other 6: SUPERSEDED" in d
+
+
+def test_settled_by_map_is_listed_as_awaiting_and_the_corpus_is_not_done(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["subject"]) | {"v1_class": "subject"}])
+    rep = _write(tmp_path, "Dab", {"subject": 3, "approach_label": 2})
+    d = json.loads(rep.read_text())
+    d["whole_batch_round_trip"] = {"stored_as_v1_by_class": {"approach_label": 2}}
+    d["carried_as_v1"] = {"register_rows": ["carry-950"]}
+    rep.write_text(json.dumps(d))
+    reg = Path(tmp_path) / "register.json"
+    reg.write_text(json.dumps({"rows": list(_MAP_REGISTER.values())}))
+    rc = B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    assert rc == 1, "the map has not run: not at decided shape in this report"
+    assert ("1 v1 class(es) carried as v1 in this corpus; 1 settled by a dataset map, "
+            "awaiting it (approach_label 2 doc(s): awaiting the Dab map); 0 carried by "
+            "other register rows") in out
+    assert "CARRIED 0" not in out and "SETTLED_BY_MAP 1" in out

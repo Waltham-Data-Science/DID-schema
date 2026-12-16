@@ -1150,6 +1150,9 @@ NO_TARGET_DISSOLVED = "dissolved"      # nothing replaces it; final
 NO_TARGET_PASSTHROUGH = "passthrough"  # its decided target IS itself
 NO_TARGET_DISPUTED = "disputed"        # the record says two incompatible things
 NO_TARGET_UNRECORDED = "unrecorded"    # THE GAP -- no reason, no target
+# its home is a dataset map a decision line names ([a class only a dataset map
+# can settle is settled by the map], Jess Haley, 2026-12-15)
+NO_TARGET_SETTLED_BY_MAP = "settled_by_map"
 NO_TARGET_CARRIED = "carried"          # carried whole as v1, awaiting a v2 home
 
 NO_TARGET_REASON_LABEL = {
@@ -1161,6 +1164,9 @@ NO_TARGET_REASON_LABEL = {
         "DISPUTED -- the record states two incompatible dispositions",
     NO_TARGET_UNRECORDED:
         "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
+    NO_TARGET_SETTLED_BY_MAP:
+        "SETTLED BY A DATASET MAP -- no generic v2 target; a decision line names "
+        "the map as its home, and the run reports its documents as awaiting it",
     NO_TARGET_CARRIED:
         ("CARRIED WHOLE AS v1 by an awaiting_home carry register row -- no v2 "
          "home yet, not settled"),
@@ -1283,6 +1289,49 @@ def carried_whole_as_v1(v1_class, census=None):
             "census_denominator": CORPUS_CENSUS.denominator(census),
             "verdict": verdict, "why": why}
 
+
+
+# [a class only a dataset map can settle is settled by the map] (Jess Haley,
+# 2026-12-15, did_v2_go_forward_class_audit.md): a corpus class that only a
+# dataset map can settle, where a decision line names that map as its home,
+# counts as settled by the map, and the generic run reports its documents by id
+# as awaiting it. Read from the carry register: a class every whole-document
+# row of which carries `settled_by_map` {map, corpora}. The transcription cites
+# each row's own decision line by its tag, which check_decision_citations()
+# re-checks; a class with any whole-document row without the key is not
+# settled by a map, and keeps whatever else the ledger says of it.
+def _settled_by_map(path=None):
+    """{v1 class: (map, corpora, document, tag, row ids)} from the carry register."""
+    try:
+        with open(path or schema_paths.CARRY_REGISTER) as fh:
+            rows = json.load(fh).get("rows") or []
+    except (OSError, ValueError):
+        return {}
+    by_cls = {}
+    for r in rows:
+        if isinstance(r, dict) and r.get("scope", "document") == "document":
+            by_cls.setdefault(r.get("v1_class"), []).append(r)
+    out = {}
+    for cls, rs in by_cls.items():
+        sbm = [r.get("settled_by_map") for r in rs]
+        if cls in (None, "*") or not all(isinstance(v, dict) and v.get("map") for v in sbm):
+            continue
+        maps = sorted({v["map"] for v in sbm})
+        corpora = sorted({c for v in sbm for c in (v.get("corpora") or [])})
+        decs = sorted({((r.get("decision") or {}).get("document"),
+                        (r.get("decision") or {}).get("tag")) for r in rs})
+        out[cls] = (" and ".join(maps), corpora, decs[0][0], decs[0][1],
+                    [r.get("id") for r in rs])
+    return out
+
+
+SETTLED_BY_MAP = _settled_by_map()
+for _cn, (_map, _corpora, _doc, _tag, _ids) in SETTLED_BY_MAP.items():
+    NO_TARGET_BY_DECISION[_cn] = (
+        NO_TARGET_SETTLED_BY_MAP, _doc, f"[{_tag}]",
+        (f"SETTLED BY A DATASET MAP ([{_tag}]): its v2 home is {_map} "
+         f"({', '.join(_corpora)}); the generic run carries its documents as v1 "
+         f"({', '.join(_ids)}) and reports them by id as awaiting {_map}."))
 
 # class -> (targets, plan document, fragment on the sign-off line, the mapping
 #           sentence in the same document, one-line account)
@@ -3319,8 +3368,12 @@ def _summary(rows):
                 if not (r["targets"] or r["second_pass"] or r["decided_targets"])),
             "by_reason": {k: sum(1 for r in rows if r.get("no_target_reason") == k)
                           for k in (NO_TARGET_DISSOLVED, NO_TARGET_DISPUTED,
-                                    NO_TARGET_PASSTHROUGH, NO_TARGET_CARRIED,
+                                    NO_TARGET_PASSTHROUGH, NO_TARGET_SETTLED_BY_MAP,
+                                    NO_TARGET_CARRIED,
                                     NO_TARGET_UNRECORDED)},
+            "settled_by_map": sorted(
+                r["v1_class"] for r in rows
+                if r.get("no_target_reason") == NO_TARGET_SETTLED_BY_MAP),
             "target_gaps": sorted(r["v1_class"] for r in rows if r.get("target_gap")),
         },
         "decided_targets_from_signoff_transcription": sorted(
@@ -3382,6 +3435,11 @@ def _no_target_cell(r):
             # its tombstone was deleted: no v2 class, carried whole as v1
             return f"· **CARRIED AS v1** -- no v2 class, per `{doc}`"
         return "· **passes through as itself** by decision"
+    if reason == NO_TARGET_SETTLED_BY_MAP:
+        m = SETTLED_BY_MAP.get(r.get("v1_class"))
+        return "· **SETTLED BY A DATASET MAP** -- awaiting {}, per `{}`".format(
+            m[0] if m else "its map",
+            (r.get("no_target_signoff") or {}).get("document"))
     return "· ⚠ **NO TARGET AND NO DISSOLUTION RECORDED** -- a gap, not a decision"
 
 
@@ -3804,7 +3862,9 @@ def write_ledger(veta, v1, rows):
         "are **{dis} dissolved** (signed, final -- note a dissolution is a fact "
         "about the DECISION, so a row can carry one while its migrator still emits "
         "the class today), **{disp} DISPUTED**, **{pt} signed passthroughs** whose "
-        "decided target is the class itself, **{car} carried whole as v1** by an "
+        "decided target is the class itself, **{sbm} settled by a dataset map** "
+        "whose decision line names the map as the class's home, awaiting it{sbmlist}, "
+        "**{car} carried whole as v1** by an "
         "`awaiting_home` carry register row (no v2 home yet; see \"Carried whole "
         "as v1\" for each one's not done / deferred), and **{gap} with NO TARGET "
         "AND NO DISSOLUTION RECORDED**{gaplist}. Only the last is a missing record; the "
@@ -3818,6 +3878,10 @@ def write_ledger(veta, v1, rows):
             pt=s["no_target"]["by_reason"][NO_TARGET_PASSTHROUGH],
             car=s["no_target"]["by_reason"][NO_TARGET_CARRIED],
             gap=s["no_target"]["by_reason"][NO_TARGET_UNRECORDED],
+            sbm=s["no_target"]["by_reason"][NO_TARGET_SETTLED_BY_MAP],
+            sbmlist=(" (" + ", ".join(f"`{c}`"
+                                      for c in s["no_target"]["settled_by_map"]) + ")"
+                     if s["no_target"]["settled_by_map"] else ""),
             gaplist=(" (" + ", ".join(f"`{c}`"
                                       for c in s["no_target"]["target_gaps"]) + ")"
                      if s["no_target"]["target_gaps"] else "")),
@@ -4158,10 +4222,11 @@ def main():
               f"{os.path.relpath(LEDGER_JSON, SCHEMA_ROOT)} ({len(v1)} v1 classes"
               + (f", {s['gaps']} UNMAPPED" if s["gaps"] else "") + ")")
         nt = s["no_target"]
-        print('  no-target census: DENOMINATOR %d rows, %d naming no target -- %d dissolved, %d DISPUTED, %d carried whole as v1, %d GAP%s (+%d self-target passthroughs, which do name a target)'
+        print('  no-target census: DENOMINATOR %d rows, %d naming no target -- %d dissolved, %d DISPUTED, %d settled by a dataset map, %d carried whole as v1, %d GAP%s (+%d self-target passthroughs, which do name a target)'
               % (s["total"], nt["rows_naming_no_target"],
                  nt["by_reason"][NO_TARGET_DISSOLVED],
                  nt["by_reason"][NO_TARGET_DISPUTED],
+                 nt["by_reason"][NO_TARGET_SETTLED_BY_MAP],
                  nt["by_reason"][NO_TARGET_CARRIED],
                  nt["by_reason"][NO_TARGET_UNRECORDED],
                  (" (" + ", ".join(nt["target_gaps"]) + ")")
