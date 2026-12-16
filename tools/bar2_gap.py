@@ -95,6 +95,32 @@ VERDICT per (corpus, v1 class present in it)
                counts as settled by the map, and it is listed as awaiting that
                map. It is not at decided shape in this report (the map has not
                run), so a corpus holding one is not DONE here.
+  WAITS_FOR_DATASET  the class's carries are under rows carrying
+               `waits_for_dataset`: a decision keeps the class carried until a
+               dataset holds what its home needs (pyraview, carry-198). For
+               generic migration it is deferred under [corpora first] (Jess
+               Haley, 2026-12-11: "one that waits for a dataset gets its v2
+               home later") and its documents are reported by id; it is not at
+               decided shape, so a corpus holding one is not DONE here.
+  MALFORMED    every carried document of the class is under a `malformed` row
+               (input no writer produces) and the rest are at decided shape:
+               point (3) of [generic migration means every class is settled],
+               a document that does not migrate because it is malformed, is
+               reported by id with its reason. Not a failure kind; it is
+               counted under SETTLED v2 HOMES.
+
+CARRIES BY CLASS AND ROW (2026-12-16). A carry note names no class, so the
+rows that hold a class's carries used to be guessed from each row's own
+`v1_class`, and a carry-064 dependent ([dependents of a carried document
+carry]) read "no row names the class". DID-matlab's report now writes
+`carried_as_v1.class_rows` {class, row, count}, counting a carry-064 note under
+the rows of the document its edge names (B's 1,239 element_epochs under
+carry-062, their units' row). When it is there, a carried class takes the
+bucket of its rows (SETTLED_BY_MAP, then WAITS_FOR_DATASET, then MALFORMED)
+provided every carried document is under such a row and the rest are at
+decided shape; otherwise it is CARRIED with its rows listed. A report without
+it is read as before, except that rows that name the class and are malformed
+or wait for a dataset are taken as its rows.
 
 WHY CARRIED AND BATCH_PASS EXIST (2026-12-08). Until then the verdict was read
 from the ledger's per-document migrator emission alone. A class the migrator
@@ -231,6 +257,22 @@ SECOND_PASS = {
         "caveat": "B's presentations are carried (carry-109), so on B its "
                   "presentation is not there to join to.",
     },
+    "openminds": {
+        "emits": "strain entities (an `entity` of type strain, ids preserved) "
+                 "with their Species / GeneticStrainType fragments consumed into "
+                 "term assertions about the strain, and `backgroundStrain` as a "
+                 "`derived_from` relation (V_eta_entity_composition_plan.md sec. "
+                 "4; [openMINDS strain leftovers settled]); DID's pass 1 hands "
+                 "the unattached Strain documents on as v1 for this pass",
+        "assembler": "ndi.migrate.internal.strainAssembly (local.m)",
+        "e2e": "TestStrainAssembly, TestMigrateLocalEtaJHStrains: NDI-matlab run "
+               "49746852535 (JH, NDI-matlab V2 fe0454f2e, did-schema main "
+               "f131ff28, DID-matlab V2 930add40) read openminds_seen 8, "
+               "strains_assembled 3, fragments_consumed 5, fragments_retained 0, "
+               "strains_unplaced 0 (the condition Waltham-Data-Science/did-schema"
+               "#535's box ticks on, [settled-by-map covers distance and labels]).",
+        "caveat": "",
+    },
     "ensemble": {
         "emits": "member_of edges + a derived (times,ids) cache",
         "assembler": "ndi.migrate.internal.ensembleMembership",
@@ -325,15 +367,107 @@ def map_settlement(v1_class, corpus, present_rows, register):
         return None
     maps = []
     for r in own:
-        sbm = r.get("settled_by_map")
-        if not (isinstance(sbm, dict) and corpus in (sbm.get("corpora") or [])
-                and sbm.get("map")):
+        m = map_for(r, corpus)
+        if not m:
             return None
-        if sbm["map"] not in maps:
-            maps.append(sbm["map"])
+        if m not in maps:
+            maps.append(m)
     rows = "; ".join(f"{r['id']} {r.get('kind', '?')} [{(r.get('decision') or {}).get('tag', '')}]"
                      for r in own)
     return (" and ".join(maps), rows)
+
+
+def map_for(row, corpus):
+    """The dataset map a register row's `settled_by_map` names for CORPUS, or
+    None. The key is {map, corpora}, or a list of them when the row's
+    documents are settled by a different map in each corpus (carry-022's
+    treatments: the Dab map in Dab, the JH dataset map in JH)."""
+    sbm = (row or {}).get("settled_by_map")
+    for e in (sbm if isinstance(sbm, list) else [sbm]):
+        if (isinstance(e, dict) and e.get("map")
+                and corpus in (e.get("corpora") or [])):
+            return e["map"]
+    return None
+
+
+def row_accounting(rid, register, corpus):
+    """How generic migration's done accounts for the documents a carry row
+    holds in CORPUS: (bucket, text).
+
+      MALFORMED          kind `malformed` (input no writer produces): point (3)
+                         of [generic migration means every class is settled], a
+                         document that does not migrate and is reported by id
+      SETTLED_BY_MAP     `settled_by_map` names CORPUS ([a class only a dataset
+                         map can settle is settled by the map])
+      WAITS_FOR_DATASET  `waits_for_dataset`: a decision line keeps the class
+                         carried until a dataset holds what its home needs
+                         ([corpora first]: "one that waits for a dataset gets
+                         its v2 home later")
+      None               none of these: not accounted
+    """
+    r = register.get(rid)
+    if not r:
+        return (None, f"{rid or '(no row)'} (not in the register)")
+    tag = (r.get("decision") or {}).get("tag", "")
+    text = f"{rid} {r.get('kind', '?')}" + (f" [{tag}]" if tag else "")
+    if r.get("kind") == "malformed":
+        return ("MALFORMED", text)
+    m = map_for(r, corpus)
+    if m:
+        return (SETTLED_BY_MAP, f"{text}, awaiting {m}")
+    if r.get("waits_for_dataset"):
+        until = r["waits_for_dataset"].get("until", "")
+        return (WAITS_FOR_DATASET, f"{text}, waiting for a dataset: {until}")
+    return (None, text)
+
+
+def accounted_split(v1_class, row, docs, carried, batch, rows_n, present_rows,
+                    register, corpus):
+    """(verdict, detail) for a class whose carries the report counts by row
+    (`carried_as_v1.class_rows`, DID-matlab reportNote: a carry-064 note counts
+    under the rows of the document its edge names). Every carried document
+    must be under a row the done definition accounts for (row_accounting);
+    then the class takes the bucket of its rows (SETTLED_BY_MAP before
+    WAITS_FOR_DATASET before MALFORMED), provided the documents not carried
+    are at decided shape. A document stored as v1 with no note, or under a row
+    not accounted for, makes the class CARRIED, its rows listed."""
+    parts, kinds, unaccounted = [], set(), 0
+    known = all(n is not None for n in rows_n.values())
+    for rid, n in sorted(rows_n.items(), key=lambda kv: (-(kv[1] or 0), kv[0])):
+        b, text = row_accounting(rid, register, corpus)
+        parts.append(f"{text} x{n}" if n is not None else text)
+        if b:
+            kinds.add(b)
+        else:
+            unaccounted += n if n is not None else carried
+    unnoted = carried - sum(rows_n.values()) if known else 0
+    if unnoted > 0:
+        parts.append(f"{unnoted} stored as v1 with no carry note")
+        unaccounted += unnoted
+    held = "; ".join(parts)
+    rest = docs - carried
+    if unaccounted:
+        d = (f"{carried} of {docs} carried unchanged as v1 by the carry register, "
+             f"by row ({held}); {unaccounted} under no row the done definition "
+             f"accounts for")
+        if batch:
+            d += (f"; {batch} converted by a DID batch pass and rebuilt clean in "
+                  f"the round trip (shape NOT checked here)")
+        if rest - batch > 0 or (rest > 0 and batch):
+            v2, d2 = verdict_for(v1_class, row, rest, 0, batch, present_rows,
+                                 register, corpus)
+            d += f"; the other {rest}: {v2} -- {d2}"
+        return ("CARRIED", d)
+    bucket = next(k for k in (SETTLED_BY_MAP, WAITS_FOR_DATASET, "MALFORMED")
+                  if k in kinds)
+    d = f"{carried} of {docs} carried as v1, each under a row the done definition accounts for ({held})"
+    if rest > 0:
+        v2, d2 = verdict_for(v1_class, row, rest, 0, batch, present_rows,
+                             register, corpus)
+        if v2 != AT:
+            return (v2, f"{d2}; and {d}")
+        d += f"; the other {rest}: {v2} -- {d2}"
+    return (bucket, d)
 
 
 def corpus_split(v1_class, docs, carried, batch, present_rows, register):
@@ -359,7 +493,7 @@ def corpus_split(v1_class, docs, carried, batch, present_rows, register):
 
 
 def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
-                present_rows=None, register=None, corpus=None):
+                present_rows=None, register=None, corpus=None, class_rows=None):
     """Return (verdict, detail) for one v1 class using the ledger row and, when
     given, what the corpus did with it (`docs` in the census, `carried` stored as
     v1, `batch` compared after a batch pass).
@@ -373,6 +507,31 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
     if hb:
         return (hb["kind"], hb["why"])
     sp = next((v for k, v in SECOND_PASS.items() if norm(k) == nc), None)
+    if docs and carried and class_rows:
+        # the report says which rows hold this class's carries (DID-matlab
+        # reportNote .class_rows); a second-pass class keeps its overlay unless
+        # every document is carried under accounted rows
+        v, d = accounted_split(v1_class, row, docs, carried, batch, class_rows,
+                               present_rows, register or {}, corpus)
+        if not sp or (carried >= docs and v != "CARRIED"):
+            return (v, d)
+    elif docs and carried and class_rows is None and not sp:
+        # A report written before class_rows: the rows the report used that
+        # name the class are taken as its rows, counts not known. Used only
+        # when every such row is accounted for and one is malformed or waits
+        # for a dataset (a row for any class, `*`, is never taken as the
+        # class's: which class it held is not known).
+        nc_rows = [rid for rid in present_rows or []
+                   if norm((register or {}).get(rid, {}).get("v1_class", "")) == nc]
+        acc = [row_accounting(rid, register or {}, corpus)[0] for rid in nc_rows]
+        # rows that are all settled by a map keep the path below (unchanged
+        # since [a class only a dataset map can settle is settled by the map])
+        if nc_rows and all(acc) and any(a != SETTLED_BY_MAP for a in acc):
+            v, d = accounted_split(v1_class, row, docs, carried, batch,
+                                   {rid: None for rid in nc_rows}, present_rows,
+                                   register or {}, corpus)
+            return (v, d + " (rows read from the rows the report used that name "
+                           "the class: the report has no class_rows)")
     if sp and docs and carried >= docs and not batch:
         # Every document carried by rows that a dataset map settles in this
         # corpus: the map, not the second pass, is the class's home here (Jess
@@ -458,11 +617,20 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
 
 AT = "AT_DECIDED"
 SETTLED_BY_MAP = "SETTLED_BY_MAP"
+# WAITS_FOR_DATASET: carried by a row whose decision keeps the class carried
+# until a dataset holds what its home needs (`waits_for_dataset`); accounted
+# for generic migration by [corpora first], not at decided shape here.
+WAITS_FOR_DATASET = "WAITS_FOR_DATASET"
+# MALFORMED: every carried document under a `malformed` row and the rest at
+# decided shape. Point (3) of [generic migration means every class is
+# settled]: a document that does not migrate because it is malformed is
+# reported by id with its reason; it is not a class without a home. Not a
+# failure kind: it is printed, with its count, under SETTLED v2 HOMES.
 # SETTLED_BY_MAP is settled for generic migration, but not at decided shape in
 # a report taken before the map runs: the corpus is not DONE here while one
 # remains, and it is listed apart from CARRIED.
-FAIL_KINDS = ("CARRIED", SETTLED_BY_MAP, "BATCH_PASS", "SUPERSEDED", "HUSK",
-              "BRIDGE", "UNDECIDED")
+FAIL_KINDS = ("CARRIED", SETTLED_BY_MAP, WAITS_FOR_DATASET, "BATCH_PASS",
+              "SUPERSEDED", "HUSK", "BRIDGE", "UNDECIDED")
 
 
 ID_PATH = "(the v1 id)"
@@ -761,13 +929,18 @@ def merge_reports(reps, paths=None):
     layouts = [rep.get("layout") for rep in reps]
     layout = "flat" if all(lay == "flat" for lay in layouts) else next(
         (lay for lay in layouts if lay != "flat"), None)
-    carried, rows = {}, []
+    carried, rows, crows, any_crows = {}, [], {}, False
     for rep in reps:
         cav = rep.get("carried_as_v1") or {}
         carried = _sum_merge(carried, cav.get("by_class") or {})
         for r in cav.get("register_rows") or []:
             if r not in rows:
                 rows.append(r)
+        if "class_rows" in cav:
+            any_crows = True
+            for e in _entries(cav.get("class_rows")):
+                k = (e.get("class") or "", e.get("row") or "")
+                crows[k] = crows.get(k, 0) + (e.get("count") or 0)
     out = {
         "corpus": _report_name(reps[0], paths[0] or "x-summary.json"),
         "quarantine_count": quar,
@@ -776,6 +949,11 @@ def merge_reports(reps, paths=None):
         "source_census": {"total": total, "by_class": census},
         "carried_as_v1": {"by_class": carried, "register_rows": rows},
     }
+    # a shard without the field does not report its rows: the corpus's rows
+    # are then not known (Operating Rule 5), and none are given
+    if any_crows and all("class_rows" in (rep.get("carried_as_v1") or {}) for rep in reps):
+        out["carried_as_v1"]["class_rows"] = [
+            {"class": c, "row": r, "count": n} for (c, r), n in sorted(crows.items())]
     if layout is not None:
         out["layout"] = layout
     rt = _merge_round_trips([rep.get("whole_batch_round_trip") for rep in reps])
@@ -831,17 +1009,34 @@ def group_reports(paths):
     return corpora, skipped
 
 
+def class_rows_of(cav):
+    """{normalised class: {row: notes}} from a report's
+    `carried_as_v1.class_rows` (DID-matlab reportNote, a list of {class, row,
+    count}; one entry is written as an object), or None when the report has
+    none (a report written before it: the rows are then guessed from the
+    rows' own v1_class, as before)."""
+    if "class_rows" not in (cav or {}):
+        return None
+    out = {}
+    for e in _entries(cav.get("class_rows")):
+        c = out.setdefault(norm(e.get("class") or ""), {})
+        c[e.get("row") or ""] = c.get(e.get("row") or "", 0) + (e.get("count") or 0)
+    return out
+
+
 def corpus_counts(rep):
-    """(carried by class, batch-pass by class, carry rows used), normalised.
-    Carried is the round trip's `stored_as_v1_by_class` (measured), else the
-    report's `carried_as_v1.by_class`."""
+    """(carried by class, batch-pass by class, carry rows used, class rows),
+    normalised. Carried is the round trip's `stored_as_v1_by_class`
+    (measured), else the report's `carried_as_v1.by_class`. Class rows is
+    class_rows_of() (None when not reported)."""
     rt = rep.get("whole_batch_round_trip") or {}
     cav = rep.get("carried_as_v1") or {}
     carried = rt.get("stored_as_v1_by_class")
     if carried is None:
         carried = cav.get("by_class") or {}
     batch = rt.get("compared_after_batch_pass_by_class") or {}
-    return by_norm(carried), by_norm(batch), cav.get("register_rows") or []
+    return (by_norm(carried), by_norm(batch), cav.get("register_rows") or [],
+            class_rows_of(cav))
 
 
 def run(roots, ledger_path=LEDGER, only=None, verbose=False,
@@ -907,13 +1102,15 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
             generic = "NOT MEASURED"
         print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless + flat "
               f"layout): {generic}")
-        buckets = {AT: [], "SECOND_PASS": [], **{k: [] for k in FAIL_KINDS}}
-        carried_n, batch_n, rows_used = corpus_counts(rep)
+        buckets = {AT: [], "SECOND_PASS": [], "MALFORMED": [],
+                   **{k: [] for k in FAIL_KINDS}}
+        carried_n, batch_n, rows_used, class_rows = corpus_counts(rep)
         for c in present:
             row = ledger_norm.get(norm(c))
             v, detail = verdict_for(c, row, census[c], carried_n.get(norm(c), 0),
                                     batch_n.get(norm(c), 0), rows_used, register,
-                                    corpus=corpus)
+                                    corpus=corpus,
+                                    class_rows=(class_rows or {}).get(norm(c)))
             name = row["v1_class"] if row else c   # readable name when matched
             buckets.setdefault(v, []).append((name, census[c], detail))
         # SETTLED v2 HOMES: point (2) of generic migration's done ([generic
@@ -922,12 +1119,18 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         # Reported; not folded into the GENERIC MIGRATION verdict above, whose
         # point (2) is tracked in Waltham-Data-Science/did-schema#535.
         sbm, car = buckets[SETTLED_BY_MAP], buckets["CARRIED"]
+        wfd, mal = buckets[WAITS_FOR_DATASET], buckets["MALFORMED"]
         print(f"  SETTLED v2 HOMES (generic migration point 2): "
-              f"{len(sbm) + len(car)} v1 class(es) carried as v1 in this corpus; "
+              f"{len(sbm) + len(car) + len(wfd) + len(mal)} v1 class(es) carried "
+              f"as v1 in this corpus; "
               f"{len(sbm)} settled by a dataset map, awaiting it"
               + (" (" + "; ".join(f"{c} {n} doc(s): awaiting "
-                                  + d.split("awaiting ", 1)[1].split(":", 1)[0]
+                                  + d.split("awaiting ", 1)[1].split(":", 1)[0].split(")", 1)[0]
                                   for c, n, d in sbm) + ")" if sbm else "")
+              + f"; {len(wfd)} waiting for a dataset ([corpora first])"
+              + (" (" + ", ".join(c for c, _, _ in wfd) + ")" if wfd else "")
+              + f"; {len(mal)} carried only as malformed, reported by id (point 3)"
+              + (" (" + ", ".join(c for c, _, _ in mal) + ")" if mal else "")
               + f"; {len(car)} carried by other register rows (CARRIED below; "
                 "whether each has a settled home is not judged here). Reported, "
                 "not folded into the GENERIC MIGRATION verdict (did-schema#535)")
@@ -951,7 +1154,7 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         else:
             verdict = "NOT DONE"
         print(f"  ==> corpus {corpus} (integrity + every class at decided shape): {verdict}")
-        for k in (*FAIL_KINDS, "SECOND_PASS"):
+        for k in (*FAIL_KINDS, "MALFORMED", "SECOND_PASS"):
             for c, n, detail in buckets[k]:
                 print(f"      {k:11s} {c:44s} {n:>8} doc(s)  {detail}")
         if verbose:
