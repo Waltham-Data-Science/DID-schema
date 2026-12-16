@@ -1425,11 +1425,25 @@ def _settled_by_map(path=None):
             by_cls.setdefault(r.get("v1_class"), []).append(r)
     out = {}
     for cls, rs in by_cls.items():
+        # `settled_by_map` is {map, corpora} or a list of them (one map per
+        # corpus). An entry that names its `basis` transcribes, for the
+        # documents that row carries in the named corpora, the decision lines
+        # that name that dataset's map (the 2026-12-16 corpus carries round:
+        # carry-191's one Dab archive, carry-034's JH groups); it does not say
+        # that the whole CLASS has no home but the map, which is what this
+        # ledger records. Only a class whose rows all carry the key without a
+        # `basis` (the class-level form of [a class only a dataset map can
+        # settle is settled by the map] and [settled-by-map covers distance
+        # and labels]) is settled by a map here; bar2_gap.py reads both forms
+        # per corpus.
         sbm = [r.get("settled_by_map") for r in rs]
-        if cls in (None, "*") or not all(isinstance(v, dict) and v.get("map") for v in sbm):
+        sbm = [v if isinstance(v, list) and v else [v] for v in sbm]
+        if cls in (None, "*") or not all(isinstance(e, dict) and e.get("map")
+                                         and "basis" not in e
+                                         for v in sbm for e in v):
             continue
-        maps = sorted({v["map"] for v in sbm})
-        corpora = sorted({c for v in sbm for c in (v.get("corpora") or [])})
+        maps = sorted({e["map"] for v in sbm for e in v})
+        corpora = sorted({c for v in sbm for e in v for c in (e.get("corpora") or [])})
         decs = sorted({((r.get("decision") or {}).get("document"),
                         (r.get("decision") or {}).get("tag")) for r in rs})
         out[cls] = (" and ".join(maps), corpora, decs[0][0], decs[0][1],
