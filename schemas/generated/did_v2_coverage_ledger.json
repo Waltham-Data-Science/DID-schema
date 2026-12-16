@@ -825,9 +825,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1447,
+          "accepted_lines": 1449,
           "accepted_lines_by_kind": {
-            "Decided by": 1327,
+            "Decided by": 1329,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10294,6 +10294,22 @@
               "tag": "no layout rewrite pass",
               "date": "2026-12-16",
               "anchor": "Decided by Jess Haley, 2026-12-16 [no layout rewrite pass]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3324,
+              "kind": "Decided by",
+              "tag": "eye opening is timed",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [eye opening is timed]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3326,
+              "kind": "Decided by",
+              "tag": "an unlabelled unit is a group",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [an unlabelled unit is a"
             },
             {
               "document": "did_v2_image_model_plan.md",
