@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T02:08:34Z",
+    "fetched_at": "2026-12-16T02:45:10Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -66,9 +66,9 @@
         },
         "vh-lab/did-matlab#661": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T02:44:20Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Lightsheet store body: NGFF name, type and .zattrs checksum out of notes, into the migration report"
         },
         "vh-lab/ndi-matlab#1018": {
@@ -185,9 +185,9 @@
         },
         "vh-lab/ndi-matlab#1416": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T02:44:22Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "lightsheetPyramid: read the NGFF name and type from the store's .zattrs, not from notes"
         },
         "vh-lab/ndi-matlab#1421": {
@@ -371,6 +371,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Switch-window read-throughs still in DID-matlab and NDI-matlab V2: a list"
+        },
+        "waltham-data-science/did-schema#565": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-16T02:32:07Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Remove the configuration shape: writers, tests and the six retired configuration classes"
         },
         "waltham-data-science/did-schema#569": {
             "author": "jesshaley",
