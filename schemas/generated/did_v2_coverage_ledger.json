@@ -834,9 +834,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1438,
+          "accepted_lines": 1439,
           "accepted_lines_by_kind": {
-            "Decided by": 1318,
+            "Decided by": 1319,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10239,6 +10239,14 @@
               "tag": "not migrated by decision is accounted",
               "date": "2026-12-16",
               "anchor": "Decided by Jess Haley, 2026-12-16 [not migrated by decision"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3306,
+              "kind": "Decided by",
+              "tag": "questions are about meaning",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [questions are about"
             },
             {
               "document": "did_v2_image_model_plan.md",
