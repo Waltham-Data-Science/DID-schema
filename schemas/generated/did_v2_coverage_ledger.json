@@ -825,9 +825,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1442,
+          "accepted_lines": 1444,
           "accepted_lines_by_kind": {
-            "Decided by": 1322,
+            "Decided by": 1324,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10254,6 +10254,22 @@
               "tag": "a series of counts is one block",
               "date": "2026-12-16",
               "anchor": "Decided by Jess Haley, 2026-12-16 [a series of counts is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3314,
+              "kind": "Decided by",
+              "tag": "contrast sensitivity is its calculator's shape",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [contrast sensitivity is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3316,
+              "kind": "Decided by",
+              "tag": "receptive field result declared",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [receptive field result"
             },
             {
               "document": "did_v2_image_model_plan.md",
