@@ -182,14 +182,17 @@ COUNTERS = (
 )
 
 def _carried_as_v1():
-    """The v1 classes carried whole as v1 by decision (tools/veta_record.py)."""
+    """The v1 classes carried whole as v1 by decision: the carry register's
+    `awaiting_home` whole-document rows whose `when` says always
+    (tools/veta_record.py carried_as_v1; [the carry register lists v1
+    passthroughs], Jess Haley, 2026-12-15)."""
     import importlib.util
     spec = importlib.util.spec_from_file_location(
         "_veta_record", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      "veta_record.py"))
     rec = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rec)
-    return set(rec.CARRIED_AS_V1)
+    return set(rec.carried_as_v1())
 
 
 #: The ordered class-level causes. ORDER IS PART OF THE ANSWER: a phase-8
@@ -202,7 +205,8 @@ UNRESOLVED_CAUSES = (
      "no schema survives to compare against, and that is correct")),
     ("carried_as_v1",
      ("CARRIED WHOLE AS v1 by decision: its tombstone was deleted and it has no "
-     "v2 class (tools/veta_record.py CARRIED_AS_V1; [carried v1 validates "
+     "v2 class (the carry register's awaiting_home rows that say always, "
+     "tools/veta_record.py carried_as_v1; [carried v1 validates "
      "against NDI templates], Jess Haley, 2026-10-27)")),
     ("folds_to_target",
      "FOLDS into differently-named target(s) named by the migration-target map"),

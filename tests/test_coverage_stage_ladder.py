@@ -243,10 +243,12 @@ def check_the_ladder_still_discriminates(rows):
 def _carried_as_v1(r):
     """The one other recorded reason a rung may be `n/a`: the class is CARRIED
     WHOLE AS v1 by decision ([carried v1 validates against NDI templates],
-    Jess Haley, 2026-10-27). Only a class in tools/veta_record.py CARRIED_AS_V1,
+    Jess Haley, 2026-10-27). Only a class the carry register carries whole as v1
+    (tools/veta_record.py carried_as_v1, [the carry register lists v1
+    passthroughs], Jess Haley, 2026-12-15),
     recorded as a decided passthrough with no decided target AND a citation --
     never an empty list alone."""
-    return (r["v1_class"] in _veta_record().CARRIED_AS_V1
+    return (r["v1_class"] in _veta_record().carried_as_v1()
             and r.get("no_target_reason") == "passthrough"
             and not r.get("decided_targets")
             and bool(r.get("no_target_signoff")))
@@ -721,14 +723,19 @@ class TestTheCommittedLedger(unittest.TestCase):
         # and `imageROI`. Nothing is built for either: no migrator, no
         # noMigratorCarryRows row (DID-matlab quarantines them), no target. 0 in
         # all six corpora; carry-or-quarantine and the home are did-schema #548.
+        # 12 -> 15 on 2026-12-15: `imageCollection`, `projectvar` and
+        # `stimulus_parameter_table` came back ([the carry register lists v1
+        # passthroughs], Jess Haley): carried whole as v1 is not a settled
+        # disposition, so nothing excuses the empty rungs; the ledger reports
+        # each as deferred (no corpus holds one).
         self.assertEqual(cap["genuinely_untouched_rows"], [
             "animalsubject", "calculator",
             "demoNDISeries", "demoNDISeriesMixed",
-            "hartley_reverse_correlation",
+            "hartley_reverse_correlation", "imageCollection",
             "imageFieldRegistration", "imageROI",
-            "imageStack_parameters", "mock",
+            "imageStack_parameters", "mock", "projectvar",
             "reverse_correlation", "speed_tuning_bootstrap",
-            "speedtuning_bootstrap_calc"])
+            "speedtuning_bootstrap_calc", "stimulus_parameter_table"])
 
     def test_a_signed_dissolution_is_not_counted_as_untouched(self):
         # The rows that separate "nothing built" from "nothing known".
@@ -748,9 +755,14 @@ class TestTheCommittedLedger(unittest.TestCase):
         # `+migrators/ngrid.m`, whose whole job was to carry a standalone
         # `ngrid` (carry-123); `did2.convert.noMigratorCarryRows` now carries
         # it, so no migrator is built for it, by decision.
+        # 2026-12-15: the three LEFT ([the carry register lists v1
+        # passthroughs], Jess Haley, did_v2_go_forward_class_audit.md, which
+        # deletes CARRIED_AS_V1): a class carried whole as v1 awaits its v2
+        # home ([generic migration means every class is settled]) and is no
+        # longer excused by a recorded passthrough; it is reported not done /
+        # deferred instead, and nothing is built for it, so it is untouched.
         self.assertEqual(cap["nothing_built_but_excused_rows"],
-                         ["imageCollection", "ngrid", "projectvar",
-                          "stimulus_parameter_table", "stimulus_response",
+                         ["ngrid", "stimulus_response",
                           "stimulus_response_scalar_parameters"])
         for name in cap["nothing_built_but_excused_rows"]:
             self.assertNotIn(name, cap["genuinely_untouched_rows"])
@@ -1267,7 +1279,10 @@ class TestMutationsRedden(unittest.TestCase):
         # `document`, the flat switch)
         # 12 since 2026-12-12: the lock's NDI main gained `imageFieldRegistration`
         # and `imageROI` (did-schema #546, #548)
-        self.assertEqual(rollup["capped"]["genuinely_untouched"], 12,
+        # 15 since 2026-12-15: `imageCollection`, `projectvar` and
+        # `stimulus_parameter_table` are no longer excused as decided
+        # passthroughs ([the carry register lists v1 passthroughs], Jess Haley)
+        self.assertEqual(rollup["capped"]["genuinely_untouched"], 15,
                          "precondition: eight rows have nothing built and "
                          "nothing excused. Nine until `generic_file` was "
                          "credited to did2.convert.foldGenericFiles (OPEN_WORK "
