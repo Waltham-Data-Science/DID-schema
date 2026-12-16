@@ -812,9 +812,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1420,
+          "accepted_lines": 1421,
           "accepted_lines_by_kind": {
-            "Decided by": 1300,
+            "Decided by": 1301,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10078,13 +10078,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3216,
               "kind": "Decided by",
+              "tag": "notes are not storage covers every notes field",
+              "date": "2026-12-15",
+              "anchor": "Decided by Jess Haley, 2026-12-15 [notes are not storage"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3218,
+              "kind": "Decided by",
               "tag": "median filter is Wikidata's",
               "date": "2026-12-15",
               "anchor": "Decided by Jess Haley, 2026-12-15 [median filter is"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3218,
+              "line": 3220,
               "kind": "Decided by",
               "tag": "imageROI and imageFieldRegistration carry as v1",
               "date": "2026-12-15",

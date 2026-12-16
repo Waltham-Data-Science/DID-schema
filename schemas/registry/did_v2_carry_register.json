@@ -3297,17 +3297,17 @@
       "fields": [
         "pyramid_name"
       ],
-      "when": "a migrated lightsheet pyramid that names a source file (`source_file_id`) and states its NGFF multiscales name: the observation converts, and the name is held in the migration report's carried fields until DID-matlab's batch pass did2.convert.foldGenericFiles writes it into the description of the source's store body and removes it from the report; it stays there when no store body is made (the source record is carried as v1, or the fold is refused). It rode in the observation's notes after a separator until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "when": "a migrated lightsheet pyramid that states its NGFF multiscales name, with or without a source file (`source_file_id`): the observation converts, and the name is held in the migration report's carried fields, and only there; it is a copy of the store's own `.zattrs` `multiscales[0].name`, which the store body points at by location. DID-matlab's batch pass did2.convert.foldGenericFiles wrote it into the store body's notes (and before that it rode in the observation's notes after a separator) until [notes are not storage] (Jess Haley, 2026-12-11) and [notes are not storage covers every notes field] (Jess Haley, 2026-12-15)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "notes are not storage"
+        "tag": "notes are not storage covers every notes field"
       },
       "homes": [
-        "the description of the pyramid's store body (an opaque_body of the observation), written by the batch pass"
+        "the migration report's carried fields; NDI-matlab +vintage/lightsheetPyramid.m reads it from the store's `.zattrs`, at the location the store body records"
       ],
-      "decides": "whether the store body is made, which needs the pyramid's source record in the batch",
-      "resolved_by": "did2.convert.foldGenericFiles, with the source record in the batch",
+      "decides": "whether a dataset needs the NGFF multiscales name as a field of its own, beside the store's `.zattrs`",
+      "resolved_by": "a dataset import that needs the NGFF multiscales name stored in a document",
       "kind_basis": "decided",
       "scope": "field"
     },
@@ -3317,17 +3317,17 @@
       "fields": [
         "pyramid_type"
       ],
-      "when": "a migrated lightsheet pyramid that names a source file (`source_file_id`) and states its NGFF multiscales type: the observation converts, and the type is held in the migration report's carried fields until DID-matlab's batch pass did2.convert.foldGenericFiles writes it into the description of the source's store body and removes it from the report; it stays there when no store body is made (the source record is carried as v1, or the fold is refused). It rode in the observation's notes after a separator until [notes are not storage] (Jess Haley, 2026-12-11)",
+      "when": "a migrated lightsheet pyramid that states its NGFF multiscales type, with or without a source file (`source_file_id`): the observation converts, and the type is held in the migration report's carried fields, and only there; it is a copy of the store's own `.zattrs` `multiscales[0].type`, which the store body points at by location. DID-matlab's batch pass did2.convert.foldGenericFiles wrote it into the store body's notes (and before that it rode in the observation's notes after a separator) until [notes are not storage] (Jess Haley, 2026-12-11) and [notes are not storage covers every notes field] (Jess Haley, 2026-12-15)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
-        "tag": "notes are not storage"
+        "tag": "notes are not storage covers every notes field"
       },
       "homes": [
-        "the description of the pyramid's store body (an opaque_body of the observation), written by the batch pass"
+        "the migration report's carried fields; NDI-matlab +vintage/lightsheetPyramid.m reads it from the store's `.zattrs`, at the location the store body records"
       ],
-      "decides": "whether the store body is made, which needs the pyramid's source record in the batch",
-      "resolved_by": "did2.convert.foldGenericFiles, with the source record in the batch",
+      "decides": "whether a dataset needs the NGFF multiscales type as a field of its own, beside the store's `.zattrs`",
+      "resolved_by": "a dataset import that needs the NGFF multiscales type stored in a document",
       "kind_basis": "decided",
       "scope": "field"
     },
@@ -3420,6 +3420,46 @@
       "issue": "Waltham-Data-Science/did-schema#414",
       "home": "none: given when a dataset holds one ([corpora first])",
       "kind_basis": "proposed"
+    },
+    {
+      "id": "carry-216",
+      "v1_class": "fileReference",
+      "fields": [
+        "checksum"
+      ],
+      "when": "a lightsheet pyramid's source `fileReference` folded by DID-matlab's batch pass did2.convert.foldGenericFiles into the pyramid's store body (an opaque_body that keeps the record's id) with a non-empty `checksum`: the body converts, and the v1 checksum is held in the migration report's carried fields. For an OME-Zarr store, ndi.fun.doc.lightsheet.makeSourceFile computes it over the store's `.zattrs` file only, so it is not the body's `content_hash`; the store body's notes may say so in prose. It was written into the store body's notes until [notes are not storage covers every notes field] (Jess Haley, 2026-12-15)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage covers every notes field"
+      },
+      "homes": [
+        "the migration report's carried fields"
+      ],
+      "decides": "whether a checksum of a store's `.zattrs` file needs a field of its own (it is not a `content_hash`)",
+      "resolved_by": "a dataset import that needs the source record's checksum stored in a document",
+      "kind_basis": "decided",
+      "scope": "field"
+    },
+    {
+      "id": "carry-217",
+      "v1_class": "fileReference",
+      "fields": [
+        "checksumAlgorithm"
+      ],
+      "when": "a lightsheet pyramid's source `fileReference` folded by DID-matlab's batch pass did2.convert.foldGenericFiles into the pyramid's store body (an opaque_body that keeps the record's id) with a non-empty `checksum`: the body converts, and the v1 checksum algorithm, when the record names one, is held in the migration report's carried fields. For an OME-Zarr store, ndi.fun.doc.lightsheet.makeSourceFile computes it over the store's `.zattrs` file only, so it is not the body's `content_hash`; the store body's notes may say so in prose. It was written into the store body's notes until [notes are not storage covers every notes field] (Jess Haley, 2026-12-15)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "notes are not storage covers every notes field"
+      },
+      "homes": [
+        "the migration report's carried fields"
+      ],
+      "decides": "whether a checksum of a store's `.zattrs` file needs a field of its own (it is not a `content_hash`)",
+      "resolved_by": "a dataset import that needs the source record's checksum algorithm stored in a document",
+      "kind_basis": "decided",
+      "scope": "field"
     },
     {
       "id": "carry-218",

@@ -384,7 +384,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1420 decision line(s) accepted, 2 rejected; 68 cited by a class, 1352 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1421 decision line(s) accepted, 2 rejected; 68 cited by a class, 1353 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1544,8 +1544,9 @@ field). If one decides a class's disposition, that class should cite it.
 - idQuery for lookups that may see v1 ids. "Decided by Jess Haley, 2026-12-15 [idQuery for lookups that" (did_v2_go_forward_class_audit.md:3210).
 - no nested v2 governs stored documents. "Decided by Jess Haley, 2026-12-15 [no nested v2 governs" (did_v2_go_forward_class_audit.md:3212).
 - element_epoch decided targets. "Decided by Jess Haley, 2026-12-15 [element_epoch decided" (did_v2_go_forward_class_audit.md:3214).
-- median filter is Wikidata's. "Decided by Jess Haley, 2026-12-15 [median filter is" (did_v2_go_forward_class_audit.md:3216).
-- imageROI and imageFieldRegistration carry as v1. "Decided by Jess Haley, 2026-12-15 [imageROI and" (did_v2_go_forward_class_audit.md:3218).
+- notes are not storage covers every notes field. "Decided by Jess Haley, 2026-12-15 [notes are not storage" (did_v2_go_forward_class_audit.md:3216).
+- median filter is Wikidata's. "Decided by Jess Haley, 2026-12-15 [median filter is" (did_v2_go_forward_class_audit.md:3218).
+- imageROI and imageFieldRegistration carry as v1. "Decided by Jess Haley, 2026-12-15 [imageROI and" (did_v2_go_forward_class_audit.md:3220).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
