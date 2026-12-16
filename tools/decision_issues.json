@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-15T21:53:59Z",
+    "fetched_at": "2026-12-16T01:05:25Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -59,10 +59,17 @@
         },
         "vh-lab/did-matlab#660": {
             "author": "jesshaley",
+            "closed_at": "2026-12-15T23:50:07Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "A migrated calculation with no v1 app block writes no software"
+        },
+        "vh-lab/did-matlab#661": {
+            "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
-            "title": "A migrated calculation with no v1 app block writes no software"
+            "title": "Lightsheet store body: NGFF name, type and .zattrs checksum out of notes, into the migration report"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -168,6 +175,27 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Dab tetanus method parameters: register frequency and duration terms (did-schema #89)"
+        },
+        "vh-lab/ndi-matlab#1415": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-15T22:49:53Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Haley import: lawn detection methods as standalone method documents"
+        },
+        "vh-lab/ndi-matlab#1416": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "lightsheetPyramid: read the NGFF name and type from the store's .zattrs, not from notes"
+        },
+        "vh-lab/ndi-matlab#1421": {
+            "author": "jesshaley",
+            "closed_at": "2026-12-16T00:02:34Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Cite [idQuery for lookups that may see v1 ids] in ndi.v2.idQuery's help"
         },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
@@ -329,6 +357,20 @@
             "state": "open",
             "state_reason": "reopened",
             "title": "Generic migration: every v1 class gets a settled v2 home, every v2 class defensible"
+        },
+        "waltham-data-science/did-schema#556": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Switch-window read-throughs still in DID-matlab and NDI-matlab V2: a list"
+        },
+        "waltham-data-science/did-schema#569": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Rewrite the in-memory nested working shapes flat (DID did2.build rule checks, NDI second pass, pipeline readers)"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
