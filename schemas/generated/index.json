@@ -246,7 +246,7 @@
         {
             "class_name": "count",
             "family": "value",
-            "class_version": "1.0.0",
+            "class_version": "1.1.0",
             "superclasses": [
                 "value"
             ],
