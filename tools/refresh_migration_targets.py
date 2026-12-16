@@ -103,6 +103,14 @@ the existing one, nothing is removed, and the unresolved sites are printed so a
 human can close them. A partial row can gain a target it provably emits without
 ever losing one this tool merely failed to see.
 
+ONE NARROWER CASE: a site whose CLASS is a literal and whose VALUE KIND alone is
+not (`treatment.m` passes `'manipulation'` with `'ValueKind', kind`, the kind
+read from the term registry) can only emit `<class> + <kind>`. When every
+unresolved site of a row is such a site, every other write was enumerated, so
+the row drops a name that is neither derived nor of that form (a stale
+`relative_time_reference`), keeps any `<class> + <kind>` it had, and records
+the classes as `target_completeness.open_value_kinds`.
+
 Run with no arguments to print the diff and write. `--check` prints the diff and
 exits non-zero if anything would change (for CI). `--dry-run` prints only.
 """
@@ -263,6 +271,13 @@ DYN = "dyn"
 # the `observation + intensity` spelling.
 STMT = "stmt"
 VARARG = ("varargin",)
+# A STATEMENT WHOSE CLASS IS KNOWN AND WHOSE VALUE KIND IS NOT. `treatment.m`
+# passes `'ValueKind', kind`, where `kind` is read from the term registry's
+# `number_unit` (termNumberKind -> jSourceUnit): the class is the literal
+# 'manipulation', only the kind is data. The site is still UNRESOLVED, but it
+# can only ever emit `manipulation + <kind>`, so it is carried as
+# (OPEN, class, site) and lets a PARTIAL row drop a name no site can produce.
+OPEN = "open_kind"
 
 
 def _top_level_args(text, code, open_paren):
@@ -702,6 +717,10 @@ class Analyser:
         self._fn_cache = {}
         self._import_cache = {}
         self._locals_cache = {}
+        # class -> sorted statement classes whose value kind is unread, set by
+        # targets_for when EVERY unresolved site of the row is such a site
+        # (None otherwise)
+        self.open_kinds = {}
 
     def imports(self, path):
         if path not in self._import_cache:
@@ -890,10 +909,16 @@ class Analyser:
                     if kv is not None:
                         kinds_ = _kind_syms(kv, func, lits, murky)
                         if any(k[0] == DYN for k in kinds_):
-                            unresolved.append(
-                                (f"value kind `{kv.strip()[:40]}` passed to `{callee.name}` is not a literal",
-                                 where))
+                            site = (f"value kind `{kv.strip()[:40]}` passed to `{callee.name}` is not a literal",
+                                    where)
+                            unresolved.append(site)
                             kinds_ = [k for k in kinds_ if k[0] != DYN]
+                            # the class half is known when every class symbol
+                            # is a literal: the site emits `<class> + <kind>`
+                            # and nothing else
+                            if classes_ and all(c[0] == LIT for c in classes_):
+                                for c in classes_:
+                                    out.add((OPEN, c[1], site))
                     elif "varargin" in func.params and any(
                             a.strip().endswith("varargin{:}") for a in args):
                         kinds_ = [VARARG]
@@ -922,9 +947,15 @@ class Analyser:
         if not fns:
             return set(), [], True, path
         syms, unresolved = self.analyse(fns[0], pkg, frozenset())
+        unresolved = list(unresolved)
         names = set()
+        open_classes, open_sites = set(), set()
         for sym in syms:
             kind, val = sym[0], sym[1]
+            if kind == OPEN:
+                open_classes.add(val)
+                open_sites.add(sym[2])
+                continue
             if kind == LIT:
                 # Every name in the #88 spelling: a leaf name an older idiom
                 # (or did2.build's leaf-name form) wrote is the same document
@@ -984,6 +1015,11 @@ class Analyser:
                      "indistinguishable -- no claim made"), _rel(path)))
             elif self._returns_source(fns[0]) and (cls in self.veta or cls in COV.KNOWN_NON_VETA):
                 names = {cls}
+        # EVERY unresolved site is a known class with an unread value kind:
+        # the emitted set is the derived names plus `<class> + <some kind>`.
+        self.open_kinds[cls] = (sorted(open_classes)
+                                if unresolved and set(unresolved) <= open_sites
+                                else None)
         return names, unresolved, not names or names == {cls}, path
 
     def _returns_source(self, func):
@@ -998,6 +1034,25 @@ class Analyser:
             if lhs in outs and re.search(r"(?<![\w.])preBody(?![\w])", text[eq + 1:]):
                 return True
         return False
+
+
+def _open_kind_match(name, open_classes):
+    """True when NAME is `<class>` or `<class> + <kind>` for an open class."""
+    return any(name == c or name.startswith(c + " + ") for c in open_classes)
+
+
+def partial_targets(existing, derived, open_kinds):
+    """The new `targets` of a PARTIAL row, existing order kept.
+
+    OPEN_KINDS None: the derived set is unioned in and nothing is removed.
+    Otherwise (every unread site is a value kind of a class in OPEN_KINDS) a
+    name survives only when it is derived or `<class>` / `<class> + <kind>`."""
+    if open_kinds is None:
+        kept = list(existing)
+    else:
+        kept = [t for t in existing
+                if t in derived or _open_kind_match(t, open_kinds)]
+    return kept + [t for t in sorted(derived) if t not in kept]
 
 
 def _rel(path):
@@ -1054,11 +1109,23 @@ def refresh(write=True, out=sys.stdout):
             t = COV.compose_target(t)
             if t not in existing:
                 existing.append(t)
-        if unresolved:
+        open_kinds = an.open_kinds.get(cls)
+        if unresolved and open_kinds:
+            # PARTIAL, BUT ONLY IN A VALUE KIND: every document_class write
+            # resolved except the kind of a statement whose class is a
+            # literal. A name that is neither derived nor `<class>` /
+            # `<class> + <kind>` for such a class is one no site can produce
+            # -- positive evidence from enumerated code -- so it is dropped;
+            # a name such a site could produce is kept (absence is not
+            # evidence, operating rule 3).
+            n_partial += 1
+            new = partial_targets(existing, derived, open_kinds)
+            partial_report.append((cls, sorted(set(unresolved))))
+        elif unresolved:
             # PARTIAL: a class name this tool could not read. Absence is not
             # evidence (operating rule 3), so the row can only GAIN.
             n_partial += 1
-            new = existing + [t for t in sorted(derived) if t not in existing]
+            new = partial_targets(existing, derived, None)
             partial_report.append((cls, sorted(set(unresolved))))
         elif carries:
             # CARRY-FORWARD: nothing is minted, measured rather than merely
@@ -1079,7 +1146,8 @@ def refresh(write=True, out=sys.stdout):
             new = ([t for t in existing if t in derived]
                    + [t for t in sorted(derived) if t not in existing])
         if new != original:
-            mode = "PARTIAL" if unresolved else ("carry-fwd" if carries else "full")
+            mode = ("PARTIAL (value kind only)" if unresolved and open_kinds
+                    else "PARTIAL") if unresolved else ("carry-fwd" if carries else "full")
             changed.append((cls, original, new, mode, _rel(path)))
             classes[cls]["targets"] = new
 
@@ -1104,7 +1172,17 @@ def refresh(write=True, out=sys.stdout):
                 {"why": why, "site": site} for why, site in sorted(set(unresolved))
             ],
         }
-        if unresolved:
+        if unresolved and open_kinds:
+            completeness["open_value_kinds"] = list(open_kinds)
+            completeness["warning"] = (
+                "`targets` IS COMPLETE EXCEPT FOR A VALUE KIND. Every "
+                "document_class write was read; the value kind of "
+                + ", ".join(f"`{c}`" for c in open_kinds)
+                + " at the sites below is not a literal, so a `<class> + "
+                "<kind>` this list does not name may be emitted. Do not "
+                "confirm this row as an end state from `targets` alone -- "
+                "read the sites below.")
+        elif unresolved:
             completeness["warning"] = (
                 "`targets` IS A LOWER BOUND for this class. This tool could not "
                 "read every document_class write, so the emitted set may be "
@@ -1118,7 +1196,9 @@ def refresh(write=True, out=sys.stdout):
     p(f'  {n_full:>3} rows FULLY DERIVED   (every document_class write resolved -> the set is')
     p("      rewritten; a removal is positive evidence from enumerated code)")
     p(f'  {n_partial:>3} rows PARTIAL         (>=1 unresolved site -> derived set UNIONED in,')
-    p("      nothing removed; absence is not evidence, operating rule 3)")
+    p("      nothing removed; absence is not evidence, operating rule 3 -- except")
+    p("      a row whose only unread sites are a known class's value kind, which")
+    p("      drops a name no site can produce)")
     p(f'  {n_carry:>3} rows CARRY-FORWARD   (the migrator mints nothing: keeps a self-naming')
     p("      target, drops any claim of a migration to another class)")
     p(f'  {n_nomig:>3} rows have NO pass-1 migrator under V_eta (untouched)')
@@ -1146,7 +1226,9 @@ def refresh(write=True, out=sys.stdout):
 
     if partial_report:
         p(f'UNRESOLVED EMISSION SITES ({len(partial_report)} row(s)) -- these rows keep their existing')
-        p("targets and can only GAIN. Close one and its row becomes fully derived.")
+        p("targets and can only GAIN (a row whose sites are all an unread value kind of a")
+        p("known class drops only names no site can produce). Close one and its row")
+        p("becomes fully derived.")
         for cls, sites in partial_report:
             p(f"  {cls}")
             for why, where in sites:
