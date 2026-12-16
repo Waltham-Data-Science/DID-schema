@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-16T07:34:02Z",
+    "fetched_at": "2026-12-16T15:21:04Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -388,16 +388,16 @@
         },
         "waltham-data-science/did-schema#554": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T08:02:28Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Done report: bar2_gap reads one shard of a sharded corpus; metadata_editor SUPERSEDED from a wrong generated target"
         },
         "waltham-data-science/did-schema#556": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-16T08:27:26Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Switch-window read-throughs still in DID-matlab and NDI-matlab V2: a list"
         },
         "waltham-data-science/did-schema#565": {
@@ -427,6 +427,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Build [kind-cell meanings by template] (2026-12-16)"
+        },
+        "waltham-data-science/did-schema#593": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Build [stimulus response with no app writes no software] and [a series of counts is one block]"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
