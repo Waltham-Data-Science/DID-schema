@@ -4,7 +4,7 @@
   "summary": {
     "classes": 90,
     "classes_citing": 89,
-    "citations": 119,
+    "citations": 120,
     "citations_unresolved": 0,
     "open_classes": 1,
     "by_state": {
@@ -2139,6 +2139,14 @@
           "resolved": true,
           "line": 506,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "rig v1 ids by own file; syncgraph rebuilt",
+          "resolved": true,
+          "line": 3154,
+          "kind": "Decided by",
           "why": null
         }
       ]
