@@ -53,7 +53,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The relation, as a term. Bound (required: did_v2_go_forward_class_audit.md [relation binding required], Jess Haley, 2026-12-11) to the directed rows of binding_registry_meta.relation_bindings, from which the allowed values are generated at build time (#73 audit 2 D5).",
+            "documentation": "The relation, as a term; one of the `relation_bindings` rows for its class (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md). Bound (required: did_v2_go_forward_class_audit.md [relation binding required], Jess Haley, 2026-12-11) to the directed rows of binding_registry_meta.relation_bindings, from which the allowed values are generated at build time (#73 audit 2 D5).",
             "constraints": {
                 "binding": {
                     "root": "did_relation_directed",
@@ -227,7 +227,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional ordinal for ordered relations (e.g. author position on a dataset `has_author` edge, a member's position on an ordered group's `member_of` edge, T20). Counts from 0 (T14): the first author is 0 (Decided by Jess Haley, 2026-10-21 [author order from 0], did_v2_study_plan.md). -1 (the blank) = unordered, as for `data.covariates.document`: 0 is a real position. Named `sequence` until the T20 rename (TEAM-SIGN-OFF [tenet T20, group entities], 2026-10-21).",
+            "documentation": "An optional position in an ordered relation, counted from 0; -1 (the blank) means unordered (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md): e.g. author position on a dataset `has_author` edge, a member's position on an ordered group's `member_of` edge (T20). Counts from 0 (T14): the first author is 0 (Decided by Jess Haley, 2026-10-21 [author order from 0], did_v2_study_plan.md). -1 (the blank) = unordered, as for `data.covariates.document`: 0 is a real position. Named `sequence` until the T20 rename (TEAM-SIGN-OFF [tenet T20, group entities], 2026-10-21).",
             "constraints": {}
         },
         {
