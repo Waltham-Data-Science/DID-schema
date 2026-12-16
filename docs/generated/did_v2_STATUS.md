@@ -360,7 +360,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1427 decision line(s) accepted, 2 rejected; 69 cited by a class, 1358 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1429 decision line(s) accepted, 2 rejected; 69 cited by a class, 1360 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1528,6 +1528,8 @@ field). If one decides a class's disposition, that class should cite it.
 - session query keeps its meaning. "Decided by Jess Haley, 2026-12-15 [session query keeps its" (did_v2_go_forward_class_audit.md:3228).
 - the carry register lists v1 passthroughs. "Decided by Jess Haley, 2026-12-15 [the carry register lists" (did_v2_go_forward_class_audit.md:3230).
 - other control rules stay v1. "Decided by Jess Haley, 2026-12-15 [other control rules stay" (did_v2_go_forward_class_audit.md:3232).
+- relation endpoints checked on build. "Decided by Jess Haley, 2026-12-15 [relation endpoints" (did_v2_go_forward_class_audit.md:3234).
+- calculation with no app writes no software. "Decided by Jess Haley, 2026-12-15 [calculation with no app" (did_v2_go_forward_class_audit.md:3236).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
