@@ -1,5 +1,5 @@
 {
-  "description": "The carry register (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md [carry register], with the kind `needs_mapping` from [one correct reading]): every reason the generic migration carries a v1 document whole as v1 is one row here, so that a carry is never read as \"V2 is missing a field\". A row names the v1 class (`*` for a reason that can hit any class, [renames carry is temporary]), its field(s), when the carry happens, its kind and the decision (document and tag). Kinds: `awaiting_home` (v2 should model it; `open_work` names the OPEN_WORK row, which must be open ([awaiting home is tracked]), and `home` says what the home is), `needs_mapping` (the v1 document admits several readings; `homes`, `decides`, `resolved_by` name the v2 homes, what decides between them and the dataset map entry that resolves it), `not_modelled` (v2 models it elsewhere or not at all, by design; `do_not` is the line a class must not contradict: `class` must not declare any of `fields`), `malformed` (input no writer produces). A `needs_mapping` row whose v1 class only a dataset map can settle, where its decision line names that map as the class's home, carries `settled_by_map` {map, corpora} (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md [a class only a dataset map can settle is settled by the map]): the class counts as settled by that map for generic migration in the named corpora, and the run reports its documents by id as awaiting that map. A row may carry `scope` (did_v2_standing_wiring_plan.md [one-field carry in the migration report], Jess Haley, 2026-11-19): absent or `document`, the document is carried whole as v1; `field`, the document converts and only the one field the row names is held in the run's migration report, in its carried-fields list {document_id, class, field, value, carry, reason}, citing the row; a field-scoped row is kind `needs_mapping` and names exactly one field. Checked by tools/check_carry_register.py. Every carry note a migrator writes is to cite its row (Build pending: DID-matlab, NDI-matlab). `kind_basis`: `stated` when the decision line gives the kind; `decided` when Claude read it from the line and the team confirmed it ([carry register kinds], [carry register kinds 2]); `proposed` when Claude read it and the team has not confirmed it (Proposed, not decided).",
+  "description": "The carry register (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md [carry register], with the kind `needs_mapping` from [one correct reading]): every reason the generic migration carries a v1 document whole as v1 is one row here, so that a carry is never read as \"V2 is missing a field\". A row names the v1 class (`*` for a reason that can hit any class, [renames carry is temporary]), its field(s), when the carry happens, its kind and the decision (document and tag). Kinds: `awaiting_home` (v2 should model it; `open_work` names the OPEN_WORK row, which must be open ([awaiting home is tracked]), and `home` says what the home is), `needs_mapping` (the v1 document admits several readings; `homes`, `decides`, `resolved_by` name the v2 homes, what decides between them and the dataset map entry that resolves it), `not_modelled` (v2 models it elsewhere or not at all, by design; `do_not` is the line a class must not contradict: `class` must not declare any of `fields`), `malformed` (input no writer produces). A `needs_mapping` row whose v1 class only a dataset map can settle, where its decision line names that map as the class's home, carries `settled_by_map` {map, corpora} (Jess Haley, 2026-12-15, did_v2_go_forward_class_audit.md [a class only a dataset map can settle is settled by the map]): the class counts as settled by that map for generic migration in the named corpora, and the run reports its documents by id as awaiting that map. `settled_by_map` may be a list of {map, corpora}, one map per corpus, and an entry may name `basis`, the decision lines that name that map as the home there. A `needs_mapping` row whose decision keeps its class carried until a dataset holds what its home needs carries `waits_for_dataset` {until, basis} instead (Jess Haley, 2026-12-11, [corpora first]: \"one that waits for a dataset gets its v2 home later\"); the run reports its documents by id. A row may carry `scope` (did_v2_standing_wiring_plan.md [one-field carry in the migration report], Jess Haley, 2026-11-19): absent or `document`, the document is carried whole as v1; `field`, the document converts and only the one field the row names is held in the run's migration report, in its carried-fields list {document_id, class, field, value, carry, reason}, citing the row; a field-scoped row is kind `needs_mapping` and names exactly one field. Checked by tools/check_carry_register.py. Every carry note a migrator writes is to cite its row (Build pending: DID-matlab, NDI-matlab). `kind_basis`: `stated` when the decision line gives the kind; `decided` when Claude read it from the line and the team confirmed it ([carry register kinds], [carry register kinds 2]); `proposed` when Claude read it and the team has not confirmed it (Proposed, not decided).",
   "kinds": [
     "awaiting_home",
     "needs_mapping",
@@ -370,7 +370,45 @@
       ],
       "decides": "what the treatment means in its dataset; the v1 document states only a label and a number",
       "resolved_by": "the dataset map entry for that treatment term (not yet written)",
-      "kind_basis": "stated"
+      "kind_basis": "stated",
+      "settled_by_map": [
+        {
+          "map": "the Dab map",
+          "corpora": [
+            "Dab"
+          ],
+          "basis": [
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "opto target without a run"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "sliceTetanus to Dab map"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "Dab gets a v2 import"
+            }
+          ]
+        },
+        {
+          "map": "the JH dataset map",
+          "corpora": [
+            "JH"
+          ],
+          "basis": [
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "one correct reading"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "dataset audit batch 1 and 2"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "carry-023",
@@ -458,7 +496,37 @@
       ],
       "decides": "the table's column map in its dataset (entity, direction, value kind and unit per column)",
       "resolved_by": "the dataset map's column rows for that table (not yet written)",
-      "kind_basis": "decided"
+      "kind_basis": "decided",
+      "settled_by_map": [
+        {
+          "map": "the Dab map",
+          "corpora": [
+            "Dab"
+          ],
+          "basis": [
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "table rows need a dataset map"
+            }
+          ]
+        },
+        {
+          "map": "the JH dataset map",
+          "corpora": [
+            "JH"
+          ],
+          "basis": [
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "table rows need a dataset map"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "tag": "patch distances are the Haley statements"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "carry-027",
@@ -618,7 +686,19 @@
       ],
       "decides": "the group's identifier, which the v1 document does not state",
       "resolved_by": "the dataset map entry naming that group (not yet written)",
-      "kind_basis": "stated"
+      "kind_basis": "stated",
+      "settled_by_map": {
+        "map": "the JH dataset map",
+        "corpora": [
+          "JH"
+        ],
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "unnamed groups named by the map"
+          }
+        ]
+      }
     },
     {
       "id": "carry-035",
@@ -909,7 +989,23 @@
         "whatever each dataset decides the edge means"
       ],
       "decides": "what the stack's `document_id` edge means; it varies by writer",
-      "resolved_by": "each dataset's import (not yet written)"
+      "resolved_by": "each dataset's import (not yet written)",
+      "settled_by_map": {
+        "map": "the JH dataset map",
+        "corpora": [
+          "JH"
+        ],
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "image stack link needs mapping"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "E. coli stacks are a dataset decision"
+          }
+        ]
+      }
     },
     {
       "id": "carry-053",
@@ -930,7 +1026,23 @@
         "one `calculation` with the `position` value-kind mixin (units, dimensions and body part as one position), built where the dataset map names the element (carry-063)"
       ],
       "decides": "what the element is (carry-063); its position metadata follows it",
-      "resolved_by": "the dataset map entry for that element type (carry-063; Jess Haley, 2026-11-10 [closing issues 2026-11-10])"
+      "resolved_by": "the dataset map entry for that element type (carry-063; Jess Haley, 2026-11-10 [closing issues 2026-11-10])",
+      "settled_by_map": {
+        "map": "the JH dataset map",
+        "corpora": [
+          "JH"
+        ],
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "position and its metadata are one statement"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "dataset audit batch 1 and 2"
+          }
+        ]
+      }
     },
     {
       "id": "carry-056",
@@ -1085,7 +1197,23 @@
       ],
       "decides": "what the element is; the type string alone does not say",
       "resolved_by": "the dataset map entry for that element type (not yet written)",
-      "kind_basis": "stated"
+      "kind_basis": "stated",
+      "settled_by_map": {
+        "map": "the JH dataset map",
+        "corpora": [
+          "JH"
+        ],
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "dataset audit batch 1 and 2"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "element types have no default"
+          }
+        ]
+      }
     },
     {
       "id": "carry-064",
@@ -2842,7 +2970,19 @@
       ],
       "decides": "which ontology node each Dab lab Cre line is",
       "resolved_by": "the Dab v2 import",
-      "kind_basis": "decided"
+      "kind_basis": "decided",
+      "settled_by_map": {
+        "map": "the Dab map",
+        "corpora": [
+          "Dab"
+        ],
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "Dab Cre subjects carried until the import"
+          }
+        ]
+      }
     },
     {
       "id": "carry-183",
@@ -3021,7 +3161,23 @@
       ],
       "decides": "which statement of the epoch owns each file the archive holds, and which time reference holds each clock it states",
       "resolved_by": "the dataset's import map",
-      "kind_basis": "stated"
+      "kind_basis": "stated",
+      "settled_by_map": {
+        "map": "the Dab map",
+        "corpora": [
+          "Dab"
+        ],
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "kept epoch-file documents cite carry rows"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "Dab gets a v2 import"
+          }
+        ]
+      }
     },
     {
       "id": "carry-192",
@@ -3158,7 +3314,20 @@
       ],
       "decides": "which observation owns the pyramid's levels (the raw recording's, or an observation of the filtered signal the levels are made from)",
       "resolved_by": "a dataset that holds a pyraview and its epoch's recording observation, and the team's decision on where the levels go",
-      "kind_basis": "decided"
+      "kind_basis": "decided",
+      "waits_for_dataset": {
+        "until": "a dataset holds a pyraview together with its epoch's recording observation",
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "pyraview carried until a dataset has its recording"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "corpora first"
+          }
+        ]
+      }
     },
     {
       "id": "carry-199",
