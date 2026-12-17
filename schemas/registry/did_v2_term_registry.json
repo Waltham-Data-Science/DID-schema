@@ -18142,6 +18142,62 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "treatment: left eye premature eye opening",
+      "node": "EMPTY:0000195",
+      "definition": "The subject's left eye was opened prematurely, before natural eye opening.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-16 [eye opening is timed]",
+      "first_used_in": "v1 eye-opening treatment documents in the 20211116 and Soph corpora (did-schema#589)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "treatment: right eye premature eye opening",
+      "node": "EMPTY:0000196",
+      "definition": "The subject's right eye was opened prematurely, before natural eye opening.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-16 [eye opening is timed]",
+      "first_used_in": "v1 eye-opening treatment documents in the 20211116 and Soph corpora (did-schema#589)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "treatment: natural left eye opening",
+      "node": "EMPTY:0000197",
+      "definition": "The subject's left eye was allowed to open naturally.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-16 [eye opening is timed]",
+      "first_used_in": "v1 eye-opening treatment documents in the 20211116 and Soph corpora (did-schema#589)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "treatment: natural right eye opening",
+      "node": "EMPTY:0000198",
+      "definition": "The subject's right eye was allowed to open naturally.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-16 [eye opening is timed]",
+      "first_used_in": "v1 eye-opening treatment documents in the 20211116 and Soph corpora (did-schema#589)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }
