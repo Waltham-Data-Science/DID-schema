@@ -355,7 +355,7 @@
         "treatment.name",
         "treatment.numeric_value"
       ],
-      "when": "its term is not a ChEBI substance and does not state its number's kind, so its kind, direction or unit would be chosen from label words (DID-matlab treatment.m)",
+      "when": "its term is not a ChEBI substance and does not state its number's kind, so its kind, direction or unit would be chosen from label words (DID-matlab treatment.m); an eye-opening term (EMPTY:0000195-0000198, or its old id EMPTY:10000006-10000009) is not carried: it converts ([eye opening is timed], Jess Haley, 2026-12-16; DID-matlab did2.convert.eyeOpeningTerm)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -1162,9 +1162,9 @@
       "v1_class": "element",
       "fields": [
         "element.type ('spikes')",
-        "the sorter's single/multi label (absent)"
+        "the sorter's single/multi label (noise, or two that disagree)"
       ],
-      "when": "a sorted unit carries no single/multi label",
+      "when": "a sorted unit its sorting runs label `noise` ([sorter labels map]) or give conflicting single/multi labels; a unit with no single/multi label converts as a `Group` with no members and no single/multi assertion ([an unlabelled unit is a group], Jess Haley, 2026-12-16, which narrows [unlabelled units need a map]; DID-matlab +migrators_j/element.m)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -1816,7 +1816,7 @@
       "fields": [
         "depends_on manipulation_id"
       ],
-      "when": "the treatment has a `manipulation_id` link: the lab's group number from `table2treatment`'s `group` column, stored only as a link to the group's first row (NDI-matlab +database/+metadata/table2treatment.m); treatments without the link convert as usual",
+      "when": "the treatment has a `manipulation_id` link: the lab's group number from `table2treatment`'s `group` column, stored only as a link to the group's first row (NDI-matlab +database/+metadata/table2treatment.m); treatments without the link convert as usual; an eye-opening treatment converts and its link is held as a carried field instead (carry-221, [eye opening is timed])",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -3682,6 +3682,46 @@
       "issue": "Waltham-Data-Science/did-schema#548",
       "home": "none: given when a dataset holds one ([corpora first]); a migrator written for the class replaces this row",
       "kind_basis": "stated"
+    },
+    {
+      "id": "carry-220",
+      "v1_class": "treatment",
+      "fields": [
+        "treatment.numeric_value"
+      ],
+      "when": "a migrated eye-opening treatment (EMPTY:0000195-0000198) that states a finite number: Soph's premature eye openings state 25, which the document does not explain. The treatment converts (a term observation or manipulation of the subject) and the number is held in the run's migration report as a carried field (DID-matlab +migrators_j/treatment.m)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "eye opening is timed"
+      },
+      "homes": [
+        "whatever the dataset import names the number (e.g. a postnatal day)"
+      ],
+      "decides": "what the premature eye opening's number is; the v1 document does not say",
+      "resolved_by": "the dataset import (not yet written)",
+      "kind_basis": "stated",
+      "scope": "field"
+    },
+    {
+      "id": "carry-221",
+      "v1_class": "treatment",
+      "fields": [
+        "depends_on manipulation_id"
+      ],
+      "when": "a migrated eye-opening treatment (EMPTY:0000195-0000198) with a `manipulation_id` link (table2treatment's group; one 20211116 document): the treatment converts, as [eye opening is timed] says every eye-opening document does, and the link is held in the run's migration report as a carried field (DID-matlab +migrators_j/treatment.m); other group-linked treatments stay carried whole (carry-108)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "eye opening is timed"
+      },
+      "homes": [
+        "whatever each dataset's import decides its groups mean ([treatment groups are a dataset decision])"
+      ],
+      "decides": "what the lab's group means for that dataset; the v1 document stores only a link to the group's first row",
+      "resolved_by": "each dataset's import (not yet written)",
+      "kind_basis": "proposed",
+      "scope": "field"
     }
   ]
 }
