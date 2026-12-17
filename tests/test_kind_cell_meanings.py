@@ -23,6 +23,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(REPO, "schemas", "registry", "did_v2_field_names.json")
 AUDIT = os.path.join(REPO, "docs", "plans", "did_v2_go_forward_class_audit.md")
 VALUE = os.path.join(REPO, "schemas", "did_v2", "value")
+CALCULATION = os.path.join(REPO, "schemas", "did_v2", "calculation")
 TAG = "kind-cell meanings by template"
 TITLE = "Kind-cell meanings by template (2026-12-16)"
 PLACEHOLDER = "The value cell of a document whose value kind is"
@@ -63,11 +64,31 @@ def test_table_has_the_45_rows_split_31_and_14():
         assert r["type"] == (k if r["template"] == "A" else "structure"), k
 
 
+def _declared_by_its_calculator(k):
+    """True when the cell `k` is declared by the calculator `<k>_calculation`,
+    which takes `value` directly: the kind retired into its calculator
+    (Decided by Jess Haley, 2026-12-16 [contrast sensitivity is its
+    calculator's shape], did_v2_go_forward_class_audit.md; did-schema#591)."""
+    p = os.path.join(CALCULATION, f"{k}_calculation.json")
+    if not os.path.isfile(p):
+        return False
+    with open(p) as fh:
+        d = json.load(fh)
+    supers = [x["class_name"] for x in d["document_class"]["superclasses"]]
+    return "value" in supers and any(f["name"] == k for f in d["fields"])
+
+
 def test_every_table_row_is_a_value_kind_class():
     rows = _table()
     assert len(rows) == 45   # denominator
+    moved = []
     for k in rows:
-        assert os.path.isfile(os.path.join(VALUE, f"{k}.json")), k
+        if os.path.isfile(os.path.join(VALUE, f"{k}.json")):
+            continue
+        assert _declared_by_its_calculator(k), k
+        moved.append(k)
+    # the one kind that retired into its calculator, cell name unchanged
+    assert moved == ["contrast_sensitivity"], moved
 
 
 def test_registry_rows_match_the_table():
