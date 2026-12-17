@@ -1672,15 +1672,15 @@
             "node": "NCIT:C68902",
             "definition": "A derived unit of viable cell concentration defined as the number of colony forming units in one milliliter of substance.",
             "status": "decided",
-            "decided": "Jess Haley, 2026-10-20 (Haley import audit)",
+            "decided": "Jess Haley, 2026-10-20 (Haley import audit); its canonical unit Jess Haley, 2026-12-16 [CFU per mL is a concentration], did_v2_go_forward_class_audit.md: a CFU/mL value is a concentration in the `particles_per_liter` slot, factor 1000",
             "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley)",
             "obsolete": false,
             "number_unit": false,
             "canonical_unit": {
-                "node": "NCIT:C68902",
-                "name": "Colony Forming Unit per Milliliter"
+                "node": "om:reciprocalLitre",
+                "name": "reciprocal litre"
             },
-            "factor": 1,
+            "factor": 1000,
             "equivalent": [],
             "synonyms": []
         },

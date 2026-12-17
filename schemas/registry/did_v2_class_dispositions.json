@@ -37,9 +37,6 @@
         "conductance": {
             "disposition": "persist"
         },
-        "contrast_sensitivity": {
-            "disposition": "persist"
-        },
         "contrast_sensitivity_calculation": {
             "disposition": "persist"
         },

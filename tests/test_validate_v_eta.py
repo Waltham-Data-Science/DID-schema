@@ -248,17 +248,25 @@ def test_a_row_that_is_not_term_valued_names_no_set(tree):
 
 # `receptive_field` left the nine on 2026-12-11 ([receptive field value retires],
 # Jess Haley): it retired into `receptive_field_calculation` (tested below).
+# `contrast_sensitivity` retired into `contrast_sensitivity_calculation` on
+# 2026-12-16 ([contrast sensitivity is its calculator's shape], Jess Haley,
+# did-schema#591); its cell, still named `contrast_sensitivity`, is declared
+# there and is read there.
 NINE = ("term", "datetime", "logical", "polynomial", "model_fit", "tuning_curve",
         "contrast_sensitivity", "harmonic_component")
 
 
 def _value_field(name):
-    """The value kind NAME's own cell: its field named for the kind."""
-    for dirpath, _dirs, files in os.walk(VETA):
-        if name + ".json" in files:
-            with open(os.path.join(dirpath, name + ".json")) as f:
-                d = json.load(f)
-            return next(x for x in d["fields"] if x["name"] == name)
+    """The value kind NAME's own cell: its field named for the kind, in the
+    kind's file, or in `NAME_calculation`'s once the kind retired into it."""
+    for fname in (name + ".json", name + "_calculation.json"):
+        for dirpath, _dirs, files in os.walk(VETA):
+            if fname in files:
+                with open(os.path.join(dirpath, fname)) as f:
+                    d = json.load(f)
+                hit = next((x for x in d["fields"] if x["name"] == name), None)
+                if hit is not None:
+                    return hit
     raise AssertionError(name)
 
 

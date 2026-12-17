@@ -40,7 +40,16 @@ read as "v2 is missing a field". This checks, and fails on any of:
       corpora (bar2_gap.py, coverage.py) and the run reports its documents
       by id as awaiting that map. Only on a whole-document `needs_mapping`
       row; `map` is text naming the map ("the Dab map"), `corpora` a
-      non-empty list of corpus names. Anything else FAILS.
+      non-empty list of corpus names. It may be a list of such entries when
+      the row's documents are settled by a different map in each corpus
+      (carry-022: the Dab map in Dab, the JH dataset map in JH), and an entry
+      may name `basis`, the decision lines (document and tag) that name that
+      map as the home in those corpora, each of which must resolve (C3).
+      A row may instead carry `waits_for_dataset` {until, basis}: its decision
+      keeps the class carried until a dataset holds what its home needs
+      ([corpora first], Jess Haley, 2026-12-11: "one that waits for a
+      dataset gets its v2 home later"); `until` is text, `basis` as above.
+      Only on a whole-document `needs_mapping` row. Anything else FAILS.
   C2  a row's `v1_class` that is not a v1 source class of the coverage ledger
       (schemas/generated/did_v2_coverage_ledger.json), nor an NDIcalc-vis-matlab
       template class the ground truth read at the locked commit
@@ -92,7 +101,7 @@ KINDS = ["awaiting_home", "needs_mapping", "not_modelled", "malformed"]
 BASES = ("stated", "decided", "proposed")
 COMMON = {"id", "v1_class", "fields", "when", "kind", "kind_basis", "decision"}
 SCOPES = ("document", "field")
-OPTIONAL = {"scope", "settled_by_map"}
+OPTIONAL = {"scope", "settled_by_map", "waits_for_dataset"}
 BY_KIND = {
     "awaiting_home": {"home"},
     "needs_mapping": {"homes", "decides", "resolved_by"},
@@ -129,11 +138,61 @@ def _check_settled_by_map(r, where, kind, scope):
         out.append(f"C1 {where}: `settled_by_map` is only for a whole-document "
                    f"needs_mapping row, not kind {kind}, scope {scope} {tag}")
     v = r["settled_by_map"]
-    if not (isinstance(v, dict) and set(v) == {"map", "corpora"}
-            and _text(v["map"]) and isinstance(v["corpora"], list) and v["corpora"]
-            and all(_text(c) for c in v["corpora"])):
-        out.append(f"C1 {where}: `settled_by_map` is not {{map, corpora}} with a "
-                   f"map name and a non-empty list of corpus names {tag}")
+    entries = v if isinstance(v, list) and v else [v]
+    seen = set()
+    for e in entries:
+        if not (isinstance(e, dict) and {"map", "corpora"} <= set(e)
+                and set(e) <= {"map", "corpora", "basis"}
+                and _text(e["map"]) and isinstance(e["corpora"], list) and e["corpora"]
+                and all(_text(c) for c in e["corpora"])
+                and ("basis" not in e or _basis_ok(e["basis"]))):
+            out.append(f"C1 {where}: `settled_by_map` is not {{map, corpora}} (an optional basis; "
+                       f"or a list of them) with a map name and a non-empty list of "
+                       f"corpus names {tag}")
+            continue
+        twice = seen & set(e["corpora"])
+        if twice:
+            out.append(f"C1 {where}: `settled_by_map` names corpus {sorted(twice)} "
+                       f"twice {tag}")
+        seen |= set(e["corpora"])
+    return out
+
+
+def _basis_ok(b):
+    """A `basis`: a non-empty list of {document, tag}."""
+    return (isinstance(b, list) and b
+            and all(isinstance(x, dict) and set(x) == {"document", "tag"}
+                    and _text(x["document"]) and _text(x["tag"]) for x in b))
+
+
+def _check_waits_for_dataset(r, where, kind, scope):
+    """C1 for `waits_for_dataset` {until, basis} ([corpora first])."""
+    out = []
+    tag = "([corpora first])"
+    if kind != "needs_mapping" or scope != "document":
+        out.append(f"C1 {where}: `waits_for_dataset` is only for a whole-document "
+                   f"needs_mapping row, not kind {kind}, scope {scope} {tag}")
+    v = r["waits_for_dataset"]
+    if not (isinstance(v, dict) and set(v) == {"until", "basis"}
+            and _text(v["until"]) and _basis_ok(v["basis"])):
+        out.append(f"C1 {where}: `waits_for_dataset` is not {{until, basis}} {tag}")
+    if "settled_by_map" in r:
+        out.append(f"C1 {where}: a row is settled by a map or waits for a dataset, "
+                   f"not both {tag}")
+    return out
+
+
+def basis_refs(r):
+    """Every {document, tag} a row's `settled_by_map` / `waits_for_dataset`
+    names as its basis."""
+    out = []
+    sbm = r.get("settled_by_map")
+    for e in (sbm if isinstance(sbm, list) else [sbm]):
+        if isinstance(e, dict) and isinstance(e.get("basis"), list):
+            out += [x for x in e["basis"] if isinstance(x, dict)]
+    w = r.get("waits_for_dataset")
+    if isinstance(w, dict) and isinstance(w.get("basis"), list):
+        out += [x for x in w["basis"] if isinstance(x, dict)]
     return out
 
 
@@ -191,6 +250,8 @@ def check_shape(reg):
                            f"not {r['fields']!r}")
         if "settled_by_map" in r:
             out += _check_settled_by_map(r, where, kind, scope)
+        if "waits_for_dataset" in r:
+            out += _check_waits_for_dataset(r, where, kind, scope)
         if r["kind_basis"] not in BASES:
             out.append(f"C1 {where}: kind_basis {r['kind_basis']!r}, not one of {BASES}")
         d = r["decision"]
@@ -249,6 +310,11 @@ def check_decisions(rows, resolve=dc.resolve):
         else:
             out.append(f"C3 {r.get('id')}: [{d.get('tag')}] in {d.get('document')} does "
                        f"not resolve: {rec.get('why')}")
+        for b in basis_refs(r):
+            rec = resolve(b.get("document"), b.get("tag"))
+            if not rec.get("resolved"):
+                out.append(f"C3 {r.get('id')}: basis [{b.get('tag')}] in "
+                           f"{b.get('document')} does not resolve: {rec.get('why')}")
     return out, ok
 
 

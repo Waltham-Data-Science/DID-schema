@@ -147,8 +147,11 @@ SLOT_TYPES_PENDING_BUILD = ()
 
 # The decided closed set of `text_kind` markers (Decided by Jess Haley,
 # 2026-12-01 [timestamps, entity_type and text_kind],
-# did_v2_go_forward_class_audit.md).
-TEXT_KINDS = ("file_path", "file_pattern", "code_class", "curie", "hash")
+# did_v2_go_forward_class_audit.md), as `text_kind`'s enum in
+# schemas/registry/did_schema_meta.json allows it: without `code_class`, which
+# marked only `probe_map_class` (gone with its retiring class, [field meanings
+# batch 4a]) and which T22 leaves nothing to mark ([tenets T21 and T22]).
+TEXT_KINDS = ("file_path", "file_pattern", "curie", "hash")
 
 # The document every registry row's `decided` tags are read from.
 DECISION_DOCUMENT = "did_v2_go_forward_class_audit.md"

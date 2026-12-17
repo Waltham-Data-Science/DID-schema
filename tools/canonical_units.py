@@ -70,7 +70,10 @@ CANONICAL_UNITS = {
 # The entry and response `unit` slots that must be bound terms (C2 [units bound],
 # M1 [remaining units bound]): (class, dotted field path). A value kind's cell
 # is named for its kind ([a quantity cell is named for its kind], Jess Haley,
-# 2026-12-02): `tuning_curve.tuning_curve.response_unit`.
+# 2026-12-02): `tuning_curve.tuning_curve.response_unit`. The contrast
+# sensitivity cell is declared by contrast_sensitivity_calculation since the
+# kind retired into it ([contrast sensitivity is its calculator's shape], Jess
+# Haley, 2026-12-16; did-schema #591).
 BOUND_UNIT_FIELDS = [
     ("statement", "conditions.unit"), ("data_body", "conditions.unit"),
     ("interaction", "method.parameters.unit"), ("method", "parameters.unit"),
@@ -80,7 +83,7 @@ BOUND_UNIT_FIELDS = [
     # `acquisition_epoch`'s copy left with the class (2026-11-19, [retired
     # classes leave V2] step 3)
     ("data", "covariates.unit"),
-    ("tuning_curve", "tuning_curve.response_unit"), ("contrast_sensitivity", "contrast_sensitivity.response_unit"),
+    ("tuning_curve", "tuning_curve.response_unit"), ("contrast_sensitivity_calculation", "contrast_sensitivity.response_unit"),
     ("model_fit", "model_fit.independent_variables.unit"), ("model_fit", "model_fit.dependent_variable.unit"),
     # a named tuning calculator's fits are its class's own block ([one real class
     # per calculator], Jess Haley, 2026-12-11); tuning_curve keeps only the curve
@@ -104,13 +107,13 @@ BOUND_UNIT_FIELDS = [
     ("speed_tuning_calculation", "speed_tuning.model_fit.dependent_variable.unit"),
     ("speed_tuning_calculation", "speed_tuning.model_fit.coefficients.unit"),
     ("speed_tuning_calculation", "speed_tuning.model_fit.constraints.unit"),
-    ("contrast_sensitivity", "contrast_sensitivity.model_fit.independent_variables.unit"),
-    ("contrast_sensitivity", "contrast_sensitivity.model_fit.dependent_variable.unit"),
+    ("contrast_sensitivity_calculation", "contrast_sensitivity.model_fit.independent_variables.unit"),
+    ("contrast_sensitivity_calculation", "contrast_sensitivity.model_fit.dependent_variable.unit"),
     # a fit coefficient or constraint is an ordinary list item, its unit bound as
     # every entry's is ([one shape for measured numbers], section 8 answer 5)
     ("model_fit", "model_fit.coefficients.unit"), ("model_fit", "model_fit.constraints.unit"),
-    ("contrast_sensitivity", "contrast_sensitivity.model_fit.coefficients.unit"),
-    ("contrast_sensitivity", "contrast_sensitivity.model_fit.constraints.unit"),
+    ("contrast_sensitivity_calculation", "contrast_sensitivity.model_fit.coefficients.unit"),
+    ("contrast_sensitivity_calculation", "contrast_sensitivity.model_fit.constraints.unit"),
 ]
 
 

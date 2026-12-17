@@ -550,3 +550,27 @@ def test_the_live_run_reports_the_edge_registry_after_its_denominator():
     assert f"edge names {n} (" in lines[1]
     assert any(line.startswith(f"EDGE REGISTRY: {n} row(s) against {n} tree edge name(s)")
                for line in lines)
+
+
+def test_the_text_kind_closed_set_is_the_meta_schema_enum_without_code_class():
+    """`text_kind`'s allowed values in the meta-schema and the census's closed
+    set are one list, and `code_class` is in neither: it marked only
+    `probe_map_class`, which left with its retiring class ([field meanings
+    batch 4a]), and T22 stores no code class name ([tenets T21 and T22])."""
+    with open(os.path.join(REPO, "schemas", "registry", "did_schema_meta.json")) as fh:
+        meta = json.load(fh)
+    enums = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("text_kind"), dict) and "enum" in x["text_kind"]:
+                enums.append(x["text_kind"]["enum"])
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(meta)
+    assert len(enums) == 1, enums
+    assert tuple(enums[0]) == FNC.TEXT_KINDS
+    assert "code_class" not in FNC.TEXT_KINDS

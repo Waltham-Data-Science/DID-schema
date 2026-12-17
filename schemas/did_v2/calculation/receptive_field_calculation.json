@@ -1,7 +1,7 @@
 {
     "document_class": {
         "class_name": "receptive_field_calculation",
-        "class_version": "1.0.0",
+        "class_version": "2.0.0",
         "superclasses": [
             {
                 "class_name": "calculation"
@@ -13,5 +13,15 @@
     },
     "depends_on": [],
     "file": [],
-    "fields": []
+    "fields": [],
+    "rules": [
+        {
+            "name": "receptive_field_planes",
+            "fields": [
+                "variable",
+                "external"
+            ],
+            "statement": "A receptive field calculation states ONE plane of the Hartley reverse-correlation result (Jess Haley 2026-11-03 [hartley planes are two statements]): its `variable` is wikidata:Q7577165 \"spike-triggered average\" or EMPTY:0000448 \"null cumulative probability\" ([hartley plane terms], 2026-11-18), and its value is in data bodies (`external` true). Its plane is the one `sampled_body` it owns whose `dimensions` are, in array order, NCIT:C44478 \"Y-Coordinate\" (the stimulus grid rows), NCIT:C44477 \"X-Coordinate\" (the columns) and AFO:AFR_0001625 \"delay\" ([term picks batch 1] (3) and batch 2, 2026-11-03), the delay's lags a covariate along its dimension; no other body it owns uses those axes (the per-frame hartley numbers along `frame` and the windowed spike times are not its plane). This is the class's declared result, as the other calculators declare theirs (Decided by Jess Haley, 2026-12-16 [receptive field result declared], did_v2_go_forward_class_audit.md; did-schema #591). DID-matlab did2.build checks the statement half on every document (checkRules); the body half needs the bodies and is did2.build.checkReceptiveFieldPlanes(statement, bodies), which the hartley_calc migrator runs."
+        }
+    ]
 }

@@ -923,16 +923,9 @@
         "manipulation + temperature",
         "manipulation + dose",
         "manipulation + term",
-        "observation + term",
-        "session_relative_reference",
-        "absolute_time_reference",
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "relative_time_reference",
-        "assertion + term",
-        "directed_relation",
-        "entity",
         "time_reference"
       ],
       "target_completeness": {
@@ -943,7 +936,10 @@
             "site": "DID-matlab/src/did/+did2/+convert/+migrators_j/treatment.m:176"
           }
         ],
-        "warning": "`targets` IS A LOWER BOUND for this class. This tool could not read every document_class write, so the emitted set may be larger than what is listed. Do not confirm this row as an end state from `targets` alone -- read the sites below."
+        "open_value_kinds": [
+          "manipulation"
+        ],
+        "warning": "`targets` IS COMPLETE EXCEPT FOR A VALUE KIND. Every document_class write was read; the value kind of `manipulation` at the sites below is not a literal, so a `<class> + <kind>` this list does not name may be emitted. Do not confirm this row as an end state from `targets` alone -- read the sites below."
       }
     },
     "treatment_drug": {
