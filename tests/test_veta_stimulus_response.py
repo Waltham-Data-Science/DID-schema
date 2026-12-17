@@ -704,8 +704,10 @@ def test_subject_statement_now_has_the_axes_stimid_needs():
     # value, which every statement leaf inherits (T3); the statement keeps the claim.
     # `distributive` (2026-10-02, did_v2_study_plan.md) is about the claim, not the value.
     # `notes` (2026-10-14, Jess): moved up from interaction, so assertions have it.
+    # `name` (Jess Haley, 2026-12-16 [statements have a display name]): a
+    # display name, as entity.name.
     assert {f["name"] for f in BUILT["statement"][1]["fields"]} == {
-        "variable", "conditions", "distributive", "notes"}
+        "variable", "conditions", "distributive", "name", "notes"}
     # #73 item 65 (2026-09-29): keys/complete moved on up to `data`, value's parent.
     # data_body plan AMENDMENT 6 (2026-10-22): `keys` -> `dimensions` + `covariates`,
     # `complete` deleted.

@@ -3896,7 +3896,10 @@ def test_value_descriptors_live_with_the_value():
     # member -- a fact about the claim, not a value descriptor, so it stays here.
     # `notes` (2026-10-14, Jess): prose about the claim, moved up from interaction
     # so that an assertion can say why it holds.
-    assert {f["name"] for f in ss["fields"]} == {"variable", "conditions", "distributive", "notes"}
+    # `name` (Jess Haley, 2026-12-16 [statements have a display name]): a
+    # display name, as entity.name.
+    assert {f["name"] for f in ss["fields"]} == {"variable", "conditions", "distributive",
+                                                 "name", "notes"}
     # `coordinate_system_id` (Jess Haley, 2026-10-27 [site frame is a coordinate
     # system]): the optional coordinate system a statement's coordinates are in.
     assert {e["name"] for e in ss["depends_on"]} == {"entity_id", "value_id",
