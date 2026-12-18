@@ -20,7 +20,8 @@
             "must_refer_to_document_class": "statement",
             "multiple": true,
             "min_count": 0,
-            "ordered": false
+            "ordered": false,
+            "version_link": "pinned"
         }
     ],
     "file": [],

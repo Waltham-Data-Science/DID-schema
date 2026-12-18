@@ -534,3 +534,45 @@ def test_an_absent_layout_key_is_accepted(tree):
     _edit(_f(tree, "did_schema_meta.json"), lambda d: d.pop("layout", None))
     _, out = _run(tree)
     assert "OK   R20 the layout key is gone" in out, out
+
+
+# [documents are versioned] (Jess Haley, 2026-12-18,
+# did_v2_go_forward_class_audit.md): the root class carries the version, and
+# the provenance edges pin the version they used (iv).
+
+def test_the_root_class_carries_the_version_fields():
+    with open(os.path.join(VETA, "document.json")) as f:
+        fields = {x["name"]: x for x in json.load(f)["fields"]}
+    assert fields["version"]["type"] == "integer"
+    assert fields["version"]["mustBeNonEmpty"] is True
+    assert fields["version"]["default_value"] == 1
+    for name, typ in (("version_reason", "char"), ("version_by", "char"), ("retracted", "boolean")):
+        assert fields[name]["type"] == typ
+        assert fields[name]["mustBeNonEmpty"] is False
+
+
+def test_the_provenance_edges_pin_their_version():
+    pinned = set()
+    for p in glob.glob(os.path.join(VETA, "**", "*.json"), recursive=True):
+        with open(p) as f:
+            d = json.load(f)
+        for e in d.get("depends_on", []):
+            if e.get("version_link") == "pinned":
+                pinned.add((d["document_class"]["class_name"], e["name"]))
+    assert pinned == {("calculation", "input_id"), ("interaction", "software_id"),
+                      ("interaction", "method_id"), ("method", "software_id"),
+                      ("migration", "software_id")}
+
+
+def test_an_unknown_version_link_is_refused(tree):
+    _edit(_f(tree, "calculation.json"),
+          lambda d: d["depends_on"][0].__setitem__("version_link", "frozen"))
+    rc, out = _run(tree)
+    assert rc != 0 and "version_link 'frozen'" in out
+
+
+def test_a_pinned_edge_the_edge_registry_does_not_list_is_refused(tree):
+    _edit(_f(tree, "did_v2_edge_names.json"),
+          lambda d: d["names"]["method_id"].pop("version_link"))
+    rc, out = _run(tree)
+    assert rc != 0 and "is not the class files' pinned edges" in out

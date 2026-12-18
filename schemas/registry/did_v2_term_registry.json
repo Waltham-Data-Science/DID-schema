@@ -18198,6 +18198,34 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "preferred",
+      "node": "",
+      "definition": "Marks, with a reason, the accepted one among alternative analyses of the same data, which coexist as separate documents distinguished by their method and software.",
+      "status": "staged",
+      "decided": "Jess Haley, 2026-12-18 [documents are versioned]",
+      "first_used_in": "did-schema #420 ([documents are versioned]); no dataset yet",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "excluded",
+      "node": "",
+      "definition": "Marks, with a reason, something an analysis leaves out: a document, an entity or part of the data that the analysis does not use.",
+      "status": "staged",
+      "decided": "Jess Haley, 2026-12-18 [documents are versioned]",
+      "first_used_in": "did-schema #420 ([documents are versioned]); no dataset yet",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }

@@ -3,7 +3,8 @@
         "The edge-name registry (did-schema #414; Decided by Jess Haley, 2026-12-02 [edge names get a registry], did_v2_go_forward_class_audit.md: 'edge names get a small registry like the field-name registry (recording `parent_id`'s single meaning and `relatum_id`), and the census checks edges as it checks fields').",
         "One row per distinct edge name in `depends_on` under schemas/did_v2/: `classes`, the classes declaring it; `must_refer_to`, per declaring class, the target class(es) its `must_refer_to_document_class` names; and its one `meaning` across classes (T15: a name's meaning stays within one sense across classes).",
         "A row is Proposed (not decided) unless a decision names it. A row a decision names says `Decided in part (see `decided`); the rest Proposed (not decided)`: `decided` lists each aspect a decision settled (`name`, `meaning`, `targets`) with its tag and what it decided, and `decision` cites each line (did_v2_go_forward_class_audit.md). The meanings were drafted from the class documentation and are not confirmed by a status. `note` points at a decision recorded elsewhere that touches the edge; it does not change the row's status.",
-        "Read by tools/field_name_census.py (report-only, section EDGE REGISTRY): a tree edge with no row, a row naming no tree edge, a row whose classes or targets are not the tree's, an edge name equal to a field name, and a decided aspect whose tag does not resolve are reported, not failed."
+        "Read by tools/field_name_census.py (report-only, section EDGE REGISTRY): a tree edge with no row, a row naming no tree edge, a row whose classes or targets are not the tree's, an edge name equal to a field name, and a decided aspect whose tag does not resolve are reported, not failed.",
+        "`version_link` ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md) (iv)): per declaring class, `pinned` where that class's declaration says `version_link: pinned` (a provenance edge: a calculation's inputs, the software and the method used), whose stored entries may carry the target's `version`; a class not listed follows the target's current version. Mirrors the class files; the census does not check it yet."
     ],
     "names": {
         "acquisition_system_id": {
@@ -188,7 +189,10 @@
             },
             "meaning": "What goes in: a calculation's sources, or the timeline (or rig) a clock alignment or its rule maps from.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02) names a clock alignment's timelines by `input_id` and `output_id`, each a `time_reference`. Built in did-schema #306 step 2 (with [old time classes retire as the new value lands])."
+            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02) names a clock alignment's timelines by `input_id` and `output_id`, each a `time_reference`. Built in did-schema #306 step 2 (with [old time classes retire as the new value lands]).",
+            "version_link": {
+                "calculation": "pinned"
+            }
         },
         "instrument_id": {
             "classes": [
@@ -254,7 +258,10 @@
             },
             "meaning": "A named, shared method document that a document's run or data used.",
             "status": "Proposed (not decided)",
-            "note": "[filter is on the statement, not the body] (Jess Haley, 2026-12-01) removed `sampled_body.method_id`: a frequency filter is the owning statement's `method_id` (DID-matlab 73095e57 first, then this schema change)."
+            "note": "[filter is on the statement, not the body] (Jess Haley, 2026-12-01) removed `sampled_body.method_id`: a frequency filter is the owning statement's `method_id` (DID-matlab 73095e57 first, then this schema change).",
+            "version_link": {
+                "interaction": "pinned"
+            }
         },
         "operating_system_id": {
             "classes": [
@@ -413,7 +420,12 @@
                 ]
             },
             "meaning": "The software entity that implements or runs a document (a reader, a rule, a method's program) or, on an interaction, the program that produced it.",
-            "status": "Proposed (not decided)"
+            "status": "Proposed (not decided)",
+            "version_link": {
+                "interaction": "pinned",
+                "method": "pinned",
+                "migration": "pinned"
+            }
         },
         "time_reference_id": {
             "classes": [
