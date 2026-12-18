@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-18T21:02:08Z",
+    "fetched_at": "2026-12-18T21:19:41Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -322,6 +322,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Flat document layout: one namespace, root class `document`, one rewrite pass before the first published v2 dataset"
+        },
+        "waltham-data-science/did-schema#420": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Corrections: never edit, keep ids, and how a correction names what it replaces"
         },
         "waltham-data-science/did-schema#435": {
             "author": "jesshaley",
