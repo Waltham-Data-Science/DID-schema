@@ -203,22 +203,12 @@
             "disposition": "persist"
         },
         {
-            "class_name": "contrast_sensitivity",
-            "family": "value",
-            "class_version": "1.0.0",
-            "superclasses": [
-                "value"
-            ],
-            "path": "schemas/did_v2/value/contrast_sensitivity.json",
-            "disposition": "persist"
-        },
-        {
             "class_name": "contrast_sensitivity_calculation",
             "family": "calculation",
-            "class_version": "1.0.0",
+            "class_version": "2.0.0",
             "superclasses": [
                 "calculation",
-                "contrast_sensitivity"
+                "value"
             ],
             "path": "schemas/did_v2/calculation/contrast_sensitivity_calculation.json",
             "disposition": "persist"
@@ -246,7 +236,7 @@
         {
             "class_name": "count",
             "family": "value",
-            "class_version": "1.0.0",
+            "class_version": "1.1.0",
             "superclasses": [
                 "value"
             ],
@@ -635,7 +625,7 @@
         {
             "class_name": "receptive_field_calculation",
             "family": "calculation",
-            "class_version": "1.0.0",
+            "class_version": "2.0.0",
             "superclasses": [
                 "calculation",
                 "value"

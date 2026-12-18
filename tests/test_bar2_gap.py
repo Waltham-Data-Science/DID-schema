@@ -514,8 +514,9 @@ def test_settled_by_map_is_listed_as_awaiting_and_the_corpus_is_not_done(tmp_pat
     out = capsys.readouterr().out
     assert rc == 1, "the map has not run: not at decided shape in this report"
     assert ("1 v1 class(es) carried as v1 in this corpus; 1 settled by a dataset map, "
-            "awaiting it (approach_label 2 doc(s): awaiting the Dab map); 0 carried by "
-            "other register rows") in out
+            "awaiting it (approach_label 2 doc(s): awaiting the Dab map); 0 waiting for "
+            "a dataset ([corpora first]); 0 carried only as malformed, reported by id "
+            "(point 3); 0 carried by other register rows") in out
     assert "CARRIED 0" not in out and "SETTLED_BY_MAP 1" in out
 
 
@@ -659,3 +660,142 @@ def test_not_migrated_merges_across_shards_and_a_shard_without_it_is_not_measure
     _write_shard(tmp_path, 1, 2, {"subject": 1}, rt=rts[1])
     corpora, _ = B.group_reports(B.find_reports([str(tmp_path)]))
     assert B.not_migrated_for(corpora[0]["rep"])[0] == "NOT MEASURED"
+
+
+# ---- carries counted by class and row (DID-matlab reportNote .class_rows;
+# the 2026-12-16 corpus carries round). A carry-064 note counts under the row
+# of the document its edge names, so a class's carries are judged by the
+# decision that holds them. -------------------------------------------------
+
+_ROWS_REGISTER = {
+    "carry-962": {"id": "carry-962", "v1_class": "element", "kind": "needs_mapping",
+                  "decision": {"tag": "unlabelled units need a map"}},
+    "carry-970": {"id": "carry-970", "v1_class": "element", "kind": "malformed",
+                  "decision": {"tag": "carry-170 is malformed"}},
+    "carry-922": {"id": "carry-922", "v1_class": "treatment", "kind": "needs_mapping",
+                  "decision": {"tag": "dataset audit batch 1 and 2"},
+                  "settled_by_map": [{"map": "the Dab map", "corpora": ["Dab"]},
+                                     {"map": "the JH dataset map", "corpora": ["JH"]}]},
+    "carry-998": {"id": "carry-998", "v1_class": "pyraview", "kind": "needs_mapping",
+                  "decision": {"tag": "pyraview carried until a dataset has its recording"},
+                  "waits_for_dataset": {"until": "a dataset holds its recording",
+                                        "basis": []}},
+}
+
+
+def _v(cls, docs, carried, rows, corpus="B", row=None, batch=0):
+    return B.verdict_for(cls, row, docs=docs, carried=carried, batch=batch,
+                         present_rows=list(_ROWS_REGISTER), register=_ROWS_REGISTER,
+                         corpus=corpus, class_rows=rows)
+
+
+def test_a_dependent_is_judged_by_the_row_of_what_it_depends_on():
+    # B's element_epochs: carried as dependents of unlabelled units; the
+    # report counts them under carry-962, which no done rule accounts for
+    v, d = _v("element_epoch", 1239, 1239, {"carry-962": 1239})
+    assert v == "CARRIED"
+    assert "carry-962 needs_mapping [unlabelled units need a map] x1239" in d
+    assert "1239 under no row the done definition accounts for" in d
+
+
+def test_malformed_only_carries_with_the_rest_at_decided_shape_are_malformed():
+    v, d = _v("epochfiles_ingested", 1604, 25, {"carry-970": 25}, corpus="Dab",
+              row=_row("yes", decided=["ingestion_manifest"]))
+    assert v == "MALFORMED" and "MALFORMED" not in B.FAIL_KINDS
+    assert "carry-970 malformed [carry-170 is malformed] x25" in d
+    assert "the other 1579: AT_DECIDED" in d
+
+
+def test_accounted_carries_do_not_hide_a_rest_that_is_not_at_decided_shape():
+    v, d = _v("epochfiles_ingested", 10, 2, {"carry-970": 2}, corpus="Dab",
+              row=_row("no", targets=["a"], decided=["b"]))
+    assert v == "SUPERSEDED" and "carry-970 malformed" in d
+
+
+def test_a_row_settled_by_one_map_per_corpus():
+    v, d = _v("treatment", 49, 49, {"carry-922": 49}, corpus="Dab")
+    assert v == B.SETTLED_BY_MAP and "awaiting the Dab map" in d
+    v, d = _v("treatment", 56, 56, {"carry-922": 56}, corpus="JH")
+    assert v == B.SETTLED_BY_MAP and "awaiting the JH dataset map" in d
+    v, _ = _v("treatment", 2, 2, {"carry-922": 2}, corpus="20211116")
+    assert v == "CARRIED"
+
+
+def test_a_row_that_waits_for_a_dataset():
+    v, d = _v("pyraview", 1, 1, {"carry-998": 1}, corpus="PRED")
+    assert v == B.WAITS_FOR_DATASET and v in B.FAIL_KINDS
+    assert "waiting for a dataset: a dataset holds its recording" in d
+
+
+def test_settled_and_malformed_together_settle_by_the_map():
+    v, d = _v("treatment", 5, 5, {"carry-922": 4, "carry-970": 1}, corpus="Dab")
+    assert v == B.SETTLED_BY_MAP and "carry-970 malformed" in d
+
+
+def test_a_carry_with_no_note_is_not_accounted():
+    v, d = _v("treatment", 5, 5, {"carry-922": 4}, corpus="Dab")
+    assert v == "CARRIED" and "1 stored as v1 with no carry note" in d
+
+
+def test_a_note_citing_no_row_is_not_accounted():
+    v, d = _v("treatment", 5, 5, {"carry-922": 4, "": 1}, corpus="Dab")
+    assert v == "CARRIED" and "(no row) (not in the register) x1" in d
+
+
+def test_class_rows_are_read_and_merged_across_shards():
+    cav = {"class_rows": [{"class": "element_epoch", "row": "carry-962", "count": 3},
+                          {"class": "element_epoch", "row": "carry-962", "count": 2}]}
+    assert B.class_rows_of(cav) == {"elementepoch": {"carry-962": 5}}
+    # one entry is written as an object
+    assert B.class_rows_of({"class_rows": {"class": "a", "row": "r", "count": 1}}) == {"a": {"r": 1}}
+    assert B.class_rows_of({}) is None
+    def rep(cr):
+        d = {"corpus": "X", "source_census": {"by_class": {}}, "carried_as_v1": {"by_class": {}}}
+        if cr is not None:
+            d["carried_as_v1"]["class_rows"] = cr
+        return d
+    m = B.merge_reports([rep([{"class": "a", "row": "r", "count": 1}]),
+                         rep({"class": "a", "row": "r", "count": 2})])
+    assert m["carried_as_v1"]["class_rows"] == [{"class": "a", "row": "r", "count": 3}]
+    # a shard that does not report its rows: the corpus's rows are not known
+    m = B.merge_reports([rep([{"class": "a", "row": "r", "count": 1}]), rep(None)])
+    assert "class_rows" not in m["carried_as_v1"]
+
+
+def test_the_committed_register_accounts_for_the_corpus_carries():
+    reg = B.load_carry_register()
+    assert len(reg) > 0   # denominator
+    for rid, corpus, bucket in (("carry-022", "Dab", B.SETTLED_BY_MAP),
+                                ("carry-022", "JH", B.SETTLED_BY_MAP),
+                                ("carry-022", "Soph", None),
+                                ("carry-022", "20211116", None),
+                                ("carry-063", "JH", B.SETTLED_BY_MAP),
+                                ("carry-053", "JH", B.SETTLED_BY_MAP),
+                                ("carry-052", "JH", B.SETTLED_BY_MAP),
+                                ("carry-034", "JH", B.SETTLED_BY_MAP),
+                                ("carry-026", "JH", B.SETTLED_BY_MAP),
+                                ("carry-026", "Dab", B.SETTLED_BY_MAP),
+                                ("carry-182", "Dab", B.SETTLED_BY_MAP),
+                                ("carry-191", "Dab", B.SETTLED_BY_MAP),
+                                ("carry-198", "PRED", B.WAITS_FOR_DATASET),
+                                ("carry-170", "Dab", "MALFORMED"),
+                                ("carry-062", "B", None),
+                                ("carry-062", "Soph", None),
+                                ("carry-069", "Soph", None)):
+        assert B.row_accounting(rid, reg, corpus)[0] == bucket, (rid, corpus)
+
+
+def test_jh_openminds_is_assembled_by_the_second_pass():
+    # JH's 8 openminds are handed on as v1 by DID's pass 1 for NDI's
+    # strainAssembly (NDI-matlab run 49746852535: fragments_retained 0)
+    v, d = B.verdict_for("openminds", None, docs=8, carried=8,
+                         present_rows=[], register=B.load_carry_register(), corpus="JH")
+    assert v == "SECOND_PASS" and "strainAssembly" in d
+
+
+def test_the_awaited_map_is_read_without_the_row_count():
+    assert B._awaited("1 of 9 carried as v1, each under a row the done definition "
+                      "accounts for (carry-191 needs_mapping [t], awaiting the Dab map x1); "
+                      "the other 8: AT_DECIDED") == "the Dab map"
+    assert B._awaited("635 of 635 carried as v1, awaiting the Dab map: settled by the "
+                      "map") == "the Dab map"

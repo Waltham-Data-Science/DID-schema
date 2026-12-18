@@ -402,7 +402,7 @@
                 },
                 "series": {
                     "type": "boolean",
-                    "description": "Optional, on a numeric value cell's canonical field(s) and its `source_numeric`: true means the field holds a series as an array when the cell is a statement's own value (one cell whose canonical field and `source_numeric` are arrays, did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4). Where the same cell is embedded in another field (a dose's `mass`, a time's `start`) the field holds one number, as `mustBeScalar` says. DID-matlab did2.schema.numericShapeFields reads it. The keyword name is Proposed (not decided)."
+                    "description": "Optional, on a numeric value cell's canonical field(s) and its `source_numeric`, and on a count cell's `count` ([a series of counts is one block], Jess Haley, 2026-12-16, did_v2_go_forward_class_audit.md): true means the field holds a series as an array when the cell is a statement's own value (one cell whose canonical field and `source_numeric` are arrays, did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4). Where the same cell is embedded in another field (a dose's `mass`, a time's `start`) the field holds one number, as `mustBeScalar` says. DID-matlab did2.schema.numericShapeFields reads it. The keyword name is Proposed (not decided)."
                 },
                 "mustNotHaveNaN": {
                     "type": "boolean",
@@ -535,11 +535,10 @@
                     "enum": [
                         "file_path",
                         "file_pattern",
-                        "code_class",
                         "curie",
                         "hash"
                     ],
-                    "description": "The closed marker of a text field with a known syntax (Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind], did_v2_go_forward_class_audit.md): file_path (file_paths), file_pattern (file_patterns, probe_map_patterns), code_class (probe_map_class), curie (global_identifiers), hash (content_hash)."
+                    "description": "The closed marker of a text field with a known syntax (Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind], did_v2_go_forward_class_audit.md): file_path (file_paths), file_pattern (file_patterns, probe_map_patterns), curie (global_identifiers), hash (content_hash). The decision's fifth marker, code_class, marked probe_map_class only; no class field declares it since that field left with its retiring class ([field meanings batch 4a], 2026-12-15), and T22 (a document never stores a code class name; [tenets T21 and T22], 2026-12-11) leaves it nothing to mark, so it is not an allowed value."
                 }
             },
             "if": {

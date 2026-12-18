@@ -458,8 +458,8 @@
       "by_stage_reached": {
         "0": 20,
         "1": 17,
-        "2": 18,
-        "3": 67,
+        "2": 19,
+        "3": 66,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -480,8 +480,8 @@
         },
         "3": {
           "not measured": 32,
-          "yes": 63,
-          "no": 20,
+          "yes": 62,
+          "no": 21,
           "n/a": 7
         },
         "4": {
@@ -491,7 +491,7 @@
       "per_stage_satisfied_independently": {
         "1": 102,
         "2": 83,
-        "3": 63,
+        "3": 62,
         "4": 0
       },
       "capped": {
@@ -504,8 +504,8 @@
         "highest_rung_satisfied_independently_histogram": {
           "0": 18,
           "1": 21,
-          "2": 20,
-          "3": 63,
+          "2": 21,
+          "3": 62,
           "4": 0
         },
         "genuinely_untouched": 15,
@@ -825,9 +825,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1439,
+          "accepted_lines": 1452,
           "accepted_lines_by_kind": {
-            "Decided by": 1319,
+            "Decided by": 1332,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10232,6 +10232,110 @@
               "anchor": "Decided by Jess Haley, 2026-12-16 [questions are about"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3308,
+              "kind": "Decided by",
+              "tag": "map work of 535 belongs to the imports",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [map work of 535 belongs"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3310,
+              "kind": "Decided by",
+              "tag": "stimulus response with no app writes no software",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [stimulus response with"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3312,
+              "kind": "Decided by",
+              "tag": "a series of counts is one block",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [a series of counts is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3314,
+              "kind": "Decided by",
+              "tag": "count cell meaning",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [count cell meaning]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3316,
+              "kind": "Decided by",
+              "tag": "CFU per mL is a concentration",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [CFU per mL is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3318,
+              "kind": "Decided by",
+              "tag": "unchanged passthroughs are v1 as written",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [unchanged passthroughs"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3320,
+              "kind": "Decided by",
+              "tag": "statements have a display name",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [statements have a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3322,
+              "kind": "Decided by",
+              "tag": "value leaves settled by named cells",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [value leaves settled by"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3324,
+              "kind": "Decided by",
+              "tag": "no layout rewrite pass",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [no layout rewrite pass]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3326,
+              "kind": "Decided by",
+              "tag": "eye opening is timed",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [eye opening is timed]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3328,
+              "kind": "Decided by",
+              "tag": "an unlabelled unit is a group",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [an unlabelled unit is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3330,
+              "kind": "Decided by",
+              "tag": "contrast sensitivity is its calculator's shape",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [contrast sensitivity is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3332,
+              "kind": "Decided by",
+              "tag": "receptive field result declared",
+              "date": "2026-12-16",
+              "anchor": "Decided by Jess Haley, 2026-12-16 [receptive field result"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -15456,7 +15560,7 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from the underlying element, or from the specimen for a non-direct element; a direct element's v1 subject gets no relation, [no observes relation in v2])",
+      "how": "element becomes a subject (id PRESERVED) + kind assertion + term(s) (type, ndi_element_class) + a lineage directed_relation (derived_from the underlying element, or from the specimen for a non-direct element; a direct element's v1 subject gets no relation, [no observes relation in v2]); a sorted unit (type spikes) is a `cell` (single), a `Group` (multi), or a `Group` with no members and no single/multi assertion when its sorting run gives no single/multi label ([an unlabelled unit is a group], Jess Haley, 2026-12-16); `noise` and conflicting labels are carried (carry-062)",
       "target_flags": "mints subject (id preserved); relation is derived_from or none (no observes, [no observes relation in v2], DID-matlab 6b01b18f); part_of deliberately not emitted -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the `unread_targets` block (observation + voltage, observation + current, observation + image, observation + acceleration, observation + temperature, cited at a local helper `mk` in migrators_j/element.m) is REMOVED: element.m defines no `mk` any more (its functions are element, kindAssertion, lineageRelation, elementEntityType, baseId, getField, isTruthy, depValue), and the derived `targets` read its emissions in full.",
       "carried_whole_as_v1": null,
       "decided_by_citation": {
@@ -26649,16 +26753,9 @@
         "manipulation + temperature",
         "manipulation + dose",
         "manipulation + term",
-        "observation + term",
-        "session_relative_reference",
-        "absolute_time_reference",
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "relative_time_reference",
-        "assertion + term",
-        "directed_relation",
-        "entity",
         "time_reference"
       ],
       "decided_targets": [
@@ -26691,7 +26788,7 @@
           "time_reference"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": true,
+        "migrator_emits_decided_targets": false,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -26711,7 +26808,7 @@
         "assertion + term",
         "directed_relation"
       ],
-      "how": "dispatched by data structure into ONE data-type-named manipulation leaf + an optional site observation + term + session anchor; a delivered substance is a manipulation + dose, or a formulation-valued `manipulation` when its site is the bath",
+      "how": "dispatched by data structure into ONE data-type-named manipulation leaf + an optional site observation + term + session anchor; a delivered substance is a manipulation + dose, or a formulation-valued `manipulation` when its site is the bath; an eye-opening term (EMPTY:0000195-0000198, old ids EMPTY:10000006-10000009 read as these) -> a natural one is a term `observation` of the subject, a premature one a term `manipulation`, on the treatment's anchor, the term as both variable and value; a number and a `manipulation_id` link are carried fields (carry-220, carry-221) ([eye opening is timed], Jess Haley, 2026-12-16)",
       "target_flags": "DYNAMIC: exactly one of temperature/dose/term_manipulation per row; SECOND PASS: an attributed (co-anchored) site -> Path-S part-subject via pathSPromotion, retargeting the manipulation onto the part -- #73 review item 7 (2026-09-25, not yet built in the migrator): a dose is a dose_manipulation whose `formulation_id` points at a `formulation` document (ingredient_id edges to deduplicated `chemical` documents; value.ingredients[k] holds each ingredient's concentration from the mixture table, with its unit); pH / osmolarity rows go on the formulation, a temperature row is a condition on the dose statement; `route` is dropped (it is `method`). ROUTE BY RECORDED LOCATION (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md): a bath location (NCIm:C0179246 or the name 'bath') -> an immersion, a `manipulation` valued by its formulation through `value_id` (no dose, no location term_observation); any other location (intraperitoneal, a brain area) -> a dose_manipulation with the source's amount when a mixture row is in an amount unit (mass, volume, per body mass: Hunsberger's mg/kg -> amount_per_body_mass) and otherwise NaN in value.volume.liters; NO location -> that NaN dose, listed in the migration report as `route_unknown` (summary.migration_notes). Built on DID-matlab claude/port-88 (private/jTreatmentRoute, jTreatmentBodies, jDoseValue); NaN surviving a did2 write/read rides on DID-matlab #218. A v1 `treatment` records a location only through the Dab 'Target Location' idiom (string_value), so most substance rows are route_unknown; its unitless numeric_value stays on the ingredient entry, not the dose. REGION PARTS (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md: a statement about an anatomical region of a subject targets that region's part entity, one per subject and region, `part_of` the subject; replaces D3's located-by-default): unchanged in effect for the treatment family -- its co-anchored site already became the part -- but the part is now shared with any recording from the same region. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the dose's `formulation` and its deduplicated `chemical` ingredients are minted (`did2.build.document('chemical', ...)` at migrators_j/private/jDoseBodies.m:36 and `did2.build.document('formulation', ...)` at :61), so the #73 item 7 shape above is built in pass 1.",
       "carried_whole_as_v1": null,
       "decided_by_citation": {
@@ -26763,10 +26860,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 3,
-        "reached_name": "the migrator emits THE DECIDED targets",
-        "blocked_by": 4,
-        "blocked_by_state": "not measured",
+        "reached": 2,
+        "reached_name": "its decided target classes EXIST in the build",
+        "blocked_by": 3,
+        "blocked_by_state": "no",
         "ladder": [
           {
             "stage": 1,
@@ -26783,8 +26880,8 @@
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "yes",
-            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
+            "state": "no",
+            "why": "the decided target(s) `manipulation + temperature`, `manipulation + dose`, `formulation`, `chemical`, `manipulation + term`, `observation + term`, `time_reference` are not all among what the migrator emits today (`manipulation + temperature`, `manipulation + dose`, `manipulation + term`, `chemical`, `formulation`, `manipulation + formulation`, `time_reference`). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -26794,7 +26891,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 3,
+        "highest_rung_satisfied_independently": 2,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,

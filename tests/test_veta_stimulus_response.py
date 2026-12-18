@@ -649,7 +649,12 @@ def test_isspike_is_left_alone_and_the_inert_spelling_is_counted():
     # [configuration shape removed] (Jess Haley): the six retired
     # configuration classes deleted. None declared an inert `min`/`max`; the
     # list stays empty.
-    assert walked == 77, f"schema count moved; re-derive the inert set ({walked})"
+    # FORTY-NINTH MOVEMENT, re-derived not bumped: 77 -> 76 on 2026-12-16,
+    # [contrast sensitivity is its calculator's shape] (Jess Haley): the
+    # contrast_sensitivity value kind retired into contrast_sensitivity_calculation,
+    # its cell moved unchanged. It declared no inert `min`/`max`; the list stays
+    # empty.
+    assert walked == 76, f"schema count moved; re-derive the inert set ({walked})"
     assert sorted(inert) == []
 
 

@@ -97,20 +97,6 @@
             "named_by": []
         },
         {
-            "class_name": "contrast_sensitivity",
-            "canonicals": [
-                "model_fit",
-                "interpolated_values",
-                "significance",
-                "response_type",
-                "harmonic",
-                "response_unit"
-            ],
-            "has_source_unit": false,
-            "source_unit_values": null,
-            "named_by": []
-        },
-        {
             "class_name": "count",
             "canonicals": [
                 "count"

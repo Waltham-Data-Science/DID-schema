@@ -283,3 +283,49 @@ def test_carry_165_is_settled_by_the_dab_map():
     assert r["settled_by_map"] == {"map": "the Dab map", "corpora": ["Dab"]}
     assert r["decision"]["tag"] == ("a class only a dataset map can settle is "
                                     "settled by the map")
+
+
+# ---- settled_by_map as a list, with its basis; waits_for_dataset (the
+# 2026-12-16 corpus carries round) -------------------------------------------
+
+def _basis(*tags):
+    return [{"document": "did_v2_go_forward_class_audit.md", "tag": t} for t in tags]
+
+
+def test_settled_by_map_may_be_one_map_per_corpus_with_its_basis():
+    v = [{"map": "the Dab map", "corpora": ["Dab"], "basis": _basis("a")},
+         {"map": "the JH dataset map", "corpora": ["JH"]}]
+    assert ccr.check_shape(reg(row("needs_mapping", settled_by_map=v))) == []
+
+
+def test_settled_by_map_naming_a_corpus_twice_or_a_bad_basis_fails():
+    twice = [{"map": "the Dab map", "corpora": ["Dab"]},
+             {"map": "another map", "corpora": ["Dab"]}]
+    fails = ccr.check_shape(reg(row("needs_mapping", settled_by_map=twice)))
+    assert any("names corpus ['Dab'] twice" in f for f in fails), fails
+    for bad_basis in ([], ["a tag"], [{"tag": "a"}]):
+        v = {"map": "the Dab map", "corpora": ["Dab"], "basis": bad_basis}
+        fails = ccr.check_shape(reg(row("needs_mapping", settled_by_map=v)))
+        assert any("`settled_by_map` is not {map, corpora}" in f
+                   for f in fails), (bad_basis, fails)
+
+
+def test_waits_for_dataset_shape():
+    ok = {"until": "a dataset holds X", "basis": _basis("corpora first")}
+    assert ccr.check_shape(reg(row("needs_mapping", waits_for_dataset=ok))) == []
+    for bad in ({"until": "x"}, {"until": "", "basis": _basis("a")}, "x"):
+        fails = ccr.check_shape(reg(row("needs_mapping", waits_for_dataset=bad)))
+        assert any("`waits_for_dataset` is not {until, basis}" in f for f in fails), bad
+    fails = ccr.check_shape(reg(row("malformed", waits_for_dataset=ok)))
+    assert any("`waits_for_dataset` is only for a whole-document" in f for f in fails)
+    both = row("needs_mapping", waits_for_dataset=ok, settled_by_map=dict(SBM))
+    assert any("not both" in f for f in ccr.check_shape(reg(both)))
+
+
+def test_a_basis_that_does_not_resolve_fails_c3():
+    r = row("needs_mapping", settled_by_map={"map": "m", "corpora": ["Dab"],
+                                             "basis": _basis("good", "missing")})
+    fails, _ = ccr.check_decisions(
+        [r], resolve=lambda doc, tag: {"resolved": tag != "missing", "why": "no line"})
+    assert any("basis [missing]" in f for f in fails), fails
+    assert not any("basis [good]" in f for f in fails)
