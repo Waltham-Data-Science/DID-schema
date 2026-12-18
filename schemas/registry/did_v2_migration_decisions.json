@@ -40,8 +40,8 @@
     "calculator": {
       "carried": [],
       "second_pass": [],
-      "how": "NOT A DATA CLASS: `calculator` is an NDI framework class, not data, and has no v2 target ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). It is the superclass of NDI's calculator templates: inside a calculator document its block is folded by the containing document's migrator, and a standalone `calculator` document is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
-      "flags": "Registry row added by did-schema #522. Its block's malformed and awaiting-home fields are carry-016 and carry-056."
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `calculator` only ever appears as a section inside an NDI calculator document (simple_calc, tuningcurve_calc, hartley_calc and the other *_calc classes); there, the containing document's migrator folds its fields into what it writes. A standalone `calculator` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `calculator`.",
+      "flags": "Registry row added by did-schema #522. Fields of its section that a containing migrator cannot place are carry-016 (malformed) and carry-056 (awaiting home)."
     },
     "cell_type_labels": {
       "carried": [],
@@ -437,7 +437,7 @@
     "hartley_reverse_correlation": {
       "carried": [],
       "second_pass": [],
-      "how": "DEFERRED under [corpora first]: `hartley_reverse_correlation` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `hartley_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `hartley_reverse_correlation` only ever appears as a section inside a `hartley_calc` document; there, the containing document's migrator folds its fields into what it writes. A standalone `hartley_reverse_correlation` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `hartley_reverse_correlation`.",
       "flags": "Registry row added by did-schema #522."
     },
     "image": {
@@ -575,7 +575,7 @@
     "mock": {
       "carried": [],
       "second_pass": [],
-      "how": "NOT A DATA CLASS: `mock` is an NDI framework class, not data, and has no v2 target ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). It is NDI test scaffolding; a standalone `mock` document is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `mock` only ever appears as a section inside a `demoNDIMock` document; there, the containing document's migrator folds its fields into what it writes. A standalone `mock` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `mock`.",
       "flags": "Registry row added by did-schema #522."
     },
     "neuron_extracellular": {
@@ -801,7 +801,7 @@
     "reverse_correlation": {
       "carried": [],
       "second_pass": [],
-      "how": "DEFERRED under [corpora first]: `reverse_correlation` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `hartley_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `reverse_correlation` only ever appears as a section inside a `hartley_reverse_correlation` section; there, the containing document's migrator folds its fields into what it writes. A standalone `reverse_correlation` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `reverse_correlation`.",
       "flags": "Registry row added by did-schema #522."
     },
     "session": {
@@ -938,7 +938,7 @@
     "speed_tuning_bootstrap": {
       "carried": [],
       "second_pass": [],
-      "how": "DEFERRED under [corpora first]: `speed_tuning_bootstrap` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `speedtuning_bootstrap_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `speed_tuning_bootstrap` only ever appears as a section inside a `speedtuning_bootstrap_calc` document; there, the containing document's migrator folds its fields into what it writes. A standalone `speed_tuning_bootstrap` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `speed_tuning_bootstrap`.",
       "flags": "Registry row added by did-schema #522."
     },
     "speed_tuning_calc": {

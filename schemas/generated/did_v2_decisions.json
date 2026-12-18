@@ -2,13 +2,13 @@
   "title": "V_eta decisions, per class (GENERATED -- do not hand-edit)",
   "description": "Regenerate with `python3 tools/status_board.py`. The human-readable twin is docs/generated/did_v2_STATUS.md. A class is decided ONLY when it cites a decision line that exists -- a `TEAM-SIGN-OFF [tag]` line or a `Decided by <team member>, <date> [<tag>]:` line in the cited document (tools/decision_citations.py). Everything else is proposed (not decided).",
   "summary": {
-    "classes": 91,
-    "classes_citing": 90,
-    "citations": 122,
+    "classes": 94,
+    "classes_citing": 93,
+    "citations": 129,
     "citations_unresolved": 0,
     "open_classes": 1,
     "by_state": {
-      "decided": 90,
+      "decided": 93,
       "proposed (not decided)": 1
     },
     "open_by_state": {
@@ -145,6 +145,14 @@
           "resolved": true,
           "line": 371,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -871,6 +879,30 @@
         }
       ]
     },
+    "hartley_reverse_correlation": {
+      "class_name": "hartley_reverse_correlation",
+      "disposition": "no V_eta home, no migrator -- UNVERIFIED",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "line": 3028,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
+    },
     "image": {
       "class_name": "image",
       "disposition": "consumed by migrator (no tombstone)",
@@ -1099,6 +1131,30 @@
           "resolved": true,
           "line": 317,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        }
+      ]
+    },
+    "mock": {
+      "class_name": "mock",
+      "disposition": "test/demo fixture (non-production)",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "line": 3028,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -1420,6 +1476,14 @@
           "line": 1232,
           "kind": "Decided by",
           "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "JH closest-identifier maps settled by the JH map",
+          "resolved": true,
+          "line": 3342,
+          "kind": "Decided by",
+          "why": null
         }
       ]
     },
@@ -1531,6 +1595,30 @@
           "resolved": true,
           "line": 111,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        }
+      ]
+    },
+    "reverse_correlation": {
+      "class_name": "reverse_correlation",
+      "disposition": "no V_eta home, no migrator -- UNVERIFIED",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "line": 3028,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -1754,6 +1842,14 @@
           "tag": "bootstrap speed tuning waits for a dataset",
           "resolved": true,
           "line": 2993,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
           "kind": "Decided by",
           "why": null
         }
@@ -2147,6 +2243,14 @@
           "resolved": true,
           "line": 336,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "subjectmeasurement waits for a corpus",
+          "resolved": true,
+          "line": 3340,
+          "kind": "Decided by",
           "why": null
         }
       ]

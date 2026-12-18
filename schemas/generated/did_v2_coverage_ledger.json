@@ -410,12 +410,12 @@
     "no_target": {
       "rows_naming_no_target": 39,
       "by_reason": {
-        "dissolved": 7,
+        "dissolved": 12,
         "disputed": 0,
         "passthrough": 0,
         "settled_by_map": 4,
         "carried": 19,
-        "unrecorded": 9
+        "unrecorded": 5
       },
       "settled_by_map": [
         "distance_metadata",
@@ -424,13 +424,9 @@
         "position_metadata"
       ],
       "target_gaps": [
-        "calculator",
         "geneExpression",
-        "hartley_reverse_correlation",
         "imageStack_parameters",
         "ontologyTableRow",
-        "reverse_correlation",
-        "speed_tuning_bootstrap",
         "subjectmeasurement",
         "treatment_transfer"
       ]
@@ -474,15 +470,15 @@
           "no": 20
         },
         "2": {
-          "not measured": 33,
+          "not measured": 28,
           "yes": 82,
-          "n/a": 7
+          "n/a": 12
         },
         "3": {
-          "not measured": 33,
+          "not measured": 28,
           "yes": 64,
           "no": 18,
-          "n/a": 7
+          "n/a": 12
         },
         "4": {
           "not measured": 122
@@ -508,21 +504,16 @@
           "3": 64,
           "4": 0
         },
-        "genuinely_untouched": 15,
+        "genuinely_untouched": 10,
         "genuinely_untouched_rows": [
           "animalsubject",
-          "calculator",
           "demoNDISeries",
           "demoNDISeriesMixed",
-          "hartley_reverse_correlation",
           "imageCollection",
           "imageFieldRegistration",
           "imageROI",
           "imageStack_parameters",
-          "mock",
           "projectvar",
-          "reverse_correlation",
-          "speed_tuning_bootstrap",
           "speedtuning_bootstrap_calc",
           "stimulus_parameter_table"
         ],
@@ -534,12 +525,6 @@
             "governance": "proposed (not decided)"
           },
           {
-            "v1_class": "calculator",
-            "disposition": "no V_eta home, no migrator -- UNVERIFIED",
-            "target_source": "decided",
-            "governance": "decided"
-          },
-          {
             "v1_class": "demoNDISeries",
             "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "decided",
@@ -548,12 +533,6 @@
           {
             "v1_class": "demoNDISeriesMixed",
             "disposition": "UNMAPPED (needs a V_eta home)",
-            "target_source": "decided",
-            "governance": "proposed (not decided)"
-          },
-          {
-            "v1_class": "hartley_reverse_correlation",
-            "disposition": "no V_eta home, no migrator -- UNVERIFIED",
             "target_source": "decided",
             "governance": "proposed (not decided)"
           },
@@ -582,26 +561,8 @@
             "governance": "decided"
           },
           {
-            "v1_class": "mock",
-            "disposition": "test/demo fixture (non-production)",
-            "target_source": "decided",
-            "governance": "proposed (not decided)"
-          },
-          {
             "v1_class": "projectvar",
             "disposition": "no V_eta home, no migrator -- UNVERIFIED",
-            "target_source": "decided",
-            "governance": "decided"
-          },
-          {
-            "v1_class": "reverse_correlation",
-            "disposition": "no V_eta home, no migrator -- UNVERIFIED",
-            "target_source": "decided",
-            "governance": "proposed (not decided)"
-          },
-          {
-            "v1_class": "speed_tuning_bootstrap",
-            "disposition": "UNMAPPED (needs a V_eta home)",
             "target_source": "decided",
             "governance": "decided"
           },
@@ -619,9 +580,14 @@
           }
         ],
         "genuinely_untouched_recorded_passthrough": 0,
-        "nothing_built_but_excused_by_a_signed_dissolution": 3,
+        "nothing_built_but_excused_by_a_signed_dissolution": 8,
         "nothing_built_but_excused_rows": [
+          "calculator",
+          "hartley_reverse_correlation",
+          "mock",
           "ngrid",
+          "reverse_correlation",
+          "speed_tuning_bootstrap",
           "stimulus_response",
           "stimulus_response_scalar_parameters"
         ]
@@ -729,23 +695,23 @@
       "governance": {
         "denominator": 122,
         "by_state": {
-          "decided": 90,
+          "decided": 93,
           "DISPUTED": 0,
           "citation UNRESOLVED": 0,
-          "proposed (not decided)": 32
+          "proposed (not decided)": 29
         },
         "signed_by": {
-          "cited by the class": 74,
-          "checked transcription on the row": 16
+          "cited by the class": 72,
+          "checked transcription on the row": 21
         },
         "join": {
           "rows_inspected": 122,
-          "rows_with_a_resolved_citation": 90,
+          "rows_with_a_resolved_citation": 93,
           "matched_on": {
-            "v1_class": 90
+            "v1_class": 93
           },
           "decided_by_document": {
-            "did_v2_go_forward_class_audit.md": 31,
+            "did_v2_go_forward_class_audit.md": 34,
             "did_v2_tenet_audit.md": 1,
             "did_v2_subject_calculation_plan.md": 1,
             "did_v2_spatial_transcriptomics_plan.md": 16,
@@ -771,7 +737,7 @@
           "unmoved_by_cause": {
             "the class cites a decision line that does not resolve": 0,
             "no citation names this class; a class it EMITS cites a decision": 0,
-            "no citation names this class, and the row has no V_eta class and no target either": 10,
+            "no citation names this class, and the row has no V_eta class and no target either": 7,
             "no decision citation names this class": 22
           },
           "unmoved_rows_by_cause": {
@@ -781,11 +747,8 @@
               "demoNDIMock",
               "demoNDISeries",
               "demoNDISeriesMixed",
-              "hartley_reverse_correlation",
               "imageFieldRegistration",
-              "imageROI",
-              "mock",
-              "reverse_correlation"
+              "imageROI"
             ],
             "no decision citation names this class": [
               "base",
@@ -850,10 +813,10 @@
               "cited_by_classes": []
             }
           ],
-          "classes_citing": 90,
-          "citations_total": 122,
+          "classes_citing": 93,
+          "citations_total": 129,
           "citations_unresolved": [],
-          "lines_cited": 73,
+          "lines_cited": 76,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -9321,14 +9284,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3028,
-              "kind": "Decided by",
-              "tag": "section-only classes fold in",
-              "date": "2026-12-11",
-              "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 3030,
               "kind": "Decided by",
               "tag": "writer spellings are read",
@@ -10342,22 +10297,6 @@
               "tag": "NDI Cloud readers after generic migration",
               "date": "2026-12-18",
               "anchor": "Decided by Jess Haley, 2026-12-18 [NDI Cloud readers after"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3340,
-              "kind": "Decided by",
-              "tag": "subjectmeasurement waits for a corpus",
-              "date": "2026-12-18",
-              "anchor": "Decided by Jess Haley, 2026-12-18 [subjectmeasurement waits"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3342,
-              "kind": "Decided by",
-              "tag": "JH closest-identifier maps settled by the JH map",
-              "date": "2026-12-18",
-              "anchor": "Decided by Jess Haley, 2026-12-18 [JH closest-identifier"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
@@ -12806,11 +12745,14 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "unrecorded",
-      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
-      "no_target_account": null,
-      "no_target_signoff": null,
-      "target_gap": true,
+      "no_target_reason": "dissolved",
+      "no_target_reason_label": "DISSOLVES -- no target class, and that is the signed answer",
+      "no_target_account": "SECTION-ONLY, DISSOLVED as a class: no v2 document is a `calculator`. Inside its containing document that document's migrator folds its fields in; a standalone one is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11).",
+      "no_target_signoff": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "signoff_fragment": "a standalone document of such a class is malformed"
+      },
+      "target_gap": false,
       "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
@@ -12830,8 +12772,8 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "NOT A DATA CLASS: `calculator` is an NDI framework class, not data, and has no v2 target ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). It is the superclass of NDI's calculator templates: inside a calculator document its block is folded by the containing document's migrator, and a standalone `calculator` document is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
-      "target_flags": "Registry row added by did-schema #522. Its block's malformed and awaiting-home fields are carry-016 and carry-056.",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `calculator` only ever appears as a section inside an NDI calculator document (simple_calc, tuningcurve_calc, hartley_calc and the other *_calc classes); there, the containing document's migrator folds its fields into what it writes. A standalone `calculator` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `calculator`.",
+      "target_flags": "Registry row added by did-schema #522. Fields of its section that a containing migrator cannot place are carry-016 (malformed) and carry-056 (awaiting home).",
       "carried_whole_as_v1": null,
       "decided_by_citation": {
         "document": "did_v2_subject_calculation_plan.md",
@@ -12859,25 +12801,29 @@
           "why": null,
           "matched_name": "calculator",
           "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+          "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "calculator",
+          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
       "governance": {
         "state": "decided",
         "signoff": {
-          "document": "did_v2_subject_calculation_plan.md",
-          "tag": "calculator mixin dropped (#73)",
-          "resolved": true,
-          "line": 371,
-          "kind": "TEAM-SIGN-OFF",
-          "decision": "jess@walthamdatascience.com / 2026-09-29 -- (amends #67) the run environment is two `software` edges on `subject_calculation`, `interpreter_id` and `operating_system_id`; `runtime_environment` (and `execution_environment`) are deleted (#73 item 53). The `calculator` mixin leaves every V_eta chain: `subject_calculation` declares the required `software_id` + `interpreter_id` + `operating_system_id` itself, and `calculator` survives only as a retiring v1 tombstone for passthrough.",
-          "anchor": "TEAM-SIGN-OFF [calculator mixin dropped (#73)]",
-          "matches": 1,
-          "why": null,
-          "matched_name": "calculator",
-          "matched_on": "v1_class"
+          "document": "did_v2_go_forward_class_audit.md",
+          "signoff_fragment": "a standalone document of such a class is malformed"
         },
-        "why": "the class cites `did_v2_subject_calculation_plan.md` [calculator mixin dropped (#73)] (as `calculator`), which resolves to the TEAM-SIGN-OFF line at `did_v2_subject_calculation_plan.md`:371. Re-resolved on every build (tools/decision_citations.py)"
+        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
       },
       "stage": {
         "unclassifiable": false,
@@ -12896,14 +12842,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: there is no target class to build, so the rung cannot apply"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: no target class is decided, so there is no emission to check"
           },
           {
             "stage": 4,
@@ -12916,8 +12862,8 @@
         "highest_rung_satisfied_independently": 0,
         "capped": false,
         "nothing_built": true,
-        "nothing_satisfied": true,
-        "only_excused": false,
+        "nothing_satisfied": false,
+        "only_excused": true,
         "corpus_rung_state": "not measured",
         "registry_row": true
       }
@@ -17713,11 +17659,14 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "unrecorded",
-      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
-      "no_target_account": null,
-      "no_target_signoff": null,
-      "target_gap": true,
+      "no_target_reason": "dissolved",
+      "no_target_reason_label": "DISSOLVES -- no target class, and that is the signed answer",
+      "no_target_account": "SECTION-ONLY, DISSOLVED as a class: no v2 document is a `hartley_reverse_correlation`. Inside its containing document that document's migrator folds its fields in; a standalone one is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11).",
+      "no_target_signoff": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "signoff_fragment": "a standalone document of such a class is malformed"
+      },
+      "target_gap": false,
       "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
@@ -17737,16 +17686,45 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "DEFERRED under [corpora first]: `hartley_reverse_correlation` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `hartley_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `hartley_reverse_correlation` only ever appears as a section inside a `hartley_calc` document; there, the containing document's migrator folds its fields into what it writes. A standalone `hartley_reverse_correlation` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `hartley_reverse_correlation`.",
       "target_flags": "Registry row added by did-schema #522.",
       "carried_whole_as_v1": null,
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "resolved": true,
+        "line": 3028,
+        "kind": "Decided by",
+        "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+        "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+        "matches": 1,
+        "why": null,
+        "matched_name": "hartley_reverse_correlation",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+          "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "hartley_reverse_correlation",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "signoff_fragment": "a standalone document of such a class is malformed"
+        },
+        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
       },
       "stage": {
         "unclassifiable": false,
@@ -17765,14 +17743,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: there is no target class to build, so the rung cannot apply"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: no target class is decided, so there is no emission to check"
           },
           {
             "stage": 4,
@@ -17785,8 +17763,8 @@
         "highest_rung_satisfied_independently": 0,
         "capped": false,
         "nothing_built": true,
-        "nothing_satisfied": true,
-        "only_excused": false,
+        "nothing_satisfied": false,
+        "only_excused": true,
         "corpus_rung_state": "not measured",
         "registry_row": true
       }
@@ -19515,10 +19493,13 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": null,
-      "no_target_reason_label": null,
-      "no_target_account": null,
-      "no_target_signoff": null,
+      "no_target_reason": "dissolved",
+      "no_target_reason_label": "DISSOLVES -- no target class, and that is the signed answer",
+      "no_target_account": "SECTION-ONLY, DISSOLVED as a class: no v2 document is a `mock`. Inside its containing document that document's migrator folds its fields in; a standalone one is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11).",
+      "no_target_signoff": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "signoff_fragment": "a standalone document of such a class is malformed"
+      },
       "target_gap": false,
       "registry_row": true,
       "build_state": {
@@ -19539,16 +19520,45 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "NOT A DATA CLASS: `mock` is an NDI framework class, not data, and has no v2 target ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). It is NDI test scaffolding; a standalone `mock` document is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `mock` only ever appears as a section inside a `demoNDIMock` document; there, the containing document's migrator folds its fields into what it writes. A standalone `mock` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `mock`.",
       "target_flags": "Registry row added by did-schema #522.",
       "carried_whole_as_v1": null,
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "resolved": true,
+        "line": 3028,
+        "kind": "Decided by",
+        "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+        "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+        "matches": 1,
+        "why": null,
+        "matched_name": "mock",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+          "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "mock",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "signoff_fragment": "a standalone document of such a class is malformed"
+        },
+        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
       },
       "stage": {
         "unclassifiable": false,
@@ -19567,14 +19577,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: there is no target class to build, so the rung cannot apply"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: no target class is decided, so there is no emission to check"
           },
           {
             "stage": 4,
@@ -19587,8 +19597,8 @@
         "highest_rung_satisfied_independently": 0,
         "capped": false,
         "nothing_built": true,
-        "nothing_satisfied": true,
-        "only_excused": false,
+        "nothing_satisfied": false,
+        "only_excused": true,
         "corpus_rung_state": "not measured",
         "registry_row": true
       }
@@ -21344,6 +21354,19 @@
           "why": null,
           "matched_name": "position_metadata",
           "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "JH closest-identifier maps settled by the JH map",
+          "resolved": true,
+          "line": 3342,
+          "kind": "Decided by",
+          "decision": "\"Yes\" (to Claude's recommendation on carry-025, JH's 2,132 closest-identifier maps) carry-025's \"dataset map\" is the JH dataset map, so those documents are settled by that map, as [position and its metadata are one statement] settles `position_metadata`. Build pending: did-schema (the registry row). Tracked in: Waltham-Data-Science/did-schema#522.",
+          "anchor": "Decided by Jess Haley, 2026-12-18 [JH closest-identifier",
+          "matches": 1,
+          "why": null,
+          "matched_name": "position_metadata",
+          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -22007,11 +22030,14 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "unrecorded",
-      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
-      "no_target_account": null,
-      "no_target_signoff": null,
-      "target_gap": true,
+      "no_target_reason": "dissolved",
+      "no_target_reason_label": "DISSOLVES -- no target class, and that is the signed answer",
+      "no_target_account": "SECTION-ONLY, DISSOLVED as a class: no v2 document is a `reverse_correlation`. Inside its containing document that document's migrator folds its fields in; a standalone one is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11).",
+      "no_target_signoff": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "signoff_fragment": "a standalone document of such a class is malformed"
+      },
+      "target_gap": false,
       "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
@@ -22031,16 +22057,45 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "DEFERRED under [corpora first]: `reverse_correlation` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `hartley_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `reverse_correlation` only ever appears as a section inside a `hartley_reverse_correlation` section; there, the containing document's migrator folds its fields into what it writes. A standalone `reverse_correlation` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `reverse_correlation`.",
       "target_flags": "Registry row added by did-schema #522.",
       "carried_whole_as_v1": null,
-      "decided_by_citation": null,
-      "decision_citations": [],
-      "governance_gap": "no citation names this class, and the row has no V_eta class and no target either",
+      "decided_by_citation": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "resolved": true,
+        "line": 3028,
+        "kind": "Decided by",
+        "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+        "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+        "matches": 1,
+        "why": null,
+        "matched_name": "reverse_correlation",
+        "matched_on": "v1_class"
+      },
+      "decision_citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+          "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "reverse_correlation",
+          "matched_on": "v1_class"
+        }
+      ],
+      "governance_gap": null,
       "governance": {
-        "state": "proposed (not decided)",
-        "signoff": null,
-        "why": "no citation names this class, and the row has no V_eta class and no target either. Proposed (not decided): no decision line is cited for this class. If one exists, the class should cite it in tools/decision_citations.py"
+        "state": "decided",
+        "signoff": {
+          "document": "did_v2_go_forward_class_audit.md",
+          "signoff_fragment": "a standalone document of such a class is malformed"
+        },
+        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
       },
       "stage": {
         "unclassifiable": false,
@@ -22059,14 +22114,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: there is no target class to build, so the rung cannot apply"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: no target class is decided, so there is no emission to check"
           },
           {
             "stage": 4,
@@ -22079,8 +22134,8 @@
         "highest_rung_satisfied_independently": 0,
         "capped": false,
         "nothing_built": true,
-        "nothing_satisfied": true,
-        "only_excused": false,
+        "nothing_satisfied": false,
+        "only_excused": true,
         "corpus_rung_state": "not measured",
         "registry_row": true
       }
@@ -23626,11 +23681,14 @@
       "decided_targets_source": null,
       "decided_signoff": null,
       "target_source": "decided",
-      "no_target_reason": "unrecorded",
-      "no_target_reason_label": "NO TARGET AND NO DISSOLUTION RECORDED -- a gap, not a decision",
-      "no_target_account": null,
-      "no_target_signoff": null,
-      "target_gap": true,
+      "no_target_reason": "dissolved",
+      "no_target_reason_label": "DISSOLVES -- no target class, and that is the signed answer",
+      "no_target_account": "SECTION-ONLY, DISSOLVED as a class: no v2 document is a `speed_tuning_bootstrap`. Inside its containing document that document's migrator folds its fields in; a standalone one is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11).",
+      "no_target_signoff": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "signoff_fragment": "a standalone document of such a class is malformed"
+      },
+      "target_gap": false,
       "registry_row": true,
       "build_state": {
         "schema_targets_named": 0,
@@ -23650,7 +23708,7 @@
       },
       "carried": [],
       "second_pass": [],
-      "how": "DEFERRED under [corpora first]: `speed_tuning_bootstrap` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `speedtuning_bootstrap_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "how": "SECTION-ONLY ([section-only classes fold in], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md; which governs this class by [section-only governs the five registry classes], Jess Haley, 2026-12-18): a v1 `speed_tuning_bootstrap` only ever appears as a section inside a `speedtuning_bootstrap_calc` document; there, the containing document's migrator folds its fields into what it writes. A standalone `speed_tuning_bootstrap` document is malformed: it stays in v1, carried whole under carry-100, and the run reports it by id with the reason (DID-matlab +did2/+convert/sectionOnlyClasses.m). No v2 document is a `speed_tuning_bootstrap`.",
       "target_flags": "Registry row added by did-schema #522.",
       "carried_whole_as_v1": null,
       "decided_by_citation": {
@@ -23692,6 +23750,19 @@
           "why": null,
           "matched_name": "speed_tuning_bootstrap",
           "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+          "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speed_tuning_bootstrap",
+          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -23699,18 +23770,9 @@
         "state": "decided",
         "signoff": {
           "document": "did_v2_go_forward_class_audit.md",
-          "tag": "bootstrap classes carried for now",
-          "resolved": true,
-          "line": 2973,
-          "kind": "Decided by",
-          "decision": "\"I think #503 being carried for now makes sense\" (after Claude said of the NDIcalc-vis-matlab classes `speed_tuning_bootstrap` and `speedtuning_bootstrap_calc`, added at the locked ca03e33 by VH-Lab/NDIcalc-vis-matlab#109, that if they do not reach a decided shape they are carried; Claude then found that DID-matlab V2 fe001126 has no migrator and no `noMigratorCarryRows` entry for them, so `v1_to_v2` quarantines them): both classes are carried whole as v1 and counted (carry-203, carry-204) until a V_eta target is decided under #503. Built (did-schema part): carry-203, carry-204. Build pending: DID-matlab (`+did2/+convert/noMigratorCarryRows.m` lists both). Tracked in: Waltham-Data-Science/did-schema#503.",
-          "anchor": "Decided by Jess Haley, 2026-12-09 [bootstrap classes",
-          "matches": 1,
-          "why": null,
-          "matched_name": "speed_tuning_bootstrap",
-          "matched_on": "v1_class"
+          "signoff_fragment": "a standalone document of such a class is malformed"
         },
-        "why": "the class cites `did_v2_go_forward_class_audit.md` [bootstrap classes carried for now] (as `speed_tuning_bootstrap`), which resolves to the Decided by line at `did_v2_go_forward_class_audit.md`:2973. Re-resolved on every build (tools/decision_citations.py)"
+        "why": "a decision line in `did_v2_go_forward_class_audit.md` is transcribed onto this row and re-checked against that document by check_decision_citations() on every ledger build"
       },
       "stage": {
         "unclassifiable": false,
@@ -23729,14 +23791,14 @@
           {
             "stage": 2,
             "name": "its decided target classes EXIST in the build",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no target class is named for this row, so there is nothing to look for in the built set. This is NOT 'all targets present': an empty `schema_targets_missing` is empty here because the question was never asked"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: there is no target class to build, so the rung cannot apply"
           },
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "not measured",
-            "why": "`build_state.schema_targets_named` is 0 -- no decided target to check an emission against"
+            "state": "n/a",
+            "why": "signed to DISSOLVE in `did_v2_go_forward_class_audit.md`: no target class is decided, so there is no emission to check"
           },
           {
             "stage": 4,
@@ -23749,8 +23811,8 @@
         "highest_rung_satisfied_independently": 0,
         "capped": false,
         "nothing_built": true,
-        "nothing_satisfied": true,
-        "only_excused": false,
+        "nothing_satisfied": false,
+        "only_excused": true,
         "corpus_rung_state": "not measured",
         "registry_row": true
       }
@@ -26124,6 +26186,19 @@
           "kind": "TEAM-SIGN-OFF",
           "decision": "jess, 2026-08-06 -- subjectmeasurement routes through the existing `measurement` fold with NO new class: subject_id carries over, `measurement` becomes the statement's `variable`, `value` becomes the value, and `datestamp` becomes the statement's TIME ANCHOR (time_reference_1 -> absolute_reference), NOT a field. Known gap, signed with: `value` carries no unit, so the typed leaf must be chosen through the D9 registry rather than from the template.",
           "anchor": "TEAM-SIGN-OFF [subject measurement]: jess, 2026-08-06",
+          "matches": 1,
+          "why": null,
+          "matched_name": "subjectmeasurement",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "subjectmeasurement waits for a corpus",
+          "resolved": true,
+          "line": 3340,
+          "kind": "Decided by",
+          "decision": "\"Yes\" (to Claude's recommendation: `subjectmeasurement` is in none of the six corpora and has no recorded v2 home) [corpora first] covers `subjectmeasurement`: its v2 home is settled when a dataset holds it, and until then its documents stay readable in v1 and are reported by id. Build pending: did-schema (the registry row). Tracked in: Waltham-Data-Science/did-schema#522.",
+          "anchor": "Decided by Jess Haley, 2026-12-18 [subjectmeasurement waits",
           "matches": 1,
           "why": null,
           "matched_name": "subjectmeasurement",

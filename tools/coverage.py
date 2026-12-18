@@ -91,8 +91,8 @@ GROUND_TRUTH_SCAN = {"measured": False, "why": None, "classes": 0,
 # `coverage.py`; one listed here that has since gained a row is printed as
 # stale, to be removed. Each one's row reads "no registry row". Empty since
 # did-schema #522's registry rows for the 12 (seven transcribed from their
-# carry rows; calculator and mock "not a data class"; the three NDIcalc-vis
-# section classes deferred under [corpora first]).
+# carry rows; the five section-only classes under [section-only classes fold
+# in], per [section-only governs the five registry classes]).
 KNOWN_NO_REGISTRY_ROW = frozenset()
 
 
@@ -1320,6 +1320,54 @@ NO_TARGET_BY_DECISION = {
         "Its rule list is rebuilt as the session's rig relations, and the "
         "clock pass (did2.convert.resolveClockAlignment) removes it ([rig v1 "
         "ids by own file; syncgraph rebuilt] (2), Jess Haley, 2026-12-11).")),
+
+    # [section-only classes fold in] (Jess Haley, 2026-12-11), which governs
+    # these five by [section-only governs the five registry classes] (Jess
+    # Haley, 2026-12-18): "inside a document, the migrator of the containing
+    # document folds its fields into what it writes; a standalone document of
+    # such a class is malformed, stays in v1, and is reported by id with the
+    # reason". No v2 document is one of them: a dissolution of the class, the
+    # same shape as `ngrid` above (did-schema #522).
+    "calculator": (
+        NO_TARGET_DISSOLVED, "did_v2_go_forward_class_audit.md",
+        "a standalone document of such a class is malformed",
+        ("SECTION-ONLY, DISSOLVED as a class: no v2 document is a `calculator`. "
+        "Inside its containing document that document's migrator folds its "
+        "fields in; a standalone one is malformed, carried whole as v1 under "
+        "carry-100 and reported by id ([section-only classes fold in], Jess "
+        "Haley, 2026-12-11).")),
+    "hartley_reverse_correlation": (
+        NO_TARGET_DISSOLVED, "did_v2_go_forward_class_audit.md",
+        "a standalone document of such a class is malformed",
+        ("SECTION-ONLY, DISSOLVED as a class: no v2 document is a `hartley_reverse_correlation`. "
+        "Inside its containing document that document's migrator folds its "
+        "fields in; a standalone one is malformed, carried whole as v1 under "
+        "carry-100 and reported by id ([section-only classes fold in], Jess "
+        "Haley, 2026-12-11).")),
+    "mock": (
+        NO_TARGET_DISSOLVED, "did_v2_go_forward_class_audit.md",
+        "a standalone document of such a class is malformed",
+        ("SECTION-ONLY, DISSOLVED as a class: no v2 document is a `mock`. "
+        "Inside its containing document that document's migrator folds its "
+        "fields in; a standalone one is malformed, carried whole as v1 under "
+        "carry-100 and reported by id ([section-only classes fold in], Jess "
+        "Haley, 2026-12-11).")),
+    "reverse_correlation": (
+        NO_TARGET_DISSOLVED, "did_v2_go_forward_class_audit.md",
+        "a standalone document of such a class is malformed",
+        ("SECTION-ONLY, DISSOLVED as a class: no v2 document is a `reverse_correlation`. "
+        "Inside its containing document that document's migrator folds its "
+        "fields in; a standalone one is malformed, carried whole as v1 under "
+        "carry-100 and reported by id ([section-only classes fold in], Jess "
+        "Haley, 2026-12-11).")),
+    "speed_tuning_bootstrap": (
+        NO_TARGET_DISSOLVED, "did_v2_go_forward_class_audit.md",
+        "a standalone document of such a class is malformed",
+        ("SECTION-ONLY, DISSOLVED as a class: no v2 document is a `speed_tuning_bootstrap`. "
+        "Inside its containing document that document's migrator folds its "
+        "fields in; a standalone one is malformed, carried whole as v1 under "
+        "carry-100 and reported by id ([section-only classes fold in], Jess "
+        "Haley, 2026-12-11).")),
 
     # [fit classes kept; session list rebuilt] (Jess Haley, 2026-10-27):
     # "`dataset_session_info` ... is not retired and writes no V2 document:

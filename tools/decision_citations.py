@@ -136,7 +136,10 @@ _REC_2026_10_21 = ("did_v2_recording_observation_plan.md", "epoch files as data 
 
 CITATIONS = {
     # -- migrated from the families ---------------------------------------
-    "calculator": [("did_v2_subject_calculation_plan.md", "calculator mixin dropped (#73)")],
+    "calculator": [("did_v2_subject_calculation_plan.md", "calculator mixin dropped (#73)"),
+                   # section-only; [section-only governs the five registry classes]
+                   # (2026-12-18) is cited here once it is on this branch
+                   (_GFA, "section-only classes fold in")],
     "generic_file": [("did_v2_OPEN_WORK.md", "stranded sources")],
     "imageCollection": [("did_v2_OPEN_WORK.md", "stranded sources"),
                         (_GFA, "carried v1 validates against NDI templates")],
@@ -201,7 +204,9 @@ CITATIONS = {
     "stimulus_response_scalar": [("did_v2_stimulus_response_model_plan.md", "stimulus response")],
     "stimulus_response_scalar_parameters": [("did_v2_stimulus_response_model_plan.md", "stimulus response")],
     "stimulus_response_scalar_parameters_basic": [("did_v2_stimulus_response_model_plan.md", "stimulus response")],
-    "subjectmeasurement": [(_GFA, "subject measurement")],
+    "subjectmeasurement": [(_GFA, "subject measurement"),
+                           # in no corpus: deferred under [corpora first] (carry-145)
+                           (_GFA, "subjectmeasurement waits for a corpus")],
     "element": [("did_v2_recording_observation_plan.md", "raw recording observation"),
                 _REC_2026_10_21],
     # The second citation is the signed amendment the target map names
@@ -293,7 +298,8 @@ CITATIONS = {
     # One position calculation with the element (no term observation); the
     # JH dataset map is its settled v2 home (carry-053, did-schema #522).
     "position_metadata": [(_GFA, "position and its metadata are one statement"),
-                          (_GFA, "dataset audit batch 1 and 2")],
+                          (_GFA, "dataset audit batch 1 and 2"),
+                          (_GFA, "JH closest-identifier maps settled by the JH map")],
     # [five emitted sets confirmed] withdrew its item 5 "as already decided by
     # [v1 passthroughs accepted] and [purpose written by the dataset map]".
     # [a class only a dataset map can settle is settled by the map]: Dab's map
@@ -313,12 +319,19 @@ CITATIONS = {
     # lock]). Both lines name both classes; the second gives neither a V_eta
     # target until a dataset holds one. `speed_tuning_bootstrap` is only ever
     # the section of `speedtuning_bootstrap_calc`, so a standalone one is
-    # malformed ([section-only classes fold in] names it by its rule, not by
-    # name, so it is not cited).
+    # malformed: [section-only classes fold in] names it by its rule and is
+    # cited; [section-only governs the five registry classes] (2026-12-18)
+    # names it and is cited once it is on this branch (did-schema #522).
     "speedtuning_bootstrap_calc": [(_GFA, "bootstrap classes carried for now"),
                                    (_GFA, "bootstrap speed tuning waits for a dataset")],
     "speed_tuning_bootstrap": [(_GFA, "bootstrap classes carried for now"),
-                               (_GFA, "bootstrap speed tuning waits for a dataset")],
+                               (_GFA, "bootstrap speed tuning waits for a dataset"),
+                               (_GFA, "section-only classes fold in")],
+    # The other section-only classes [section-only governs the five registry
+    # classes] names (did-schema #522).
+    "mock": [(_GFA, "section-only classes fold in")],
+    "hartley_reverse_correlation": [(_GFA, "section-only classes fold in")],
+    "reverse_correlation": [(_GFA, "section-only classes fold in")],
     # Supersedes [transfer method keeps its node] and the transfer cases of
     # [broken transfer values are malformed] for the generic stage.
     "treatment_transfer": [(_GFA, "treatment transfer stays v1")],

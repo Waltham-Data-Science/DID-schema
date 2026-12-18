@@ -482,6 +482,10 @@
           {
             "document": "did_v2_go_forward_class_audit.md",
             "tag": "labelled masks migrate; maps wait for the dataset map"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "JH closest-identifier maps settled by the JH map"
           }
         ]
       }
@@ -2363,6 +2367,10 @@
           {
             "document": "did_v2_go_forward_class_audit.md",
             "tag": "corpora first"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "subjectmeasurement waits for a corpus"
           }
         ]
       }
