@@ -290,6 +290,10 @@ CITATIONS = {
                           (_GFA, "reshaped retire classes carried"),
                           # the JH dataset map is its settled v2 home (carry-147)
                           (_GFA, "settled-by-map covers distance and labels")],
+    # One position calculation with the element (no term observation); the
+    # JH dataset map is its settled v2 home (carry-053, did-schema #522).
+    "position_metadata": [(_GFA, "position and its metadata are one statement"),
+                          (_GFA, "dataset audit batch 1 and 2")],
     # [five emitted sets confirmed] withdrew its item 5 "as already decided by
     # [v1 passthroughs accepted] and [purpose written by the dataset map]".
     # [a class only a dataset map can settle is settled by the map]: Dab's map

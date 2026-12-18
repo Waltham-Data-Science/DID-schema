@@ -261,7 +261,7 @@ DENOMINATOR: 1 open class(es); 0 cite a decision line that exists. The decision 
 
 ## Every decision citation
 
-DENOMINATOR: 89 class(es) cite 120 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 90 class(es) cite 122 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -315,6 +315,7 @@ DENOMINATOR: 89 class(es) cite 120 decision line(s); 0 citation(s) do not resolv
 | `openminds` | consumed by migrator (no tombstone) | 10 of 10 | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
 | `openminds_stimulus` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [purpose written by the dataset map]. "Decided by Jess Haley, 2026-11-09 [purpose written by the" (did_v2_go_forward_class_audit.md:2069).; [five emitted sets confirmed]. "Decided by Jess Haley, 2026-12-10 [five emitted sets" (did_v2_go_forward_class_audit.md:2981).; [a class only a dataset map can settle is settled by the map]. "Decided by Jess Haley, 2026-12-15 [a class only a dataset" (did_v2_go_forward_class_audit.md:3220). |
 | `oridirtuning_calc` | consumed by migrator (no tombstone) | 3 of 3 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
+| `position_metadata` | consumed by migrator (no tombstone) | no target recorded | [position and its metadata are one statement]. "Decided by Jess Haley, 2026-10-27 [position and its" (did_v2_go_forward_class_audit.md:1532).; [dataset audit batch 1 and 2]. "Decided by Jess Haley, 2026-10-26 [dataset audit batch 1" (did_v2_go_forward_class_audit.md:1232). |
 | `probe_geometry` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `projectvar` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [carried v1 validates against NDI templates]. "Decided by Jess Haley, 2026-10-27 [carried v1 validates" (did_v2_go_forward_class_audit.md:1504). |
@@ -346,7 +347,7 @@ DENOMINATOR: 89 class(es) cite 120 decision line(s); 0 citation(s) do not resolv
 | `syncgraph` | consumed by migrator (no tombstone) | no target recorded | [sync configuration]. "TEAM-SIGN-OFF [sync configuration]" (did_v2_clock_alignment_cluster_plan.md:506).; [rig v1 ids by own file; syncgraph rebuilt]. "Decided by Jess Haley, 2026-12-11 [rig v1 ids by own file" (did_v2_go_forward_class_audit.md:3154). |
 | `syncrule` | consumed by migrator (no tombstone) | 1 of 1 | [sync configuration]. "TEAM-SIGN-OFF [sync configuration]" (did_v2_clock_alignment_cluster_plan.md:506). |
 | `syncrule_mapping` | consumed by migrator (no tombstone) | 1 of 1 | [sync mapping]. "TEAM-SIGN-OFF [sync mapping]: jess@walthamdatascience.com /" (did_v2_clock_alignment_cluster_plan.md:510). |
-| `treatment` | consumed by migrator (no tombstone) | 7 of 7 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
+| `treatment` | consumed by migrator (no tombstone) | 8 of 8 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `treatment_transfer` | consumed by migrator (no tombstone) | no target recorded | [treatment transfer stays v1]. "Decided by Jess Haley, 2026-10-27 [treatment transfer stays" (did_v2_go_forward_class_audit.md:1416). |
 | `tuningcurve_calc` | consumed by migrator (no tombstone) | 3 of 3 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `valid_interval` | no V_eta home, no migrator -- UNVERIFIED | 1 of 1 | [logical_observation]. "TEAM-SIGN-OFF [logical_observation]" (did_v2_logical_observation_plan.md:365).; [logical_observation amendment 1]. "TEAM-SIGN-OFF [logical_observation amendment 1]" (did_v2_logical_observation_plan.md:425). |
@@ -360,7 +361,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1452 decision line(s) accepted, 2 rejected; 71 cited by a class, 1381 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1452 decision line(s) accepted, 2 rejected; 73 cited by a class, 1379 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -560,7 +561,6 @@ field). If one decides a class's disposition, that class should cite it.
 - run environment on interactions. "Decided by Jess Haley, 2026-10-26 [run environment on" (did_v2_go_forward_class_audit.md:1226).
 - control pairing is a calculation. "Decided by Jess Haley, 2026-10-26 [control pairing is a" (did_v2_go_forward_class_audit.md:1228).
 - census terms. "Decided by Jess Haley, 2026-10-26 [census terms]: (" (did_v2_go_forward_class_audit.md:1230).
-- dataset audit batch 1 and 2. "Decided by Jess Haley, 2026-10-26 [dataset audit batch 1" (did_v2_go_forward_class_audit.md:1232).
 - term-stated unit is generic. "Decided by Jess Haley, 2026-10-26 [term-stated unit is" (did_v2_go_forward_class_audit.md:1234).
 - software_id is what produced the statement. "Decided by Jess Haley, 2026-10-26 [software_id is what" (did_v2_go_forward_class_audit.md:1236).
 - stimulus_presentation retired. "Decided by Jess Haley, 2026-10-26 [stimulus_presentation" (did_v2_go_forward_class_audit.md:1238).
@@ -703,7 +703,6 @@ field). If one decides a class's disposition, that class should cite it.
 - session opener inputs. "Decided by Jess Haley, 2026-10-27 [session opener inputs]: (" (did_v2_go_forward_class_audit.md:1526).
 - linked session reference follows the ingested rule. "Decided by Jess Haley, 2026-10-27 [linked session reference" (did_v2_go_forward_class_audit.md:1528).
 - one affiliation relation each. "Decided by Jess Haley, 2026-10-27 [one affiliation relation" (did_v2_go_forward_class_audit.md:1530).
-- position and its metadata are one statement. "Decided by Jess Haley, 2026-10-27 [position and its" (did_v2_go_forward_class_audit.md:1532).
 - image stack link needs mapping. "Decided by Jess Haley, 2026-10-27 [image stack link needs" (did_v2_go_forward_class_audit.md:1534).
 - image link needs mapping. "Decided by Jess Haley, 2026-11-19 [image link needs" (did_v2_go_forward_class_audit.md:1536).
 - reverse correlation waits for a dataset. "Decided by Jess Haley, 2026-11-19 [reverse correlation" (did_v2_go_forward_class_audit.md:1538).

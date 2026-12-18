@@ -1,6 +1,12 @@
 {
   "_comment": "AUTHORED half of the did_v1 -> v2 migration target map; the GENERATED half (`targets`, `target_completeness`) is schemas/generated/did_v2_migration_targets.json, written by tools/refresh_migration_targets.py ([schema folders by family]: the file was split so generated/ holds only what tools write). Readers merge the two with tools/schema_paths.py load_migration_targets(). The text below is the original file's comment; where it says `targets` it means the generated half. == did_v1 -> V_eta migration TARGET map: for each v1 source class, the V_eta document class(es) its migrator actually emits. targets = pass-1 emitted classes; carried = pre-existing classes attached to (not minted); second_pass = classes minted in the NDI second pass; decided_targets = a signed decision no migrator implements yet; confirmed_targets = the team read what the migrator ALREADY emits and accepted it as the end state (the opposite of decided_targets -- never merge them); how = one-line authored intent; flags = caveats (dynamic emit, header/code mismatch, deferrals). Consumed by tools/coverage.py to fill the ledger's target column. == targets IS GENERATED, THE REST IS AUTHORED. Re-run `python3 tools/refresh_migration_targets.py` after any migrator change; `--check` fails when it is stale. It follows the call graph from each class's entry point in +migrators_j (falling back to +migrators, which is where V_eta lands when +migrators_j has no file) through private/ helpers and local subfunctions, resolving class names passed as parameters at their call sites, and reuses tools/status_board.py's statement-level extractor so a `superclasses` entry is never read as a document class. It rewrites a row only when every reachable emission resolved; where one did not (element, measurement, ontology_table_row, subjectmeasurement -- all pick their leaf class at runtime) the row can only GAIN, never lose. A migrator that mints nothing keeps a target naming ITSELF and loses any target naming another class. == ON session_relative_reference, WHICH IS A CONTRADICTION BETWEEN TWO COMMITTED RECORDS AND IS NOT RESOLVED HERE. 36 rows name `session_relative_reference`, because private/jSessionAnchor.m:19 mints it and every observation migrator calls that helper. The signed time model (did_v2_time_reference_model_plan.md) COLLAPSES it, with seven siblings, into `relative_time_reference`. Both are true of different moments, and both halves are already in the code: private/jEpochClockReferences.m:141 and private/jClockAlignmentBodies.m:174 mint `relative_time_reference` today, which is why 4 rows name the new class while 36 name the old one. So a `session_relative_reference` target is a statement about what pass 1 EMITS TODAY, never a decision that the class survives; the decision is the sign-off in the plan document, and tools/status_board.py's RETIRED_BY_ITS_OWN_DECISION carries the same reading. Rewriting the 36 rows to a class their migrators do not emit would make this file describe an intention rather than the code. == PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the session_relative_reference contradiction above is CLOSED in the code: private/jSessionAnchor.m now mints through `did2.build.relativeTimeReference(...)` (:36), i.e. `relative_time_reference`, and no fully derived row names `session_relative_reference` (a PARTIAL row may keep it: it can only gain). == SPELLING ON #88: a statement target is written `<direction> + <value kind>` (`observation + intensity`), an entity target `entity (<type>)`, anything else by class name; tools/coverage.py `target_key` is what two spellings must agree on, and every comparison uses it.",
   "classes": {
+    "animalsubject": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-158, reported by id as deferred: the class has no migrator, so a v1 `animalsubject` is carried whole as the untouched v1 source ([classes without a migrator carry as v1], did_v2_go_forward_class_audit.md; DID-matlab +did2/+convert/noMigratorCarryRows.m); under [corpora first] it gets its v2 home when a dataset holds one. No corpus holds one.",
+      "flags": "Registry row added by did-schema #522 (`Ledger: list v1 classes with no registry row`), transcribed from carry-158; a migrator written for the class replaces the carry row and this text."
+    },
     "app": {
       "carried": [],
       "second_pass": [],
@@ -30,6 +36,12 @@
       "second_pass": [],
       "how": "GUARDED PASSTHROUGH, deferred to the NDI second pass. Its Hz-vs-spikes-per-bin question is still open -- the `vhlab_voltage2firingrate` writer is in no repository we have, so the unit cannot be read from the source.",
       "flags": "WAS a body-backed frequency_observation + sampled_body + anchor declaring a REGULAR timeline of n = `num_bins` at dt = `bin_size`, unit 'Hz'. NEITHER `num_bins` NOR `bin_size` EXISTS (migrators_j/binnedspikeratevm.m). Pass 1 now returns {preBody} at :78."
+    },
+    "calculator": {
+      "carried": [],
+      "second_pass": [],
+      "how": "NOT A DATA CLASS: `calculator` is an NDI framework class, not data, and has no v2 target ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). It is the superclass of NDI's calculator templates: inside a calculator document its block is folded by the containing document's migrator, and a standalone `calculator` document is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "flags": "Registry row added by did-schema #522. Its block's malformed and awaiting-home fields are carry-016 and carry-056."
     },
     "cell_type_labels": {
       "carried": [],
@@ -200,6 +212,18 @@
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1, carry-211, reported by id as deferred: [demo class retires; v1 demo deferred] (Jess Haley, 2026-12-11) retires the v2 `demo` class; a v1 `demoNDIMock` has no v2 home yet under [corpora first] (DID-matlab +migrators_j/demo_ndi_mock.m).",
       "flags": "SUPERSEDED how (before the retirement): 1->1 into the V_eta `demo` class, base.id PRESERVED; `value` carried and typed from the writer, `mock` TRUE (field named `is_mock` until 2026-09-24; the migrator rename is a PR #76 follow-up). The team's 3->1 demo collapse (demoNDI/demoNDIMock/mock -> demo), signed 2026-08-06 and built 2026-08-12 via +migrators_j/private/jDemoFold.m. | the three source schemas are phase-deleted, so a guarded passthrough is NOT available here -- an unmappable field raises a named error rather than passing through to a class with no schema. An unset did_v1 `value` (template `\"\"`, which V_eta's `double` cannot hold) is OMITTED, not written as 0.0, which would read as a real measurement in every later query. | SUPERSEDED confirmed_targets [demo]: the emitted set confirmed 2026-10-23 under [confirm sheet matches], before [demo class retires; v1 demo deferred]."
+    },
+    "demo_ndi_series": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-159, reported by id as deferred: the class has no migrator, so a v1 `demoNDISeries` is carried whole as the untouched v1 source ([classes without a migrator carry as v1], did_v2_go_forward_class_audit.md; DID-matlab +did2/+convert/noMigratorCarryRows.m); under [corpora first] it gets its v2 home when a dataset holds one. No corpus holds one.",
+      "flags": "Registry row added by did-schema #522 (`Ledger: list v1 classes with no registry row`), transcribed from carry-159; a migrator written for the class replaces the carry row and this text."
+    },
+    "demo_ndi_series_mixed": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-160, reported by id as deferred: the class has no migrator, so a v1 `demoNDISeriesMixed` is carried whole as the untouched v1 source ([classes without a migrator carry as v1], did_v2_go_forward_class_audit.md; DID-matlab +did2/+convert/noMigratorCarryRows.m); under [corpora first] it gets its v2 home when a dataset holds one. No corpus holds one.",
+      "flags": "Registry row added by did-schema #522 (`Ledger: list v1 classes with no registry row`), transcribed from carry-160; a migrator written for the class replaces the carry row and this text."
     },
     "distance_metadata": {
       "carried": [],
@@ -410,16 +434,22 @@
         "retargeted": "2026-12-02: relative_time_reference -> time_reference by Jess Haley's [old time classes retire as the new value lands] (did_v2_go_forward_class_audit.md, did-schema #306); the confirmation above is otherwise unchanged. Emitted once DID-matlab's writers write the new shape (DID-matlab #580)."
       }
     },
+    "hartley_reverse_correlation": {
+      "carried": [],
+      "second_pass": [],
+      "how": "DEFERRED under [corpora first]: `hartley_reverse_correlation` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `hartley_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "flags": "Registry row added by did-schema #522."
+    },
     "image": {
       "carried": [
         "entity (subject)"
       ],
       "second_pass": [],
       "how": "delegates ENTIRELY to migrators_j.image_stack(preBody) -- same emitted set: a body-backed observation + intensity + sampled_body + anchor",
-      "flags": "exists to resolve a NAME COLLISION: did_v1 `image` (a stored file) and the V_eta R6 `image` value (a raster value) share not one field, so an unmigrated v1 doc met the value's required `value` and quarantined. Consuming the v1 class removes the collision by construction -- DECIDED 2026-09-25 (#73 review item 51, not yet built in the migrator): the V_eta `image` value and `image_observation` RETIRE; a raster goes by what its pixels measure, keyed [y, x, (channel)]: a brightness/fluorescence image -> intensity_observation, a mask or label map -> label_calculation, chosen from the document's `label`. The name `image` is the v1 tombstone again, so an unmigrated v1 image now validates and the migrator's name-collision refusal is no longer needed. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): #73 item 51 is built for this row: the pixels are an `observation + intensity` (`jStatement(preBody, 'intensity_observation', ...)`, migrators_j/image_stack.m:229, reached from migrators_j/image.m:187); `image_observation` is no longer emitted.",
+      "flags": "decided_targets: `calculation + label` -> `calculation + logical` (did-schema #522): a migrated v1 mask is a calculation with the `logical` value kind, which \"Replaces the label value kind\" ([migrated masks are logical], Jess Haley, 2026-10-22, did_v2_go_forward_class_audit.md); a labelled mask migrates so, and a closest identifier map stays carried whole as v1 (carry-025) ([labelled masks migrate; maps wait for the dataset map] (1)-(2), Jess Haley, 2026-12-12). The text below predates both and says label_calculation; it is kept. | exists to resolve a NAME COLLISION: did_v1 `image` (a stored file) and the V_eta R6 `image` value (a raster value) share not one field, so an unmigrated v1 doc met the value's required `value` and quarantined. Consuming the v1 class removes the collision by construction -- DECIDED 2026-09-25 (#73 review item 51, not yet built in the migrator): the V_eta `image` value and `image_observation` RETIRE; a raster goes by what its pixels measure, keyed [y, x, (channel)]: a brightness/fluorescence image -> intensity_observation, a mask or label map -> label_calculation, chosen from the document's `label`. The name `image` is the v1 tombstone again, so an unmigrated v1 image now validates and the migrator's name-collision refusal is no longer needed. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): #73 item 51 is built for this row: the pixels are an `observation + intensity` (`jStatement(preBody, 'intensity_observation', ...)`, migrators_j/image_stack.m:229, reached from migrators_j/image.m:187); `image_observation` is no longer emitted.",
       "decided_targets": [
         "observation + intensity",
-        "calculation + label",
+        "calculation + logical",
         "sampled_body",
         "time_reference"
       ]
@@ -430,16 +460,34 @@
       "how": "Nothing happens to it directly, and that is correct: it is a SUPERCLASS, never constructed standalone. Both production converters pass its block as a name-value pair (babu/import.m:475, haley/doImport.m:423) and `image_stack.m` consumes it. It appears as an open row only because no migrator is NAMED after it.",
       "flags": "Verified against NDI origin/main 2026-08-09; a false alarm, not a gap."
     },
+    "image_collection": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-161, reported by id as deferred: the class has no migrator, so a v1 `imageCollection` is carried whole as the untouched v1 source ([classes without a migrator carry as v1], did_v2_go_forward_class_audit.md; DID-matlab +did2/+convert/noMigratorCarryRows.m); under [corpora first] it gets its v2 home when a dataset holds one. No corpus holds one.",
+      "flags": "Registry row added by did-schema #522 (`Ledger: list v1 classes with no registry row`), transcribed from carry-161; a migrator written for the class replaces the carry row and this text."
+    },
+    "image_field_registration": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-219, reported by id as deferred: the class has no migrator, so a v1 `imageFieldRegistration` is carried whole as the untouched v1 source ([imageROI and imageFieldRegistration carry as v1], did_v2_go_forward_class_audit.md; DID-matlab +did2/+convert/noMigratorCarryRows.m); under [corpora first] it gets its v2 home when a dataset holds one. No corpus holds one.",
+      "flags": "Registry row added by did-schema #522 (`Ledger: list v1 classes with no registry row`), transcribed from carry-219; a migrator written for the class replaces the carry row and this text."
+    },
+    "image_roi": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-218, reported by id as deferred: the class has no migrator, so a v1 `imageROI` is carried whole as the untouched v1 source ([imageROI and imageFieldRegistration carry as v1], did_v2_go_forward_class_audit.md; DID-matlab +did2/+convert/noMigratorCarryRows.m); under [corpora first] it gets its v2 home when a dataset holds one. No corpus holds one.",
+      "flags": "Registry row added by did-schema #522 (`Ledger: list v1 classes with no registry row`), transcribed from carry-218; a migrator written for the class replaces the carry row and this text."
+    },
     "image_stack": {
       "carried": [
         "entity (subject)"
       ],
       "second_pass": [],
       "how": "file-backed pixel blob -> a body-backed observation + intensity (geometry inline, storage_mode body) + sampled_body (frames) + anchor",
-      "flags": "image_observation and *_body are draft in V_eta; NDI imaging infra left to the NDI second pass -- DECIDED 2026-09-25 (#73 review item 51, not yet built in the migrator): the V_eta `image` value and `image_observation` RETIRE; a raster goes by what its pixels measure, keyed [y, x, (channel)]: JH's microscopy images -> intensity_observation, its masks / closest-patch maps -> label_calculation. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): #73 item 51 is built for this row: the pixels are an `observation + intensity` (`jStatement(preBody, 'intensity_observation', ...)`, migrators_j/image_stack.m:229); `image_observation` is no longer emitted.",
+      "flags": "decided_targets: `calculation + label` -> `calculation + logical` (did-schema #522): a migrated v1 mask is a calculation with the `logical` value kind, which \"Replaces the label value kind\" ([migrated masks are logical], Jess Haley, 2026-10-22, did_v2_go_forward_class_audit.md); a labelled mask migrates so, and a closest identifier map stays carried whole as v1 (carry-025) ([labelled masks migrate; maps wait for the dataset map] (1)-(2), Jess Haley, 2026-12-12). The text below predates both and says label_calculation; it is kept. | image_observation and *_body are draft in V_eta; NDI imaging infra left to the NDI second pass -- DECIDED 2026-09-25 (#73 review item 51, not yet built in the migrator): the V_eta `image` value and `image_observation` RETIRE; a raster goes by what its pixels measure, keyed [y, x, (channel)]: JH's microscopy images -> intensity_observation, its masks / closest-patch maps -> label_calculation. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): #73 item 51 is built for this row: the pixels are an `observation + intensity` (`jStatement(preBody, 'intensity_observation', ...)`, migrators_j/image_stack.m:229); `image_observation` is no longer emitted.",
       "decided_targets": [
         "observation + intensity",
-        "calculation + label",
+        "calculation + logical",
         "sampled_body",
         "time_reference"
       ]
@@ -523,6 +571,12 @@
         "assertion + text",
         "entity"
       ]
+    },
+    "mock": {
+      "carried": [],
+      "second_pass": [],
+      "how": "NOT A DATA CLASS: `mock` is an NDI framework class, not data, and has no v2 target ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). It is NDI test scaffolding; a standalone `mock` document is malformed, carried whole as v1 under carry-100 and reported by id ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "flags": "Registry row added by did-schema #522."
     },
     "neuron_extracellular": {
       "carried": [
@@ -673,15 +727,14 @@
       ],
       "second_pass": [],
       "how": "CARRIED WHOLE AS v1 at DID-matlab V2 3c6c4d70, carry-053.",
-      "flags": "SUPERSEDED how (before the carry): no numeric coordinates here (FOLD B): a observation + term of the element-subject whose variable is 'position' and value is the measurement ontology_term + anchor | numeric coordinates live in a separate element/timeseries doc; binding to the coordinate body is a Path-S/NDI second-pass job (not implemented)",
-      "confirmed_targets": {
-        "targets": [
+      "flags": "SUPERSEDED confirmed_targets [observation + term, time_reference] (did-schema #522): moved to `superseded_confirmation`; the later [position and its metadata are one statement] (Jess Haley, 2026-10-27) writes no term observation, and the class is settled by the JH dataset map (carry-053). | SUPERSEDED how (before the carry): no numeric coordinates here (FOLD B): a observation + term of the element-subject whose variable is 'position' and value is the measurement ontology_term + anchor | numeric coordinates live in a separate element/timeseries doc; binding to the coordinate body is a Path-S/NDI second-pass job (not implemented)",
+      "superseded_confirmation": {
+        "was": [
           "observation + term",
           "time_reference"
         ],
         "confirmed": "Decided by Jess Haley, 2026-10-23 [confirm sheet matches]: answered YES (\"K17 a\") to the emitted set, and the migrator code was then read and found to match the description approved.",
-        "signoff": "did_v2_go_forward_class_audit.md [confirm sheet matches]",
-        "why": "THE EMITTED SET, confirmed. Recorded by Claude at the decider's instruction; the decision is the team's. Fed through the same rung 2 and rung 3 checks as any decided set.",
+        "superseded_by": "[position and its metadata are one statement] (Jess Haley, 2026-10-27, did_v2_go_forward_class_audit.md): a v1 position element's values and its `position_metadata` map to ONE V2 `calculation` with the `position` value-kind mixin; \"no term observation is written. Until position elements are mapped (carry-063) both stay carried together.\" Its home is the JH dataset map (carry-053 `settled_by_map`); [JH closest-identifier maps settled by the JH map] (Jess Haley, 2026-12-18) reads [position and its metadata are one statement] as settling `position_metadata` so.",
         "retargeted": "2026-12-02: relative_time_reference -> time_reference by Jess Haley's [old time classes retire as the new value lands] (did_v2_go_forward_class_audit.md, did-schema #306); the confirmation above is otherwise unchanged. Emitted once DID-matlab's writers write the new shape (DID-matlab #580)."
       }
     },
@@ -744,6 +797,12 @@
         "confirmed": "jess@walthamdatascience.com / 2026-08-13 -- answered YES to the generated confirm-sheet row for this class: the set the migrator already emits IS the end state we want.",
         "superseded_by": "TEAM-SIGN-OFF [pyraview levels, amends the 2026-08-13 pyraview pyramid confirmation] (did_v2_recording_observation_plan.md), jess 2026-09-29: the levels are `redundant` sampled_body documents owned by the recording's observation (a second-pass join), not a second voltage_observation."
       }
+    },
+    "reverse_correlation": {
+      "carried": [],
+      "second_pass": [],
+      "how": "DEFERRED under [corpora first]: `reverse_correlation` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `hartley_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "flags": "Registry row added by did-schema #522."
     },
     "session": {
       "carried": [],
@@ -876,6 +935,12 @@
         "speed_tuning_calculation"
       ]
     },
+    "speed_tuning_bootstrap": {
+      "carried": [],
+      "second_pass": [],
+      "how": "DEFERRED under [corpora first]: `speed_tuning_bootstrap` (an NDIcalc-vis-matlab template class) is in no corpus, so its v2 home is given when a dataset holds one, and until then its documents stay readable in v1 and are reported by id ([registry rows for framework and absent calculator classes], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md). At DID-matlab V2 it is a section-only class: inside a `speedtuning_bootstrap_calc` the containing document's migrator folds it, and a standalone document is malformed, carried whole as v1 under carry-100 ([section-only classes fold in], Jess Haley, 2026-12-11; DID-matlab +did2/+convert/sectionOnlyClasses.m).",
+      "flags": "Registry row added by did-schema #522."
+    },
     "speed_tuning_calc": {
       "carried": [
         "entity (subject)"
@@ -888,6 +953,12 @@
         "entity (software)",
         "speed_tuning_calculation"
       ]
+    },
+    "speedtuning_bootstrap_calc": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-204, reported by id as deferred: no v2 target is decided for it until a dataset that holds one is imported ([bootstrap speed tuning waits for a dataset], Jess Haley, 2026-12-10, did_v2_go_forward_class_audit.md; [corpora first]); the starting point is the proposal on did-schema #503. No corpus holds one (its writer, VH-Lab/NDIcalc-vis-matlab#109, is newer than every corpus).",
+      "flags": "Registry row added by did-schema #522 (`Ledger: list v1 classes with no registry row`), transcribed from carry-204; a migrator written for the class replaces the carry row and this text."
     },
     "spike_clusters": {
       "carried": [],
@@ -1041,7 +1112,7 @@
     "subjectmeasurement": {
       "carried": [],
       "second_pass": [],
-      "how": "Carried whole as v1. Guards 1-3 carry it as malformed (carry-144); every other document is carried at guard 4, noted needs_mapping (carry-145): its `value` is always a number and the measurement names no quantity kind, which the dataset map supplies ([unnamed measurement kind needs a map]; [generic stage does not guess from words], DID-matlab #528)",
+      "how": "DEFERRED under [corpora first]: in none of the six corpora, so its v2 home is settled when a dataset holds it, and until then its documents stay readable in v1 and are reported by id ([subjectmeasurement waits for a corpus], Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md; did-schema #522). Carried whole as v1. Guards 1-3 carry it as malformed (carry-144); every other document is carried at guard 4, noted needs_mapping (carry-145): its `value` is always a number and the measurement names no quantity kind, which the dataset map supplies ([unnamed measurement kind needs a map]; [generic stage does not guess from words], DID-matlab #528)",
       "flags": "CARRY ONLY (migrators_j/subjectmeasurement.m): the migrator emits nothing since DID-matlab #528 removed the keyword typing of the shared measurement fold. The earlier fold (typed observation leaf, `absolute_time_reference` from `datestamp`) is no longer reached"
     },
     "syncgraph": {
@@ -1104,13 +1175,14 @@
         "directed_relation"
       ],
       "how": "dispatched by data structure into ONE data-type-named manipulation leaf + an optional site observation + term + session anchor; a delivered substance is a manipulation + dose, or a formulation-valued `manipulation` when its site is the bath; an eye-opening term (EMPTY:0000195-0000198, old ids EMPTY:10000006-10000009 read as these) -> a natural one is a term `observation` of the subject, a premature one a term `manipulation`, on the treatment's anchor, the term as both variable and value; a number and a `manipulation_id` link are carried fields (carry-220, carry-221) ([eye opening is timed], Jess Haley, 2026-12-16)",
-      "flags": "DYNAMIC: exactly one of temperature/dose/term_manipulation per row; SECOND PASS: an attributed (co-anchored) site -> Path-S part-subject via pathSPromotion, retargeting the manipulation onto the part -- #73 review item 7 (2026-09-25, not yet built in the migrator): a dose is a dose_manipulation whose `formulation_id` points at a `formulation` document (ingredient_id edges to deduplicated `chemical` documents; value.ingredients[k] holds each ingredient's concentration from the mixture table, with its unit); pH / osmolarity rows go on the formulation, a temperature row is a condition on the dose statement; `route` is dropped (it is `method`). ROUTE BY RECORDED LOCATION (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md): a bath location (NCIm:C0179246 or the name 'bath') -> an immersion, a `manipulation` valued by its formulation through `value_id` (no dose, no location term_observation); any other location (intraperitoneal, a brain area) -> a dose_manipulation with the source's amount when a mixture row is in an amount unit (mass, volume, per body mass: Hunsberger's mg/kg -> amount_per_body_mass) and otherwise NaN in value.volume.liters; NO location -> that NaN dose, listed in the migration report as `route_unknown` (summary.migration_notes). Built on DID-matlab claude/port-88 (private/jTreatmentRoute, jTreatmentBodies, jDoseValue); NaN surviving a did2 write/read rides on DID-matlab #218. A v1 `treatment` records a location only through the Dab 'Target Location' idiom (string_value), so most substance rows are route_unknown; its unitless numeric_value stays on the ingredient entry, not the dose. REGION PARTS (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md: a statement about an anatomical region of a subject targets that region's part entity, one per subject and region, `part_of` the subject; replaces D3's located-by-default): unchanged in effect for the treatment family -- its co-anchored site already became the part -- but the part is now shared with any recording from the same region. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the dose's `formulation` and its deduplicated `chemical` ingredients are minted (`did2.build.document('chemical', ...)` at migrators_j/private/jDoseBodies.m:36 and `did2.build.document('formulation', ...)` at :61), so the #73 item 7 shape above is built in pass 1.",
+      "flags": "decided_targets gain `manipulation + formulation` (did-schema #522), transcribed from this row's own `how` (\"a formulation-valued `manipulation` when its site is the bath\"; ROUTE BY RECORDED LOCATION, Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md). | DYNAMIC: exactly one of temperature/dose/term_manipulation per row; SECOND PASS: an attributed (co-anchored) site -> Path-S part-subject via pathSPromotion, retargeting the manipulation onto the part -- #73 review item 7 (2026-09-25, not yet built in the migrator): a dose is a dose_manipulation whose `formulation_id` points at a `formulation` document (ingredient_id edges to deduplicated `chemical` documents; value.ingredients[k] holds each ingredient's concentration from the mixture table, with its unit); pH / osmolarity rows go on the formulation, a temperature row is a condition on the dose statement; `route` is dropped (it is `method`). ROUTE BY RECORDED LOCATION (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md): a bath location (NCIm:C0179246 or the name 'bath') -> an immersion, a `manipulation` valued by its formulation through `value_id` (no dose, no location term_observation); any other location (intraperitoneal, a brain area) -> a dose_manipulation with the source's amount when a mixture row is in an amount unit (mass, volume, per body mass: Hunsberger's mg/kg -> amount_per_body_mass) and otherwise NaN in value.volume.liters; NO location -> that NaN dose, listed in the migration report as `route_unknown` (summary.migration_notes). Built on DID-matlab claude/port-88 (private/jTreatmentRoute, jTreatmentBodies, jDoseValue); NaN surviving a did2 write/read rides on DID-matlab #218. A v1 `treatment` records a location only through the Dab 'Target Location' idiom (string_value), so most substance rows are route_unknown; its unitless numeric_value stays on the ingredient entry, not the dose. REGION PARTS (Jess Haley, 2026-10-21, did_v2_go_forward_class_audit.md: a statement about an anatomical region of a subject targets that region's part entity, one per subject and region, `part_of` the subject; replaces D3's located-by-default): unchanged in effect for the treatment family -- its co-anchored site already became the part -- but the part is now shared with any recording from the same region. -- PORTED (DID-matlab #218, merge 229c12e of claude/port-88, 2026-10-21): the dose's `formulation` and its deduplicated `chemical` ingredients are minted (`did2.build.document('chemical', ...)` at migrators_j/private/jDoseBodies.m:36 and `did2.build.document('formulation', ...)` at :61), so the #73 item 7 shape above is built in pass 1.",
       "decided_targets": [
         "manipulation + temperature",
         "manipulation + dose",
         "formulation",
         "chemical",
         "manipulation + term",
+        "manipulation + formulation",
         "observation + term",
         "time_reference"
       ]

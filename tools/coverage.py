@@ -89,13 +89,11 @@ GROUND_TRUTH_SCAN = {"measured": False, "why": None, "classes": 0,
 # (2026-12-16, did-schema main f131ff28, 12 of 122). A list that may only
 # shrink: a ground-truth class with no registry row that is NOT here fails
 # `coverage.py`; one listed here that has since gained a row is printed as
-# stale, to be removed. Each one's row reads "no registry row".
-KNOWN_NO_REGISTRY_ROW = frozenset({
-    "animalsubject", "calculator", "demoNDISeries", "demoNDISeriesMixed",
-    "hartley_reverse_correlation", "imageCollection", "imageFieldRegistration",
-    "imageROI", "mock", "reverse_correlation", "speed_tuning_bootstrap",
-    "speedtuning_bootstrap_calc",
-})
+# stale, to be removed. Each one's row reads "no registry row". Empty since
+# did-schema #522's registry rows for the 12 (seven transcribed from their
+# carry rows; calculator and mock "not a data class"; the three NDIcalc-vis
+# section classes deferred under [corpora first]).
+KNOWN_NO_REGISTRY_ROW = frozenset()
 
 
 def _class_key(name):
