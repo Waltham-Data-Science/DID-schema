@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-18T21:19:41Z",
+    "fetched_at": "2026-12-18T21:34:10Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -77,6 +77,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Session membership stores no software class: migrator and round trip"
+        },
+        "vh-lab/did-matlab#701": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Baths take their clock from the ingested epoch table"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
