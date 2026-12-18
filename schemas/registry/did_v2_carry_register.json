@@ -2502,7 +2502,7 @@
       "fields": [
         "a quantity's source_unit"
       ],
-      "when": "a unit spelling the migrator's unit table does not recognise: a canonical value cannot be computed, and none is guessed ([canonical absent only as needs info]) (DID-matlab +migrators_j/private/jSourceUnit.m callers)",
+      "when": "a unit spelling the migrator's unit table does not recognise: a canonical value cannot be computed, and none is guessed ([canonical absent only as needs info]) (DID-matlab +migrators_j/private/jSourceUnit.m callers; and a lightsheet axis unit, +migrators_j/private/jLightsheetUnreadUnits.m, which carries the lightsheet_zarr_pyramid or lightsheet_zarr_level document whole as v1)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
