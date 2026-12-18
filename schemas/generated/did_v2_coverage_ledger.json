@@ -814,9 +814,9 @@
             }
           ],
           "classes_citing": 93,
-          "citations_total": 129,
+          "citations_total": 134,
           "citations_unresolved": [],
-          "lines_cited": 76,
+          "lines_cited": 77,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -10308,14 +10308,6 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3346,
-              "kind": "Decided by",
-              "tag": "section-only governs the five registry classes",
-              "date": "2026-12-18",
-              "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
               "line": 3348,
               "kind": "Decided by",
               "tag": "v2 writer design",
@@ -12818,6 +12810,19 @@
           "kind": "Decided by",
           "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
           "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "calculator",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
+          "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
           "matches": 1,
           "why": null,
           "matched_name": "calculator",
@@ -17723,6 +17728,19 @@
           "why": null,
           "matched_name": "hartley_reverse_correlation",
           "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
+          "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
+          "matches": 1,
+          "why": null,
+          "matched_name": "hartley_reverse_correlation",
+          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -19553,6 +19571,19 @@
           "kind": "Decided by",
           "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
           "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "mock",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
+          "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
           "matches": 1,
           "why": null,
           "matched_name": "mock",
@@ -22094,6 +22125,19 @@
           "why": null,
           "matched_name": "reverse_correlation",
           "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
+          "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
+          "matches": 1,
+          "why": null,
+          "matched_name": "reverse_correlation",
+          "matched_on": "v1_class"
         }
       ],
       "governance_gap": null,
@@ -23767,6 +23811,19 @@
           "kind": "Decided by",
           "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
           "anchor": "Decided by Jess Haley, 2026-12-11 [section-only classes",
+          "matches": 1,
+          "why": null,
+          "matched_name": "speed_tuning_bootstrap",
+          "matched_on": "v1_class"
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
+          "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
           "matches": 1,
           "why": null,
           "matched_name": "speed_tuning_bootstrap",

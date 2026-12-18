@@ -4,7 +4,7 @@
   "summary": {
     "classes": 94,
     "classes_citing": 93,
-    "citations": 129,
+    "citations": 134,
     "citations_unresolved": 0,
     "open_classes": 1,
     "by_state": {
@@ -152,6 +152,14 @@
           "tag": "section-only classes fold in",
           "resolved": true,
           "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
           "kind": "Decided by",
           "why": null
         }
@@ -900,6 +908,14 @@
           "line": 3028,
           "kind": "Decided by",
           "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "why": null
         }
       ]
     },
@@ -1154,6 +1170,14 @@
           "tag": "section-only classes fold in",
           "resolved": true,
           "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
           "kind": "Decided by",
           "why": null
         }
@@ -1620,6 +1644,14 @@
           "line": 3028,
           "kind": "Decided by",
           "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "why": null
         }
       ]
     },
@@ -1850,6 +1882,14 @@
           "tag": "section-only classes fold in",
           "resolved": true,
           "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
           "kind": "Decided by",
           "why": null
         }

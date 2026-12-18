@@ -261,7 +261,7 @@ DENOMINATOR: 1 open class(es); 0 cite a decision line that exists. The decision 
 
 ## Every decision citation
 
-DENOMINATOR: 93 class(es) cite 129 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 93 class(es) cite 134 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -269,7 +269,7 @@ DENOMINATOR: 93 class(es) cite 129 decision line(s); 0 citation(s) do not resolv
 | `app` | no V_eta home, no migrator -- UNVERIFIED | 1 of 1 | [software]. "TEAM-SIGN-OFF [software]: jess, 2026-08-06 -- the" (did_v2_tenet_audit.md:16). |
 | `binaryseries_parameters` | consumed by migrator (no tombstone) | 2 of 2 | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9). |
 | `binnedspikeratevm` | consumed by migrator (no tombstone) | no target recorded | [unbuilt spike classes carry as needs home]. "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes" (did_v2_go_forward_class_audit.md:1424).; [voltage-to-firing-rate writers found]. "Decided by Jess Haley, 2026-11-10 [voltage-to-firing-rate" (did_v2_go_forward_class_audit.md:2127). |
-| `calculator` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [calculator mixin dropped (#73)]. "TEAM-SIGN-OFF [calculator mixin dropped (#73)]" (did_v2_subject_calculation_plan.md:371).; [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028). |
+| `calculator` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [calculator mixin dropped (#73)]. "TEAM-SIGN-OFF [calculator mixin dropped (#73)]" (did_v2_subject_calculation_plan.md:371).; [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028).; [section-only governs the five registry classes]. "Decided by Jess Haley, 2026-12-18 [section-only governs the" (did_v2_go_forward_class_audit.md:3346). |
 | `cellTypeLabels` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `control_stimulus_ids` | consumed by migrator (no tombstone) | no target recorded | [control as covariate]. "Decided by Jess Haley, 2026-10-22 [control as covariate]" (did_v2_stimulus_response_model_plan.md:622). |
 | `daqmetadatareader` | consumed by migrator (no tombstone) | 1 of 1 | [daq configuration]. "TEAM-SIGN-OFF [daq configuration]" (did_v2_daq_family_decisions.md:489). |
@@ -297,7 +297,7 @@ DENOMINATOR: 93 class(es) cite 129 decision line(s); 0 citation(s) do not resolv
 | `geneListMapping` | consumed by migrator (no tombstone) | 5 of 5 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `generic_file` | no V_eta home, no migrator -- UNVERIFIED | 2 of 2 | [stranded sources]. "TEAM-SIGN-OFF [stranded sources]" (did_v2_OPEN_WORK.md:836). |
 | `hartley_calc` | consumed by migrator (no tombstone) | 5 of 5 | [receptive field fold]. "TEAM-SIGN-OFF [receptive field fold]" (did_v2_ngrid_family_findings.md:358). |
-| `hartley_reverse_correlation` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028). |
+| `hartley_reverse_correlation` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028).; [section-only governs the five registry classes]. "Decided by Jess Haley, 2026-12-18 [section-only governs the" (did_v2_go_forward_class_audit.md:3346). |
 | `image` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `imageCollection` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [stranded sources]. "TEAM-SIGN-OFF [stranded sources]" (did_v2_OPEN_WORK.md:836).; [carried v1 validates against NDI templates]. "Decided by Jess Haley, 2026-10-27 [carried v1 validates" (did_v2_go_forward_class_audit.md:1504). |
 | `imageStack` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
@@ -307,7 +307,7 @@ DENOMINATOR: 93 class(es) cite 129 decision line(s); 0 citation(s) do not resolv
 | `kilosort_clusters` | consumed by migrator (no tombstone) | 1 of 1 | [spike-sorter output, amends the 2026-08-17 confirm sheet]. "TEAM-SIGN-OFF [spike-sorter output, amends the 2026-08-17" (did_v2_go_forward_class_audit.md:1023). |
 | `lightsheetZarrLevel` | consumed by migrator (no tombstone) | 1 of 1 | [lightsheet migrator points 1-11]. "TEAM-SIGN-OFF [lightsheet migrator points 1-11]" (OPEN_ITEMS.md:317). |
 | `lightsheetZarrPyramid` | consumed by migrator (no tombstone) | 3 of 3 | [lightsheet migrator points 1-11]. "TEAM-SIGN-OFF [lightsheet migrator points 1-11]" (OPEN_ITEMS.md:317). |
-| `mock` | test/demo fixture (non-production) | no target recorded | [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028). |
+| `mock` | test/demo fixture (non-production) | no target recorded | [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028).; [section-only governs the five registry classes]. "Decided by Jess Haley, 2026-12-18 [section-only governs the" (did_v2_go_forward_class_audit.md:3346). |
 | `neuron_extracellular` | consumed by migrator (no tombstone) | 5 of 5 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `ngrid` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [image / ngrid]. "TEAM-SIGN-OFF [image / ngrid]: jess@walthamdatascience.com" (did_v2_image_model_plan.md:154). |
 | `oneepoch` | consumed by migrator (no tombstone) | 2 of 2 | [oneepoch is a redundant calculation]. "Decided by Jess Haley, 2026-10-27 [oneepoch is a redundant" (did_v2_go_forward_class_audit.md:1564).; [oneepoch method is data combination]. "Decided by Jess Haley, 2026-10-29 [oneepoch method is data" (did_v2_go_forward_class_audit.md:1616).; [global-clock oneepoch carried with its element]. "Decided by Jess Haley, 2026-10-30 [global-clock oneepoch" (did_v2_go_forward_class_audit.md:1756).; [oneepoch waits for a dataset]. "Decided by Jess Haley, 2026-12-01 [oneepoch waits for a" (did_v2_go_forward_class_audit.md:2542). |
@@ -322,7 +322,7 @@ DENOMINATOR: 93 class(es) cite 129 decision line(s); 0 citation(s) do not resolv
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
 | `projectvar` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [misc singletons]. "TEAM-SIGN-OFF [misc singletons]: jess, 2026-08-09" (did_v2_go_forward_class_audit.md:9).; [carried v1 validates against NDI templates]. "Decided by Jess Haley, 2026-10-27 [carried v1 validates" (did_v2_go_forward_class_audit.md:1504). |
 | `pyraview` | consumed by migrator (no tombstone) | 1 of 1 | [raw recording observation]. "TEAM-SIGN-OFF [raw recording observation]" (did_v2_recording_observation_plan.md:99).; [pyraview levels, amends the 2026-08-13 pyraview pyramid confirmation]. "TEAM-SIGN-OFF [pyraview levels, amends the 2026-08-13" (did_v2_recording_observation_plan.md:111). |
-| `reverse_correlation` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028). |
+| `reverse_correlation` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028).; [section-only governs the five registry classes]. "Decided by Jess Haley, 2026-12-18 [section-only governs the" (did_v2_go_forward_class_audit.md:3346). |
 | `session` | consumed by migrator (no tombstone) | 1 of 1 | [session]. "TEAM-SIGN-OFF [session]: jess@walthamdatascience.com /" (did_v2_go_forward_class_audit.md:664). |
 | `simple_calc` | consumed by migrator (no tombstone) | no target recorded | [simple_calc carries as needs home]. "Decided by Jess Haley, 2026-10-27 [simple_calc carries as" (did_v2_go_forward_class_audit.md:1438). |
 | `site2channelmap` | consumed by migrator (no tombstone) | no target recorded | [site map waits with contact geometry]. "Decided by Jess Haley, 2026-11-10 [site map waits with" (did_v2_go_forward_class_audit.md:2129). |
@@ -331,7 +331,7 @@ DENOMINATOR: 93 class(es) cite 129 decision line(s); 0 citation(s) do not resolv
 | `spatialGeneExpressionPyramid` | consumed by migrator (no tombstone) | 5 of 5 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `spatialGeneExpressionROI` | consumed by migrator (no tombstone) | 2 of 2 | [spatial ROI is an outline]. "Decided by Jess Haley, 2026-11-09 [spatial ROI is an" (did_v2_spatial_transcriptomics_plan.md:657). |
 | `spatialGeneExpressionTiles` | consumed by migrator (no tombstone) | 1 of 1 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
-| `speed_tuning_bootstrap` | UNMAPPED (needs a V_eta home) | no target recorded | [bootstrap classes carried for now]. "Decided by Jess Haley, 2026-12-09 [bootstrap classes" (did_v2_go_forward_class_audit.md:2973).; [bootstrap speed tuning waits for a dataset]. "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning" (did_v2_go_forward_class_audit.md:2993).; [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028). |
+| `speed_tuning_bootstrap` | UNMAPPED (needs a V_eta home) | no target recorded | [bootstrap classes carried for now]. "Decided by Jess Haley, 2026-12-09 [bootstrap classes" (did_v2_go_forward_class_audit.md:2973).; [bootstrap speed tuning waits for a dataset]. "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning" (did_v2_go_forward_class_audit.md:2993).; [section-only classes fold in]. "Decided by Jess Haley, 2026-12-11 [section-only classes" (did_v2_go_forward_class_audit.md:3028).; [section-only governs the five registry classes]. "Decided by Jess Haley, 2026-12-18 [section-only governs the" (did_v2_go_forward_class_audit.md:3346). |
 | `speedtuning_bootstrap_calc` | UNMAPPED (needs a V_eta home) | no target recorded | [bootstrap classes carried for now]. "Decided by Jess Haley, 2026-12-09 [bootstrap classes" (did_v2_go_forward_class_audit.md:2973).; [bootstrap speed tuning waits for a dataset]. "Decided by Jess Haley, 2026-12-10 [bootstrap speed tuning" (did_v2_go_forward_class_audit.md:2993). |
 | `spike_clusters` | consumed by migrator (no tombstone) | no target recorded | [spike clusters wait for a dataset]. "Decided by Jess Haley, 2026-11-19 [spike clusters wait for" (did_v2_go_forward_class_audit.md:2105).; [unbuilt spike classes carry as needs home]. "Decided by Jess Haley, 2026-10-27 [unbuilt spike classes" (did_v2_go_forward_class_audit.md:1424). |
 | `spike_extraction_parameters` | consumed by migrator (no tombstone) | 1 of 1 | [spike processing parameters]. "TEAM-SIGN-OFF [spike processing parameters]: jess" (did_v2_method_parameters_plan.md:32). |
@@ -364,7 +364,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1460 decision line(s) accepted, 2 rejected; 76 cited by a class, 1384 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1461 decision line(s) accepted, 2 rejected; 77 cited by a class, 1384 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1556,8 +1556,8 @@ field). If one decides a class's disposition, that class should cite it.
 - bath clock from the ingested epoch table. "Decided by Jess Haley, 2026-12-18 [bath clock from the" (did_v2_go_forward_class_audit.md:3336).
 - NDI Cloud readers after generic migration. "Decided by Jess Haley, 2026-12-18 [NDI Cloud readers after" (did_v2_go_forward_class_audit.md:3338).
 - registry rows for framework and absent calculator classes. "Decided by Jess Haley, 2026-12-18 [registry rows for" (did_v2_go_forward_class_audit.md:3344).
-- v2 writer design. "Decided by Jess Haley, 2026-12-18 [v2 writer design]" (did_v2_go_forward_class_audit.md:3346).
-- alternatives are ranked relations. "Decided by Jess Haley, 2026-12-18 [alternatives are ranked" (did_v2_go_forward_class_audit.md:3348).
+- v2 writer design. "Decided by Jess Haley, 2026-12-18 [v2 writer design]" (did_v2_go_forward_class_audit.md:3348).
+- alternatives are ranked relations. "Decided by Jess Haley, 2026-12-18 [alternatives are ranked" (did_v2_go_forward_class_audit.md:3350).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

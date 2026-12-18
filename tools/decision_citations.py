@@ -137,9 +137,9 @@ _REC_2026_10_21 = ("did_v2_recording_observation_plan.md", "epoch files as data 
 CITATIONS = {
     # -- migrated from the families ---------------------------------------
     "calculator": [("did_v2_subject_calculation_plan.md", "calculator mixin dropped (#73)"),
-                   # section-only; [section-only governs the five registry classes]
-                   # (2026-12-18) is cited here once it is on this branch
-                   (_GFA, "section-only classes fold in")],
+                   # section-only ([section-only governs the five registry classes])
+                   (_GFA, "section-only classes fold in"),
+                   (_GFA, "section-only governs the five registry classes")],
     "generic_file": [("did_v2_OPEN_WORK.md", "stranded sources")],
     "imageCollection": [("did_v2_OPEN_WORK.md", "stranded sources"),
                         (_GFA, "carried v1 validates against NDI templates")],
@@ -319,19 +319,23 @@ CITATIONS = {
     # lock]). Both lines name both classes; the second gives neither a V_eta
     # target until a dataset holds one. `speed_tuning_bootstrap` is only ever
     # the section of `speedtuning_bootstrap_calc`, so a standalone one is
-    # malformed: [section-only classes fold in] names it by its rule and is
-    # cited; [section-only governs the five registry classes] (2026-12-18)
-    # names it and is cited once it is on this branch (did-schema #522).
+    # malformed: [section-only classes fold in] names it by its rule, and
+    # [section-only governs the five registry classes] (2026-12-18) names it;
+    # both are cited (did-schema #522).
     "speedtuning_bootstrap_calc": [(_GFA, "bootstrap classes carried for now"),
                                    (_GFA, "bootstrap speed tuning waits for a dataset")],
     "speed_tuning_bootstrap": [(_GFA, "bootstrap classes carried for now"),
                                (_GFA, "bootstrap speed tuning waits for a dataset"),
-                               (_GFA, "section-only classes fold in")],
+                               (_GFA, "section-only classes fold in"),
+                               (_GFA, "section-only governs the five registry classes")],
     # The other section-only classes [section-only governs the five registry
     # classes] names (did-schema #522).
-    "mock": [(_GFA, "section-only classes fold in")],
-    "hartley_reverse_correlation": [(_GFA, "section-only classes fold in")],
-    "reverse_correlation": [(_GFA, "section-only classes fold in")],
+    "mock": [(_GFA, "section-only classes fold in"),
+             (_GFA, "section-only governs the five registry classes")],
+    "hartley_reverse_correlation": [(_GFA, "section-only classes fold in"),
+                                    (_GFA, "section-only governs the five registry classes")],
+    "reverse_correlation": [(_GFA, "section-only classes fold in"),
+                            (_GFA, "section-only governs the five registry classes")],
     # Supersedes [transfer method keeps its node] and the transfer cases of
     # [broken transfer values are malformed] for the generic stage.
     "treatment_transfer": [(_GFA, "treatment transfer stays v1")],
