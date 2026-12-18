@@ -825,9 +825,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1454,
+          "accepted_lines": 1455,
           "accepted_lines_by_kind": {
-            "Decided by": 1334,
+            "Decided by": 1335,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10350,6 +10350,14 @@
               "tag": "v2 writer design",
               "date": "2026-12-18",
               "anchor": "Decided by Jess Haley, 2026-12-18 [v2 writer design]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3338,
+              "kind": "Decided by",
+              "tag": "alternatives are ranked relations",
+              "date": "2026-12-18",
+              "anchor": "Decided by Jess Haley, 2026-12-18 [alternatives are ranked"
             },
             {
               "document": "did_v2_image_model_plan.md",
