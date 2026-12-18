@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-17T05:21:42Z",
+    "fetched_at": "2026-12-18T20:23:24Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -309,6 +309,13 @@
             "state_reason": null,
             "title": "Flat document layout: one namespace, root class `document`, one rewrite pass before the first published v2 dataset"
         },
+        "waltham-data-science/did-schema#420": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Corrections: never edit, keep ids, and how a correction names what it replaces"
+        },
         "waltham-data-science/did-schema#435": {
             "author": "jesshaley",
             "closed_at": "2026-12-02T09:21:36Z",
@@ -437,16 +444,16 @@
         },
         "waltham-data-science/did-schema#591": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-17T15:09:43Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Build [contrast sensitivity is its calculator's shape] and [receptive field result declared]"
         },
         "waltham-data-science/did-schema#593": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-17T15:52:42Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Build [stimulus response with no app writes no software] and [a series of counts is one block]"
         },
         "waltham-data-science/did-schema#597": {
