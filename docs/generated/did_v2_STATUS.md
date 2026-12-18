@@ -360,7 +360,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1456 decision line(s) accepted, 2 rejected; 71 cited by a class, 1385 cited by none.
+DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1460 decision line(s) accepted, 2 rejected; 71 cited by a class, 1389 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1553,8 +1553,12 @@ field). If one decides a class's disposition, that class should cite it.
 - receptive field result declared. "Decided by Jess Haley, 2026-12-16 [receptive field result" (did_v2_go_forward_class_audit.md:3332).
 - stimulator clock from the ingested epoch table. "Decided by Jess Haley, 2026-12-18 [stimulator clock from" (did_v2_go_forward_class_audit.md:3334).
 - bath clock from the ingested epoch table. "Decided by Jess Haley, 2026-12-18 [bath clock from the" (did_v2_go_forward_class_audit.md:3336).
-- v2 writer design. "Decided by Jess Haley, 2026-12-18 [v2 writer design]" (did_v2_go_forward_class_audit.md:3338).
-- alternatives are ranked relations. "Decided by Jess Haley, 2026-12-18 [alternatives are ranked" (did_v2_go_forward_class_audit.md:3340).
+- NDI Cloud readers after generic migration. "Decided by Jess Haley, 2026-12-18 [NDI Cloud readers after" (did_v2_go_forward_class_audit.md:3338).
+- subjectmeasurement waits for a corpus. "Decided by Jess Haley, 2026-12-18 [subjectmeasurement waits" (did_v2_go_forward_class_audit.md:3340).
+- JH closest-identifier maps settled by the JH map. "Decided by Jess Haley, 2026-12-18 [JH closest-identifier" (did_v2_go_forward_class_audit.md:3342).
+- registry rows for framework and absent calculator classes. "Decided by Jess Haley, 2026-12-18 [registry rows for" (did_v2_go_forward_class_audit.md:3344).
+- v2 writer design. "Decided by Jess Haley, 2026-12-18 [v2 writer design]" (did_v2_go_forward_class_audit.md:3346).
+- alternatives are ranked relations. "Decided by Jess Haley, 2026-12-18 [alternatives are ranked" (did_v2_go_forward_class_audit.md:3348).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

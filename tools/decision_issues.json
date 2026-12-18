@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-18T21:34:10Z",
+    "fetched_at": "2026-12-18T22:08:19Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -357,6 +357,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "stimulus_response_scalar response_type 'mean+F1' has no term"
+        },
+        "waltham-data-science/did-schema#441": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "NDI Cloud session index for flat v2 documents"
         },
         "waltham-data-science/did-schema#474": {
             "author": "jesshaley",
