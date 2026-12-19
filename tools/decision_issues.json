@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-19T13:36:56Z",
+    "fetched_at": "2026-12-19T23:34:00Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -518,6 +518,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Term registry viewer and term suggestions (staged terms, suggestTerms)"
+        },
+        "waltham-data-science/did-schema#612": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Gate chain runs the viewer sync before check_web_assets_fresh"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
