@@ -471,8 +471,24 @@
         "observation (intensity)"
       ],
       "decides": "what the image's pixels are, in its dataset",
-      "resolved_by": "the dataset map entry for that image label (not yet written; JH is covered by the Haley v2 import)",
-      "kind_basis": "stated"
+      "resolved_by": "the dataset map entry for that image label (not yet written; JH is covered by the Haley v2 import); for JH's closest identifier maps, the JH dataset map, which settles them (Jess Haley, 2026-12-18 [JH closest-identifier maps settled by the JH map]; tracked in Waltham-Data-Science/did-schema#522)",
+      "kind_basis": "stated",
+      "settled_by_map": {
+        "map": "the JH dataset map",
+        "corpora": [
+          "JH"
+        ],
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "labelled masks migrate; maps wait for the dataset map"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "JH closest-identifier maps settled by the JH map"
+          }
+        ]
+      }
     },
     {
       "id": "carry-026",
@@ -1026,21 +1042,11 @@
         "one `calculation` with the `position` value-kind mixin (units, dimensions and body part as one position), built where the dataset map names the element (carry-063)"
       ],
       "decides": "what the element is (carry-063); its position metadata follows it",
-      "resolved_by": "the dataset map entry for that element type (carry-063; Jess Haley, 2026-11-10 [closing issues 2026-11-10])",
+      "resolved_by": "the dataset map entry for that element type (carry-063; Jess Haley, 2026-11-10 [closing issues 2026-11-10]); for JH, the JH dataset map, which settles the class for generic migration ([position and its metadata are one statement]; [dataset audit batch 1 and 2]; Jess Haley, 2026-12-18 [JH closest-identifier maps settled by the JH map]; tracked in Waltham-Data-Science/did-schema#522)",
       "settled_by_map": {
         "map": "the JH dataset map",
         "corpora": [
           "JH"
-        ],
-        "basis": [
-          {
-            "document": "did_v2_go_forward_class_audit.md",
-            "tag": "position and its metadata are one statement"
-          },
-          {
-            "document": "did_v2_go_forward_class_audit.md",
-            "tag": "dataset audit batch 1 and 2"
-          }
         ]
       }
     },
@@ -2354,7 +2360,20 @@
         "a statement of the quantity kind the dataset map names for that measurement name, in its unit"
       ],
       "decides": "what quantity the measurement name is (the name alone does not say)",
-      "resolved_by": "the dataset map entry for that measurement name (Jess Haley, 2026-11-10 [unnamed measurement kind needs a map])"
+      "resolved_by": "the dataset map entry for that measurement name (Jess Haley, 2026-11-10 [unnamed measurement kind needs a map])",
+      "waits_for_dataset": {
+        "until": "a dataset that holds a `subjectmeasurement` is imported (it is in none of the six corpora; Jess Haley, 2026-12-18 [subjectmeasurement waits for a corpus])",
+        "basis": [
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "corpora first"
+          },
+          {
+            "document": "did_v2_go_forward_class_audit.md",
+            "tag": "subjectmeasurement waits for a corpus"
+          }
+        ]
+      }
     },
     {
       "id": "carry-146",

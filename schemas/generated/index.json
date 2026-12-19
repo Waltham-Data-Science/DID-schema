@@ -174,7 +174,7 @@
         {
             "class_name": "clock_alignment",
             "family": "time_reference",
-            "class_version": "1.0.0",
+            "class_version": "2.0.0",
             "superclasses": [
                 "relation",
                 "polynomial"
@@ -696,7 +696,7 @@
         {
             "class_name": "statement",
             "family": "core",
-            "class_version": "1.0.0",
+            "class_version": "1.1.0",
             "superclasses": [
                 "document"
             ],

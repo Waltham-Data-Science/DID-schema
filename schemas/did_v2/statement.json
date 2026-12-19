@@ -1,7 +1,7 @@
 {
     "document_class": {
         "class_name": "statement",
-        "class_version": "1.0.0",
+        "class_version": "1.1.0",
         "superclasses": [
             {
                 "class_name": "document"
@@ -435,6 +435,19 @@
             "queryable": true,
             "ontology": null,
             "documentation": "Optional; meaningful only when the subject is a group (`entity_type` group). True: this statement holds of EACH member, as well as of the group (a cohort moved to a plate: each worm was moved). Absent or false: it holds of the group as a whole and of no member by implication (a cohort's size).",
+            "constraints": {}
+        },
+        {
+            "name": "name",
+            "type": "char",
+            "blank_value": "",
+            "default_value": "",
+            "mustBeNonEmpty": false,
+            "mustBeScalar": true,
+            "mustNotHaveNaN": false,
+            "queryable": true,
+            "ontology": null,
+            "documentation": "Optional: a display name for this statement, for people ('brain 7 cleared'). Need not be unique. Not an identifier. The same meaning as `entity.name`; code may display, sort and group by it (Jess Haley 2026-12-16 [statements have a display name], did_v2_go_forward_class_audit.md). A lightsheet pyramid's v1 `label` migrates into its observation's `name`.",
             "constraints": {}
         },
         {

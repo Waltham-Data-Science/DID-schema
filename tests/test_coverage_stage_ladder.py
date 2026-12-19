@@ -728,13 +728,19 @@ class TestTheCommittedLedger(unittest.TestCase):
         # passthroughs], Jess Haley): carried whole as v1 is not a settled
         # disposition, so nothing excuses the empty rungs; the ledger reports
         # each as deferred (no corpus holds one).
+        # 15 -> 10 on 2026-12-18: `calculator`, `mock`,
+        # `hartley_reverse_correlation`, `reverse_correlation` and
+        # `speed_tuning_bootstrap` LEFT for the excused bucket: they are
+        # section-only, and [section-only classes fold in] (Jess Haley,
+        # 2026-12-11; governing them by [section-only governs the five registry
+        # classes], 2026-12-18) means no v2 document is one -- a recorded
+        # dissolution, like `ngrid` (did-schema #522).
         self.assertEqual(cap["genuinely_untouched_rows"], [
-            "animalsubject", "calculator",
+            "animalsubject",
             "demoNDISeries", "demoNDISeriesMixed",
-            "hartley_reverse_correlation", "imageCollection",
+            "imageCollection",
             "imageFieldRegistration", "imageROI",
-            "imageStack_parameters", "mock", "projectvar",
-            "reverse_correlation", "speed_tuning_bootstrap",
+            "imageStack_parameters", "projectvar",
             "speedtuning_bootstrap_calc", "stimulus_parameter_table"])
 
     def test_a_signed_dissolution_is_not_counted_as_untouched(self):
@@ -761,8 +767,12 @@ class TestTheCommittedLedger(unittest.TestCase):
         # home ([generic migration means every class is settled]) and is no
         # longer excused by a recorded passthrough; it is reported not done /
         # deferred instead, and nothing is built for it, so it is untouched.
+        # 2026-12-18: the five section-only classes join `ngrid` as recorded
+        # dissolutions ([section-only classes fold in]; did-schema #522).
         self.assertEqual(cap["nothing_built_but_excused_rows"],
-                         ["ngrid", "stimulus_response",
+                         ["calculator", "hartley_reverse_correlation", "mock",
+                          "ngrid", "reverse_correlation", "speed_tuning_bootstrap",
+                          "stimulus_response",
                           "stimulus_response_scalar_parameters"])
         for name in cap["nothing_built_but_excused_rows"]:
             self.assertNotIn(name, cap["genuinely_untouched_rows"])
@@ -1282,7 +1292,9 @@ class TestMutationsRedden(unittest.TestCase):
         # 15 since 2026-12-15: `imageCollection`, `projectvar` and
         # `stimulus_parameter_table` are no longer excused as decided
         # passthroughs ([the carry register lists v1 passthroughs], Jess Haley)
-        self.assertEqual(rollup["capped"]["genuinely_untouched"], 15,
+        # 10 since 2026-12-18: the five section-only classes are recorded
+        # dissolutions ([section-only classes fold in]; did-schema #522)
+        self.assertEqual(rollup["capped"]["genuinely_untouched"], 10,
                          "precondition: eight rows have nothing built and "
                          "nothing excused. Nine until `generic_file` was "
                          "credited to did2.convert.foldGenericFiles (OPEN_WORK "

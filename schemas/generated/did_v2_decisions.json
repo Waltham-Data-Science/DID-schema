@@ -2,13 +2,13 @@
   "title": "V_eta decisions, per class (GENERATED -- do not hand-edit)",
   "description": "Regenerate with `python3 tools/status_board.py`. The human-readable twin is docs/generated/did_v2_STATUS.md. A class is decided ONLY when it cites a decision line that exists -- a `TEAM-SIGN-OFF [tag]` line or a `Decided by <team member>, <date> [<tag>]:` line in the cited document (tools/decision_citations.py). Everything else is proposed (not decided).",
   "summary": {
-    "classes": 90,
-    "classes_citing": 89,
-    "citations": 120,
+    "classes": 94,
+    "classes_citing": 93,
+    "citations": 134,
     "citations_unresolved": 0,
     "open_classes": 1,
     "by_state": {
-      "decided": 89,
+      "decided": 93,
       "proposed (not decided)": 1
     },
     "open_by_state": {
@@ -145,6 +145,22 @@
           "resolved": true,
           "line": 371,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -871,6 +887,38 @@
         }
       ]
     },
+    "hartley_reverse_correlation": {
+      "class_name": "hartley_reverse_correlation",
+      "disposition": "no V_eta home, no migrator -- UNVERIFIED",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "line": 3028,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
+    },
     "image": {
       "class_name": "image",
       "disposition": "consumed by migrator (no tombstone)",
@@ -1099,6 +1147,38 @@
           "resolved": true,
           "line": 317,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        }
+      ]
+    },
+    "mock": {
+      "class_name": "mock",
+      "disposition": "test/demo fixture (non-production)",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "line": 3028,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -1391,6 +1471,46 @@
         }
       ]
     },
+    "position_metadata": {
+      "class_name": "position_metadata",
+      "disposition": "consumed by migrator (no tombstone)",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "position and its metadata are one statement",
+        "line": 1532,
+        "kind": "Decided by"
+      },
+      "decision": "(\"Q10 this shouldn't be a term observation. I think the problem is that v1 position didn't have a place for this metadata. Both v1 position and position metadata should map to the same v2 position observation\", then \"Q10 yes, but note that postion_calculation is no longer a leaf. It's a position mixin on calculation.\") a v1 position element's values and its `position_metadata` map to ONE V2 `calculation` with the `position` value-kind mixin, the shape of the Haley V2 import (NDI-matlab `+setup/+conv/+haley/import_V2_decisions.md` #61): `units` becomes the value's unit, `dimensions` the axis terms (e.g. NCIT:C44477, NCIT:C44478), `ontologyNode` the body part in the variable (\"<body part> position\"); no term observation is written. Until position elements are mapped (carry-063) both stay carried together. Answers did-schema #147. Built (the interim: no term observation; the metadata carried with carry-053): DID-matlab f1203d4f (#281). Built: NDI-matlab a52818cc5 (the one position calculation, in the Haley import, as at NDI-matlab V2 0b0fe9c69: `+setup/+conv/+haley/trackDocuments.m` writes per worm and video one `calculation` with the `position` value kind, variable PATO:0000140, axes NCIT:C44477 / NCIT:C44478, the body part a dimension (Haley import log #128, #148), and the v1 distance element as one `signed distance to region boundary` calculation, EMPTY:0000384 (log #151); `+haley/doImport.m` is the only writer of `position_metadata` and `distance_metadata` in NDI-matlab V2 0b0fe9c69 `src`, so no other dataset has a part ([element types batch 4] (7)). The generic stage keeps carrying v1 position elements, carry-063.)",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "position and its metadata are one statement",
+          "resolved": true,
+          "line": 1532,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "dataset audit batch 1 and 2",
+          "resolved": true,
+          "line": 1232,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "JH closest-identifier maps settled by the JH map",
+          "resolved": true,
+          "line": 3342,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
+    },
     "probe_geometry": {
       "class_name": "probe_geometry",
       "disposition": "consumed by migrator (no tombstone)",
@@ -1499,6 +1619,38 @@
           "resolved": true,
           "line": 111,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        }
+      ]
+    },
+    "reverse_correlation": {
+      "class_name": "reverse_correlation",
+      "disposition": "no V_eta home, no migrator -- UNVERIFIED",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "section-only classes fold in",
+        "line": 3028,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (item 2, after Claude's explanation) a v1 class that only ever appears as a section inside another document (calculator, epochid, stimulus_response, ngrid, geneExpression, imageStack_parameters and the others) has one rule: inside a document, the migrator of the containing document folds its fields into what it writes; a standalone document of such a class is malformed, stays in v1, and is reported by id with the reason. This replaces the four treatments in use. Build pending: DID-matlab (the rule and its test), did-schema (the carry rows it supersedes). Tracked in: Waltham-Data-Science/did-schema#535.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -1722,6 +1874,22 @@
           "tag": "bootstrap speed tuning waits for a dataset",
           "resolved": true,
           "line": 2993,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only classes fold in",
+          "resolved": true,
+          "line": 3028,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "section-only governs the five registry classes",
+          "resolved": true,
+          "line": 3346,
           "kind": "Decided by",
           "why": null
         }
@@ -2115,6 +2283,14 @@
           "resolved": true,
           "line": 336,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "subjectmeasurement waits for a corpus",
+          "resolved": true,
+          "line": 3340,
+          "kind": "Decided by",
           "why": null
         }
       ]
