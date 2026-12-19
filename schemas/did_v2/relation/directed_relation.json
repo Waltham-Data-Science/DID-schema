@@ -182,6 +182,14 @@
                         {
                             "node": "EMPTY:0000440",
                             "name": "temporally aligned with"
+                        },
+                        {
+                            "node": "EMPTY:0000593",
+                            "name": "alternative for"
+                        },
+                        {
+                            "node": "EMPTY:0000594",
+                            "name": "excluded from"
                         }
                     ],
                     "strength": "required",

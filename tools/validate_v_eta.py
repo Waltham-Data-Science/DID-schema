@@ -294,9 +294,14 @@ def r5_retired(t):
     return len(t.classes) + n, bad
 
 
+VERSION_LINKS = {"pinned", "current"}
+
+
 def r6_edges(t):
     """T15: a repeated edge has one name, not `name_#` (three v1 tombstone
-    families excepted); min_count/max_count only beside `multiple`."""
+    families excepted); min_count/max_count only beside `multiple`; a
+    `version_link` is `pinned` or `current` ([documents are versioned] (iv)),
+    and the edge-name registry's `version_link` lists exactly the pinned ones."""
     bad, n = [], 0
     for cn, (_, _, d) in t.classes.items():
         for e in d.get("depends_on", []):
@@ -306,6 +311,27 @@ def r6_edges(t):
             if ("min_count" in e or "max_count" in e) and not e.get("multiple") \
                     and not e["name"].endswith("_#"):
                 bad.append(f"{cn}.{e['name']} carries min/max_count without `multiple`")
+            # [documents are versioned] (iv): an edge follows its target's
+            # current version unless it pins one (a provenance edge)
+            if e.get("version_link", "current") not in VERSION_LINKS:
+                bad.append(f"{cn}.{e['name']} version_link {e.get('version_link')!r} is not "
+                           f"one of {sorted(VERSION_LINKS)}")
+    # the edge-name registry's `version_link` mirrors the class files
+    reg_path = SP.registry("did_v2_edge_names.json", t.root)
+    reg = (None, reg_path, load(reg_path)) if os.path.exists(reg_path) else None
+    if reg is None:
+        bad.append("did_v2_edge_names.json is missing: its version_link is not checked")
+    else:
+        pinned = {}
+        for cn, (_, _, d) in t.classes.items():
+            for e in d.get("depends_on", []):
+                if e.get("version_link") == "pinned":
+                    pinned.setdefault(e["name"], {})[cn] = "pinned"
+        listed = {n: r["version_link"] for n, r in reg[2].get("names", {}).items()
+                  if r.get("version_link")}
+        if listed != pinned:
+            bad.append(f"did_v2_edge_names.json version_link {listed} is not the class files' "
+                       f"pinned edges {pinned}")
     return n, bad
 
 

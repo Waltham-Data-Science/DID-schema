@@ -1473,6 +1473,12 @@
                 "Decided by Jess Haley, 2026-12-16 [kind-cell meanings by template] (did_v2_go_forward_class_audit.md)"
             ]
         },
+        "retracted": {
+            "type": "boolean",
+            "meaning": "True on the version that retracts the document: withdrawn, not deleted, with its reason in `version_reason`.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: built for [documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md); the name, meaning and type are the builder's."
+        },
         "roles": {
             "type": "ontology_term",
             "meaning": "A child's contributor roles in a contribution relation.",
@@ -1812,6 +1818,24 @@
                 "Decided by Jess Haley, 2026-12-02 [a quantity cell is named for its kind] (did_v2_go_forward_class_audit.md)",
                 "Decided by Jess Haley, 2026-12-16 [kind-cell meanings by template] (did_v2_go_forward_class_audit.md)"
             ]
+        },
+        "version": {
+            "type": "integer",
+            "meaning": "Which write of the document this is: 1 for the first, one more for each later write of the same id; migrated documents are 1.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: built for [documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md); the name, meaning and type are the builder's."
+        },
+        "version_by": {
+            "type": "char",
+            "meaning": "Who wrote this version of the document: the name, ORCID iD or program the writer gives.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: built for [documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md); the name, meaning and type are the builder's."
+        },
+        "version_reason": {
+            "type": "char",
+            "meaning": "Why this version of the document was written: the reason an edit or a retraction gives.",
+            "status": "Proposed (not decided)",
+            "note": "Recorded elsewhere, not this row's status: built for [documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md); the name, meaning and type are the builder's."
         },
         "voltage": {
             "type": "voltage",

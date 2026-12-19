@@ -825,9 +825,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1461,
+          "accepted_lines": 1462,
           "accepted_lines_by_kind": {
-            "Decided by": 1341,
+            "Decided by": 1342,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10339,13 +10339,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3334,
               "kind": "Decided by",
+              "tag": "documents are versioned",
+              "date": "2026-12-18",
+              "anchor": "Decided by Jess Haley, 2026-12-18 [documents are versioned]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3336,
+              "kind": "Decided by",
               "tag": "stimulator clock from the ingested epoch table",
               "date": "2026-12-18",
               "anchor": "Decided by Jess Haley, 2026-12-18 [stimulator clock from"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3336,
+              "line": 3338,
               "kind": "Decided by",
               "tag": "bath clock from the ingested epoch table",
               "date": "2026-12-18",
@@ -10353,7 +10361,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3338,
+              "line": 3340,
               "kind": "Decided by",
               "tag": "NDI Cloud readers after generic migration",
               "date": "2026-12-18",
@@ -10361,7 +10369,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3340,
+              "line": 3342,
               "kind": "Decided by",
               "tag": "subjectmeasurement waits for a corpus",
               "date": "2026-12-18",
@@ -10369,7 +10377,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3342,
+              "line": 3344,
               "kind": "Decided by",
               "tag": "JH closest-identifier maps settled by the JH map",
               "date": "2026-12-18",
@@ -10377,7 +10385,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3344,
+              "line": 3346,
               "kind": "Decided by",
               "tag": "registry rows for framework and absent calculator classes",
               "date": "2026-12-18",
@@ -10385,7 +10393,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3346,
+              "line": 3348,
               "kind": "Decided by",
               "tag": "section-only governs the five registry classes",
               "date": "2026-12-18",
@@ -10393,7 +10401,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3348,
+              "line": 3350,
               "kind": "Decided by",
               "tag": "v2 writer design",
               "date": "2026-12-18",
@@ -10401,7 +10409,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3350,
+              "line": 3352,
               "kind": "Decided by",
               "tag": "alternatives are ranked relations",
               "date": "2026-12-18",

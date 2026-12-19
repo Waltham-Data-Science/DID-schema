@@ -38,6 +38,61 @@
             },
             "documentation": "When the document was created, UTC, ISO 8601; a migrated document keeps its v1 source document's creation time, else the time the migration ran (Jess Haley 2026-12-15 [field meanings batch 4a], did_v2_go_forward_class_audit.md). Renamed from `datestamp` 2026-08-13: `datestamp` named the container rather than the content (T13), and `_timestamp` is the kind word because every existing `_time` field in V_eta is a numeric offset or duration, not an instant. Renamed from `creation_timestamp`: Decided by Jess Haley, 2026-12-01 [document_creation_timestamp] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
+        },
+        {
+            "name": "version",
+            "type": "integer",
+            "blank_value": 1,
+            "default_value": 1,
+            "mustBeNonEmpty": true,
+            "mustBeScalar": true,
+            "mustNotHaveNaN": false,
+            "queryable": true,
+            "ontology": {
+                "node": "schema:version",
+                "name": "version"
+            },
+            "documentation": "Which write of this document this is: 1 for the first, one more for each later write of the same `id`. The `id` is the document's stable identity and every write is an immutable version; the earlier versions are kept as full copies in the database's history ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md) (i)). A migrated document is version 1. Required on a stored document; a writer that gives none writes 1. Only the database writes a later version, and only when the writer names the version it changed (optimistic concurrency, (ii)).",
+            "constraints": {}
+        },
+        {
+            "name": "version_reason",
+            "type": "char",
+            "blank_value": "",
+            "default_value": "",
+            "mustBeNonEmpty": false,
+            "mustBeScalar": true,
+            "mustNotHaveNaN": false,
+            "queryable": false,
+            "ontology": null,
+            "documentation": "Why this version was written: the reason an edit or a retraction gives ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md) (ii), (v)). Absent on version 1.",
+            "constraints": {}
+        },
+        {
+            "name": "version_by",
+            "type": "char",
+            "blank_value": "",
+            "default_value": "",
+            "mustBeNonEmpty": false,
+            "mustBeScalar": true,
+            "mustNotHaveNaN": false,
+            "queryable": false,
+            "ontology": null,
+            "documentation": "Who wrote this version: the name, ORCID iD or program the writer gives with an edit or a retraction. Absent when the writer gave none, and on version 1 ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md)).",
+            "constraints": {}
+        },
+        {
+            "name": "retracted",
+            "type": "boolean",
+            "blank_value": false,
+            "default_value": false,
+            "mustBeNonEmpty": false,
+            "mustBeScalar": true,
+            "mustNotHaveNaN": false,
+            "queryable": true,
+            "ontology": null,
+            "documentation": "True on the version that retracts the document: it is withdrawn, not deleted, and `version_reason` says why; every earlier version stays readable ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md) (v)). A retracted document is hidden from searches by default, shown with its reason when a link reaches one, and listed in the changes-since-release report ([v2 writer design], 2026-12-18); it may be written again as a new version with a reason, which is not retracted ([alternatives are ranked relations] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md)). Absent (false) otherwise.",
+            "constraints": {}
         }
     ]
 }
