@@ -191,7 +191,8 @@
             "status": "Proposed (not decided)",
             "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02) names a clock alignment's timelines by `input_id` and `output_id`, each a `time_reference`. Built in did-schema #306 step 2 (with [old time classes retire as the new value lands]).",
             "version_link": {
-                "calculation": "pinned"
+                "calculation": "pinned",
+                "clock_alignment": "pinned"
             }
         },
         "instrument_id": {

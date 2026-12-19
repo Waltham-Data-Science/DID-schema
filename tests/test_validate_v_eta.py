@@ -559,7 +559,8 @@ def test_the_provenance_edges_pin_their_version():
         for e in d.get("depends_on", []):
             if e.get("version_link") == "pinned":
                 pinned.add((d["document_class"]["class_name"], e["name"]))
-    assert pinned == {("calculation", "input_id"), ("interaction", "software_id"),
+    assert pinned == {("calculation", "input_id"), ("clock_alignment", "input_id"),
+                      ("interaction", "software_id"),
                       ("interaction", "method_id"), ("method", "software_id"),
                       ("migration", "software_id")}
 

@@ -91,7 +91,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "True on the version that retracts the document: it is withdrawn, not deleted, and `version_reason` says why; every earlier version stays readable ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md) (v)). Absent (false) otherwise.",
+            "documentation": "True on the version that retracts the document: it is withdrawn, not deleted, and `version_reason` says why; every earlier version stays readable ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md) (v)). A retracted document is hidden from searches by default, shown with its reason when a link reaches one, and listed in the changes-since-release report ([v2 writer design], 2026-12-18); it may be written again as a new version with a reason, which is not retracted ([alternatives are ranked relations] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md)). Absent (false) otherwise.",
             "constraints": {}
         }
     ]
