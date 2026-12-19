@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-19T13:24:14Z",
+    "fetched_at": "2026-12-19T13:36:56Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -91,6 +91,13 @@
             "state": "open",
             "state_reason": null,
             "title": "Gate session orphans in corpus runs; place an unlabelled unit in its probe's sessions"
+        },
+        "vh-lab/did-matlab#707": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "A clock fact has one home: no clock_alignment for shared-file pairs; NDI reads measured ones"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
