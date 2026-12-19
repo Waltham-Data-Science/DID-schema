@@ -780,7 +780,7 @@
           "spelling_near_misses": []
         },
         "census": {
-          "documents_read": 126,
+          "documents_read": 127,
           "documents_read_outside_docs": [],
           "documents_excluded_as_generated": [
             "did_v2_STATUS.md",

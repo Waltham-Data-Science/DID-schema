@@ -364,7 +364,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 126 document(s) read (3 generated copies excluded); 1461 decision line(s) accepted, 2 rejected; 77 cited by a class, 1384 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1461 decision line(s) accepted, 2 rejected; 77 cited by a class, 1384 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a

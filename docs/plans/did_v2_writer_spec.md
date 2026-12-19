@@ -1,0 +1,796 @@
+# The v2 writer: a language-neutral spec
+
+**State: a spec written to build a team decision. Nothing in this document is a
+decision.** It builds Jess Haley's decision of 2026-12-18 [v2 writer design]
+(`did_v2_go_forward_class_audit.md`), with [documents are versioned] and
+[alternatives are ranked relations] (same document, same date) and the tenets
+(`did_v2_tenets.md`, T1-T22). Where this spec says more than those lines, the
+extra is marked one of two ways:
+
+- **Builder's choice:** a mechanical detail the decision leaves open (a name, a
+  shape, an order). The team catches these in review (CLAUDE.md rule 4,
+  [questions are about meaning]).
+- **Open question for the team:** a point about meaning. Each is listed in
+  section 14 with a recommendation and is Proposed (not decided).
+
+User-facing pieces (template layout, the preview and error report, the
+term-registry viewer, the term suggestion flow) are Jess Haley's to design. This
+spec says only what data each one produces; their look is **mockups to Jess**.
+
+Issue: Waltham-Data-Science/did-schema#604. The implementations that follow it:
+VH-Lab/NDI-matlab#1451 (MATLAB) and NDI-python. The term viewer and suggestions:
+Waltham-Data-Science/did-schema#605. The v1 makers it replaces:
+VH-Lab/NDI-matlab#1264 and the release plan, VH-Lab/NDI-matlab#788.
+
+### Where the inputs stand (2026-12-19)
+
+| input | where it is |
+|---|---|
+| [v2 writer design] | `did_v2_go_forward_class_audit.md` on `main` |
+| [alternatives are ranked relations] | `did_v2_go_forward_class_audit.md` on `main` |
+| [documents are versioned] | `did_v2_go_forward_class_audit.md` on branch `claude/documents-versioned` (did-schema PR #603, open). The root-class fields `version`, `version_reason`, `version_by` and `retracted` are on that branch too, not yet on `main` |
+| database versioning API | DID-matlab `V2` after VH-Lab/DID-matlab#700 (merged 2026-12-19): `did2.database.sqlitedb` methods `currentVersion`, `update`, `retract`, `history`, `getAt`, `createRelease`, `releases`, `releaseMembers`, `getAsOf`, `searchAsOf`, `changesSince`, `erase`, `erasures`; `search` leaves retracted documents out unless `IncludeRetracted` is true |
+| document builder | DID-matlab `did2.build.document`, `did2.build.statement`, `did2.build.directedRelation`, `did2.build.term`, `did2.build.unregisteredTerms` |
+| deterministic ids | DID-matlab `did2.convert.mintId` (SHA-256 of source, role and ordinal, in `did.ido`'s format) |
+| NDI object layer | NDI-matlab `V2`: `ndi.entity(container, doc)`; `ndi.statement` and `ndi.relation` are to be built (VH-Lab/NDI-matlab#1451) |
+
+---
+
+## 1. What the writer is
+
+One batch writer writes every v2 document a person or an import creates outside
+migration. It is hidden; people reach it through methods on three classes, plus
+one batch entry point:
+
+| class | methods |
+|---|---|
+| `ndi.entity` | `create`, `retract`, `template`, `preview`, `relate` |
+| `ndi.statement` | `create`, `retract`, `template`, `preview` |
+| `ndi.relation` (new) | `create`, `retract`, `template`, `preview` |
+| `ndi.v2.batch` | writes rows of several kinds (entities, statements, relations) in one transaction |
+
+`relate` is a convenience on `ndi.entity`: it writes a relation from an entity
+through `ndi.relation.create`. Each class has only the methods that make sense
+for it (from the decision).
+
+Out of scope: migration (`did2.convert`), which writes its own documents; the
+look of every user-facing piece (mockups to Jess); NDI Cloud's versions and
+releases, which come after generic migration ([documents are versioned] (viii));
+who may make a release (deferred by the decision).
+
+**Builder's choice: language spelling.** The method and option names are the
+same words in both languages. MATLAB uses them as written here (`create`,
+`suggestTerms`, `IncludeRetracted`); Python uses the snake_case form of the same
+word (`create`, `suggest_terms`, `include_retracted`). Tables are MATLAB
+`table`s and pandas `DataFrame`s; structs are MATLAB structs and Python dicts.
+
+## 2. The calls
+
+Every write call has the same shape. In neutral pseudocode:
+
+    report = <class>.create(where, rows, Mode="update", Reason="", By="", StagedTerms=none)
+    report = <class>.preview(where, rows, <the same options>)
+    report = <class>.retract(where, rows, Reason=<required>, By="")
+    T      = <class>.template(<kind>, <options>)
+    report = ndi.entity.relate(where, child, relation, parent, <relation columns>)
+    report = ndi.v2.batch(where, {entities: rows, statements: rows, relations: rows}, <options>)
+
+- **`where` is only where to write.** It is a dataset or a session object; the
+  writer writes into the v2 database it opens. Membership comes from relations
+  and time, never from this argument (T21; the decision). A row is never placed
+  in the session `where` names because `where` named it.
+- **`rows`** is a table (default) or a struct array (section 9.4). Each row is
+  one document.
+- **`Mode`**: `update` (default), `create`, `retract` (section 6).
+- **`Reason`** and **`By`**: the reason and the author of every new version and
+  retraction in the call (section 6.3).
+- **`StagedTerms`**: terms not yet in the registry, each with a label and a
+  definition (section 10).
+- **`preview`** is `create` with nothing written: it returns the report a commit
+  would produce (section 7).
+- **`retract`** is `create` with `Mode="retract"`; it needs a reason.
+
+**Builder's choice: `relate`'s arguments.** `child` and `parent` are entity
+objects, document ids or `local_identifier`s; `relation` is a term or the exact
+name of a bound relation; the remaining relation columns (`order`, the time,
+`notes`, ...) are name-value options. It builds one relation row per
+(child, parent) pair and calls `ndi.relation.create` with them. An entity
+object's instance form `e.relate(relation, parent, ...)` writes into `e`'s own
+database (the object already knows where it lives).
+
+**Builder's choice: `template`'s arguments.** `ndi.entity.template(type)` takes
+the entity type (a term or its exact name in the `did_entity_type` set);
+`ndi.statement.template(direction, valueKind)` takes the direction
+(`assertion`, `observation`, `manipulation`, `calculation`, or a named
+calculator) and the value kind (`mass`, `term`, `dose`, ...);
+`ndi.relation.template(relation)` takes the relation term, or nothing for a
+template with a `relation` column. An optional `Variable` on the statement
+template fixes the variable and narrows its value to the binding's closed list
+when the binding has one.
+
+## 3. Words used here
+
+- **row**: one line of input; its **row number** is 1-based over the data rows
+  (the header is not counted). A list sheet's rows are numbered the same way.
+- **key**: the natural key of a row (section 4).
+- **plan**: what a call would do, row by row; `preview` returns it and `create`
+  commits it.
+- **current version**: the stored version of an id, as
+  `did2.database.sqlitedb.currentVersion` reads it.
+
+## 4. Natural keys
+
+From the decision: "natural keys are dataset + `local_identifier` for organisms,
+sessions and epochs, owning session + `local_identifier` for other entities,
+entity + variable + method + time for statements, and child + relation + parent
+(+ order or time) for relations, so a re-run never duplicates".
+
+| kind | key | notes |
+|---|---|---|
+| organism, session, recording epoch | dataset + `local_identifier` | the dataset is the one `where` writes into. A session written with no dataset is its own scope |
+| any other entity | owning session + `local_identifier` | the owning session is named by the row's `session` column (section 5.3); see open question Q1 |
+| statement | entity + variable + method + time | assertions have no time; see Q3 |
+| relation | child + relation + parent, + `order` or time when given | see Q4 |
+
+### 4.1 How a key is compared
+
+**Builder's choice:**
+
+- A `local_identifier` is compared exactly (case-sensitive), after trimming
+  leading and trailing white space. Nothing else is normalised.
+- A term is compared by node; a term with no node (a staged term, section 10)
+  by its label, exactly.
+- **entity** in a statement key is the resolved entity id (section 5), so the
+  same entity reached by id or by `local_identifier` is the same key.
+- **method** is `method_id` when given, else `method.term`'s node, else empty.
+  Method parameters are not part of the key.
+- **time** is `time_reference_id` when given, else the inline time: its frame
+  id, `origin_relation`, `start` and `end` in canonical form (seconds, or the
+  ISO 8601 text as written with its zone). An absent time is empty.
+- **order** is the integer as given; absent is "unordered".
+- A relation's time is `time_reference_id` (a directed relation declares no
+  inline time).
+
+### 4.2 Ids
+
+**Builder's choice:** a row whose key is found takes the stored document's id.
+A row whose key is not found gets an id minted from the key, the way
+`did2.convert.mintId` mints: `did.ido`'s format, the second half the first 16
+hex digits of SHA-256 of `writer|<kind>|<key in canonical JSON>`, the first half
+the next 16 hex digits. Two writes of the same key from different machines then
+give the same id ([documents are versioned] (vii): ids from stable source keys).
+A row may give `id` itself (a column named `id`); the key is still checked, and
+a given id that disagrees with the id the key finds is refused.
+
+### 4.3 Duplicates inside one call
+
+Two rows with the same key in one call are refused, both row numbers named. A
+re-run never duplicates: the second run finds every key and writes nothing, or
+new versions where content changed (section 6).
+
+## 5. Edges
+
+From the decision: "an edge is given as a document id (`*_id` columns) or a
+`local_identifier` (bare columns, with a `*_session` column where the scope
+needs it), never a name, and an ambiguous or unresolved value is refused with
+its row number".
+
+### 5.1 Columns
+
+For every edge `<e>_id` the class declares (`depends_on`), the template has:
+
+| column | holds |
+|---|---|
+| `<e>_id` | a document id |
+| `<e>` | a `local_identifier` |
+| `<e>_session` | the owning session's `local_identifier`, the scope of `<e>` when the target is not an organism, session or epoch |
+
+Examples: a statement's `entity_id` edge gives `entity_id`, `entity`,
+`entity_session`; a relation's `child_id` and `parent_id` give `child_id`,
+`child`, `child_session`, `parent_id`, `parent`, `parent_session`; an
+interaction's `frame_id` gives `frame_id`, `frame` (a frame is an epoch, the
+session or the dataset, all dataset-scoped, so no `frame_session`).
+
+**Builder's choice:**
+
+- The bare and `_session` columns appear only for edges whose declared target
+  classes include `entity`: only entities have a `local_identifier`. An edge to
+  a statement, value, method or time reference has only its `<e>_id` column.
+- A bare edge column never collides with a field column: field columns are leaf
+  paths, so a structure field such as `method` or `time_reference` is never a
+  column itself (`method.term.node` is a field column, `method_id` an edge
+  column).
+- An edge the class declares as repeatable (`multiple`) takes a list sheet
+  (section 9.3) with the same three columns.
+
+### 5.2 Resolution
+
+For each edge cell, in order:
+
+1. `<e>_id` given: the id must name a stored document, or a document an earlier
+   row of the same call creates. Its class must be one the edge allows.
+2. `<e>` given: find the entities with that `local_identifier` in the scope
+   (the dataset, for organisms, sessions and epochs; the session that
+   `<e>_session` names, for others), among stored documents and rows of the same
+   call. Exactly one must match.
+3. Both given: they must name the same document.
+4. Refused, with the row number, the column and the value: no match
+   (`unresolved`), more than one (`ambiguous`), a disagreement (`edge
+   disagrees`), a class the edge does not allow (`wrong target class`).
+
+A name is never used to find a document (the decision). A value that matches no
+`local_identifier` but matches an entity's `name` is still `unresolved`; the
+report may say which entity has that name, so the person can fix the cell.
+
+**Builder's choice:** retracted documents are not edge targets: an edge that
+reaches only a retracted document is refused (`target retracted`) and the report
+shows the retraction's reason ([v2 writer design]: "shown with their reason when
+a link reaches one").
+
+**Builder's choice:** a row may point at a document another row of the same call
+creates (an organism and its species assertion in one `ndi.v2.batch`).
+Resolution searches the call's planned documents and the stored ones together;
+a key present in both is the same document.
+
+### 5.3 The `session` column on an entity row
+
+An entity of any kind but organism, session or epoch is keyed by its owning
+session. Its row names that session in a `session` column (the session's
+`local_identifier`). This is a lookup scope, not a stored field: v2 stores no
+`session_id` (T21). How a newly written entity is placed in that session so a
+re-run finds it again is open question Q1.
+
+## 6. Modes
+
+From the decision: "the default mode is `update` (create, or a new version where
+content changed), with `create` and `retract` (with a reason)".
+
+| mode | key not found | key found, content the same | key found, content changed | key found, retracted |
+|---|---|---|---|---|
+| `update` (default) | create (version 1) | nothing written (`unchanged`) | new version | written again as a new version, with a reason ([alternatives are ranked relations]) |
+| `create` | create (version 1) | refused (`exists`) | refused (`exists`) | refused (`exists`) |
+| `retract` | refused (`not found`) | retract (new version, `retracted` true) | retract | refused (`already retracted`) |
+
+### 6.1 What "content changed" means
+
+**Builder's choice:** the row is built into its full document (section 8) and
+compared with the current version, field by field, after both are put in
+canonical JSON (keys sorted, numbers as written by the JSON encoder). Left out
+of the comparison: `id`, `document_creation_timestamp`, `version`,
+`version_reason`, `version_by`, `retracted`. An optional field the row leaves
+blank is **absent** in the new version; it does not keep the stored value. So a
+row is the whole document, not a patch.
+
+### 6.2 Optimistic concurrency
+
+[documents are versioned] (ii): an edit is "refused unless it is based on the
+current version". The plan records, for every row that makes a new version, the
+current version it was compared with. The commit passes that number as
+`BasedOn` to the database; if another writer has written a newer version in
+between, the database refuses (`did2:database:staleVersion`) and the whole
+commit is rolled back.
+
+### 6.3 Reasons and authors
+
+Every new version and every retraction carries a reason ([documents are
+versioned] (ii), (v); the database refuses one without:
+`did2:database:noReason`). Version 1 needs none.
+
+**Builder's choice:** the call's `Reason` applies to every row; a row may give
+its own in the control column `@reason`. A plan with a new version or a
+retraction and no reason for it is refused at preview, row by row. `By` (a
+name, an ORCID iD or a program) goes into `version_by`; when the call gives
+none, the writer uses the person configured for the NDI installation, and
+leaves it absent when there is none.
+
+## 7. Preview, then one transaction
+
+From the decision: "every call can be previewed (`preview`, dry run) and commits
+all or nothing, recording provenance".
+
+### 7.1 Stages
+
+Both `preview` and `create` run the same stages; `create` then commits.
+
+1. **Read** the rows (table or struct), and any list sheets.
+2. **Parse** every cell by its column's declared type (section 9.2).
+3. **Terms**: check every term cell against the term registry and the call's
+   staged terms (section 10).
+4. **Edges**: resolve every edge cell (section 5.2).
+5. **Derive** the fields the person does not give (section 9.1).
+6. **Build** each document with `did2.build` (its validation, rules and strict
+   modes as armed), and check relation endpoints.
+7. **Key**: find each row's key in the database and in the call (section 4).
+8. **Plan**: decide each row's outcome by the mode (section 6).
+
+Every stage runs over every row before the call stops, so one preview lists
+every problem, not only the first.
+
+### 7.2 The report (data; the look is mockups to Jess)
+
+Denominator first (CLAUDE.md rule 5):
+
+| field | meaning |
+|---|---|
+| `rows` | how many rows were given (per sheet, for list sheets) |
+| `outcomes` | counts by outcome: `create`, `new version`, `unchanged`, `retract`, `refused` (they sum to `rows`) |
+| `per_row` | one entry per row: row number, outcome, the document id (minted or found), the class, the current version it was compared with, and for a new version the fields that changed (path, old, new) |
+| `refusals` | one entry per problem: row number, sheet, column, the cell as given, a code (`unresolved`, `ambiguous`, `wrong type`, `not in registry`, `exists`, `stale`, ...) and a sentence |
+| `staged_terms` | the staged terms the plan uses, and which rows use each |
+| `documents` | the documents the commit would write, counted by class (a row can write more than one: section 8) |
+| `committed` | false for `preview`; for `create`, true only when the transaction committed |
+
+A call with any refusal commits nothing (**Builder's choice**: no "skip the bad
+rows"; a v1 maker that skipped them silently is the failure this replaces,
+VH-Lab/NDI-matlab#1264).
+
+### 7.3 The transaction
+
+A commit writes every planned document (new documents, new versions,
+retractions) in one database transaction: all of it, or nothing.
+
+**What exists and what is missing.** `did2.database.sqlitedb.add` writes a list
+in one transaction; `update` and `retract` each write one document in a
+transaction of its own. A batch with adds, new versions and retractions needs
+one transaction across all three. **Builder's choice:** the database gains one
+method that takes the three lists (with each new version's `BasedOn`, reason
+and author) and commits them together, with the same refusals as `add`,
+`update` and `retract`. This is a DID-matlab change; until it lands, the writer
+cannot be all-or-nothing for a mixed batch.
+
+### 7.4 Provenance
+
+Each new version carries `version`, `version_reason` and `version_by`
+(written by the database, [documents are versioned]). What records the commit
+itself (who ran which call, from which file, with which writer version) is open
+question Q2.
+
+## 8. What one row writes
+
+| row of | writes |
+|---|---|
+| entity template | one `entity` document |
+| statement template | one statement document (direction + value kind, T2/T3) |
+| relation template | one `directed_relation` document |
+| `ndi.v2.batch` | the union, in one transaction |
+
+**Builder's choice:** one row writes exactly one document. Anything else the
+person means to say about an entity (its species, strain, sex, its session) is a
+statement or relation row of its own, in the same `ndi.v2.batch` when it should
+land together. The one exception under discussion is Q1/Q5 (whether an entity
+row's `session` column also writes the relation that places it).
+
+## 9. Templates
+
+From the decision: "templates are generated from the did-schema class files:
+columns are field paths, cells are parsed by the field's declared type, derived
+fields are left out, lists go on a second sheet; templates are tables by
+default, with table/struct converters".
+
+**Builder's choice:** a template is generated when it is asked for, from the
+class files the writer's schema cache has loaded (`DID_SCHEMA_PATH`), not stored
+as a file. It cannot drift from the schema. A template can be saved to a
+spreadsheet file for people to fill in (one sheet per table); the layout of that
+file is mockups to Jess.
+
+### 9.1 Columns
+
+A template's main table has:
+
+1. **Control columns** (**Builder's choice**, prefixed `@` so no field can
+   collide): `@row` (an optional label the list sheets point at; default: the
+   row number) and `@reason` (section 6.3).
+2. **Key columns** first, then every other column, in the class chain's
+   root-first order.
+3. **One column per leaf field path** of the class chain (for a statement: the
+   direction's chain followed by the value kind's chain). A path walks through
+   structures and value cells with dots: `mass.source_numeric`,
+   `mass.tolerance.minus`, `time_reference.value.start.datetime`.
+   An ontology term is two leaves, `<path>.node` and `<path>.name`
+   (section 9.2).
+4. **Edge columns** (section 5.1).
+
+**Left out (derived)**, **Builder's choice** of which fields count as derived:
+
+| field | derived how |
+|---|---|
+| `id` | found by the key, or minted (section 4.2) |
+| `document_creation_timestamp` | the commit time |
+| `version`, `version_reason`, `version_by`, `retracted` | the database (section 6) |
+| `document_class` and the chain | from the template |
+| `entity_type`, in an entity template for one type | from the template's type |
+| `variable`, in a statement template with `Variable` given | from the template |
+| a value cell's canonical number (`grams`, `seconds`, `celsius`, ...) | from `source_numeric` and `source_unit` with the registry's `canonical_unit` and `factor`. A person may instead give the canonical column only (then no source is written); the template carries it as an optional column, after the source columns |
+| the other half of a term (`node` from `name`, or `name` from `node`) | from the registry |
+| `data_type`, `datum_order` | from the value kind when it is a typed cell; asked for only when the value is an untyped array |
+
+Every other declared field is a column, required or optional as the class file
+says.
+
+### 9.2 Parsing a cell by its declared type
+
+| declared type | a cell is | refused when |
+|---|---|---|
+| `char`, `string` | the text as given, trimmed | never (an empty cell is absent) |
+| `integer` | a whole number | not a whole number, or outside a declared `minimum` |
+| `double`, `number` | a number | not a number, or outside a declared bound |
+| `number_or_text` | a number when the whole cell parses as one, else the text | never |
+| `boolean` | `true`/`false`, `1`/`0`, `yes`/`no` (any case) | anything else |
+| `timestamp` | ISO 8601 with a zone | not ISO 8601 |
+| a `datetime` cell | ISO 8601 at the precision written; `zone` its own column | not ISO 8601 |
+| `matrix` | a JSON array, or a single number | not a numeric JSON array |
+| `did_uid` | an id in `did.ido` form | not that form |
+| `ontology_term` | `.node` a CURIE, `.name` a label; either is enough when the registry holds the term; a bound field accepts only the binding's values | neither given; node and name disagree with the registry; not in a closed list; not in the registry and not staged (section 10) |
+| a field with `enum` | one of the listed values | anything else |
+| a union (`time` or `datetime`) | the columns of each alternative; exactly one alternative filled | both or neither (when required) |
+
+**Builder's choice:** a statement's own value is one cell per row. A series is
+one cell holding a JSON array in the canonical (or `source_numeric`) column,
+with one unit, as the numeric shape keeps it (`did_v2_numeric_shape_plan.md`).
+
+### 9.3 Lists on a second sheet
+
+A field that holds a list (a structure field that is not `mustBeScalar`, such as
+`conditions`, `method.parameters`, `global_identifiers`, `roles`,
+`dose.ingredients`, `dimensions`, `covariates`) gets its own sheet.
+
+**Builder's choice:** the sheet is named by the field path. Its columns are
+`@row` (the main table row it belongs to: the `@row` label, or the row number),
+`@index` (its position in the list, 1-based; default: sheet order within a
+`@row`), then the list entry's own leaf paths, parsed the same way. A list of
+plain values (`global_identifiers`) has one column, `value`. A list inside a
+list entry (rare) gets its own sheet with `@row` pointing at the outer sheet's
+row.
+
+### 9.4 Tables and structs
+
+Tables are the default form of rows and templates. **Builder's choice:** two
+converters, `toStruct(T, sheets)` and `toTable(S)`. The struct form is one
+struct per row with the field paths expanded into nested fields
+(`s.mass.tolerance.minus`) and lists as arrays in place; edges are fields named
+as their columns (`s.entity`, `s.entity_session`). Every write call accepts
+either form.
+
+### 9.5 Column information for the layout
+
+For Jess's template layout and for checking, the template also returns one
+record per column: `path`, `declared type`, `required`, `allowed values` (a
+closed binding list), `unit choices` (from `unit_bindings` when the variable has
+one), `documentation` (the class file's text), and `derived from` (for the
+optional canonical columns). The look is mockups to Jess.
+
+## 10. Terms
+
+From the decision: "terms not in the registry may be staged (label + definition)
+and submitted with `suggestTerms`, and a release refuses staged terms; a
+term-registry viewer is built".
+
+- Every term cell is checked against the term registry
+  (`schemas/registry/did_v2_term_registry.json`, via DID-matlab's
+  `TermRegistry` strict mode). A term the registry holds passes.
+- A term the registry does not hold passes only when the call stages it: the
+  `StagedTerms` option is a table with `label` and `definition` (both required)
+  and, optionally, `ontology` (where the person thinks it belongs) and `node`
+  (a candidate CURIE). Otherwise it is refused (`not in registry`) with its row.
+- **Builder's choice:** a staged term is written into the document as
+  `{node: "", name: <label>}` (the shape `did2.build.term('', name)` already
+  takes). The database keeps a list of the staged terms in use: label,
+  definition, optional ontology and node, the field paths that use it, who
+  staged it and when. This list is database state, not a v2 document.
+- **`suggestTerms(where)`** gathers the staged terms the database holds into one
+  submission: per term, the label, the definition, the optional ontology and
+  node, the fields that use it, how many current documents use it, and one
+  example row. The submission's form and where it goes are
+  Waltham-Data-Science/did-schema#605; the flow's look is mockups to Jess.
+- **A release refuses staged terms:** `createRelease` refuses while any current,
+  not retracted document holds a staged term, and names them. **Builder's
+  choice:** this check is in the database's `createRelease` (a DID-matlab
+  change; today it has none).
+- **Builder's choice:** when a staged term is registered, the writer's
+  `resolveStagedTerms(where, map)` (label to node) writes a new version of each
+  document that uses it, with the reason "staged term <label> registered as
+  <node>", in one transaction.
+
+The term-registry viewer (Waltham-Data-Science/did-schema#605) produces, per
+term: node, name, definition, status, where it is used, and which fields accept
+it. Its look is mockups to Jess.
+
+## 11. Retracted documents
+
+From the decisions: a document is retracted, not deleted, with a reason
+([documents are versioned] (v)); "retracted documents are hidden from searches
+by default, shown with their reason when a link reaches one, and listed in the
+changes-since-release report" ([v2 writer design]); "a retracted document may be
+written again, as a new version with a reason" ([alternatives are ranked
+relations]).
+
+- `retract` writes a new version with `retracted` true (the database's
+  `retract`). Earlier versions stay readable (`history`, `getAt`).
+- Searches leave retracted documents out by default: `search(q)` already does;
+  `IncludeRetracted` shows them.
+- A link that reaches a retracted document shows it with its reason: the object
+  layer reads it with `get` (which still returns it) and shows `version_reason`.
+  The writer refuses a new edge to it (section 5.2).
+- `changesSince(release)` lists a retraction as a change with `retracted` true
+  and the reason (it does today).
+- A retracted key found in `update` mode is written again (section 6).
+- What a retraction does to documents that point at the retracted one is open
+  question Q6.
+
+## 12. Treatments and measurements are statements
+
+From the decision: "treatments and measurements are statements written through
+the statement template". A treatment is a `manipulation` and a measurement an
+`observation` (an assertion when it has no time), each with the value kind its
+value has (`dose`, `mass`, `term`, ...). There is no treatment or measurement
+template of their own: `ndi.statement.template("manipulation", "dose")` is the
+treatment template. Which variable, method and value kind each v1 treatment or
+measurement class becomes is what its migrator's decided targets say
+(`schemas/registry/did_v2_migration_decisions.json`), not this spec.
+
+## 13. Worked examples
+
+The examples show the columns they use; a generated template has every column
+of section 9.1, and the blank ones are left out here for space. Ids are shown
+shortened.
+
+### 13.1 An entity table: three mice
+
+`ndi.entity.template("organism")`, filled in. `entity_type` is fixed by the
+template and is not a column.
+
+| @row | local_identifier | name | notes |
+|---|---|---|---|
+| m1 | mouse_0001 | Mouse 1 | |
+| m2 | mouse_0002 | Mouse 2 | ear tag lost on day 3 |
+| m3 | mouse_0003 | Mouse 3 | |
+
+Sheet `global_identifiers`:
+
+| @row | @index | value |
+|---|---|---|
+| m1 | 1 | RRID:IMSR_JAX:000664 |
+
+`ndi.entity.create(dataset, T)` on an empty dataset: preview `rows` 3,
+`outcomes` {create: 3}. A second run with the same table: {unchanged: 3},
+nothing written. A third run with Mouse 2's note changed and
+`Reason="corrected note"`: {unchanged: 2, new version: 1}, and `per_row` for
+row 2 lists `notes` old and new.
+
+The document row 1 writes (the root-class fields as the database writes them;
+`version` once [documents are versioned] is on `main`):
+
+```json
+{
+  "document_class": {"class_name": "entity", "superclasses": ["document"]},
+  "depends_on": [],
+  "id": "41a6c0e2d9b7f305_8c1e...",
+  "document_creation_timestamp": "2026-12-19T15:02:11Z",
+  "version": 1,
+  "entity_type": {"node": "COB:0000022", "name": "organism"},
+  "local_identifier": "mouse_0001",
+  "name": "Mouse 1",
+  "global_identifiers": ["RRID:IMSR_JAX:000664"]
+}
+```
+
+Their species is a statement and their sessions are relations: rows of the
+statement and relation templates, in the same `ndi.v2.batch` when they should
+land together.
+
+### 13.2 A statement table: body weight, a value with sub-fields
+
+`ndi.statement.template("observation", "mass", Variable=<Body Weight>)`.
+`variable` is fixed by the template. The value cell `mass` has sub-fields: the
+number as measured (`source_numeric`, `source_unit`), `approximate`, and a
+`tolerance` with `minus` and `plus`. The canonical `mass.grams` is derived.
+
+| @row | entity | mass.source_numeric | mass.source_unit.name | mass.tolerance.minus | mass.tolerance.plus | time_reference.value.start.datetime | time_reference.value.start.zone | frame |
+|---|---|---|---|---|---|---|---|---|
+| w1 | mouse_0001 | 24.1 | gram | 0.05 | 0.05 | 2026-12-01T09:30 | America/New_York | session_2026_12_01 |
+| w2 | mouse_0002 | 22.7 | gram | 0.05 | 0.05 | 2026-12-01T09:34 | America/New_York | session_2026_12_01 |
+
+`entity` needs no `entity_session` (organisms are dataset-scoped); `frame`
+names a session (dataset-scoped) by `local_identifier`. The key of row w1 is
+(mouse_0001's id, NCIT:C81328, no method, frame session_2026_12_01 +
+2026-12-01T09:30 America/New_York).
+
+Sheet `conditions`:
+
+| @row | @index | variable.name | logical |
+|---|---|---|---|
+| w1 | 1 | fasting | true |
+| w2 | 1 | fasting | true |
+
+The document row w1 writes:
+
+```json
+{
+  "document_class": {"class_name": "observation",
+                     "superclasses": ["interaction", "statement", "document", "mass", "value", "data"]},
+  "depends_on": [{"name": "entity_id", "document_id": "41a6c0e2d9b7f305_8c1e..."},
+                 {"name": "frame_id", "document_id": "<session_2026_12_01's id>"}],
+  "id": "<minted from the key>",
+  "document_creation_timestamp": "2026-12-19T15:04:40Z",
+  "variable": {"node": "NCIT:C81328", "name": "Body Weight"},
+  "mass": [{"grams": 24.1,
+            "source_numeric": 24.1,
+            "source_unit": {"node": "om:gram", "name": "gram"},
+            "tolerance": {"minus": 0.05, "plus": 0.05}}],
+  "time_reference": {"value": {"start": {"datetime": "2026-12-01T09:30",
+                                         "zone": "America/New_York"}}},
+  "conditions": [{"variable": {"node": "ZECO:0000114", "name": "fasting"},
+                  "logical": true}]
+}
+```
+
+(`depends_on` is shown in the shape `did2.build.document` writes; the
+`superclasses` list is abbreviated to names.) A row giving 24100 `milligram`
+writes the same `grams` (24.1), with `source_numeric` 24100 and `source_unit`
+milligram, so it is a changed version of row w1's document, not a new one: the
+key has not changed.
+
+### 13.3 A relation table: mice in a cohort, in order
+
+`ndi.relation.template(<member of>)`. `member of` is an ordered relation
+(`relation_bindings`), and a group is "another entity", keyed by its owning
+session, so the parent needs `parent_session`.
+
+| @row | child | parent | parent_session | order |
+|---|---|---|---|---|
+| r1 | mouse_0001 | cohort_A | session_2026_12_01 | 0 |
+| r2 | mouse_0002 | cohort_A | session_2026_12_01 | 1 |
+| r3 | mouse_0003 | cohort_A | session_2026_12_01 | 2 |
+
+`order` is counted from 0, as `did2.build.directedRelation` counts it.
+If `cohort_A` is not found in that session the rows are refused:
+
+| row | column | value | code | sentence |
+|---|---|---|---|---|
+| 1 | parent | cohort_A | unresolved | no entity with local_identifier "cohort_A" in session "session_2026_12_01" |
+| 2 | parent | cohort_A | unresolved | (same) |
+| 3 | parent | cohort_A | unresolved | (same) |
+
+and nothing is written. With the group entity written first (or in the same
+`ndi.v2.batch`), row r1 writes:
+
+```json
+{
+  "document_class": {"class_name": "directed_relation", "superclasses": ["relation", "document"]},
+  "depends_on": [{"name": "child_id", "document_id": "41a6c0e2d9b7f305_8c1e..."},
+                 {"name": "parent_id", "document_id": "<cohort_A's id>"}],
+  "id": "<minted from the key>",
+  "document_creation_timestamp": "2026-12-19T15:06:02Z",
+  "relation": {"node": "RO:0002350", "name": "member of"},
+  "order": 0
+}
+```
+
+## 14. Open questions for the team
+
+Each is about meaning; each recommendation is Proposed (not decided).
+
+**Q1. How is a non-organism, non-session, non-epoch entity placed in its owning
+session, so a re-run finds it by (session, `local_identifier`)?** T21 places
+subjects and rigs by `participates in`, epochs by `isPartOf`, and probes,
+elements and groups by the documents that name them. A group or probe the
+writer creates before anything names it has no session membership yet, so the
+key cannot find it on a re-run. This is the team's open question about entities
+that only relations point at (the session-index question).
+*Recommendation:* decide that question first; until then, the writer refuses an
+entity row of such a type unless the same call also writes the document that
+places it in the row's `session`.
+
+**Q2. What records a commit's provenance?** [v2 writer design] says every
+commit records provenance. Each version carries `version_by` and
+`version_reason`; nothing records the call itself (which file, which writer
+version, which rows).
+*Recommendation:* a commit log in the database (one row per commit: when, by
+whom, the writer's software and version, the input file's name and SHA-256, the
+ids and versions written), beside the erasure log, rather than a v2 document.
+The alternative, a v2 document per commit like the `migration` record, would
+put the write history in every export.
+
+**Q3. Is entity + variable + method + time enough for a statement?** Two
+treatments of one animal at one moment by one method (two drugs injected
+together) share all four, and differ only in their value (the dose's
+formulation) or their conditions. With the decided key, the second row is
+refused as a duplicate, or in `update` mode overwrites the first on a re-run.
+*Recommendation:* add the statement's conditions and its value's identifying
+edges (`formulation_id`, `ingredient_id`) to the key; or decide that such
+statements must differ by method or time.
+
+**Q4. When is a relation's `order` part of its key?** The decision adds `order`
+"or time" to the relation key. For `member of`, order is a position: the same
+child at two positions is two relations. For "alternative for", order is a rank
+([alternatives are ranked relations]): re-ranking an alternative should be a new
+version of the same relation, not a second relation beside the old one.
+*Recommendation:* order is part of the key only when the binding says the child
+may appear more than once under one parent; otherwise order is content, and a
+changed order is a new version.
+
+**Q5. Does an entity row's `session` column write the relation that places the
+entity?** For a subject or rig, T21's placing fact is a `participates in`
+relation; for an epoch, `isPartOf`. A person filling in an entity table expects
+the session column to place the entity.
+*Recommendation:* yes, for the types whose binding places them by one relation
+(subjects and rigs: `participates in`; epochs: `isPartOf`): the row writes that
+relation too when it is absent, listed in the preview as a second document of
+the row. Membership still comes from a relation, never from `where`.
+
+**Q6. What does retracting a document do to the documents that point at it?** A
+retracted organism may have statements, relations and calculations pointing at
+it.
+*Recommendation:* the preview lists every current document that points at the
+retracted one; the retraction is refused unless those are retracted in the same
+call, or the call says `KeepDependents` (then they stay, and a link from them
+shows the retraction's reason).
+
+**Q7. How does a template row attach a file or a data body?** The makers the
+writer replaces (images, the lightsheet pyramid, spatial gene expression, source
+files: VH-Lab/NDI-matlab#1264) write files. The decision does not say how a row
+carries bytes.
+*Recommendation:* a `@file` control column naming a path; the row's statement
+gets a body (`opaque_body` or `sampled_body`, T6) owned by it, written in the
+same transaction, with the file ingested as `did2.database.sqlitedb.add` does
+today.
+
+**Q8. What is the key of an entity whose type does not require a
+`local_identifier`?** `entity_type_bindings` requires `local_identifier` only
+of organisms, sessions and recording epochs; the other types require `name` (or
+nothing). The decided keys use `local_identifier` for every entity, and the
+edge rule never resolves by name.
+*Recommendation:* the writer requires `local_identifier` on every entity row it
+writes (the key column), whatever the type's binding requires; `name` stays the
+display name.
+
+## 15. Builder's choices, in one list
+
+For review; each is described where it is marked above.
+
+1. Method and option names are the same words in MATLAB and Python, snake_case
+   in Python (section 1).
+2. `relate`'s and `template`'s arguments (section 2).
+3. Key comparison: exact `local_identifier` after trimming; terms by node;
+   method by `method_id` or node, parameters not in the key; time in canonical
+   form (section 4.1).
+4. Ids found by key, else minted from the key with SHA-256 in `did.ido` form;
+   a given `id` must agree with the key (section 4.2).
+5. Bare and `_session` edge columns only for edges that can reach an entity;
+   repeatable edges on a list sheet (section 5.1).
+6. Retracted documents are not edge targets; a row may point at a document
+   created in the same call (section 5.2).
+7. "Content changed" is a canonical-JSON comparison of the whole built
+   document; a blank optional cell is absent in the new version (section 6.1).
+8. `Reason` per call, `@reason` per row; `By` defaults to the configured person
+   (section 6.3).
+9. Any refusal commits nothing (section 7.2).
+10. One new database method commits adds, new versions and retractions in one
+    transaction (section 7.3).
+11. One row writes one document (section 8; Q5 may add a second).
+12. Templates generated at call time from the loaded schema (section 9).
+13. Control columns `@row`, `@index`, `@reason` (and `@file` if Q7 is answered
+    so) (section 9.1).
+14. The derived-field list (section 9.1).
+15. The cell-parsing table, and a series as one JSON-array cell (section 9.2).
+16. List sheets named by field path, keyed by `@row` and `@index` (section 9.3).
+17. `toStruct` / `toTable` and the struct shape (section 9.4).
+18. Staged terms written as `{node: "", name: label}` and listed in database
+    state; the release check in `createRelease`; `resolveStagedTerms`
+    (section 10).
+
+## 16. What the implementations need that does not exist yet
+
+| piece | repository |
+|---|---|
+| `version`, `version_reason`, `version_by`, `retracted` on the root class | did-schema PR #603 |
+| one transaction for adds, new versions and retractions (section 7.3) | DID-matlab |
+| `createRelease` refusing staged terms; the staged-term list (section 10) | DID-matlab |
+| `ndi.statement`, `ndi.relation`, `ndi.v2.batch`, the template generator, the writer | NDI-matlab (VH-Lab/NDI-matlab#1451), NDI-python |
+| the term viewer and the `suggestTerms` submission | did-schema #605 |
+| the v1 makers refusing to write into a v2 dataset, naming the replacement call | NDI-matlab (VH-Lab/NDI-matlab#1264) |
+
+**Builder's choice: shared test cases.** Both implementations should pass the
+same cases: the three examples of section 13 (with their refusals, their re-run
+and their changed-version runs) written as input tables and expected reports.
+Where those cases live is left to the first implementation's PR.
