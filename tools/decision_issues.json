@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-18T20:23:24Z",
+    "fetched_at": "2026-12-18T22:08:19Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -77,6 +77,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "Session membership stores no software class: migrator and round trip"
+        },
+        "vh-lab/did-matlab#701": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Baths take their clock from the ingested epoch table"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -225,6 +232,20 @@
             "state_reason": "completed",
             "title": "Session membership stores no software class: reader, then writers"
         },
+        "vh-lab/ndi-matlab#1451": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "v2 batch writer: create, relate, retract, template, preview on ndi.entity, ndi.statement and ndi.relation"
+        },
+        "vh-lab/ndi-matlab#1452": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Read the stimulator's clock from the ingested epoch table (clock record, then ingested epoch table, then presentation_time.bin)"
+        },
         "waltham-data-science/did-schema#212": {
             "author": "jesshaley",
             "closed_at": "2026-12-01T14:06:48Z",
@@ -336,6 +357,13 @@
             "state": "closed",
             "state_reason": "completed",
             "title": "stimulus_response_scalar response_type 'mean+F1' has no term"
+        },
+        "waltham-data-science/did-schema#441": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "NDI Cloud session index for flat v2 documents"
         },
         "waltham-data-science/did-schema#474": {
             "author": "jesshaley",
@@ -462,6 +490,20 @@
             "state": "open",
             "state_reason": null,
             "title": "Build [statements have a display name]"
+        },
+        "waltham-data-science/did-schema#604": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Writer spec: table columns, parsing by type, natural keys and modes, as a language-neutral document"
+        },
+        "waltham-data-science/did-schema#605": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Term registry viewer and term suggestions (staged terms, suggestTerms)"
         },
         "waltham-data-science/did-schema#89": {
             "author": "jesshaley",
