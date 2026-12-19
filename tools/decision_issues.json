@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-18T22:08:19Z",
+    "fetched_at": "2026-12-19T13:36:56Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -80,10 +80,24 @@
         },
         "vh-lab/did-matlab#701": {
             "author": "jesshaley",
+            "closed_at": "2026-12-19T10:07:07Z",
+            "state": "closed",
+            "state_reason": "completed",
+            "title": "Baths take their clock from the ingested epoch table"
+        },
+        "vh-lab/did-matlab#706": {
+            "author": "jesshaley",
             "closed_at": null,
             "state": "open",
             "state_reason": null,
-            "title": "Baths take their clock from the ingested epoch table"
+            "title": "Gate session orphans in corpus runs; place an unlabelled unit in its probe's sessions"
+        },
+        "vh-lab/did-matlab#707": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "A clock fact has one home: no clock_alignment for shared-file pairs; NDI reads measured ones"
         },
         "vh-lab/ndi-matlab#1018": {
             "author": "jesshaley",
@@ -241,9 +255,9 @@
         },
         "vh-lab/ndi-matlab#1452": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-19T05:05:58Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Read the stimulator's clock from the ingested epoch table (clock record, then ingested epoch table, then presentation_time.bin)"
         },
         "waltham-data-science/did-schema#212": {
@@ -486,9 +500,9 @@
         },
         "waltham-data-science/did-schema#597": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-18T23:03:10Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Build [statements have a display name]"
         },
         "waltham-data-science/did-schema#604": {
