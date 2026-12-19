@@ -364,7 +364,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1461 decision line(s) accepted, 2 rejected; 77 cited by a class, 1384 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1465 decision line(s) accepted, 2 rejected; 77 cited by a class, 1388 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1558,6 +1558,10 @@ field). If one decides a class's disposition, that class should cite it.
 - registry rows for framework and absent calculator classes. "Decided by Jess Haley, 2026-12-18 [registry rows for" (did_v2_go_forward_class_audit.md:3344).
 - v2 writer design. "Decided by Jess Haley, 2026-12-18 [v2 writer design]" (did_v2_go_forward_class_audit.md:3348).
 - alternatives are ranked relations. "Decided by Jess Haley, 2026-12-18 [alternatives are ranked" (did_v2_go_forward_class_audit.md:3350).
+- containment placement not reached. "Decided by Jess Haley, 2026-12-19 [containment placement" (did_v2_go_forward_class_audit.md:3352).
+- session orphans fail the corpus run. "Decided by Jess Haley, 2026-12-19 [session orphans fail the" (did_v2_go_forward_class_audit.md:3354).
+- what a session, epoch and study are. "Decided by Jess Haley, 2026-12-19 [what a session, epoch" (did_v2_go_forward_class_audit.md:3356).
+- an unlabelled unit is in its probe's sessions. "Decided by Jess Haley, 2026-12-19 [an unlabelled unit is in" (did_v2_go_forward_class_audit.md:3358).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
