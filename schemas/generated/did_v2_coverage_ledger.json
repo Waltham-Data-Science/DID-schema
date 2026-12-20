@@ -788,9 +788,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1471,
+          "accepted_lines": 1472,
           "accepted_lines_by_kind": {
-            "Decided by": 1351,
+            "Decided by": 1352,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10401,6 +10401,14 @@
               "tag": "a probe nothing names states its session",
               "date": "2026-12-20",
               "anchor": "Decided by Jess Haley, 2026-12-20 [a probe nothing names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3372,
+              "kind": "Decided by",
+              "tag": "an unnamed probe stays carried as v1",
+              "date": "2026-12-20",
+              "anchor": "Decided by Jess Haley, 2026-12-20 [an unnamed probe stays"
             },
             {
               "document": "did_v2_image_model_plan.md",
