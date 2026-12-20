@@ -148,7 +148,7 @@ def child_env():
 class Step:
     def __init__(self, name, argv, kind, headline, headline_label,
                  writes=(), check_argv=None, external=False, requires=(),
-                 needs_paths=()):
+                 needs_paths=(), untracked_writes=(), needs_executables=()):
         self.name = name
         self.argv = list(argv)
         self.kind = kind                      # "generate" | "gate"
@@ -165,6 +165,19 @@ class Step:
         # served tree, which is gitignored and produced by `npm run build`, so
         # a CI checkout legitimately has none.
         self.needs_paths = list(needs_paths)
+        # Repo-relative paths the step writes that git IGNORES: there is no
+        # committed copy, so --check never diffs them (`writes` is for that),
+        # but they are watched by the working-tree guard, they make the step
+        # block its dependents like any other write, and a later step's
+        # `needs_paths` entry this step produces is satisfied by the step
+        # rather than by the tree as it stood before the run. The one case is
+        # the viewer sync ([web assets synced before their check]).
+        self.untracked_writes = list(untracked_writes)
+        # Executables (looked up on PATH) the step runs. Same footing as
+        # `requires`: absent under --ci is NOT RUNNABLE HERE, named and
+        # counted, never a pass; absent without --ci the step is attempted and
+        # fails as MISSING.
+        self.needs_executables = list(needs_executables)
         # A tool that has its OWN --check: composed rather than reimplemented.
         self.check_argv = list(check_argv) if check_argv else None
         self.external = external              # not a tools/*.py script
@@ -175,23 +188,37 @@ class Step:
         a stale one behind, so only a step that writes may force its dependents
         to be skipped. A failing report-only gate (pytest, the targets --check)
         is a failure of the run, never a reason to stop measuring."""
-        return bool(self.writes)
+        return bool(self.writes or self.untracked_writes)
 
     @property
     def missing_siblings(self):
         return [n for n in self.requires if not SIBLINGS.get(n)]
 
-    @property
-    def missing_paths(self):
+    def missing_paths_given(self, produced=()):
+        """`needs_paths` absent from the tree, less those an earlier step in
+        this run produces (`produced`: the `untracked_writes` of the runnable
+        steps before this one)."""
         return [p for p in self.needs_paths
-                if not os.path.exists(os.path.join(REPO, p))]
+                if p not in produced and not os.path.exists(os.path.join(REPO, p))]
 
     @property
-    def unavailable(self):
+    def missing_paths(self):
+        return self.missing_paths_given()
+
+    @property
+    def missing_executables(self):
+        return [x for x in self.needs_executables if shutil.which(x) is None]
+
+    def unavailable_given(self, produced=()):
         """Everything that makes this step un-measurable HERE, in one list, so
         the header, the run loop and the summary cannot disagree about it."""
         return ([f"sibling {n}" for n in self.missing_siblings]
-                + [f"path {p}" for p in self.missing_paths])
+                + [f"executable {x}" for x in self.missing_executables]
+                + [f"path {p}" for p in self.missing_paths_given(produced)])
+
+    @property
+    def unavailable(self):
+        return self.unavailable_given()
 
     def source_path(self):
         """The file whose content backs this step's declarations, if any."""
@@ -529,12 +556,17 @@ STEPS = [
     # rows, and `binaryseries_parameters` rendered as `disputed` in the panel
     # while the generated ledger had it resolved with a sign-off citation.
     #
-    # NOT RUNNABLE ON A BARE RUNNER, and that is a property of the subject, not
-    # of the gate: the 904 copied paths are gitignored and are produced by
-    # `npm run build`'s prebuild hook, so a CI checkout has none of them. The
-    # step therefore declares the path it needs and is reported NOT RUNNABLE
-    # HERE when it is absent, on the same footing as a missing sibling
-    # checkout: named, counted, never a pass.
+    # THE COPIED PATHS ARE GITIGNORED, so a fresh checkout has none of them,
+    # and until 2026-12-19 the gate therefore failed on every local run and was
+    # NOT RUNNABLE on every runner. Jess Haley decided [web assets synced
+    # before their check] (2026-12-19, did_v2_go_forward_class_audit.md,
+    # did-schema #612): the chain runs the sync itself, as the step
+    # `sync_web_assets`, after every step that regenerates what it copies and
+    # before this gate. The gate keeps its path precondition; the sync's
+    # `untracked_writes` satisfies it within the run. Where the sync cannot run
+    # (no `node` on PATH, no sync script), --ci reports the sync and this gate
+    # NOT RUNNABLE HERE, on the same footing as a missing sibling checkout:
+    # named, counted, never a pass.
     #
     # THE MARKER IS `web/public/schemas`, NOT `web/public`, and the difference
     # is not pedantry -- it was measured. `web/public/class_walkthrough.json`
@@ -565,9 +597,9 @@ STEPS = [
     # delegate to a `--check` that something actually runs.
     #
     # UNLIKE `check_web_assets_fresh`, these declare NO `needs_paths`. That gate
-    # needs the gitignored synced tree and is correctly NOT RUNNABLE HERE on a
-    # runner; these two need only the repository and the siblings, so they run
-    # in CI like every other generator.
+    # needs the gitignored synced tree, which only `sync_web_assets` makes;
+    # these two need only the repository and the siblings, so they run in CI
+    # like every other generator.
     Step("gen_class_walkthrough", _t("gen_class_walkthrough.py"), "generate",
          r"^DENOMINATOR: (\d+) ledger row\(s\) read", "ledger rows read",
          writes=["web/public/class_walkthrough.json"],
@@ -601,7 +633,32 @@ STEPS = [
     Step("check_veta_viewer", _t("check_veta_viewer.py"), "gate",
          r"^DENOMINATOR: (\d+) JSON file\(s\) matched", "V_eta JSON files matched"),
 
+    # THE VIEWER SYNC ([web assets synced before their check], Jess Haley,
+    # 2026-12-19). The same command `npm run build` and `npm run dev` run as
+    # their pre-hook (web/package.json `sync-schemas`), run directly with node
+    # because the script imports only node built-ins and needs no
+    # `npm install`. It is a `generate` step, so under --check it runs in the
+    # scratch mirror like every other generator, and the working tree's
+    # web/public/ is not touched. What it writes is gitignored and has no
+    # committed copy to diff, hence `untracked_writes` rather than `writes`;
+    # `tests/test_gates.py` asserts every one of those paths is ignored and
+    # holds no tracked file, so the sync can never overwrite a committed file
+    # (it does not touch the two tracked assets, class_walkthrough.json and
+    # tenets.json, which their generators write). Its headline is the line the
+    # script prints after writing the manifest.
+    Step("sync_web_assets", ["node", os.path.join("web", "scripts", "sync-schemas.mjs")],
+         "generate",
+         r"^sync-schemas: (\d+) set\(s\) \[", "schema sets synced",
+         untracked_writes=[os.path.join("web", "public", "schemas"),
+                           os.path.join("web", "public", "coverage.json"),
+                           os.path.join("web", "public", "decisions.json")],
+         needs_executables=["node"],
+         needs_paths=[os.path.join("web", "scripts", "sync-schemas.mjs")],
+         external=True),
+
     # It reads no artifact into a file of its own, so it declares no `writes`.
+    # Under --check it runs where `sync_web_assets` ran (the scratch mirror),
+    # because the copies it grades exist only there; see `_runs_in_mirror`.
     Step("check_web_assets_fresh", _t("check_web_assets_fresh.py"), "gate",
          r"^DENOMINATOR: (\d+) served file\(s\) inspected", "served files inspected",
          needs_paths=[os.path.join("web", "public", "schemas")]),
@@ -955,6 +1012,44 @@ EDGES = [
          "writes; a stale copy shows a decided class as undecided, which is the "
          "exact failure the artifact was added to remove.",
          "tools/check_web_assets_fresh.py", r"did_v2_decisions\.json"),
+
+    # ---- the viewer sync ([web assets synced before their check]) ----------
+    # The sync COPIES; every step that regenerates something it copies must
+    # run first, or the copies are of the previous artifacts and the gate after
+    # it compares them against sources the chain has since rewritten. The
+    # sources are the sync script's own contract (its `resolve(schemasDir,
+    # ...)` constants, the whole `did_v*` sets, and the `is_meta` rows of the
+    # generated index); `tests/test_gates.py` derives that list with
+    # check_web_assets_fresh's contract reader and fails if a step that WRITES
+    # one of them has no edge here.
+    Edge("validate_v_eta", "sync_web_assets", "schemas/generated/index.json",
+         "the sync copies the whole schemas/did_v2 set, the generated index into "
+         "it, and every registry the index lists -- three of which "
+         "(term_registry_meta, class_disposition_meta, quantity_list_meta) the "
+         "validator writes.",
+         "web/scripts/sync-schemas.mjs", r'"generated/index\.json"'),
+
+    Edge("regen_binding_strengths", "sync_web_assets",
+         "schemas/registry/binding_registry_meta.json",
+         "the binding registry is an `is_meta` row of the generated index, and "
+         "the sync serves every such row at the path the index gives it.",
+         "web/scripts/sync-schemas.mjs", r"e\.is_meta"),
+
+    Edge("coverage", "sync_web_assets",
+         "schemas/generated/did_v2_coverage_ledger.json",
+         "web/public/coverage.json is a copy of this ledger.",
+         "web/scripts/sync-schemas.mjs", r"generated/did_v2_coverage_ledger\.json"),
+
+    Edge("status_board", "sync_web_assets",
+         "schemas/generated/did_v2_decisions.json",
+         "web/public/decisions.json is a copy of the board's decision record.",
+         "web/scripts/sync-schemas.mjs", r"generated/did_v2_decisions\.json"),
+
+    Edge("sync_web_assets", "check_web_assets_fresh", "web/public/schemas",
+         "the gate compares the files under web/public/ against their sources; "
+         "before the sync has run on a fresh clone there are none, and the gate "
+         "reports NOT SYNCED rather than a verdict.",
+         "tools/check_web_assets_fresh.py", r'PUBLIC = os\.path\.join\("web", "public"\)'),
 ]
 
 
@@ -1172,8 +1267,50 @@ def explain(root=REPO, out=print):
     for s in needy:
         for p in s.needs_paths:
             here = os.path.exists(os.path.join(root, p))
-            out(f'  [{"PRESENT" if here else "ABSENT"}] {s.name:<34} needs {p}')
+            makers = [t.name for t in STEPS if p in t.untracked_writes]
+            made = f"  (made in the run by {', '.join(makers)})" if makers else ""
+            out(f'  [{"PRESENT" if here else "ABSENT"}] {s.name:<34} needs {p}{made}')
+    out("")
+    out("EXECUTABLE PRECONDITIONS -- looked up on PATH; absent under --ci is NOT")
+    out("RUNNABLE HERE, never a pass.")
+    exe = [s for s in STEPS if s.needs_executables]
+    out(f'DENOMINATOR: {len(exe)} of {len(STEPS)} steps declare an executable precondition')
+    for s in exe:
+        for x in s.needs_executables:
+            where = shutil.which(x)
+            out(f'  [{"PRESENT" if where else "ABSENT"}] {s.name:<34} needs {x}{"  (" + where + ")" if where else ""}')
     return 1 if bad else 0
+
+
+def unavailable_in_run(steps):
+    """{step name: [what is missing]} for the steps of one run, in run order.
+
+    A `needs_paths` entry that an earlier RUNNABLE step in the same run lists
+    in its `untracked_writes` is not missing: that step makes it before this
+    one runs (the viewer sync and the gate after it). A producer that is
+    itself unavailable produces nothing, so its consumer stays unavailable --
+    not runnable is never laundered into runnable."""
+    produced, out = set(), {}
+    for s in steps:
+        missing = s.unavailable_given(produced)
+        if missing:
+            out[s.name] = missing
+        else:
+            produced.update(s.untracked_writes)
+    return out
+
+
+def _runs_in_mirror(step, ran):
+    """Under --check, where a step runs: every generator in the scratch mirror,
+    and a gate in the mirror too when it reads a `untracked_writes` artifact of
+    a producer that ran there in this run -- that artifact has no committed
+    copy, so the only tree holding it is the mirror. Derived from EDGES, not
+    declared per step."""
+    if step.kind == "generate":
+        return True
+    return any(e.consumer == step.name and e.producer in ran
+               and e.artifact in BY_NAME[e.producer].untracked_writes
+               for e in EDGES)
 
 
 def main(argv=None):
@@ -1219,13 +1356,18 @@ def main(argv=None):
     # artifacts from a tree nobody committed to -- in regenerate mode it would
     # WRITE them -- so it stops here, with the command that fixes it.
     lock_bad = verify_lock()
-    unavailable = [s.name for s in steps if s.unavailable]
+    missing_here = unavailable_in_run(steps)
+    unavailable = [s.name for s in steps if s.name in missing_here]
     if unavailable:
         print(f'            NOT RUNNABLE HERE ({len(unavailable)}): {", ".join(unavailable)}')
         for n, p in sorted(SIBLINGS.items()):
             print(f'              sibling {n:<12} {p or "NOT FOUND"}')
         for s in steps:
-            for p in s.missing_paths:
+            for x in s.missing_executables:
+                print(f'              executable {x:<9} NOT ON PATH (needed by {s.name})')
+            for p in s.missing_paths_given(
+                    {w for t in steps[:steps.index(s)]
+                     if t.name not in missing_here for w in t.untracked_writes}):
                 print(f'              path    {p:<12} ABSENT (needed by {s.name})')
         if not a.ci:
             print("              these will be ATTEMPTED anyway and will fail; "
@@ -1243,10 +1385,10 @@ def main(argv=None):
         return 1
 
     mirror = None
-    watched = sorted({w for s in STEPS for w in s.writes})
+    watched = sorted({w for s in STEPS for w in s.writes + s.untracked_writes})
     before = _snapshot(watched, REPO)
     will_generate = [s for s in steps
-                     if s.kind == "generate" and not (a.ci and s.unavailable)]
+                     if s.kind == "generate" and not (a.ci and s.name in missing_here)]
     if a.check and will_generate:
         mirror = tempfile.mkdtemp(prefix="veta-gates-check-")
         n = mirror_tracked_tree(REPO, mirror)
@@ -1256,12 +1398,12 @@ def main(argv=None):
     results, failed, skipped, composed_failed, no_sibling = {}, [], [], [], []
     t_all = time.time()
     for i, s in enumerate(steps, 1):
-        if a.ci and s.unavailable:
+        if a.ci and s.name in missing_here:
             # NOT a failure and NOT a skip: the checkout simply is not here.
             # It must still be COUNTED and NAMED, or a shorter chain would read
             # as a complete one -- which is the whole defect this file is about.
             no_sibling.append(s.name)
-            print(f'[{i:>2}/{len(steps):>2}] {s.name:<34} NOT-RUNNABLE ({", ".join(s.unavailable)} absent here; step not attempted)')
+            print(f'[{i:>2}/{len(steps):>2}] {s.name:<34} NOT-RUNNABLE ({", ".join(missing_here[s.name])} absent here; step not attempted)')
             continue
         blockers = [f for f in failed + skipped
                     if BY_NAME[f].blocks_dependents
@@ -1273,7 +1415,9 @@ def main(argv=None):
 
         # In --check the GENERATORS run inside the mirror; the read-only gates
         # run against the working tree, which is what a developer wants graded.
-        cwd = mirror if (a.check and s.kind == "generate") else REPO
+        # A gate reading an artifact that exists only where its producer ran
+        # (an `untracked_writes` path) follows it into the mirror.
+        cwd = mirror if (a.check and mirror and _runs_in_mirror(s, results)) else REPO
         argv_used = s.argv
         r = run_step(s, cwd)
         results[s.name] = r
@@ -1388,8 +1532,8 @@ def main(argv=None):
     print(f'SUMMARY: {len(steps)} step(s) declared, {ran} ran, {ran - len(failed)} passed, {len(failed)} failed, {len(skipped)} skipped, {len(no_sibling)} not runnable here')
     if no_sibling:
         print("  NOT RUNNABLE HERE: {}  (needs an NDI-matlab / DID-matlab "
-              "checkout, or a path this checkout does not have; NOT evidence "
-              "they would pass)".format(", ".join(no_sibling)))
+              "checkout, an executable, or a path this checkout does not have; "
+              "NOT evidence they would pass)".format(", ".join(no_sibling)))
     if failed:
         print("  FAILED : {}".format(", ".join(failed)))
     if skipped:

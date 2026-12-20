@@ -512,17 +512,24 @@ def test_the_gates_edges_for_this_step_are_substantiated():
     # Bumping this number is the intended response ONLY because the edges below
     # are then re-substantiated one by one. The number alone would be a rubber
     # stamp; the loop is what makes it a check.
-    assert len(mine) == 5, [f"{e.producer}->{e.consumer}" for e in mine]
+    #
+    # 5 -> 6 on 2026-12-19 ([web assets synced before their check], Jess
+    # Haley, did-schema #612): the chain now runs the viewer sync itself, as
+    # `sync_web_assets`, and the sync gained an edge into this gate -- it makes
+    # the copies this gate grades. Re-substantiated by the loop below.
+    assert len(mine) == 6, [f"{e.producer}->{e.consumer}" for e in mine]
     for e in mine:
         ok, detail = e.substantiated(REPO_ROOT)
         assert ok, f"{e.producer} -> {e.consumer}: {detail}"
 
 
 def test_the_step_declares_the_path_it_needs_rather_than_failing_on_a_runner():
-    """The copied tree is gitignored and is produced by `npm run build`, so a
-    CI checkout has none of it. The step declares that dependency, so `--ci`
-    reports it as NOT RUNNABLE HERE -- named and counted -- instead of failing
-    for a reason that has nothing to do with the change under test."""
+    """The copied tree is gitignored, so a fresh checkout has none of it. The
+    step declares that dependency; the chain's `sync_web_assets` step makes it
+    within a run ([web assets synced before their check]), and where the sync
+    cannot run `--ci` reports the gate as NOT RUNNABLE HERE -- named and
+    counted -- instead of failing for a reason that has nothing to do with the
+    change under test."""
     s = g.BY_NAME["check_web_assets_fresh"]
     assert s.needs_paths == [os.path.join("web", "public", "schemas")]
     assert s.kind == "gate"
