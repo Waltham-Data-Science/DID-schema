@@ -788,9 +788,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1472,
+          "accepted_lines": 1475,
           "accepted_lines_by_kind": {
-            "Decided by": 1352,
+            "Decided by": 1355,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10409,6 +10409,30 @@
               "tag": "an unnamed probe stays carried as v1",
               "date": "2026-12-20",
               "anchor": "Decided by Jess Haley, 2026-12-20 [an unnamed probe stays"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3374,
+              "kind": "Decided by",
+              "tag": "every entity row has a local identifier",
+              "date": "2026-12-20",
+              "anchor": "Decided by Jess Haley, 2026-12-20 [every entity row has a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3376,
+              "kind": "Decided by",
+              "tag": "a statement key includes its conditions and value links",
+              "date": "2026-12-20",
+              "anchor": "Decided by Jess Haley, 2026-12-20 [a statement key includes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3378,
+              "kind": "Decided by",
+              "tag": "a retraction lists its dependents",
+              "date": "2026-12-20",
+              "anchor": "Decided by Jess Haley, 2026-12-20 [a retraction lists its"
             },
             {
               "document": "did_v2_image_model_plan.md",
