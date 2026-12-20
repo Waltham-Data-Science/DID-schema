@@ -788,9 +788,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1469,
+          "accepted_lines": 1471,
           "accepted_lines_by_kind": {
-            "Decided by": 1349,
+            "Decided by": 1351,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10385,6 +10385,22 @@
               "tag": "a relation between dataset-level documents is dataset-level",
               "date": "2026-12-19",
               "anchor": "Decided by Jess Haley, 2026-12-19 [a relation between"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3368,
+              "kind": "Decided by",
+              "tag": "a document that names an epoch is in its sessions",
+              "date": "2026-12-20",
+              "anchor": "Decided by Jess Haley, 2026-12-20 [a document that names an"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3370,
+              "kind": "Decided by",
+              "tag": "a probe nothing names states its session",
+              "date": "2026-12-20",
+              "anchor": "Decided by Jess Haley, 2026-12-20 [a probe nothing names"
             },
             {
               "document": "did_v2_image_model_plan.md",
