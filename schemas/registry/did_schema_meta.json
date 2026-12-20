@@ -242,6 +242,14 @@
                 "ordered": {
                     "type": "boolean",
                     "description": "For a repeated V_eta edge (`multiple`): true if the entries' POSITION is data (0-based, T14) -- a playlist, a key's label source, a rule list whose ties break by order; false if they are a set whose order must not be read. Required on every repeated V_eta edge (T15); omit otherwise."
+                },
+                "version_link": {
+                    "type": "string",
+                    "enum": [
+                        "pinned",
+                        "current"
+                    ],
+                    "description": "How a stored edge names its target's version ([documents are versioned] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md) (iv)). `current` (the default when the key is absent): the edge follows the target's current version. `pinned`: a provenance edge (a calculation's inputs, the software and the method used); each stored entry may carry `version`, the target's version it used, and a reader resolves it to that version."
                 }
             }
         },

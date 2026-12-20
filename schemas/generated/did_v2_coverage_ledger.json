@@ -788,9 +788,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1475,
+          "accepted_lines": 1476,
           "accepted_lines_by_kind": {
-            "Decided by": 1355,
+            "Decided by": 1356,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10278,13 +10278,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3334,
               "kind": "Decided by",
+              "tag": "documents are versioned",
+              "date": "2026-12-18",
+              "anchor": "Decided by Jess Haley, 2026-12-18 [documents are versioned]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3336,
+              "kind": "Decided by",
               "tag": "stimulator clock from the ingested epoch table",
               "date": "2026-12-18",
               "anchor": "Decided by Jess Haley, 2026-12-18 [stimulator clock from"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3336,
+              "line": 3338,
               "kind": "Decided by",
               "tag": "bath clock from the ingested epoch table",
               "date": "2026-12-18",
@@ -10292,7 +10300,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3338,
+              "line": 3340,
               "kind": "Decided by",
               "tag": "NDI Cloud readers after generic migration",
               "date": "2026-12-18",
@@ -10300,7 +10308,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3344,
+              "line": 3346,
               "kind": "Decided by",
               "tag": "registry rows for framework and absent calculator classes",
               "date": "2026-12-18",
@@ -10308,7 +10316,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3348,
+              "line": 3350,
               "kind": "Decided by",
               "tag": "v2 writer design",
               "date": "2026-12-18",
@@ -10316,7 +10324,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3350,
+              "line": 3352,
               "kind": "Decided by",
               "tag": "alternatives are ranked relations",
               "date": "2026-12-18",
@@ -10324,7 +10332,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3352,
+              "line": 3354,
               "kind": "Decided by",
               "tag": "containment placement not reached",
               "date": "2026-12-19",
@@ -10332,7 +10340,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3354,
+              "line": 3356,
               "kind": "Decided by",
               "tag": "session orphans fail the corpus run",
               "date": "2026-12-19",
@@ -10340,7 +10348,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3356,
+              "line": 3358,
               "kind": "Decided by",
               "tag": "what a session, epoch and study are",
               "date": "2026-12-19",
@@ -10348,7 +10356,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3358,
+              "line": 3360,
               "kind": "Decided by",
               "tag": "an unlabelled unit is in its probe's sessions",
               "date": "2026-12-19",
@@ -10356,7 +10364,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3360,
+              "line": 3362,
               "kind": "Decided by",
               "tag": "a clock fact has one home",
               "date": "2026-12-19",
@@ -10364,7 +10372,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3362,
+              "line": 3364,
               "kind": "Decided by",
               "tag": "web assets synced before their check",
               "date": "2026-12-19",
@@ -10372,7 +10380,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3364,
+              "line": 3366,
               "kind": "Decided by",
               "tag": "a measured alignment is stored in one direction",
               "date": "2026-12-19",
@@ -10380,7 +10388,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3366,
+              "line": 3368,
               "kind": "Decided by",
               "tag": "a relation between dataset-level documents is dataset-level",
               "date": "2026-12-19",
@@ -10388,7 +10396,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3368,
+              "line": 3370,
               "kind": "Decided by",
               "tag": "a document that names an epoch is in its sessions",
               "date": "2026-12-20",
@@ -10396,7 +10404,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3370,
+              "line": 3372,
               "kind": "Decided by",
               "tag": "a probe nothing names states its session",
               "date": "2026-12-20",
@@ -10404,7 +10412,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3372,
+              "line": 3374,
               "kind": "Decided by",
               "tag": "an unnamed probe stays carried as v1",
               "date": "2026-12-20",
@@ -10412,7 +10420,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3374,
+              "line": 3376,
               "kind": "Decided by",
               "tag": "every entity row has a local identifier",
               "date": "2026-12-20",
@@ -10420,7 +10428,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3376,
+              "line": 3378,
               "kind": "Decided by",
               "tag": "a statement key includes its conditions and value links",
               "date": "2026-12-20",
@@ -10428,7 +10436,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3378,
+              "line": 3380,
               "kind": "Decided by",
               "tag": "a retraction lists its dependents",
               "date": "2026-12-20",
@@ -12931,7 +12939,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "section-only governs the five registry classes",
           "resolved": true,
-          "line": 3346,
+          "line": 3348,
           "kind": "Decided by",
           "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
           "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
@@ -17845,7 +17853,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "section-only governs the five registry classes",
           "resolved": true,
-          "line": 3346,
+          "line": 3348,
           "kind": "Decided by",
           "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
           "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
@@ -19692,7 +19700,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "section-only governs the five registry classes",
           "resolved": true,
-          "line": 3346,
+          "line": 3348,
           "kind": "Decided by",
           "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
           "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
@@ -21510,7 +21518,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "JH closest-identifier maps settled by the JH map",
           "resolved": true,
-          "line": 3342,
+          "line": 3344,
           "kind": "Decided by",
           "decision": "\"Yes\" (to Claude's recommendation on carry-025, JH's 2,132 closest-identifier maps) carry-025's \"dataset map\" is the JH dataset map, so those documents are settled by that map, as [position and its metadata are one statement] settles `position_metadata`. Build pending: did-schema (the registry row). Tracked in: Waltham-Data-Science/did-schema#522.",
           "anchor": "Decided by Jess Haley, 2026-12-18 [JH closest-identifier",
@@ -22242,7 +22250,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "section-only governs the five registry classes",
           "resolved": true,
-          "line": 3346,
+          "line": 3348,
           "kind": "Decided by",
           "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
           "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
@@ -23932,7 +23940,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "section-only governs the five registry classes",
           "resolved": true,
-          "line": 3346,
+          "line": 3348,
           "kind": "Decided by",
           "decision": "\"Yes\" (to Claude's correction that its recommendation behind [registry rows for framework and absent calculator classes] missed [section-only classes fold in] (2026-12-11), which already lists `calculator`, `mock`, `hartley_reverse_correlation`, `reverse_correlation` and `speed_tuning_bootstrap` in DID-matlab `+did2/+convert/sectionOnlyClasses.m`) [section-only classes fold in] governs those five classes, and this replaces [registry rows for framework and absent calculator classes]: inside a document the containing document's migrator folds their fields in; a standalone document of one is malformed, stays in v1 and is reported by id. Their registry rows record that. Build pending: did-schema (the registry rows). Tracked in: Waltham-Data-Science/did-schema#522.",
           "anchor": "Decided by Jess Haley, 2026-12-18 [section-only governs the",
@@ -26372,7 +26380,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "subjectmeasurement waits for a corpus",
           "resolved": true,
-          "line": 3340,
+          "line": 3342,
           "kind": "Decided by",
           "decision": "\"Yes\" (to Claude's recommendation: `subjectmeasurement` is in none of the six corpora and has no recorded v2 home) [corpora first] covers `subjectmeasurement`: its v2 home is settled when a dataset holds it, and until then its documents stay readable in v1 and are reported by id. Build pending: did-schema (the registry row). Tracked in: Waltham-Data-Science/did-schema#522.",
           "anchor": "Decided by Jess Haley, 2026-12-18 [subjectmeasurement waits",

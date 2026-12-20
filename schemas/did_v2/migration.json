@@ -19,7 +19,8 @@
             "name": "software_id",
             "mustBeNonEmpty": true,
             "documentation": "The software that ran the migration, an entity of type software with its version stated as an assertion (Jess Haley, 2026-12-11 [migration record restored], did_v2_go_forward_class_audit.md: the record \"records its tool by `software_id` instead of text parameters\"). The same meaning as an interaction's `software_id`: the program that produced the documents.",
-            "must_refer_to_document_class": "entity"
+            "must_refer_to_document_class": "entity",
+            "version_link": "pinned"
         }
     ],
     "file": [],

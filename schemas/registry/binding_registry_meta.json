@@ -2995,6 +2995,36 @@
             "ordered": false,
             "passes": "nothing",
             "places_child_in_parent_sessions": false
+        },
+        {
+            "relation": {
+                "node": "EMPTY:0000593",
+                "name": "alternative for"
+            },
+            "class": "directed_relation",
+            "child_role": "one of several results produced for the parent (for example a calculation made by one of several methods or programs; alternatives coexist as separate documents distinguished by method and software); `order` is its rank, rank 1 being the preferred one, and it may be unranked (-1); the reason is the relation's `notes` [alternatives are ranked relations] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md)",
+            "parent_role": "the entity whose data was analysed",
+            "child_types": [],
+            "parent_types": [],
+            "timed": false,
+            "ordered": true,
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
+        },
+        {
+            "relation": {
+                "node": "EMPTY:0000594",
+                "name": "excluded from"
+            },
+            "class": "directed_relation",
+            "child_role": "the epoch, trial or other document an analysis leaves out; the reason is given on the relation: a stated rule as a `conditions` entry whose variable is exclusion criterion (OBI:0500028), else free text in `notes` [alternatives are ranked relations] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md)",
+            "parent_role": "the analysis that leaves the child out",
+            "child_types": [],
+            "parent_types": [],
+            "timed": false,
+            "ordered": false,
+            "passes": "nothing",
+            "places_child_in_parent_sessions": false
         }
     ],
     "controlled_vocabularies": {

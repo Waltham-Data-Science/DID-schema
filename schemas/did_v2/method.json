@@ -13,7 +13,8 @@
             "name": "software_id",
             "mustBeNonEmpty": false,
             "documentation": "Which program this method runs in, or configures.",
-            "must_refer_to_document_class": "entity"
+            "must_refer_to_document_class": "entity",
+            "version_link": "pinned"
         },
         {
             "name": "entity_id",
