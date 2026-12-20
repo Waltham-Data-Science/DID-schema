@@ -112,9 +112,13 @@ def test_only_a_step_that_writes_can_skip_its_dependents():
     assert writers, "no step writes anything -- the chain would be pointless"
     assert reporters, "no step is report-only -- this test would check nothing"
     for s in writers:
-        assert s.writes
+        # `untracked_writes` counts as a write ([web assets synced before
+        # their check]): the viewer sync writes only gitignored copies, and a
+        # failed sync leaves the copies the next gate would grade stale.
+        assert s.writes or s.untracked_writes
     for s in reporters:
         assert not s.writes
+        assert not s.untracked_writes
 
 
 def test_ci_owns_no_second_list_of_gates():
@@ -417,5 +421,163 @@ def test_check_mode_reports_a_stale_artifact_as_a_difference():
         assert "DIFFERS" in p.stdout, p.stdout
         # and the hand edit is still there -- --check reported it, did not fix it
         assert "FABRICATED CATEGORY" in Path(target).read_text()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+# --------------------------------------------------------------------------
+# 4. the viewer sync ([web assets synced before their check], Jess Haley,
+#    2026-12-19, did_v2_go_forward_class_audit.md; did-schema #612)
+# --------------------------------------------------------------------------
+
+def _tracked(rel):
+    p = subprocess.run(["git", "-C", REPO_ROOT, "ls-files", "--", rel],
+                       capture_output=True, text=True, check=True)
+    return [ln for ln in p.stdout.splitlines() if ln.strip()]
+
+
+def test_untracked_writes_are_ignored_and_hold_no_tracked_file():
+    """The sync may write only what git ignores. A path declared in
+    `untracked_writes` that git tracks, or a tracked file under one, would be
+    overwritten (or, for `web/public/schemas`, deleted: the script `rm`s it
+    first) by every chain run -- and never diffed, because untracked writes
+    have no committed copy to diff."""
+    paths = [(s.name, w) for s in g.STEPS for w in s.untracked_writes]
+    print(f"DENOMINATOR: {len(paths)} untracked write(s) declared")
+    assert paths, "no step declares an untracked write -- this test would check nothing"
+    for name, rel in paths:
+        assert not _tracked(rel), f"{name} writes {rel}, which holds tracked files: {_tracked(rel)[:5]}"
+        p = subprocess.run(["git", "-C", REPO_ROOT, "check-ignore", "-q", "--no-index",
+                            os.path.join(rel, "probe") if not os.path.splitext(rel)[1] else rel],
+                           capture_output=True, text=True, check=False)
+        assert p.returncode == 0, f"{name} writes {rel}, which git does not ignore"
+
+
+def test_the_sync_writes_what_its_script_writes():
+    """`untracked_writes` is a transcription of the script's top-level outputs
+    (the served schemas root and the two single-file copies into public/), so
+    it is checked against the script, not trusted."""
+    src = Path(REPO_ROOT, "web", "scripts", "sync-schemas.mjs").read_text()
+    s = g.BY_NAME["sync_web_assets"]
+    assert s.kind == "generate"
+    assert s.argv[-1] == os.path.join("web", "scripts", "sync-schemas.mjs")
+    assert 'resolve(publicDir, "schemas")' in src
+    singles = {os.path.join("web", "public", n) for n in
+               __import__("re").findall(r'cp\(\w+Src, resolve\(publicDir, "([^"/]+)"\)\)', src)}
+    assert singles, "no single-file copy into public/ parsed -- this test would check nothing"
+    assert set(s.untracked_writes) == {os.path.join("web", "public", "schemas")} | singles
+
+
+def test_every_step_writing_a_synced_source_precedes_the_sync():
+    """The order is DERIVED: the sources are read from the sync script's own
+    contract by check_web_assets_fresh's reader (whole schema sets, single-file
+    copies, the generated index's `is_meta` registries), and every step whose
+    `writes` covers one must have an edge into `sync_web_assets`."""
+    cw = _load_tool("check_web_assets_fresh")
+    copies, _inplace, set_root, data_dirs = cw.read_contract(REPO_ROOT)
+    sources = {os.path.join("schemas", c) for c in copies.values()}
+    if set_root:
+        sources |= {os.path.join("schemas", n) for n in cw.schema_sets(REPO_ROOT)}
+    sources |= set(cw.data_registries(REPO_ROOT, data_dirs))
+    print(f"DENOMINATOR: {len(sources)} synced source path(s)")
+    assert sources, "no synced source derived -- this test would check nothing"
+
+    def covers(w, src):
+        return src == w or src.startswith(w.rstrip("/") + "/") or w.startswith(src.rstrip("/") + "/")
+
+    into = {e.producer for e in g.EDGES if e.consumer == "sync_web_assets"}
+    writers = {s.name for s in g.STEPS for w in s.writes for src in sources if covers(w, src)}
+    assert writers, "no step writes a synced source -- this test would check nothing"
+    missing = sorted(writers - into)
+    assert not missing, f"these steps write what the sync copies but have no edge into it: {missing}"
+    pos = {n: i for i, n in enumerate(g.ORDER)}
+    for n in writers:
+        assert pos[n] < pos["sync_web_assets"] < pos["check_web_assets_fresh"]
+
+
+def test_the_sync_satisfies_the_gates_path_precondition_within_a_run():
+    """On a fresh clone `web/public/schemas` is absent; with the sync in the
+    run, the gate is runnable. Without it (or with the sync itself not
+    runnable) the gate stays NOT RUNNABLE -- a producer that cannot run
+    produces nothing. Driven with a marker that is absent from every tree."""
+    sync, gate = g.BY_NAME["sync_web_assets"], g.BY_NAME["check_web_assets_fresh"]
+    probe = os.path.join("web", "public", "schemas-absent-probe")
+    assert not os.path.exists(os.path.join(REPO_ROOT, probe))
+    saved = list(gate.needs_paths), list(sync.untracked_writes), list(sync.needs_executables)
+    try:
+        gate.needs_paths = [probe]
+        sync.untracked_writes = [probe]
+        sync.needs_executables = []
+        assert "check_web_assets_fresh" not in g.unavailable_in_run([sync, gate])
+        assert g.unavailable_in_run([gate]) == {"check_web_assets_fresh": [f"path {probe}"]}
+        sync.needs_executables = ["no-such-executable-for-gates-test"]
+        missing = g.unavailable_in_run([sync, gate])
+        assert missing["sync_web_assets"] == ["executable no-such-executable-for-gates-test"]
+        assert missing["check_web_assets_fresh"] == [f"path {probe}"]
+    finally:
+        gate.needs_paths, sync.untracked_writes, sync.needs_executables = saved
+
+
+def test_ci_without_node_reports_sync_and_gate_not_runnable(monkeypatch):
+    """`--ci` on a machine with no node: both steps are NAMED as not runnable,
+    neither is counted as a pass, and the run does not fail on it."""
+    import contextlib
+    import io
+    monkeypatch.setattr(g, "verify_lock", lambda out=print: 0)
+    sync, gate = g.BY_NAME["sync_web_assets"], g.BY_NAME["check_web_assets_fresh"]
+    saved = sync.needs_executables, gate.needs_paths
+    try:
+        sync.needs_executables = ["no-such-executable-for-gates-test"]
+        gate.needs_paths = [os.path.join("web", "public", "schemas-absent-probe")]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = g.main(["--ci", "--only", "sync_web_assets",
+                         "--only", "check_web_assets_fresh"])
+        out = buf.getvalue()
+    finally:
+        sync.needs_executables, gate.needs_paths = saved
+    assert rc == 0, out
+    assert "2 not runnable here" in out, out
+    assert "0 passed" in out, out
+    assert "NOT RUNNABLE HERE: sync_web_assets, check_web_assets_fresh" in out, out
+
+
+def test_check_mode_syncs_into_the_mirror_and_grades_there():
+    """In --check the sync runs in the scratch mirror and the gate follows it
+    there; the working tree's web/public/ is not written. Run in a clone that
+    has never been synced (a fresh clone), so the gate can only pass if it
+    graded the mirror."""
+    if shutil.which("node") is None:
+        import pytest
+        pytest.skip("node is not on PATH: the sync cannot run here (NOT a pass)")
+    tmp = tempfile.mkdtemp(prefix="gates-sync-test-")
+    try:
+        clone = _clone_with_live_driver(tmp)
+        pub = os.path.join(clone, "web", "public")
+        assert not os.path.exists(os.path.join(pub, "schemas")), "clone is not fresh"
+        before = sorted(os.listdir(pub))
+        p = subprocess.run([sys.executable, os.path.join(clone, "tools", "gates.py"),
+                            "--check", "--only", "sync_web_assets",
+                            "--only", "check_web_assets_fresh"],
+                           capture_output=True, text=True, cwd=clone, check=False)
+        assert sorted(os.listdir(pub)) == before, (
+            f"--check wrote into the working tree's web/public:\n{p.stdout[-3000:]}")
+        assert _dirty(clone) == "", p.stdout[-3000:]
+        assert "sync_web_assets" in p.stdout and "schema sets synced" in p.stdout, p.stdout
+        import re
+        m = re.search(r"check_web_assets_fresh\s+(\S+)\s.*?(\d+): served files inspected", p.stdout)
+        assert m, p.stdout[-3000:]
+        assert int(m.group(2)) > 0, "the gate inspected no served file"
+        assert "NOT SYNCED" not in p.stdout, p.stdout
+        # The copies it graded are the mirror's, made by this run's sync. A
+        # passing step prints only its headline; a failing one prints its whole
+        # report, and then none of the failures may be about the copies (the
+        # delegated generator --checks need the siblings, which a bare run
+        # lacks).
+        if m.group(1) != "OK":
+            for verdict in ("STALE -- served bytes differ from the source: 0",
+                            "ORPHANED -- served, but the source no longer exists: 0",
+                            "UNSERVED -- the contract serves it, no served copy exists: 0"):
+                assert verdict in p.stdout, p.stdout[-3000:]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
