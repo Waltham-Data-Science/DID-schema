@@ -788,9 +788,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1466,
+          "accepted_lines": 1467,
           "accepted_lines_by_kind": {
-            "Decided by": 1346,
+            "Decided by": 1347,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10361,6 +10361,14 @@
               "tag": "a clock fact has one home",
               "date": "2026-12-19",
               "anchor": "Decided by Jess Haley, 2026-12-19 [a clock fact has one"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3362,
+              "kind": "Decided by",
+              "tag": "web assets synced before their check",
+              "date": "2026-12-19",
+              "anchor": "Decided by Jess Haley, 2026-12-19 [web assets synced before"
             },
             {
               "document": "did_v2_image_model_plan.md",
