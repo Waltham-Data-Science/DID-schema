@@ -699,6 +699,7 @@ refused as a duplicate, or in `update` mode overwrites the first on a re-run.
 *Recommendation:* add the statement's conditions and its value's identifying
 edges (`formulation_id`, `ingredient_id`) to the key; or decide that such
 statements must differ by method or time.
+*Decided by Jess Haley, 2026-12-20 [a statement key includes its conditions and value links] (`did_v2_go_forward_class_audit.md`): the recommendation above.*
 
 **Q4. When is a relation's `order` part of its key?** The decision adds `order`
 "or time" to the relation key. For `member of`, order is a position: the same
@@ -725,6 +726,7 @@ it.
 retracted one; the retraction is refused unless those are retracted in the same
 call, or the call says `KeepDependents` (then they stay, and a link from them
 shows the retraction's reason).
+*Decided by Jess Haley, 2026-12-20 [a retraction lists its dependents] (`did_v2_go_forward_class_audit.md`): the recommendation above.*
 
 **Q7. How does a template row attach a file or a data body?** The makers the
 writer replaces (images, the lightsheet pyramid, spatial gene expression, source
@@ -744,6 +746,7 @@ edge rule never resolves by name.
 writes (the key column), whatever the type's binding requires; `name` stays the
 display name.
 
+*Decided by Jess Haley, 2026-12-20 [every entity row has a local identifier] (`did_v2_go_forward_class_audit.md`): the recommendation above.*
 ## 15. Builder's choices, in one list
 
 For review; each is described where it is marked above.
