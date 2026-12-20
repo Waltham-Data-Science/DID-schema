@@ -788,9 +788,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1467,
+          "accepted_lines": 1469,
           "accepted_lines_by_kind": {
-            "Decided by": 1347,
+            "Decided by": 1349,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10369,6 +10369,22 @@
               "tag": "web assets synced before their check",
               "date": "2026-12-19",
               "anchor": "Decided by Jess Haley, 2026-12-19 [web assets synced before"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3364,
+              "kind": "Decided by",
+              "tag": "a measured alignment is stored in one direction",
+              "date": "2026-12-19",
+              "anchor": "Decided by Jess Haley, 2026-12-19 [a measured alignment is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3366,
+              "kind": "Decided by",
+              "tag": "a relation between dataset-level documents is dataset-level",
+              "date": "2026-12-19",
+              "anchor": "Decided by Jess Haley, 2026-12-19 [a relation between"
             },
             {
               "document": "did_v2_image_model_plan.md",
