@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1506,
+          "accepted_lines": 1512,
           "accepted_lines_by_kind": {
-            "Decided by": 1386,
+            "Decided by": 1392,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10684,6 +10684,54 @@
               "tag": "dataset versions are preserved, not overwritten",
               "date": "2026-12-22",
               "anchor": "Decided by Jess Haley, 2026-12-22 [dataset versions are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3443,
+              "kind": "Decided by",
+              "tag": "the pyramid shape comes before the imports",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the pyramid shape comes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3445,
+              "kind": "Decided by",
+              "tag": "the Haley import tests the workflow as an outside user",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the Haley import tests"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3447,
+              "kind": "Decided by",
+              "tag": "a pyramid level is a reduction of the full data",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a pyramid level is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3449,
+              "kind": "Decided by",
+              "tag": "pyramid levels are coarser versions of the signal they sit on",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [pyramid levels are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3451,
+              "kind": "Decided by",
+              "tag": "anti-aliased decimation is a reduction",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [anti-aliased decimation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3453,
+              "kind": "Decided by",
+              "tag": "the makers suggest pyramid levels for big data",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the makers suggest"
             },
             {
               "document": "did_v2_image_model_plan.md",
