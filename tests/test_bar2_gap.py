@@ -1046,3 +1046,80 @@ def test_a_corpus_whose_generic_migration_is_not_done_is_not_done(tmp_path, caps
     assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT DONE" in out
     assert "but GENERIC MIGRATION is NOT DONE" in out
     assert rc == 1
+
+
+# ---- a carry kept for missing placement is reported (2026-12-22) ----
+# Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md [a carry kept for
+# missing placement is reported]: carry-206 documents (an entity no interaction
+# in its session names) count under part 3 of [generic migration means every
+# class is settled], reported by id with the reason, not as missing. DID-matlab
+# run 50732876422 read 20211116 (1) and PRED (2) NOT DONE for these alone.
+
+_REG_206 = {
+    "carry-206": {"id": "carry-206", "v1_class": "*", "kind": "needs_mapping",
+                  "decision": {"tag": "an entity no interaction names is carried for mapping"}},
+    "carry-961": {"id": "carry-961", "v1_class": "element", "kind": "needs_mapping",
+                  "decision": {"tag": "some other carry"}},
+}
+
+
+def _unplaced_report(tmp_path, ids, row="carry-206", n=2):
+    led = _ledger(tmp_path, [_row("yes", decided=["entity"]) | {"v1_class": "element"}])
+    fv = {"measured": True, "v1_stamped": n,
+          "class_rows": [{"class": "element", "row": row, "count": n}]}
+    rep = _carry_report(census={"element": n}, final=n, final_v1=fv)
+    rep["unnamed_entity_carry"] = {"v1_sources_carried": n, "carry_row": "carry-206"}
+    if ids is not None:
+        rep["unnamed_entity_carry"]["carried_entity_ids"] = ids
+    (tmp_path / "Q-summary.json").write_text(json.dumps(rep))
+    reg = Path(tmp_path) / "register.json"
+    reg.write_text(json.dumps({"rows": list(_REG_206.values())}))
+    return led, reg
+
+
+def test_carry_206_is_reported_by_id_and_does_not_block_done(tmp_path, capsys):
+    led, reg = _unplaced_report(tmp_path, ["id_a", "id_b"])
+    rc = B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert B.UNPLACED not in B.FAIL_KINDS
+    assert "(integrity + every class at decided shape): DONE on the DID side" in out
+    assert "1 carried only as missing the information that places them" in out
+    assert "2 carried entity id(s): id_a, id_b" in out
+    assert "UNPLACED    element" in out
+    assert "[a carry kept for missing placement is reported]" in out
+    assert "CARRIED     element" not in out
+
+
+def test_carry_206_with_no_ids_in_the_report_still_blocks(tmp_path, capsys):
+    led, reg = _unplaced_report(tmp_path, None)
+    rc = B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "CARRIED     element" in out and "lists no carried ids" in out
+    assert "(integrity + every class at decided shape): NOT DONE" in out
+
+
+def test_any_other_unaccounted_carry_row_still_blocks(tmp_path, capsys):
+    led, reg = _unplaced_report(tmp_path, ["id_a"], row="carry-961")
+    rc = B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "under no row the done definition accounts for" in out
+    assert "(integrity + every class at decided shape): NOT DONE" in out
+
+
+def test_row_accounting_takes_carry_206_as_unplaced_only():
+    b, text = B.row_accounting("carry-206", _REG_206, "PRED")
+    assert b == B.UNPLACED and "reported by id" in text
+    assert B.row_accounting("carry-961", _REG_206, "PRED")[0] is None
+
+
+def test_shards_union_the_carried_entity_ids():
+    a = _carry_report(unnamed=1)
+    a["unnamed_entity_carry"]["carried_entity_ids"] = "id_a"   # one-element cell
+    b = _carry_report(unnamed=1)
+    b["unnamed_entity_carry"]["carried_entity_ids"] = ["id_b"]
+    m = B.merge_reports([a, b])
+    assert m["unnamed_entity_carry"]["carried_entity_ids"] == ["id_a", "id_b"]
+    assert B.unplaced_ids(m) == ["id_a", "id_b"]
