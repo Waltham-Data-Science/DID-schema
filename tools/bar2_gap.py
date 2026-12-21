@@ -110,6 +110,18 @@ VERDICT per (corpus, v1 class present in it)
                a document that does not migrate because it is malformed, is
                reported by id with its reason. Not a failure kind; it is
                counted under SETTLED v2 HOMES.
+  UNPLACED     every carried document of the class is under a row whose
+               documents part (3) of [generic migration means every class is
+               settled] accounts for because they lack the information that
+               places them (REPORTED_UNPLACED_ROWS: carry-206, an entity no
+               interaction in its session names), and the rest are at decided
+               shape (Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md
+               [a carry kept for missing placement is reported]). The documents
+               are reported by id with the reason, read from the report's
+               `unnamed_entity_carry.carried_entity_ids`; a report that lists
+               no ids leaves them CARRIED. Not a failure kind; counted under
+               SETTLED v2 HOMES. Waltham-Data-Science/did-schema#610 is to
+               revisit how such entities are placed.
 
 CARRIES BY CLASS AND ROW (2026-12-16). A carry note names no class, so the
 rows that hold a class's carries used to be guessed from each row's own
@@ -118,7 +130,8 @@ carry]) read "no row names the class". DID-matlab's report now writes
 `carried_as_v1.class_rows` {class, row, count}, counting a carry-064 note under
 the rows of the document its edge names (B's 1,239 element_epochs under
 carry-062, their units' row). When it is there, a carried class takes the
-bucket of its rows (SETTLED_BY_MAP, then WAITS_FOR_DATASET, then MALFORMED)
+bucket of its rows (SETTLED_BY_MAP, then WAITS_FOR_DATASET, then MALFORMED,
+then UNPLACED)
 provided every carried document is under such a row and the rest are at
 decided shape; otherwise it is CARRIED with its rows listed. A report without
 it is read as before, except that rows that name the class and are malformed
@@ -422,6 +435,11 @@ def row_accounting(rid, register, corpus):
                          carried until a dataset holds what its home needs
                          ([corpora first]: "one that waits for a dataset gets
                          its v2 home later")
+      UNPLACED           a row in REPORTED_UNPLACED_ROWS (carry-206): point (3)
+                         of [generic migration means every class is settled],
+                         a document missing the information that places it,
+                         reported by id with the reason ([a carry kept for
+                         missing placement is reported])
       None               none of these: not accounted
     """
     r = register.get(rid)
@@ -431,6 +449,8 @@ def row_accounting(rid, register, corpus):
     text = f"{rid} {r.get('kind', '?')}" + (f" [{tag}]" if tag else "")
     if r.get("kind") == "malformed":
         return ("MALFORMED", text)
+    if rid in REPORTED_UNPLACED_ROWS:
+        return (UNPLACED, f"{text}, reported by id: {REPORTED_UNPLACED_ROWS[rid]}")
     m = map_for(r, corpus)
     if m:
         return (SETTLED_BY_MAP, f"{text}, awaiting {m}")
@@ -477,7 +497,8 @@ def accounted_split(v1_class, row, docs, carried, batch, rows_n, present_rows,
                                  register, corpus)
             d += f"; the other {rest}: {v2} -- {d2}"
         return ("CARRIED", d)
-    bucket = next(k for k in (SETTLED_BY_MAP, WAITS_FOR_DATASET, "MALFORMED")
+    bucket = next(k for k in (SETTLED_BY_MAP, WAITS_FOR_DATASET, "MALFORMED",
+                              UNPLACED)
                   if k in kinds)
     d = f"{carried} of {docs} carried as v1, each under a row the done definition accounts for ({held})"
     if rest > 0:
@@ -661,6 +682,24 @@ WAITS_FOR_DATASET = "WAITS_FOR_DATASET"
 # settled]: a document that does not migrate because it is malformed is
 # reported by id with its reason; it is not a class without a home. Not a
 # failure kind: it is printed, with its count, under SETTLED v2 HOMES.
+# UNPLACED: every carried document under a row in REPORTED_UNPLACED_ROWS and
+# the rest at decided shape. Jess Haley, 2026-12-22,
+# did_v2_go_forward_class_audit.md [a carry kept for missing placement is
+# reported]: a document carried whole as v1 under carry-206 ([an unnamed probe
+# stays carried as v1]: an entity no interaction in its session names, so it
+# cannot be placed) "counts under part 3 of [generic migration means every
+# class is settled]: a v1 document missing the information that places it,
+# readable as v1 and reported by id with the reason, not a class left without
+# a home". Not a failure kind, provided the report lists the carried ids
+# (`unnamed_entity_carry.carried_entity_ids`); a report that lists none leaves
+# them CARRIED (run()). did-schema#610 is to revisit how such entities are
+# placed. Any other row under no bucket above still keeps a corpus from DONE.
+UNPLACED = "UNPLACED"
+REPORTED_UNPLACED_ROWS = {
+    "carry-206": ("an entity no interaction in its session names, so it cannot "
+                  "be placed; readable as v1 ([a carry kept for missing "
+                  "placement is reported])"),
+}
 # SETTLED_BY_MAP is settled for generic migration, but not at decided shape in
 # a report taken before the map runs: the corpus is not DONE here while one
 # remains, and it is listed apart from CARRIED.
@@ -681,6 +720,25 @@ def _entries(v):
     if isinstance(v, dict):
         return [v]
     return [e for e in (v or []) if isinstance(e, dict)]
+
+
+def _ids(v):
+    """A report id list as a list of strings: MATLAB's jsonencode writes a
+    one-element cell array as a bare string."""
+    if isinstance(v, str):
+        return [v] if v else []
+    return [i for i in (v or []) if isinstance(i, str) and i]
+
+
+def unplaced_ids(rep):
+    """The ids of the documents carried under REPORTED_UNPLACED_ROWS that the
+    report lists ([a carry kept for missing placement is reported]): the
+    unnamed-entity carry's `carried_entity_ids` when its `carry_row` is such a
+    row. [] when the report lists none."""
+    une = rep.get("unnamed_entity_carry") or {}
+    if not isinstance(une, dict) or une.get("carry_row") not in REPORTED_UNPLACED_ROWS:
+        return []
+    return _ids(une.get("carried_entity_ids"))
 
 
 def not_migrated_for(rep):
@@ -1027,6 +1085,8 @@ def merge_reports(reps, paths=None):
     if any(isinstance(u, dict) for u in unes):
         out["unnamed_entity_carry"] = {
             "v1_sources_carried": sum((u or {}).get("v1_sources_carried") or 0 for u in unes),
+            "carried_entity_ids": [i for u in unes if isinstance(u, dict)
+                                   for i in _ids((u or {}).get("carried_entity_ids"))],
             "carry_row": next((u.get("carry_row") for u in unes
                                if isinstance(u, dict) and u.get("carry_row")), "")}
     rt = _merge_round_trips([rep.get("whole_batch_round_trip") for rep in reps])
@@ -1350,7 +1410,7 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
             generic = "NOT MEASURED"
         print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless + flat "
               f"layout): {generic}")
-        buckets = {AT: [], "SECOND_PASS": [], "MALFORMED": [],
+        buckets = {AT: [], "SECOND_PASS": [], "MALFORMED": [], UNPLACED: [],
                    **{k: [] for k in FAIL_KINDS}}
         carried_n, batch_n, rows_used, class_rows = corpus_counts(rep)
         fin = final_v1_of(rep)
@@ -1380,6 +1440,17 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
                                     class_rows=(class_rows or {}).get(norm(c)))
             name = row["v1_class"] if row else c   # readable name when matched
             buckets.setdefault(v, []).append((name, census[c], detail))
+        # UNPLACED ([a carry kept for missing placement is reported]) counts
+        # under part 3 only when the documents are reported by id: a report
+        # that lists no carried ids leaves them CARRIED, blocking DONE.
+        upl_ids = unplaced_ids(rep)
+        if buckets[UNPLACED] and not upl_ids:
+            buckets["CARRIED"].extend(
+                (c, n, d + "; the report lists no carried ids "
+                           "(unnamed_entity_carry.carried_entity_ids), so they "
+                           "are not reported by id")
+                for c, n, d in buckets[UNPLACED])
+            buckets[UNPLACED] = []
         # SETTLED v2 HOMES: point (2) of generic migration's done ([generic
         # migration means every class is settled], amended by [corpora first]
         # and [a class only a dataset map can settle is settled by the map]).
@@ -1388,8 +1459,10 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         sbm = buckets[SETTLED_BY_MAP]
         car = [e for e in buckets["CARRIED"] if e[0] != UNCLASSED]
         wfd, mal = buckets[WAITS_FOR_DATASET], buckets["MALFORMED"]
+        upl = [e for e in buckets[UNPLACED] if e[0] != UNCLASSED]
+        upl_any = buckets[UNPLACED]
         print(f"  SETTLED v2 HOMES (generic migration point 2): "
-              f"{len(sbm) + len(car) + len(wfd) + len(mal)} v1 class(es) carried "
+              f"{len(sbm) + len(car) + len(wfd) + len(mal) + len(upl)} v1 class(es) carried "
               f"as v1 in this corpus; "
               f"{len(sbm)} settled by a dataset map, awaiting it"
               + (" (" + "; ".join(f"{c} {n} doc(s): awaiting {_awaited(d)}"
@@ -1399,8 +1472,16 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
               + f"; {len(mal)} carried only as malformed, reported by id (point 3)"
               + (" (" + ", ".join(c for c, _, _ in mal) + ")" if mal else "")
               + f"; {len(car)} carried by other register rows (CARRIED below; "
-                "whether each has a settled home is not judged here). Reported, "
-                "not folded into the GENERIC MIGRATION verdict (did-schema#535)")
+                "whether each has a settled home is not judged here)"
+              + f"; {len(upl)} carried only as missing the information that "
+                f"places them, reported by id with the reason (point 3, [a carry "
+                f"kept for missing placement is reported])"
+              + (" (" + ", ".join(c for c, _, _ in upl_any)
+                 + f"; {len(upl_ids)} carried entity id(s): " + ", ".join(upl_ids)
+                 + "; reason: " + "; ".join(REPORTED_UNPLACED_ROWS.values()) + ")"
+                 if upl_any else "")
+              + ". Reported, not folded into the GENERIC MIGRATION verdict "
+                "(did-schema#535)")
         n_at = len(buckets[AT])
         n_sp = len(buckets["SECOND_PASS"])
         # entries that are not a class (final v1-stamped documents the report
@@ -1437,7 +1518,7 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         else:
             verdict = "NOT DONE"
         print(f"  ==> corpus {corpus} (integrity + every class at decided shape): {verdict}")
-        for k in (*FAIL_KINDS, "MALFORMED", "SECOND_PASS"):
+        for k in (*FAIL_KINDS, "MALFORMED", UNPLACED, "SECOND_PASS"):
             for c, n, detail in buckets[k]:
                 print(f"      {k:11s} {c:44s} {n:>8} doc(s)  {detail}")
         if verbose:
