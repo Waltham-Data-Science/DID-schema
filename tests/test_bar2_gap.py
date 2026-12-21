@@ -908,8 +908,9 @@ def test_the_final_v1_census_is_read_first():
 
 
 def test_shards_sum_the_final_v1_census():
-    fv = lambda n: {"measured": True, "v1_stamped": n,
-                    "class_rows": {"class": "stimulus_bath", "row": "carry-155", "count": n}}
+    def fv(n):
+        return {"measured": True, "v1_stamped": n,
+                "class_rows": {"class": "stimulus_bath", "row": "carry-155", "count": n}}
     a = _carry_report(final=2, final_v1=fv(2), unnamed=1)
     b = _carry_report(final=3, final_v1=fv(3))
     m = B.merge_reports([a, b])

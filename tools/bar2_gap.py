@@ -1276,8 +1276,8 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
             b, text = row_accounting(rid, register, corpus)
             kind = "CARRIED" if b is None else b
             buckets.setdefault(kind, []).append(
-                (UNCLASSED, n, f"{n} final document(s) carried as v1 under {text}; "
-                               "the report does not give their class"))
+                (UNCLASSED, n, (f"{n} final document(s) carried as v1 under {text}; "
+                                "the report does not give their class")))
         for prob in fin["problems"]:
             buckets[V1_UNACCOUNTED].append((FINAL_V1_LABEL, ft or 0, prob))
         for c in present:
