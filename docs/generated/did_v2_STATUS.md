@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1506 decision line(s) accepted, 2 rejected; 77 cited by a class, 1429 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1512 decision line(s) accepted, 2 rejected; 77 cited by a class, 1435 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1604,6 +1604,12 @@ field). If one decides a class's disposition, that class should cite it.
 - a chemical takes its formulations' sessions. "Decided by Jess Haley, 2026-12-22 [a chemical takes its" (did_v2_go_forward_class_audit.md:3437).
 - the Haley import replaces the cloud copy under its dataset id. "Decided by Jess Haley, 2026-12-22 [the Haley import" (did_v2_go_forward_class_audit.md:3439).
 - dataset versions are preserved, not overwritten. "Decided by Jess Haley, 2026-12-22 [dataset versions are" (did_v2_go_forward_class_audit.md:3441).
+- the pyramid shape comes before the imports. "Decided by Jess Haley, 2026-12-22 [the pyramid shape comes" (did_v2_go_forward_class_audit.md:3443).
+- the Haley import tests the workflow as an outside user. "Decided by Jess Haley, 2026-12-22 [the Haley import tests" (did_v2_go_forward_class_audit.md:3445).
+- a pyramid level is a reduction of the full data. "Decided by Jess Haley, 2026-12-22 [a pyramid level is a" (did_v2_go_forward_class_audit.md:3447).
+- pyramid levels are coarser versions of the signal they sit on. "Decided by Jess Haley, 2026-12-22 [pyramid levels are" (did_v2_go_forward_class_audit.md:3449).
+- anti-aliased decimation is a reduction. "Decided by Jess Haley, 2026-12-22 [anti-aliased decimation" (did_v2_go_forward_class_audit.md:3451).
+- the makers suggest pyramid levels for big data. "Decided by Jess Haley, 2026-12-22 [the makers suggest" (did_v2_go_forward_class_audit.md:3453).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
