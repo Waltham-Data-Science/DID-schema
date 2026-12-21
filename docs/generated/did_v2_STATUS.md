@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1486 decision line(s) accepted, 2 rejected; 77 cited by a class, 1409 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1493 decision line(s) accepted, 2 rejected; 77 cited by a class, 1416 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1584,6 +1584,13 @@ field). If one decides a class's disposition, that class should cite it.
 - order is never part of a relation key. "Decided by Jess Haley, 2026-12-21 [order is never part of a" (did_v2_go_forward_class_audit.md:3396).
 - decided shape waits for generic migration. "Decided by Jess Haley, 2026-12-21 [decided shape waits for" (did_v2_go_forward_class_audit.md:3398).
 - dose units are registered. "Decided by Jess Haley, 2026-12-21 [dose units are" (did_v2_go_forward_class_audit.md:3400).
+- an assertion about a dataset-level entity is dataset-level. "Decided by Jess Haley, 2026-12-21 [an assertion about a" (did_v2_go_forward_class_audit.md:3402).
+- a listed staged term passes. "Decided by Jess Haley, 2026-12-21 [a listed staged term" (did_v2_go_forward_class_audit.md:3404).
+- any field can take a suggested term. "Decided by Jess Haley, 2026-12-21 [any field can take a" (did_v2_go_forward_class_audit.md:3406).
+- staging an exact match is refused. "Decided by Jess Haley, 2026-12-21 [staging an exact match" (did_v2_go_forward_class_audit.md:3408).
+- an unused staged term is not submitted. "Decided by Jess Haley, 2026-12-21 [an unused staged term is" (did_v2_go_forward_class_audit.md:3410).
+- a staged variable stages its binding. "Decided by Jess Haley, 2026-12-21 [a staged variable stages" (did_v2_go_forward_class_audit.md:3412).
+- bindings can be staged. "Decided by Jess Haley, 2026-12-21 [bindings can be staged]" (did_v2_go_forward_class_audit.md:3414).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

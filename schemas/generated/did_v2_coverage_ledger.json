@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1486,
+          "accepted_lines": 1493,
           "accepted_lines_by_kind": {
-            "Decided by": 1366,
+            "Decided by": 1373,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10524,6 +10524,62 @@
               "tag": "dose units are registered",
               "date": "2026-12-21",
               "anchor": "Decided by Jess Haley, 2026-12-21 [dose units are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3402,
+              "kind": "Decided by",
+              "tag": "an assertion about a dataset-level entity is dataset-level",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [an assertion about a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3404,
+              "kind": "Decided by",
+              "tag": "a listed staged term passes",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a listed staged term"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3406,
+              "kind": "Decided by",
+              "tag": "any field can take a suggested term",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [any field can take a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3408,
+              "kind": "Decided by",
+              "tag": "staging an exact match is refused",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [staging an exact match"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3410,
+              "kind": "Decided by",
+              "tag": "an unused staged term is not submitted",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [an unused staged term is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3412,
+              "kind": "Decided by",
+              "tag": "a staged variable stages its binding",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a staged variable stages"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3414,
+              "kind": "Decided by",
+              "tag": "bindings can be staged",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [bindings can be staged]"
             },
             {
               "document": "did_v2_image_model_plan.md",
