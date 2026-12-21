@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1506 decision line(s) accepted, 2 rejected; 77 cited by a class, 1429 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1514 decision line(s) accepted, 2 rejected; 77 cited by a class, 1437 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1604,6 +1604,14 @@ field). If one decides a class's disposition, that class should cite it.
 - a chemical takes its formulations' sessions. "Decided by Jess Haley, 2026-12-22 [a chemical takes its" (did_v2_go_forward_class_audit.md:3437).
 - the Haley import replaces the cloud copy under its dataset id. "Decided by Jess Haley, 2026-12-22 [the Haley import" (did_v2_go_forward_class_audit.md:3439).
 - dataset versions are preserved, not overwritten. "Decided by Jess Haley, 2026-12-22 [dataset versions are" (did_v2_go_forward_class_audit.md:3441).
+- a product is dataset-level. "Decided by Jess Haley, 2026-12-22 [a product is" (did_v2_go_forward_class_audit.md:3443).
+- retracting a statement retracts the bodies it owns. "Decided by Jess Haley, 2026-12-22 [retracting a statement" (did_v2_go_forward_class_audit.md:3445).
+- an @file column writes an opaque body. "Decided by Jess Haley, 2026-12-22 [an @file column writes" (did_v2_go_forward_class_audit.md:3447).
+- one suggestion issue per submission. "Decided by Jess Haley, 2026-12-22 [one suggestion issue per" (did_v2_go_forward_class_audit.md:3449).
+- a term with no suggested ontology goes to the registry issue. "Decided by Jess Haley, 2026-12-22 [a term with no suggested" (did_v2_go_forward_class_audit.md:3451).
+- the four experimental units. "Decided by Jess Haley, 2026-12-22 [the four experimental" (did_v2_go_forward_class_audit.md:3453).
+- time places statements, participation places entities. "Decided by Jess Haley, 2026-12-22 [time places statements" (did_v2_go_forward_class_audit.md:3455).
+- NDI reads by dataset, with units as filters. "Decided by Jess Haley, 2026-12-22 [NDI reads by dataset" (did_v2_go_forward_class_audit.md:3457).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

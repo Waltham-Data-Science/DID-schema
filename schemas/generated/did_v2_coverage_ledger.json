@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1506,
+          "accepted_lines": 1514,
           "accepted_lines_by_kind": {
-            "Decided by": 1386,
+            "Decided by": 1394,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10684,6 +10684,70 @@
               "tag": "dataset versions are preserved, not overwritten",
               "date": "2026-12-22",
               "anchor": "Decided by Jess Haley, 2026-12-22 [dataset versions are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3443,
+              "kind": "Decided by",
+              "tag": "a product is dataset-level",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a product is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3445,
+              "kind": "Decided by",
+              "tag": "retracting a statement retracts the bodies it owns",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [retracting a statement"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3447,
+              "kind": "Decided by",
+              "tag": "an @file column writes an opaque body",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [an @file column writes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3449,
+              "kind": "Decided by",
+              "tag": "one suggestion issue per submission",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [one suggestion issue per"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3451,
+              "kind": "Decided by",
+              "tag": "a term with no suggested ontology goes to the registry issue",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a term with no suggested"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3453,
+              "kind": "Decided by",
+              "tag": "the four experimental units",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the four experimental"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3455,
+              "kind": "Decided by",
+              "tag": "time places statements, participation places entities",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [time places statements"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3457,
+              "kind": "Decided by",
+              "tag": "NDI reads by dataset, with units as filters",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [NDI reads by dataset"
             },
             {
               "document": "did_v2_image_model_plan.md",
