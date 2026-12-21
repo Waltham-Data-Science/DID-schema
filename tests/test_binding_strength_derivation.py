@@ -415,7 +415,10 @@ def test_the_live_derivation_reports_its_denominator_first():
     # 85 -> 87 on 2026-12-18 (Jess Haley [alternatives are ranked
     # relations]): relation_bindings 36 -> 38, `alternative for` EMPTY:0000593
     # and `excluded from` EMPTY:0000594.
-    assert total == 87, f'registry row count moved: {total}'
+    # 87 -> 88 on 2026-12-22 (Jess Haley [anti-aliased decimation is a
+    # reduction]): unit_bindings 5 -> 6, Filter Cutoff Frequency NCIT:C94895
+    # (hertz, kilohertz), a pyramid level's anti-alias cutoff condition.
+    assert total == 88, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
