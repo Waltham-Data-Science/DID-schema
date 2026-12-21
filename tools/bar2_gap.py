@@ -134,6 +134,11 @@ the corpus from DONE. A class a decision DISSOLVES (the ledger's
 `no_target_reason` "dissolved" with its `no_target_signoff`, e.g. syncgraph
 under [rig v1 ids by own file; syncgraph rebuilt]) is at its decided shape.
 A corpus whose GENERIC MIGRATION is NOT DONE is not DONE at decided shape.
+The check counts DOCUMENTS, each once: `final_v1.class_rows` lists a document
+under every row it cites, so a class's count is the census's `class_counts`
+or, in a census written before it, is derived without summing a document
+twice (final_v1_documents_by_class; JH's 2078 distance_metadata, listed under
+two rows, read 4156 in DID-matlab run 50732876422).
 
 WHY CARRIED AND BATCH_PASS EXIST (2026-12-08). Until then the verdict was read
 from the ledger's per-document migrator emission alone. A class the migrator
@@ -1008,6 +1013,16 @@ def merge_reports(reps, paths=None):
             "v1_stamped": sum(f.get("v1_stamped") or 0 for f in fvs),
             "class_rows": [{"class": c, "row": r, "count": n}
                            for (c, r), n in sorted(fcr.items())]}
+        # documents per class (each once): summed only when every shard gives
+        # them; a shard is a disjoint set of documents, so the sum is distinct
+        if all("class_counts" in f for f in fvs):
+            fcc = {}
+            for f in fvs:
+                for e in _entries(f.get("class_counts")):
+                    c = e.get("class") or ""
+                    fcc[c] = fcc.get(c, 0) + (e.get("count") or 0)
+            out["final_v1"]["class_counts"] = [
+                {"class": c, "count": n} for c, n in sorted(fcc.items())]
     unes = [rep.get("unnamed_entity_carry") for rep in reps]
     if any(isinstance(u, dict) for u in unes):
         out["unnamed_entity_carry"] = {
@@ -1089,6 +1104,78 @@ def _awaited(detail):
     return m.group(1) if m else "?"
 
 
+def final_v1_documents_by_class(fv, rep):
+    """({normalised class: documents}, {class: (lo, hi)}) from a measured
+    `final_v1` census: how many final v1-stamped DOCUMENTS each class holds,
+    each document once.
+
+    WHY (corpus round 2026-12-21, DID-matlab run 50732876422). `class_rows`
+    lists a document under every carry row it cites, so it is not a document
+    count: JH's 2078 distance_metadata were listed under carry-147 and
+    carry-063, the sum read 4156, and the corpus read V1_UNACCOUNTED (67994
+    stamped, 70072 attributed) although its documents reconcile.
+
+    Read, in order:
+      * `class_counts` {class, count} (DID-matlab finalCarryCensus: each
+        carried document once under its class), when the census gives it;
+      * otherwise (a census written before class_counts), per v1 class as the
+        report spells it: a class under one row has that row's count. A class
+        under several rows holds at least its largest row's count and at most
+        the smaller of the rows' sum and the class's source documents (a
+        carried document is one of its class's sources). Every document of
+        `v1_stamped` has one class and is listed under it at least once, so
+        the classes' documents sum to `v1_stamped`: when one class is left
+        open, or the open classes' bounds all meet that sum at one end, the
+        counts follow. A class still open is returned in the second map with
+        its bounds and counted at the upper bound; final_v1_of names it a
+        problem (NOT MEASURED, never a guess)."""
+    if "class_counts" in fv:
+        out = {}
+        for e in _entries(fv.get("class_counts")):
+            k = norm(e.get("class") or "")
+            out[k] = out.get(k, 0) + (e.get("count") or 0)
+        return out, {}
+    per = {}
+    for e in _entries(fv.get("class_rows")):
+        per.setdefault(e.get("class") or "", []).append(e.get("count") or 0)
+    sources = {}
+    for k, v in ((rep.get("source_census") or {}).get("by_class") or {}).items():
+        n = v.get("total_docs", v.get("count")) if isinstance(v, dict) else v
+        if isinstance(n, (int, float)) and not isinstance(n, bool):
+            sources[norm(k)] = sources.get(norm(k), 0) + n
+    exact, open_ = {}, {}
+    for c, counts in per.items():
+        lo, hi = max(counts), sum(counts)
+        if len(counts) > 1 and norm(c) in sources:
+            hi = max(lo, min(hi, sources[norm(c)]))
+        if lo == hi:
+            exact[c] = lo
+        else:
+            open_[c] = (lo, hi)
+    stamped = fv.get("v1_stamped")
+    if open_ and isinstance(stamped, (int, float)) and not isinstance(stamped, bool):
+        left = stamped - sum(exact.values())
+        los = sum(lo for lo, _ in open_.values())
+        his = sum(hi for _, hi in open_.values())
+        if len(open_) == 1:
+            (c, (lo, hi)), = open_.items()
+            if lo <= left <= hi:
+                exact[c] = left
+                open_ = {}
+        elif left == los:
+            exact.update({c: lo for c, (lo, _) in open_.items()})
+            open_ = {}
+        elif left == his:
+            exact.update({c: hi for c, (_, hi) in open_.items()})
+            open_ = {}
+    out = {}
+    for c, n in exact.items():
+        out[norm(c)] = out.get(norm(c), 0) + n
+    for c, (_, hi) in open_.items():
+        out[norm(c)] = out.get(norm(c), 0) + hi
+    return out, open_
+
+
 UNCLASSED = "(class not in the report)"
 FINAL_V1_LABEL = "(final v1-stamped documents)"
 
@@ -1137,7 +1224,12 @@ def final_v1_of(rep):
     if isinstance(fv, dict) and fv.get("measured") is True:
         source = "final_v1 (every final document stamped v1, by class and carry row)"
         crows = class_rows_of(fv) or {}
-        carried = {c: sum(r.values()) for c, r in crows.items()}
+        carried, unsure = final_v1_documents_by_class(fv, rep)
+        for c, (lo, hi) in sorted(unsure.items()):
+            problems.append(
+                f"{c}: its documents cite more than one carry row and the report "
+                f"counts them per row (final_v1 has no class_counts): between "
+                f"{lo} and {hi} distinct document(s), NOT MEASURED")
         stamped = fv.get("v1_stamped")
         if isinstance(stamped, (int, float)) and not isinstance(stamped, bool):
             if final_total is None:

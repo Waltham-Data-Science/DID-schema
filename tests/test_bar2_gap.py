@@ -925,6 +925,92 @@ def test_shards_sum_the_final_v1_census():
     assert "session_orphans" not in m2 and "final_v1" not in m2
 
 
+# A document citing two carry rows is listed under each in class_rows; it is
+# one document (DID-matlab run 50732876422: JH's 2078 distance_metadata, listed
+# under carry-147 and carry-063, read "4156 of 2078 carried" and the corpus
+# V1_UNACCOUNTED, 67994 stamped vs 70072 attributed).
+
+def _two_row_census(with_counts):
+    fv = {"measured": True, "v1_stamped": 3, "with_a_row": 3, "with_no_row": 0,
+          "class_rows": [{"class": "stimulus_bath", "row": "carry-155", "count": 2},
+                         {"class": "stimulus_bath", "row": "carry-180", "count": 2},
+                         {"class": "subject", "row": "carry-022", "count": 1}]}
+    if with_counts:
+        fv["class_counts"] = [{"class": "stimulus_bath", "count": 2},
+                              {"class": "subject", "count": 1}]
+    return fv
+
+
+def test_a_document_with_two_carry_rows_is_counted_once():
+    # two baths, each with a carry-155 and a carry-180 note
+    rep = _carry_report(census={"stimulus_bath": 4, "subject": 2}, final=3,
+                        final_v1=_two_row_census(True))
+    fin = B.final_v1_of(rep)
+    assert fin["carried"] == {"stimulusbath": 2, "subject": 1}
+    assert fin["attributed"] == 3 and fin["problems"] == []
+    # the per-row listing is kept for the verdict's row accounting
+    assert fin["class_rows"]["stimulusbath"] == {"carry-155": 2, "carry-180": 2}
+
+
+def test_a_census_before_class_counts_reconciles_on_documents():
+    # no class_counts: the two baths (2 to 4 by their rows) are the documents
+    # v1_stamped leaves once the subject's 1 is counted
+    rep = _carry_report(census={"stimulus_bath": 4, "subject": 2}, final=3,
+                        final_v1=_two_row_census(False))
+    fin = B.final_v1_of(rep)
+    assert fin["carried"] == {"stimulusbath": 2, "subject": 1}
+    assert fin["problems"] == []
+    # bounded by the class's sources: 2 distance_metadata under two rows of 2
+    fv = {"measured": True, "v1_stamped": 2,
+          "class_rows": [{"class": "distance_metadata", "row": "carry-063", "count": 2},
+                         {"class": "distance_metadata", "row": "carry-147", "count": 2}]}
+    rep2 = _carry_report(census={"distance_metadata": 2}, final=2, final_v1=fv)
+    assert B.final_v1_of(rep2)["carried"] == {"distancemetadata": 2}
+    assert B.final_v1_of(rep2)["problems"] == []
+
+
+def test_a_census_before_class_counts_that_cannot_be_split_is_not_measured():
+    # two classes each under two rows, and v1_stamped meets neither end
+    fv = {"measured": True, "v1_stamped": 5,
+          "class_rows": [{"class": "a_class", "row": "carry-001", "count": 2},
+                         {"class": "a_class", "row": "carry-002", "count": 2},
+                         {"class": "b_class", "row": "carry-001", "count": 2},
+                         {"class": "b_class", "row": "carry-002", "count": 2}]}
+    rep = _carry_report(census={"a_class": 4, "b_class": 4}, final=5, final_v1=fv)
+    fin = B.final_v1_of(rep)
+    assert any("between 2 and 4 distinct document(s), NOT MEASURED" in p
+               for p in fin["problems"])
+
+
+def test_the_done_report_counts_a_two_row_document_once(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["entity"]) | {"v1_class": "subject"},
+                             _row("yes", decided=["entity"]) | {"v1_class": "stimulus_bath"}])
+    rep = _carry_report(census={"stimulus_bath": 2, "subject": 2}, final=3,
+                        final_v1=_two_row_census(True))
+    (tmp_path / "Q-summary.json").write_text(json.dumps(rep))
+    B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert "3 final v1-stamped document(s); 3 attributed" in out
+    assert "V1_UNACCOUNTED" not in out
+    assert "2 of 2 carried unchanged as v1" in out and "4 of 2" not in out
+
+
+def test_shards_sum_the_final_v1_class_counts():
+    def fv(n):
+        return {"measured": True, "v1_stamped": n,
+                "class_rows": [{"class": "stimulus_bath", "row": "carry-155", "count": n},
+                               {"class": "stimulus_bath", "row": "carry-180", "count": n}],
+                "class_counts": {"class": "stimulus_bath", "count": n}}
+    a = _carry_report(final=2, final_v1=fv(2))
+    b = _carry_report(final=3, final_v1=fv(3))
+    m = B.merge_reports([a, b])
+    assert m["final_v1"]["class_counts"] == [{"class": "stimulus_bath", "count": 5}]
+    assert B.final_v1_of(m)["carried"] == {"stimulusbath": 5}
+    # a shard without class_counts leaves them out of the merge
+    del b["final_v1"]["class_counts"]
+    assert "class_counts" not in B.merge_reports([a, b])["final_v1"]
+
+
 def test_a_dissolved_class_is_at_its_decided_shape():
     # [rig v1 ids by own file; syncgraph rebuilt] (2): no target, by decision,
     # recorded on the ledger row (tools/coverage.py NO_TARGET_BY_DECISION)
