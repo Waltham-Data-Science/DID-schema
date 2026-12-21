@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-19T23:34:00Z",
+    "fetched_at": "2026-12-21T01:28:12Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -87,16 +87,16 @@
         },
         "vh-lab/did-matlab#706": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-21T00:07:21Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Gate session orphans in corpus runs; place an unlabelled unit in its probe's sessions"
         },
         "vh-lab/did-matlab#707": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-20T03:07:23Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "A clock fact has one home: no clock_alignment for shared-file pairs; NDI reads measured ones"
         },
         "vh-lab/ndi-matlab#1018": {
@@ -505,6 +505,13 @@
             "state_reason": "completed",
             "title": "Build [statements have a display name]"
         },
+        "waltham-data-science/did-schema#602": {
+            "author": "jesshaley",
+            "closed_at": null,
+            "state": "open",
+            "state_reason": null,
+            "title": "Unit conversions: the registry's canonical_unit/factor are unread, and percent needs a rule per value kind"
+        },
         "waltham-data-science/did-schema#604": {
             "author": "jesshaley",
             "closed_at": null,
@@ -521,9 +528,9 @@
         },
         "waltham-data-science/did-schema#612": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-20T01:07:49Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Gate chain runs the viewer sync before check_web_assets_fresh"
         },
         "waltham-data-science/did-schema#89": {
