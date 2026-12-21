@@ -8589,7 +8589,9 @@
             },
             "factor": 1,
             "equivalent": [],
-            "synonyms": []
+            "synonyms": [
+                "mol"
+            ]
         },
         {
             "name": "decibel",
@@ -12628,8 +12630,8 @@
             "obsolete": false,
             "number_unit": false,
             "canonical_unit": {
-                "node": "UO:0000191",
-                "name": "fraction"
+                "node": "om:one",
+                "name": "one"
             },
             "factor": 1,
             "equivalent": [],
@@ -15630,7 +15632,9 @@
             },
             "factor": 1e-06,
             "equivalent": [],
-            "synonyms": []
+            "synonyms": [
+                "mg/kg"
+            ]
         },
         {
             "name": "pAAV-hSyn-hChR2(H134R)-EYFP",
@@ -18243,6 +18247,252 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "cubic metre per kilogram",
+            "node": "om:cubicMetrePerKilogram",
+            "definition": "Cubic metre per kilogram is a unit of specific volume defined as cubic metre divided by kilogram. (OM; one cubic metre per kilogram is one litre per gram)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass.liters_per_gram (canonical unit))",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:cubicMetrePerKilogram",
+                "name": "cubic metre per kilogram"
+            },
+            "factor": 1,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "Mole per Gram",
+            "node": "NCIT:C68893",
+            "definition": "A unit of amount of substance content (molality unit) defined as one mole of solute per one gram of solvent.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass.moles_per_gram (canonical unit))",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "NCIT:C68893",
+                "name": "Mole per Gram"
+            },
+            "factor": 1,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "gram per kilogram",
+            "node": "om:gramPerKilogram",
+            "definition": "A unit of a mass fraction expressed as a number of grams of substance per kilogram of mixture; also a dose unit, grams per kilogram of body mass. (NCIT:C69104; OM gives no definition)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:gramPerGram",
+                "name": "gram per gram"
+            },
+            "factor": 0.001,
+            "equivalent": [],
+            "synonyms": [
+                "g/kg"
+            ]
+        },
+        {
+            "name": "Microgram per Kilogram",
+            "node": "NCIT:C67396",
+            "definition": "A unit of a mass fraction expressed as a number of micrograms of substance per kilogram of mixture. The unit is also used as a dose calculation unit.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:gramPerGram",
+                "name": "gram per gram"
+            },
+            "factor": 1e-09,
+            "equivalent": [],
+            "synonyms": [
+                "ug/kg",
+                "µg/kg"
+            ]
+        },
+        {
+            "name": "Nanogram per Kilogram",
+            "node": "NCIT:C67429",
+            "definition": "A unit of mass fraction expressed as a number of nanograms of a substance per kilogram of the mixture. The unit is also used as a dose calculation unit.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:gramPerGram",
+                "name": "gram per gram"
+            },
+            "factor": 1e-12,
+            "equivalent": [],
+            "synonyms": [
+                "ng/kg"
+            ]
+        },
+        {
+            "name": "milliliter per kilogram",
+            "node": "UO:0000198",
+            "definition": "A specific volume unit which is equal to a thousandth of a liter per kilogram or 10^[-3] l/kg. (UO; one millilitre per kilogram is one microlitre per gram)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:cubicMetrePerKilogram",
+                "name": "cubic metre per kilogram"
+            },
+            "factor": 1e-06,
+            "equivalent": [],
+            "synonyms": [
+                "mL/kg",
+                "uL/g"
+            ]
+        },
+        {
+            "name": "microliter per kilogram",
+            "node": "UO:0000199",
+            "definition": "A specific volume unit which is equal to one millionth of a liter per kilogram or 10^[-6] l/kg.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:cubicMetrePerKilogram",
+                "name": "cubic metre per kilogram"
+            },
+            "factor": 1e-09,
+            "equivalent": [],
+            "synonyms": [
+                "uL/kg"
+            ]
+        },
+        {
+            "name": "mole per kilogram",
+            "node": "om:molePerKilogram",
+            "definition": "A unit amount of substance content (molality unit) defined as one mole of solute per one kilogram of solvent. (NCIT:C68740; OM gives no definition)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "NCIT:C68893",
+                "name": "Mole per Gram"
+            },
+            "factor": 0.001,
+            "equivalent": [],
+            "synonyms": [
+                "mol/kg"
+            ]
+        },
+        {
+            "name": "Millimole per Kilogram",
+            "node": "NCIT:C68892",
+            "definition": "A unit of amount of substance content (molality unit) defined as one thousandth of mole (10E-3 mole) of solute per one kilogram of solvent.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.amount_per_body_mass)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "NCIT:C68893",
+                "name": "Mole per Gram"
+            },
+            "factor": 1e-06,
+            "equivalent": [],
+            "synonyms": [
+                "mmol/kg"
+            ]
+        },
+        {
+            "name": "millimole",
+            "node": "om:millimole",
+            "definition": "A substance unit equal to a thousandth of a mol or 10^[-3] mol. (UO:0000040; OM gives no definition)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.substance_amount)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:mole",
+                "name": "mole"
+            },
+            "factor": 0.001,
+            "equivalent": [],
+            "synonyms": [
+                "mmol"
+            ]
+        },
+        {
+            "name": "micromole",
+            "node": "om:micromole",
+            "definition": "A substance unit equal to a millionth of a mol or 10^[-6] mol. (UO:0000039; OM gives no definition)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.substance_amount)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:mole",
+                "name": "mole"
+            },
+            "factor": 1e-06,
+            "equivalent": [],
+            "synonyms": [
+                "umol",
+                "µmol"
+            ]
+        },
+        {
+            "name": "nanomole",
+            "node": "om:nanomole",
+            "definition": "A substance unit equal to one thousandth of one millionth of a mole or 10^[-9] mol. (UO:0000041; OM gives no definition)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.substance_amount)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:mole",
+                "name": "mole"
+            },
+            "factor": 1e-09,
+            "equivalent": [],
+            "synonyms": [
+                "nmol"
+            ]
+        },
+        {
+            "name": "picomole",
+            "node": "om:picomole",
+            "definition": "A substance unit equal to 10^[-12] mol. (UO:0000042; OM gives no definition)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-21 [dose units are registered], did_v2_go_forward_class_audit.md: a dose unit DID-matlab jDoseValue converts; node chosen by the builder in T19 order (OM, then UO, then another existing ontology), for review",
+            "first_used_in": "DID-matlab +migrators_j/private/jDoseValue.m (dose.value.substance_amount)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": {
+                "node": "om:mole",
+                "name": "mole"
+            },
+            "factor": 1e-12,
+            "equivalent": [],
+            "synonyms": [
+                "pmol"
+            ]
         }
     ]
 }
