@@ -72,6 +72,10 @@
                             "name": "participates in"
                         },
                         {
+                            "node": "RO:0000057",
+                            "name": "has participant"
+                        },
+                        {
                             "node": "RO:0001025",
                             "name": "located in"
                         },

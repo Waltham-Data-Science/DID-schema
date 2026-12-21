@@ -18492,6 +18492,20 @@
       ]
     },
     {
+      "name": "has participant",
+      "node": "RO:0000057",
+      "definition": "a relation between a process and a continuant, in which the continuant is somehow involved in the process",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [time places statements, participation places entities], did_v2_go_forward_class_audit.md: a study's \"has participant\", from the Study entity to each of its subjects",
+      "first_used_in": "did-schema binding_registry_meta relation_bindings (has participant: Study -> organism or cell culture)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
       "name": "Sum",
       "node": "NCIT:C25697",
       "definition": "The final aggregate amount.",

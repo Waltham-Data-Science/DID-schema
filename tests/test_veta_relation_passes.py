@@ -91,14 +91,53 @@ def test_subjects_and_rigs_participate_in_their_sessions():
     and [every rig states its session] (did_v2_go_forward_class_audit.md):
     one bound relation, "participates in" (RO:0000056), from a subject (an
     organism or a cell culture) or a rig (a device) to the Session entity;
-    it passes nothing."""
+    it passes nothing.
+
+    Widened by Jess Haley, 2026-12-22 [time places statements, participation
+    places entities] (did_v2_go_forward_class_audit.md): "`participates in` a
+    session or an epoch, for any entity", so the child is any entity and the
+    parent a Session or a recording epoch (it was organism, cell culture or
+    device -> Session)."""
     r = _row("RO:0000056")
     assert r["relation"]["name"] == "participates in"
     assert r["class"] == "directed_relation"
-    assert set(r["child_types"]) == {"organism", "cell culture", "device"}
-    assert r["parent_types"] == ["Session"]
+    assert r["child_types"] == ["entity"]
+    assert set(r["parent_types"]) == {"Session", "recording epoch"}
     assert r["passes"] == "nothing"
     assert r["timed"] is False
+    assert r["places_child_in_parent_sessions"] is False
+
+
+def test_a_study_names_its_subjects_by_has_participant():
+    """Jess Haley, 2026-12-22 [the four experimental units] and [time places
+    statements, participation places entities]
+    (did_v2_go_forward_class_audit.md): a study "links to its sessions and
+    subjects by relations, and holds no membership itself", and an entity is
+    in a unit when a relation states it, "a study's 'has participant'". One
+    bound relation, "has participant" (RO:0000057), from the Study entity to
+    a subject; it passes nothing and places the study in no session (the
+    study holds no membership; membership passes upward only)."""
+    r = _row("RO:0000057")
+    assert r["relation"]["name"] == "has participant"
+    assert r["class"] == "directed_relation"
+    assert r["child_types"] == ["Study"]
+    assert set(r["parent_types"]) == {"organism", "cell culture"}
+    assert r["passes"] == "nothing"
+    assert r["timed"] is False
+    assert r["places_child_in_parent_sessions"] is False
+    # a session is part of a study by the existing `isPartOf` row
+    inc = _row("schema:isPartOf")
+    assert "Session" in inc["child_types"] and "Study" in inc["parent_types"]
+
+
+def test_the_containment_rows_pass_membership():
+    """Jess Haley, 2026-12-22 [time places statements, participation places
+    entities]: "containment passes along where the relation's binding says
+    so". The binding that says so is the `places_child_in_parent_sessions`
+    column ([session placement is its own column]); `part of` and `located
+    in` say yes."""
+    for node in ("BFO:0000050", "RO:0001025"):
+        assert _row(node)["places_child_in_parent_sessions"] is True, node
 
 
 def test_session_membership_is_stated_not_stored():
