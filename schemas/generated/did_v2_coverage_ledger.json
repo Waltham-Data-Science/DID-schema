@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1476,
+          "accepted_lines": 1481,
           "accepted_lines_by_kind": {
-            "Decided by": 1356,
+            "Decided by": 1361,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10444,6 +10444,46 @@
               "tag": "a retraction lists its dependents",
               "date": "2026-12-20",
               "anchor": "Decided by Jess Haley, 2026-12-20 [a retraction lists its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3382,
+              "kind": "Decided by",
+              "tag": "pyramids are a data-body option",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [pyramids are a data-body"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3384,
+              "kind": "Decided by",
+              "tag": "units convert through the registry",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [units convert through"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3386,
+              "kind": "Decided by",
+              "tag": "one contribution workflow for terms and bindings",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [one contribution"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3388,
+              "kind": "Decided by",
+              "tag": "dataset-level entities are keyed by dataset",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [dataset-level entities"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3390,
+              "kind": "Decided by",
+              "tag": "order is never part of a relation key",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [order is never part of a"
             },
             {
               "document": "did_v2_image_model_plan.md",
