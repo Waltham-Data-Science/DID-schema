@@ -6,8 +6,9 @@
     "batch_pass": {
       "measured": true,
       "why": null,
-      "chain_size": 11,
+      "chain_size": 12,
       "declared": [
+        "carryUnnamedEntities",
         "consumeImageLabels",
         "epochMint",
         "foldGenericFiles",
@@ -299,7 +300,8 @@
         {
           "v1_class": "syncrule_mapping",
           "passes": [
-            "epochMint"
+            "epochMint",
+            "resolveClockAlignment"
           ]
         },
         {
@@ -378,7 +380,8 @@
         {
           "v1_class": "syncrule_mapping",
           "passes": [
-            "epochMint"
+            "epochMint",
+            "resolveClockAlignment"
           ]
         },
         {
@@ -454,8 +457,8 @@
       "by_stage_reached": {
         "0": 20,
         "1": 18,
-        "2": 16,
-        "3": 68,
+        "2": 15,
+        "3": 69,
         "4": 0
       },
       "reached_with_an_n_a_in_the_chain": [
@@ -476,8 +479,8 @@
         },
         "3": {
           "not measured": 28,
-          "yes": 64,
-          "no": 18,
+          "yes": 65,
+          "no": 17,
           "n/a": 12
         },
         "4": {
@@ -487,7 +490,7 @@
       "per_stage_satisfied_independently": {
         "1": 102,
         "2": 82,
-        "3": 64,
+        "3": 65,
         "4": 0
       },
       "capped": {
@@ -500,8 +503,8 @@
         "highest_rung_satisfied_independently_histogram": {
           "0": 18,
           "1": 22,
-          "2": 18,
-          "3": 64,
+          "2": 17,
+          "3": 65,
           "4": 0
         },
         "genuinely_untouched": 10,
@@ -788,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1476,
+          "accepted_lines": 1501,
           "accepted_lines_by_kind": {
-            "Decided by": 1356,
+            "Decided by": 1381,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10443,6 +10446,206 @@
               "anchor": "Decided by Jess Haley, 2026-12-20 [a retraction lists its"
             },
             {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3382,
+              "kind": "Decided by",
+              "tag": "every write records its provenance",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [every write records its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3384,
+              "kind": "Decided by",
+              "tag": "order is part of a relation key only where the child may repeat",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [order is part of a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3386,
+              "kind": "Decided by",
+              "tag": "a row attaches a file with an @file column",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a row attaches a file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3388,
+              "kind": "Decided by",
+              "tag": "pyramids are a data-body option",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [pyramids are a data-body"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3390,
+              "kind": "Decided by",
+              "tag": "units convert through the registry",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [units convert through"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3392,
+              "kind": "Decided by",
+              "tag": "one contribution workflow for terms and bindings",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [one contribution"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3394,
+              "kind": "Decided by",
+              "tag": "dataset-level entities are keyed by dataset",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [dataset-level entities"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3396,
+              "kind": "Decided by",
+              "tag": "order is never part of a relation key",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [order is never part of a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3398,
+              "kind": "Decided by",
+              "tag": "decided shape waits for generic migration",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [decided shape waits for"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3400,
+              "kind": "Decided by",
+              "tag": "dose units are registered",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [dose units are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3402,
+              "kind": "Decided by",
+              "tag": "an assertion about a dataset-level entity is dataset-level",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [an assertion about a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3404,
+              "kind": "Decided by",
+              "tag": "a listed staged term passes",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a listed staged term"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3406,
+              "kind": "Decided by",
+              "tag": "any field can take a suggested term",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [any field can take a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3408,
+              "kind": "Decided by",
+              "tag": "staging an exact match is refused",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [staging an exact match"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3410,
+              "kind": "Decided by",
+              "tag": "an unused staged term is not submitted",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [an unused staged term is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3412,
+              "kind": "Decided by",
+              "tag": "a staged variable stages its binding",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a staged variable stages"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3414,
+              "kind": "Decided by",
+              "tag": "bindings can be staged",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [bindings can be staged]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3417,
+              "kind": "Decided by",
+              "tag": "adding a value to a fixed list is a widening",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [adding a value to a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3419,
+              "kind": "Decided by",
+              "tag": "every staged variable stages its binding",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [every staged variable"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3421,
+              "kind": "Decided by",
+              "tag": "a refusal hints at its kind",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a refusal hints at its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3423,
+              "kind": "Decided by",
+              "tag": "the writer checks every row against its binding",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [the writer checks every"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3425,
+              "kind": "Decided by",
+              "tag": "only Jess Haley accepts terms into the registry",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [only Jess Haley accepts"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3427,
+              "kind": "Decided by",
+              "tag": "term suggestions go through NDI Cloud",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [term suggestions go"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3429,
+              "kind": "Decided by",
+              "tag": "the ontology releases from V2 until V2 merges",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [the ontology releases"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3431,
+              "kind": "Decided by",
+              "tag": "an unsupported ontology files a lookup issue",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [an unsupported ontology"
+            },
+            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -12292,7 +12495,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -12526,7 +12729,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -12538,7 +12741,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `document` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `document` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -12679,7 +12882,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `statement`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `statement`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -12970,7 +13173,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -13121,7 +13324,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + term`, `calculation + label`, `directed_relation`, `entity (dataset)` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + term`, `calculation + label`, `directed_relation`, `entity (dataset)` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -13841,7 +14044,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `opaque_body` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `opaque_body` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -14276,7 +14479,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + intensity`, `time_reference`, `sampled_body` are not all among what the migrator emits today (`time_reference`). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + intensity`, `time_reference`, `sampled_body` are not all among what the migrator emits today (`time_reference`). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -15212,7 +15415,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -15315,7 +15518,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -16034,7 +16237,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -16046,7 +16249,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `entity (subject)`, `directed_relation`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `entity (subject)`, `directed_relation`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -16202,7 +16405,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `time_reference` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `time_reference` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -17050,7 +17253,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + model_fit` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + model_fit` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -17884,7 +18087,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -18184,7 +18387,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -18287,7 +18490,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -18390,7 +18593,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -18665,7 +18868,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -19731,7 +19934,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -20005,7 +20208,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -20191,7 +20394,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation`, `opaque_body` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation`, `opaque_body` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -20798,7 +21001,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `entity (dataset)`, `entity (person)`, `entity (organization)`, `entity (funding)`, `entity (publication)`, `entity (web_resource)`, `directed_relation`, `entity (strain)`, `assertion + term`, `assertion + text` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `entity (dataset)`, `entity (person)`, `entity (organization)`, `entity (funding)`, `entity (publication)`, `entity (web_resource)`, `directed_relation`, `entity (strain)`, `assertion + term`, `assertion + text` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -21989,7 +22192,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -22281,7 +22484,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -23091,7 +23294,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + label`, `calculation + position`, `calculation + area`, `calculation + count`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + label`, `calculation + position`, `calculation + area`, `calculation + count`, `sampled_body` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -23232,7 +23435,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + count`, `sampled_body`, `coordinate_system`, `calculation + count`, `entity (software)` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + count`, `sampled_body`, `coordinate_system`, `calculation + count`, `entity (software)` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -23367,7 +23570,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + position`, `calculation + count` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + position`, `calculation + count` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -23500,7 +23703,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `sampled_body` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `sampled_body` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -23971,7 +24174,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -24232,7 +24435,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -25269,7 +25472,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -25421,7 +25624,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `item`, `manipulation + item` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `item`, `manipulation + item` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -25532,7 +25735,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -25796,7 +25999,7 @@
             "stage": 1,
             "name": "a migrator CONSUMES it",
             "state": "no",
-            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 11 batch post-pass(es) in the derived chain were read and none declares this class."
+            "why": "neither `build_state.has_per_class_migrator`, a `second_pass` entry, nor a batch post-pass declaring it. All 12 batch post-pass(es) in the derived chain were read and none declares this class."
           },
           {
             "stage": 2,
@@ -26756,7 +26959,8 @@
         "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [
-          "epochMint"
+          "epochMint",
+          "resolveClockAlignment"
         ],
         "batch_pass_emits": {},
         "batch_pass_emits_decided_targets": false,
@@ -27090,7 +27294,8 @@
         "chemical",
         "formulation",
         "manipulation + formulation",
-        "time_reference"
+        "time_reference",
+        "observation + term"
       ],
       "decided_targets": [
         "manipulation + temperature",
@@ -27124,7 +27329,7 @@
           "time_reference"
         ],
         "schema_targets_missing": [],
-        "migrator_emits_decided_targets": false,
+        "migrator_emits_decided_targets": true,
         "has_per_class_migrator": true,
         "batch_pass_consumers": [],
         "batch_pass_emits": {},
@@ -27196,10 +27401,10 @@
       "stage": {
         "unclassifiable": false,
         "unclassifiable_why": null,
-        "reached": 2,
-        "reached_name": "its decided target classes EXIST in the build",
-        "blocked_by": 3,
-        "blocked_by_state": "no",
+        "reached": 3,
+        "reached_name": "the migrator emits THE DECIDED targets",
+        "blocked_by": 4,
+        "blocked_by_state": "not measured",
         "ladder": [
           {
             "stage": 1,
@@ -27216,8 +27421,8 @@
           {
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
-            "state": "no",
-            "why": "the decided target(s) `manipulation + temperature`, `manipulation + dose`, `formulation`, `chemical`, `manipulation + term`, `manipulation + formulation`, `observation + term`, `time_reference` are not all among what the migrator emits today (`manipulation + temperature`, `manipulation + dose`, `manipulation + term`, `chemical`, `formulation`, `manipulation + formulation`, `time_reference`). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "state": "yes",
+            "why": "`build_state.migrator_emits_decided_targets` -- every decided target class is among the classes the generated target map records this migrator emitting"
           },
           {
             "stage": 4,
@@ -27227,7 +27432,7 @@
           }
         ],
         "anomalies": [],
-        "highest_rung_satisfied_independently": 2,
+        "highest_rung_satisfied_independently": 3,
         "capped": false,
         "nothing_built": false,
         "nothing_satisfied": false,
@@ -27777,7 +27982,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `observation + time` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `observation + time` are not all among what the migrator emits today (nothing), nor among what any batch post-pass declares it emits. 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,
@@ -28326,7 +28531,7 @@
             "stage": 3,
             "name": "the migrator emits THE DECIDED targets",
             "state": "no",
-            "why": "the decided target(s) `calculation + model_fit` are not all among what the migrator emits today (nothing). 1 of 96 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
+            "why": "the decided target(s) `calculation + model_fit` are not all among what the migrator emits today (nothing). 1 of 95 shared helper(s) declare; 18 MINT a document while declaring nothing (jBareDataset, jClockAlignmentBodies, jDoseBodies, jEntity, jEntityRelation, jFrequencyFilter, jMembershipBodies, jMethodParameters, jMethodPipeline, jMethodSteps, jNgridBody, jParticipatesIn, jRigFormatAssertion, jSoftware, jSoftwareComponent, jSorterOutput, entityDoc, relationDoc), so a target emitted only by one of those is not measured here."
           },
           {
             "stage": 4,

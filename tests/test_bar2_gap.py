@@ -116,6 +116,12 @@ def _write(tmp, name, census, quar=0, orph=0, frag=0):
         "reference_integrity": {"orphan_count": orph}, "fragment_count": frag,
         "source_census": {"total": sum(census.values()),
                           "by_class": {k: {"total_docs": v} for k, v in census.items()}},
+        # the final v1-stamped count a DID-matlab corpus report gives
+        # (did2.database.sessionOrphans); these synthetic corpora carry none
+        "session_orphans": {"v1_not_checked": 0},
+        # every current DID-matlab report states its layout; a clean
+        # synthetic corpus is flat, so its generic migration is not NOT DONE
+        "layout": "flat",
     }
     p = Path(tmp) / f"{name}-summary.json"
     p.write_text(json.dumps(rep))
@@ -344,6 +350,7 @@ def _write_shard(tmp, i, n, census, layout="flat", rt=None, name="Sh"):
         "source_census": {"total": sum(census.values()),
                           "by_class": {k: {"total_docs": v} for k, v in census.items()}},
         "sample": {"corpus": name, "shard_index": i, "shard_count": n},
+        "session_orphans": {"v1_not_checked": 0},
     }
     if layout is not None:
         rep["layout"] = layout
@@ -799,3 +806,157 @@ def test_the_awaited_map_is_read_without_the_row_count():
                       "the other 8: AT_DECIDED") == "the Dab map"
     assert B._awaited("635 of 635 carried as v1, awaiting the Dab map: settled by the "
                       "map") == "the Dab map"
+
+
+# ---- every final v1-stamped document, by class and carry row (2026-12-21) ----
+# Corpus round 2026-12-21 (DID-matlab run 50704017720): the carried count was
+# pass 1's `stored_as_v1_by_class` alone, so Dab's 1605 stimulus_baths (carried
+# by the bath pass and the bath fold) and the carry-206 unnamed entities (1 in
+# 20211116, 2 in PRED) were not seen.
+
+def _carry_report(name="Q", census=None, stored=None, notes=None, class_rows=None,
+                  final=None, unnamed=None, not_migrated=None, final_v1=None):
+    census = census or {"stimulus_bath": 4, "subject": 2}
+    rep = {
+        "corpus": name, "quarantine_count": 0, "fragment_count": 0,
+        "reference_integrity": {"orphan_count": 0}, "layout": "flat",
+        "source_census": {"total": sum(census.values()),
+                          "by_class": {k: {"total_docs": v} for k, v in census.items()}},
+        "whole_batch_round_trip": {"stored_as_v1_by_class": stored or {},
+                                   "not_migrated_by_decision_by_class": not_migrated or {}},
+        "carried_as_v1": {"by_class": notes or {},
+                          "register_rows": sorted({e["row"] for e in class_rows or []}),
+                          "class_rows": class_rows or []},
+    }
+    if final is not None:
+        rep["session_orphans"] = {"v1_not_checked": final}
+    if unnamed is not None:
+        rep["unnamed_entity_carry"] = {"v1_sources_carried": unnamed, "carry_row": "carry-206"}
+    if final_v1 is not None:
+        rep["final_v1"] = final_v1
+    return rep
+
+
+def test_a_class_carried_after_pass_1_is_counted():
+    # Dab: 0 baths stored in pass 1, 4 carried later, each with a note
+    rep = _carry_report(stored={}, notes={"stimulus_bath": 4},
+                        class_rows=[{"class": "stimulus_bath", "row": "carry-157", "count": 4}],
+                        final=4)
+    fin = B.final_v1_of(rep)
+    assert fin["carried"] == {"stimulusbath": 4}
+    assert fin["problems"] == []
+    carried, _, rows, crows = B.corpus_counts(rep)
+    assert carried["stimulusbath"] == 4 and "carry-157" in rows
+    assert crows["stimulusbath"] == {"carry-157": 4}
+
+
+def test_notes_on_documents_a_decision_did_not_migrate_are_not_carries():
+    # B: 2484 carry-036 notes stay on syncrule_mappings the clock pass drops
+    rep = _carry_report(census={"syncrule_mapping": 5}, stored={},
+                        notes={"syncrule_mapping": 5},
+                        class_rows=[{"class": "syncrule_mapping", "row": "carry-036", "count": 5}],
+                        not_migrated={"syncrule_mapping": 5}, final=0)
+    fin = B.final_v1_of(rep)
+    assert fin["carried"].get("syncrulemapping", 0) == 0 and fin["problems"] == []
+
+
+def test_unnamed_entity_carries_are_counted_and_keep_a_corpus_not_done(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["entity"]) | {"v1_class": "subject"}])
+    rep = _carry_report(census={"subject": 2}, final=1, unnamed=1)
+    (tmp_path / "Q-summary.json").write_text(json.dumps(rep))
+    rc = B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "1 final v1-stamped document(s); 1 attributed (1 under carry-206" in out
+    assert "CARRIED     (class not in the report)" in out
+    assert "(integrity + every class at decided shape): NOT DONE" in out
+
+
+def test_a_final_v1_count_the_census_does_not_reach_is_not_done(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["entity"]) | {"v1_class": "subject"}])
+    rep = _carry_report(census={"subject": 2}, final=3)
+    (tmp_path / "Q-summary.json").write_text(json.dumps(rep))
+    rc = B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "3 final document(s) stamped v1, 0 attributed to a class or a carry row" in out
+    assert "V1_UNACCOUNTED" in out
+
+
+def test_no_final_v1_count_is_not_measured_and_not_done():
+    rep = _carry_report(census={"subject": 2})
+    fin = B.final_v1_of(rep)
+    assert fin["final_total"] is None
+    assert any("NOT MEASURED" in p for p in fin["problems"])
+
+
+def test_the_final_v1_census_is_read_first():
+    fv = {"measured": True, "v1_stamped": 5,
+          "class_rows": [{"class": "stimulus_bath", "row": "carry-155", "count": 3},
+                         {"class": "probe", "row": "carry-206", "count": 2}]}
+    # pass 1's stored count is not read when the final census is there
+    rep = _carry_report(stored={"stimulus_bath": 9}, final=5, unnamed=2, final_v1=fv)
+    fin = B.final_v1_of(rep)
+    assert fin["carried"] == {"stimulusbath": 3, "probe": 2}
+    assert fin["unclassed"] == {} and fin["problems"] == []
+    rep["session_orphans"]["v1_not_checked"] = 6
+    assert any("final_v1 counts 5" in p for p in B.final_v1_of(rep)["problems"])
+    # a census that was not measured is not read
+    rep2 = _carry_report(stored={"stimulus_bath": 4}, final=4,
+                         final_v1={"measured": False, "v1_stamped": 0, "class_rows": []})
+    assert B.final_v1_of(rep2)["carried"] == {"stimulusbath": 4}
+
+
+def test_shards_sum_the_final_v1_census():
+    def fv(n):
+        return {"measured": True, "v1_stamped": n,
+                "class_rows": {"class": "stimulus_bath", "row": "carry-155", "count": n}}
+    a = _carry_report(final=2, final_v1=fv(2), unnamed=1)
+    b = _carry_report(final=3, final_v1=fv(3))
+    m = B.merge_reports([a, b])
+    assert m["session_orphans"] == {"v1_not_checked": 5}
+    assert m["final_v1"]["v1_stamped"] == 5
+    assert m["final_v1"]["class_rows"] == [{"class": "stimulus_bath", "row": "carry-155", "count": 5}]
+    assert m["unnamed_entity_carry"]["v1_sources_carried"] == 1
+    # a shard without the count leaves the corpus's not measured
+    del b["session_orphans"]
+    del b["final_v1"]
+    m2 = B.merge_reports([a, b])
+    assert "session_orphans" not in m2 and "final_v1" not in m2
+
+
+def test_a_dissolved_class_is_at_its_decided_shape():
+    # [rig v1 ids by own file; syncgraph rebuilt] (2): no target, by decision,
+    # recorded on the ledger row (tools/coverage.py NO_TARGET_BY_DECISION)
+    row = _row("n/a", target_source="decided") | {
+        "v1_class": "syncgraph", "no_target_reason": "dissolved",
+        "no_target_reason_label": "DISSOLVES -- no target class, and that is the signed answer",
+        "no_target_signoff": {"document": "did_v2_go_forward_class_audit.md",
+                              "signoff_fragment": "a v1 `syncgraph` keeps no id"}}
+    v, d = B.verdict_for("syncgraph", row)
+    assert v == "AT_DECIDED" and "keeps no id" in d
+    # with no sign-off the reason alone decides nothing
+    v, _ = B.verdict_for("syncgraph", row | {"no_target_signoff": None})
+    assert v == "UNDECIDED"
+    # an unrecorded no-target is still a gap
+    v, _ = B.verdict_for("x", row | {"no_target_reason": "unrecorded"})
+    assert v == "UNDECIDED"
+
+
+def test_the_committed_ledger_reads_syncgraph_as_decided():
+    ledger = B.load_ledger()
+    v, d = B.verdict_for("syncgraph", ledger["syncgraph"])
+    assert v == "AT_DECIDED", d
+
+
+def test_a_corpus_whose_generic_migration_is_not_done_is_not_done(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["subject"]) | {"v1_class": "subject"}])
+    p = _write(tmp_path, "G", {"subject": 3})
+    rep = json.loads(p.read_text())
+    rep.update(_rt(sources_ok=1))   # one source does not rebuild clean
+    p.write_text(json.dumps(rep))
+    rc = B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT DONE" in out
+    assert "but GENERIC MIGRATION is NOT DONE" in out
+    assert rc == 1
