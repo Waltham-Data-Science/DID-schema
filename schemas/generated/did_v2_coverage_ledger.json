@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1481,
+          "accepted_lines": 1484,
           "accepted_lines_by_kind": {
-            "Decided by": 1361,
+            "Decided by": 1364,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10449,13 +10449,37 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3382,
               "kind": "Decided by",
+              "tag": "every write records its provenance",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [every write records its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3384,
+              "kind": "Decided by",
+              "tag": "order is part of a relation key only where the child may repeat",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [order is part of a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3386,
+              "kind": "Decided by",
+              "tag": "a row attaches a file with an @file column",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a row attaches a file"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3388,
+              "kind": "Decided by",
               "tag": "pyramids are a data-body option",
               "date": "2026-12-21",
               "anchor": "Decided by Jess Haley, 2026-12-21 [pyramids are a data-body"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3384,
+              "line": 3390,
               "kind": "Decided by",
               "tag": "units convert through the registry",
               "date": "2026-12-21",
@@ -10463,7 +10487,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3386,
+              "line": 3392,
               "kind": "Decided by",
               "tag": "one contribution workflow for terms and bindings",
               "date": "2026-12-21",
@@ -10471,7 +10495,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3388,
+              "line": 3394,
               "kind": "Decided by",
               "tag": "dataset-level entities are keyed by dataset",
               "date": "2026-12-21",
@@ -10479,7 +10503,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3390,
+              "line": 3396,
               "kind": "Decided by",
               "tag": "order is never part of a relation key",
               "date": "2026-12-21",
