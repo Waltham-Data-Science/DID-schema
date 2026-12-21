@@ -340,7 +340,14 @@ class TestTheCommittedLedger(unittest.TestCase):
         # variable]; [labelled masks migrate; maps wait for the dataset map],
         # did_v2_go_forward_class_audit.md). It consumes ontologyLabel and
         # credits no rung; the row pins below are unchanged.
-        self.assertEqual(self.bp["chain_size"], 11)
+        # 12 since the sibling lock moved to DID-matlab fa729a9b (2026-12-21):
+        # carryUnnamedEntities joined the chain, run last in runCorpusDiscovery
+        # (DID-matlab aa6db4e0, PR #704, building [an unnamed probe stays
+        # carried as v1], Jess Haley, 2026-12-20,
+        # did_v2_go_forward_class_audit.md). It declares BATCH-PASS consumes
+        # and emits NONE, so it credits no rung; the row pins below are
+        # unchanged.
+        self.assertEqual(self.bp["chain_size"], 12)
 
     def test_the_rows_this_channel_moved_are_pinned(self):
         # PINNED BY NAME. rung 1: two rows a batch pass CONSUMES (epochid via

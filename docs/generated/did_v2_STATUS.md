@@ -46,20 +46,20 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: V_eta migrator packages read | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass`, `DID-matlab:convert` |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass` |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | `DID-matlab:convert` |
-| build: migrator files inspected | 600 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 259 |
+| build: migrator files inspected | 601 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 260 |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | 341 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 118992 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 57564 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 61428 |
+| build: migrator lines inspected | 120109 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 57633 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 62476 |
 | build: classes queried | 1 |
 | build: open classes MINTED as a document class | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
 | build: &nbsp;&nbsp;-- open classes minted in a batch post-pass (rows overlap) | 0 |
 | build: of those, discounted (decision retires the class) | 0 |
-| build: `document_class` writes whose class name is a VARIABLE | 18 |
-| build: &nbsp;&nbsp;-- of those, in a per-document migrator | 2 |
+| build: `document_class` writes whose class name is a VARIABLE | 19 |
+| build: &nbsp;&nbsp;-- of those, in a per-document migrator | 3 |
 | build: &nbsp;&nbsp;-- of those, in a batch post-pass | 16 |
 | corpus: `*-summary.json` reports read | 0 |
 | corpus: reports carrying an `unconverted_count` | 0 |
@@ -144,7 +144,7 @@ is a batch post-pass, `DID-matlab:migrators_j/fitcurve.m:139` is not.
 | 3 | `b.document_class.class_name = '<class>';` | 2 | 0 | 2 |
 | 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 96 | 59 | 37 |
 | 5 | a wrapper of idiom 4: `jStatement(preBody, '<class>', ...)` | 46 | 46 | 0 |
-| - | class name is a VARIABLE -- unresolved here | 18 | 2 | 16 |
+| - | class name is a VARIABLE -- unresolved here | 19 | 3 | 16 |
 
 **THE THREE IDIOMS ARE RE-MEASURED IN THE NEW ROOTS, NOT ASSUMED TO CARRY
 OVER.** The per-group columns are counted per file, so which idioms the
@@ -189,21 +189,22 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+entities/entityDoc.m:135` | `assertion + kind` |
 | `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208` | `CLASS;` |
 | `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241` | `CLASS` |
-| `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:114` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:115` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/image.m:61` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/imageStack.m:125` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/private/calcParts.m:168` | `v1Class` |
-| `DID-matlab:convert/+roundtrip/private/demoInverse.m:46` | `v1Class` |
+| `DID-matlab:convert/+roundtrip/private/demoInverse.m:47` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/methodDocParts.m:136` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/statedRigInverse.m:79` | `className` |
-| `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:214` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1664` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:2777` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1627` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:2740` | `entry.class` |
 | `DID-matlab:convert/resolveOpenmindsCitations.m:1157` | `assertion + yearKind` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
-| `DID-matlab:migrators_j/treatment.m:176` | `manipulation + kind` |
+| `DID-matlab:migrators_j/treatment.m:201` | `manipulation + kind` |
+| `DID-matlab:migrators_j/treatment.m:304` | `direction` |
 
 **THE OTHER CATEGORIES ARE REPORTED SEPARATELY AND ARE NEVER SUMMED.** A
 migrator that WRITES a block of that name (`x.<class> = ...`), one that
@@ -364,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1482 decision line(s) accepted, 2 rejected; 77 cited by a class, 1405 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1484 decision line(s) accepted, 2 rejected; 77 cited by a class, 1407 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1573,12 +1574,14 @@ field). If one decides a class's disposition, that class should cite it.
 - every entity row has a local identifier. "Decided by Jess Haley, 2026-12-20 [every entity row has a" (did_v2_go_forward_class_audit.md:3376).
 - a statement key includes its conditions and value links. "Decided by Jess Haley, 2026-12-20 [a statement key includes" (did_v2_go_forward_class_audit.md:3378).
 - a retraction lists its dependents. "Decided by Jess Haley, 2026-12-20 [a retraction lists its" (did_v2_go_forward_class_audit.md:3380).
-- pyramids are a data-body option. "Decided by Jess Haley, 2026-12-21 [pyramids are a data-body" (did_v2_go_forward_class_audit.md:3382).
-- units convert through the registry. "Decided by Jess Haley, 2026-12-21 [units convert through" (did_v2_go_forward_class_audit.md:3384).
-- one contribution workflow for terms and bindings. "Decided by Jess Haley, 2026-12-21 [one contribution" (did_v2_go_forward_class_audit.md:3386).
-- dataset-level entities are keyed by dataset. "Decided by Jess Haley, 2026-12-21 [dataset-level entities" (did_v2_go_forward_class_audit.md:3388).
-- order is never part of a relation key. "Decided by Jess Haley, 2026-12-21 [order is never part of a" (did_v2_go_forward_class_audit.md:3390).
-- decided shape waits for generic migration. "Decided by Jess Haley, 2026-12-21 [decided shape waits for" (did_v2_go_forward_class_audit.md:3392).
+- every write records its provenance. "Decided by Jess Haley, 2026-12-21 [every write records its" (did_v2_go_forward_class_audit.md:3382).
+- order is part of a relation key only where the child may repeat. "Decided by Jess Haley, 2026-12-21 [order is part of a" (did_v2_go_forward_class_audit.md:3384).
+- a row attaches a file with an @file column. "Decided by Jess Haley, 2026-12-21 [a row attaches a file" (did_v2_go_forward_class_audit.md:3386).
+- pyramids are a data-body option. "Decided by Jess Haley, 2026-12-21 [pyramids are a data-body" (did_v2_go_forward_class_audit.md:3388).
+- units convert through the registry. "Decided by Jess Haley, 2026-12-21 [units convert through" (did_v2_go_forward_class_audit.md:3390).
+- one contribution workflow for terms and bindings. "Decided by Jess Haley, 2026-12-21 [one contribution" (did_v2_go_forward_class_audit.md:3392).
+- dataset-level entities are keyed by dataset. "Decided by Jess Haley, 2026-12-21 [dataset-level entities" (did_v2_go_forward_class_audit.md:3394).
+- order is never part of a relation key. "Decided by Jess Haley, 2026-12-21 [order is never part of a" (did_v2_go_forward_class_audit.md:3396).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

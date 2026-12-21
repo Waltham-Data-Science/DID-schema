@@ -2602,31 +2602,32 @@
           "DID-matlab:convert"
         ],
         "packages_missing": [],
-        "files_read": 600,
-        "lines_read": 118992,
+        "files_read": 601,
+        "lines_read": 120109,
         "classes_queried": 1,
         "classes_emitted_as_document_class": 0,
         "unresolved_mint_sites": [
           "DID-matlab:convert/+entities/entityDoc.m:135 (assertion + kind)",
           "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208 (CLASS;)",
           "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241 (CLASS)",
-          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:114 (CLASS)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:115 (CLASS)",
           "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
           "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
           "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
-          "DID-matlab:convert/+roundtrip/private/demoInverse.m:46 (v1Class)",
+          "DID-matlab:convert/+roundtrip/private/demoInverse.m:47 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:79 (className)",
-          "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:214 (CLASS)",
+          "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215 (CLASS)",
           "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
-          "DID-matlab:convert/resolveEpochProbemap.m:1664 (kind.className)",
-          "DID-matlab:convert/resolveEpochProbemap.m:2777 (entry.class)",
+          "DID-matlab:convert/resolveEpochProbemap.m:1627 (kind.className)",
+          "DID-matlab:convert/resolveEpochProbemap.m:2740 (entry.class)",
           "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)",
           "DID-matlab:migrators_j/gene_list_mapping.m:184 (valueClass)",
-          "DID-matlab:migrators_j/treatment.m:176 (manipulation + kind)"
+          "DID-matlab:migrators_j/treatment.m:201 (manipulation + kind)",
+          "DID-matlab:migrators_j/treatment.m:304 (direction)"
         ],
-        "n_unresolved_mint_sites": 18,
+        "n_unresolved_mint_sites": 19,
         "mint_sites_by_idiom": {
           "1": 36,
           "3": 2,
@@ -2651,12 +2652,12 @@
           ]
         },
         "files_read_by_group": {
-          "per_document_migrator": 259,
+          "per_document_migrator": 260,
           "batch_post_pass": 341
         },
         "lines_read_by_group": {
-          "per_document_migrator": 57564,
-          "batch_post_pass": 61428
+          "per_document_migrator": 57633,
+          "batch_post_pass": 62476
         },
         "classes_emitted_as_document_class_by_group": {
           "per_document_migrator": 0,
@@ -2675,30 +2676,31 @@
           }
         },
         "n_unresolved_mint_sites_by_group": {
-          "per_document_migrator": 2,
+          "per_document_migrator": 3,
           "batch_post_pass": 16
         },
         "unresolved_mint_sites_by_group": {
           "per_document_migrator": [
             "DID-matlab:migrators_j/gene_list_mapping.m:184 (valueClass)",
-            "DID-matlab:migrators_j/treatment.m:176 (manipulation + kind)"
+            "DID-matlab:migrators_j/treatment.m:201 (manipulation + kind)",
+            "DID-matlab:migrators_j/treatment.m:304 (direction)"
           ],
           "batch_post_pass": [
             "DID-matlab:convert/+entities/entityDoc.m:135 (assertion + kind)",
             "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208 (CLASS;)",
             "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241 (CLASS)",
-            "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:114 (CLASS)",
+            "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:115 (CLASS)",
             "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
             "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
             "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
-            "DID-matlab:convert/+roundtrip/private/demoInverse.m:46 (v1Class)",
+            "DID-matlab:convert/+roundtrip/private/demoInverse.m:47 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:79 (className)",
-            "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:214 (CLASS)",
+            "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215 (CLASS)",
             "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
-            "DID-matlab:convert/resolveEpochProbemap.m:1664 (kind.className)",
-            "DID-matlab:convert/resolveEpochProbemap.m:2777 (entry.class)",
+            "DID-matlab:convert/resolveEpochProbemap.m:1627 (kind.className)",
+            "DID-matlab:convert/resolveEpochProbemap.m:2740 (entry.class)",
             "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)"
           ]
         },
@@ -2708,7 +2710,7 @@
           "+migrators_e"
         ],
         "n_files_excluded_by_package": {
-          "+migrators_j": 187
+          "+migrators_j": 186
         },
         "n_files_excluded_v_zeta": 0,
         "files_excluded_v_zeta": [],
