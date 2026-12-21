@@ -364,7 +364,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1476 decision line(s) accepted, 2 rejected; 77 cited by a class, 1399 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1477 decision line(s) accepted, 2 rejected; 77 cited by a class, 1400 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1573,6 +1573,7 @@ field). If one decides a class's disposition, that class should cite it.
 - every entity row has a local identifier. "Decided by Jess Haley, 2026-12-20 [every entity row has a" (did_v2_go_forward_class_audit.md:3376).
 - a statement key includes its conditions and value links. "Decided by Jess Haley, 2026-12-20 [a statement key includes" (did_v2_go_forward_class_audit.md:3378).
 - a retraction lists its dependents. "Decided by Jess Haley, 2026-12-20 [a retraction lists its" (did_v2_go_forward_class_audit.md:3380).
+- dose units are registered. "Decided by Jess Haley, 2026-12-21 [dose units are" (did_v2_go_forward_class_audit.md:3382).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
