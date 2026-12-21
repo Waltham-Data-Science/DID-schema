@@ -690,6 +690,7 @@ whom, the writer's software and version, the input file's name and SHA-256, the
 ids and versions written), beside the erasure log, rather than a v2 document.
 The alternative, a v2 document per commit like the `migration` record, would
 put the write history in every export.
+*Decided by Jess Haley, 2026-12-21 [every write records its provenance] (`did_v2_go_forward_class_audit.md`).*
 
 **Q3. Is entity + variable + method + time enough for a statement?** Two
 treatments of one animal at one moment by one method (two drugs injected
@@ -709,6 +710,7 @@ version of the same relation, not a second relation beside the old one.
 *Recommendation:* order is part of the key only when the binding says the child
 may appear more than once under one parent; otherwise order is content, and a
 changed order is a new version.
+*Decided by Jess Haley, 2026-12-21 [order is part of a relation key only where the child may repeat] (`did_v2_go_forward_class_audit.md`).*
 
 **Q5. Does an entity row's `session` column write the relation that places the
 entity?** For a subject or rig, T21's placing fact is a `participates in`
@@ -736,6 +738,7 @@ carries bytes.
 gets a body (`opaque_body` or `sampled_body`, T6) owned by it, written in the
 same transaction, with the file ingested as `did2.database.sqlitedb.add` does
 today.
+*Decided by Jess Haley, 2026-12-21 [a row attaches a file with an @file column] (`did_v2_go_forward_class_audit.md`).*
 
 **Q8. What is the key of an entity whose type does not require a
 `local_identifier`?** `entity_type_bindings` requires `local_identifier` only

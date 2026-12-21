@@ -191,18 +191,13 @@ DECLARED_DIVERGENCES = {
         "tests (TestOntologyLabelSubjects) and e2e, not by the six-corpus "
         "gate."
         " Accepted: Jess Haley, 2026-12-15 [four pipeline divergences accepted] (did_v2_go_forward_class_audit.md)."),
-    "carryUnnamedEntities": (
-        "NDI ONLY. did2.convert.carryUnnamedEntities carries whole as v1 an "
-        "entity no interaction in its session names, with the assertions "
-        "about it (carry-206, [an entity no interaction names is carried for "
-        "mapping]); by [unnamed-entity carry runs after the second pass] it "
-        "runs at the end of +ndi/+migrate/local.m, after NDI's second pass "
-        "(which also creates interactions), and only where session "
-        "membership is stated. The harness runs no NDI second pass, so it "
-        "cannot run it at the decided point. CONSEQUENCE: exercised by "
-        "DID-matlab's unit tests (testCarryUnnamedEntities) and NDI's e2e, "
-        "not by the six-corpus gate."
-        " Accepted: Jess Haley, 2026-12-15 [four pipeline divergences accepted] (did_v2_go_forward_class_audit.md)."),
+    # carryUnnamedEntities left this table 2026-12-21, when the sibling lock
+    # moved to DID-matlab fa729a9b: DID-matlab aa6db4e0 (PR #704, building
+    # [an unnamed probe stays carried as v1], Jess Haley, 2026-12-20,
+    # did_v2_go_forward_class_audit.md; tracked in VH-Lab/DID-matlab#706)
+    # runs it last in runCorpusDiscovery with 'WhenStated', so it no longer
+    # diverges and its NDI-ONLY reason described nothing. Of the four
+    # [four pipeline divergences accepted] covered, three remain below.
     "sessionLedger": (
         "NDI ONLY AS A NAMED CALL, NOT A BATCH PASS. did2.convert.sessionLedger "
         "holds, outside the documents, the session of each v2 body emitted "
