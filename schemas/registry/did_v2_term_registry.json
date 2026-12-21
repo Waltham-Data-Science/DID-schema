@@ -18490,6 +18490,104 @@
       "synonyms": [
         "pmol"
       ]
+    },
+    {
+      "name": "has participant",
+      "node": "RO:0000057",
+      "definition": "a relation between a process and a continuant, in which the continuant is somehow involved in the process",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [time places statements, participation places entities], did_v2_go_forward_class_audit.md: a study's \"has participant\", from the Study entity to each of its subjects",
+      "first_used_in": "did-schema binding_registry_meta relation_bindings (has participant: Study -> organism or cell culture)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "Sum",
+      "node": "NCIT:C25697",
+      "definition": "The final aggregate amount.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [anti-aliased decimation is a reduction] and [pyramid levels are coarser versions of the signal they sit on], did_v2_go_forward_class_audit.md: \"yes, record the pyramid rule and add the terms\"; the reduction of a count level (\"counts use sum\"), a value of the level's statistic condition (STATO:0000039). T19: not in the registry; NCIT, as the registered Arithmetic Mean, Median and Maximum; STATO sum (STATO:0000669) was not used because OLS4 lists it only under a malformed IRI (stato.owl#http://purl.obolibrary.org/obo/STATO_0000669) and resolves no term at its PURL. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-21: label \"Sum\", not obsolete; definition as NCIT gives it)",
+      "first_used_in": "pyramid levels: a reduced level's data body conditions (VH-Lab/NDI-matlab#1007, the v2 writer's pyramid option)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "Mode",
+      "node": "NCIT:C53320",
+      "definition": "The value which occurs most often in a set of values. If no value is repeated, there is no mode. If more than one value occurs with the same greatest frequency, each value is a mode.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [anti-aliased decimation is a reduction] and [pyramid levels are coarser versions of the signal they sit on], did_v2_go_forward_class_audit.md: \"yes, record the pyramid rule and add the terms\"; the reduction of a mask or label level (\"masks and labels nearest or mode\"), a value of the level's statistic condition (STATO:0000039). T19: not in the registry; NCIT's statistic, a sibling of the registered Arithmetic Mean (NCIT:C53319) under Measure of Central Tendency (NCIT:C53318), rather than STATO mode (STATO:0000033). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-21: label \"Mode\", not obsolete; definition as NCIT gives it)",
+      "first_used_in": "pyramid levels: a reduced level's data body conditions (VH-Lab/NDI-matlab#1007, the v2 writer's pyramid option)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "nearest-neighbor interpolation",
+      "node": "wikidata:Q4202129",
+      "definition": "A resampling in which each new position takes the value of the original sample nearest to it, so that no value is made that the original does not hold.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [anti-aliased decimation is a reduction] and [pyramid levels are coarser versions of the signal they sit on], did_v2_go_forward_class_audit.md: \"yes, record the pyramid rule and add the terms\"; the reduction of a mask or label level (\"masks and labels nearest or mode\"): one sample of each block, at a fixed position, a value of the level's statistic condition (STATO:0000039). T19: not in the registry; no OBO term (OLS4, 2026-12-21, STATO, OBI, NCIT, EDAM, PATO, OM, IAO, SWO; queries nearest neighbour interpolation, nearest-neighbor interpolation, subsampling, resampling, interpolation: only OBI k-nearest neighbors, a classifier); a Wikidata item, as the registered filter terms ([filter terms from Wikidata]). Evidence: https://www.wikidata.org/wiki/Q4202129 (checked 2026-12-21: label \"nearest-neighbor interpolation\", aliases \"point sampling\", \"proximal interpolation\"); the registry definition is written here, Wikidata's is thin",
+      "first_used_in": "pyramid levels: a reduced level's data body conditions (VH-Lab/NDI-matlab#1007, the v2 writer's pyramid option)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "anti-aliased decimation",
+      "node": "EMPTY:0000595",
+      "definition": "A data transformation that reduces the sampling rate of a signal by an integer factor n by first applying a low-pass filter whose cutoff follows from n, so that the signal holds no frequency the reduced rate cannot represent, and then keeping every nth sample.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [anti-aliased decimation is a reduction] and [pyramid levels are coarser versions of the signal they sit on], did_v2_go_forward_class_audit.md: \"yes, record the pyramid rule and add the terms\"; the reduction allowed for a continuous signal that low-passes with a cutoff following from the reduction factor and then keeps every nth sample, a value of the level's statistic condition (STATO:0000039); minted in empty-ontology #70 (no ontology term; Wikidata downsampling Q1253346 is broader)",
+      "first_used_in": "pyramid levels: a reduced level's data body conditions (VH-Lab/NDI-matlab#1007, the v2 writer's pyramid option)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "filter type",
+      "node": "EMPTY:0000596",
+      "definition": "A parameter that names the design of a filter, such as Butterworth, Chebyshev type I or finite impulse response, which sets the shape of its frequency response.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [anti-aliased decimation is a reduction] and [pyramid levels are coarser versions of the signal they sit on], did_v2_go_forward_class_audit.md: \"yes, record the pyramid rule and add the terms\"; the condition variable naming a decimated level's anti-aliasing filter design (\"for decimation the filter type, order and cutoff\"); its values are the registered filter designs (Chebyshev type I filter EMPTY:0000387, Finite Impulse Response filter wikidata:Q117785, ...); minted in empty-ontology #70",
+      "first_used_in": "pyramid levels: a reduced level's data body conditions (VH-Lab/NDI-matlab#1007, the v2 writer's pyramid option)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "Filter Cutoff Frequency",
+      "node": "NCIT:C94895",
+      "definition": "Characteristic of a filter that gives the upper limit for the frequency content that essentially passes through it.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [anti-aliased decimation is a reduction] and [pyramid levels are coarser versions of the signal they sit on], did_v2_go_forward_class_audit.md: \"yes, record the pyramid rule and add the terms\"; the condition variable giving a decimated level's anti-aliasing low-pass cutoff (\"for decimation the filter type, order and cutoff\"), a number in hertz (unit_bindings). T19: not in the registry; it was a cross-reference on passband high edge (EMPTY:0000391) because it names the cutoff, not the design edge ([passband edges paired]), and the cutoff is what this condition gives. Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-21: label \"Filter Cutoff Frequency\", not obsolete; definition as NCIT gives it)",
+      "first_used_in": "pyramid levels: a reduced level's data body conditions (VH-Lab/NDI-matlab#1007, the v2 writer's pyramid option)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }

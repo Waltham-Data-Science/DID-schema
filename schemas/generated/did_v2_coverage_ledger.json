@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1514,
+          "accepted_lines": 1512,
           "accepted_lines_by_kind": {
-            "Decided by": 1394,
+            "Decided by": 1392,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10689,65 +10689,49 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3443,
               "kind": "Decided by",
-              "tag": "a product is dataset-level",
+              "tag": "the pyramid shape comes before the imports",
               "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [a product is"
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the pyramid shape comes"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3445,
               "kind": "Decided by",
-              "tag": "retracting a statement retracts the bodies it owns",
+              "tag": "the Haley import tests the workflow as an outside user",
               "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [retracting a statement"
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the Haley import tests"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3447,
               "kind": "Decided by",
-              "tag": "an @file column writes an opaque body",
+              "tag": "a pyramid level is a reduction of the full data",
               "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [an @file column writes"
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a pyramid level is a"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3449,
               "kind": "Decided by",
-              "tag": "one suggestion issue per submission",
+              "tag": "pyramid levels are coarser versions of the signal they sit on",
               "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [one suggestion issue per"
+              "anchor": "Decided by Jess Haley, 2026-12-22 [pyramid levels are"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3451,
               "kind": "Decided by",
-              "tag": "a term with no suggested ontology goes to the registry issue",
+              "tag": "anti-aliased decimation is a reduction",
               "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [a term with no suggested"
+              "anchor": "Decided by Jess Haley, 2026-12-22 [anti-aliased decimation"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3453,
               "kind": "Decided by",
-              "tag": "the four experimental units",
+              "tag": "the makers suggest pyramid levels for big data",
               "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [the four experimental"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3455,
-              "kind": "Decided by",
-              "tag": "time places statements, participation places entities",
-              "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [time places statements"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3457,
-              "kind": "Decided by",
-              "tag": "NDI reads by dataset, with units as filters",
-              "date": "2026-12-22",
-              "anchor": "Decided by Jess Haley, 2026-12-22 [NDI reads by dataset"
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the makers suggest"
             },
             {
               "document": "did_v2_image_model_plan.md",
@@ -12023,7 +12007,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1203,
+              "line": 1250,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-20",
               "date": "2026-10-21",
@@ -12031,7 +12015,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1205,
+              "line": 1252,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": "2026-10-21",
@@ -12039,7 +12023,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1206,
+              "line": 1253,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet T20, group entities",
               "date": "2026-10-21",
@@ -12047,7 +12031,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1208,
+              "line": 1255,
               "kind": "Decided by",
               "tag": "tenet signature text",
               "date": "2026-10-22",
@@ -12055,7 +12039,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1210,
+              "line": 1257,
               "kind": "Decided by",
               "tag": "T1 and T5 signed",
               "date": "2026-10-22",
@@ -12063,7 +12047,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1212,
+              "line": 1259,
               "kind": "Decided by",
               "tag": "T2 time-varying property",
               "date": "2026-10-22",
@@ -12071,7 +12055,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1214,
+              "line": 1261,
               "kind": "Decided by",
               "tag": "ordered inputs",
               "date": "2026-10-22",
@@ -12079,7 +12063,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1216,
+              "line": 1263,
               "kind": "Decided by",
               "tag": "tenet stale names",
               "date": "2026-10-22",
