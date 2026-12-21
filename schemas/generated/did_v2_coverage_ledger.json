@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1512,
+          "accepted_lines": 1523,
           "accepted_lines_by_kind": {
-            "Decided by": 1392,
+            "Decided by": 1403,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10732,6 +10732,94 @@
               "tag": "the makers suggest pyramid levels for big data",
               "date": "2026-12-22",
               "anchor": "Decided by Jess Haley, 2026-12-22 [the makers suggest"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3455,
+              "kind": "Decided by",
+              "tag": "a product is dataset-level",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a product is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3457,
+              "kind": "Decided by",
+              "tag": "retracting a statement retracts the bodies it owns",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [retracting a statement"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3459,
+              "kind": "Decided by",
+              "tag": "an @file column writes an opaque body",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [an @file column writes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3461,
+              "kind": "Decided by",
+              "tag": "one suggestion issue per submission",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [one suggestion issue per"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3463,
+              "kind": "Decided by",
+              "tag": "a term with no suggested ontology goes to the registry issue",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a term with no suggested"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3465,
+              "kind": "Decided by",
+              "tag": "the four experimental units",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the four experimental"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3467,
+              "kind": "Decided by",
+              "tag": "time places statements, participation places entities",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [time places statements"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3469,
+              "kind": "Decided by",
+              "tag": "NDI reads by dataset, with units as filters",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [NDI reads by dataset"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3471,
+              "kind": "Decided by",
+              "tag": "the pyramid reduction terms",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the pyramid reduction"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3473,
+              "kind": "Decided by",
+              "tag": "a study is on the dataset-level list",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a study is on the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3475,
+              "kind": "Decided by",
+              "tag": "unnamed entities are placed by participation",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [unnamed entities are"
             },
             {
               "document": "did_v2_image_model_plan.md",

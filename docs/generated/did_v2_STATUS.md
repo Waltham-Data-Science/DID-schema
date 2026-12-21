@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1512 decision line(s) accepted, 2 rejected; 77 cited by a class, 1435 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1523 decision line(s) accepted, 2 rejected; 77 cited by a class, 1446 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1610,6 +1610,17 @@ field). If one decides a class's disposition, that class should cite it.
 - pyramid levels are coarser versions of the signal they sit on. "Decided by Jess Haley, 2026-12-22 [pyramid levels are" (did_v2_go_forward_class_audit.md:3449).
 - anti-aliased decimation is a reduction. "Decided by Jess Haley, 2026-12-22 [anti-aliased decimation" (did_v2_go_forward_class_audit.md:3451).
 - the makers suggest pyramid levels for big data. "Decided by Jess Haley, 2026-12-22 [the makers suggest" (did_v2_go_forward_class_audit.md:3453).
+- a product is dataset-level. "Decided by Jess Haley, 2026-12-22 [a product is" (did_v2_go_forward_class_audit.md:3455).
+- retracting a statement retracts the bodies it owns. "Decided by Jess Haley, 2026-12-22 [retracting a statement" (did_v2_go_forward_class_audit.md:3457).
+- an @file column writes an opaque body. "Decided by Jess Haley, 2026-12-22 [an @file column writes" (did_v2_go_forward_class_audit.md:3459).
+- one suggestion issue per submission. "Decided by Jess Haley, 2026-12-22 [one suggestion issue per" (did_v2_go_forward_class_audit.md:3461).
+- a term with no suggested ontology goes to the registry issue. "Decided by Jess Haley, 2026-12-22 [a term with no suggested" (did_v2_go_forward_class_audit.md:3463).
+- the four experimental units. "Decided by Jess Haley, 2026-12-22 [the four experimental" (did_v2_go_forward_class_audit.md:3465).
+- time places statements, participation places entities. "Decided by Jess Haley, 2026-12-22 [time places statements" (did_v2_go_forward_class_audit.md:3467).
+- NDI reads by dataset, with units as filters. "Decided by Jess Haley, 2026-12-22 [NDI reads by dataset" (did_v2_go_forward_class_audit.md:3469).
+- the pyramid reduction terms. "Decided by Jess Haley, 2026-12-22 [the pyramid reduction" (did_v2_go_forward_class_audit.md:3471).
+- a study is on the dataset-level list. "Decided by Jess Haley, 2026-12-22 [a study is on the" (did_v2_go_forward_class_audit.md:3473).
+- unnamed entities are placed by participation. "Decided by Jess Haley, 2026-12-22 [unnamed entities are" (did_v2_go_forward_class_audit.md:3475).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
