@@ -1115,14 +1115,51 @@ session membership] (2026-12-10), [an interaction's time is shared or inline, an
 frame] (2026-12-10), [every subject states its session] and [every rig states its session]
 (2026-12-11).)*
 
+**AMENDED 2026-12-22 -- four experimental units; time places statements, participation
+places entities; the dataset is read, the units are filters** (Jess Haley, 2026-12-22,
+`did_v2_go_forward_class_audit.md` [the four experimental units], [time places
+statements, participation places entities], [NDI reads by dataset, with units as
+filters], from the did-schema #610 discussion). The text below was written for the
+session alone; this amendment widens it to four units, and the bullets it changes say so.
+
+- **The four units.** The **dataset** is the unit stored, versioned, released and
+  queried, and every document is in exactly one dataset. A **session** is a stretch of
+  experimental work, an entity with a time extent that groups what facts place in it,
+  not a folder. An **epoch** is one continuous recording interval with its own clock,
+  part of exactly one session. A **study** is a designed investigation (aims, groups,
+  conditions) that may span sessions; it is dataset-level, links to its sessions and
+  subjects by relations, and holds no membership itself.
+- **Two facts place everything.** A statement (observation, manipulation, calculation)
+  is in the unit its time is framed by: one or more epochs, a session, a study, or the
+  dataset. An entity is in a unit when a placed statement names it, or a relation states
+  it (`participates in` a session or an epoch, for any entity; a study's `has
+  participant`, RO:0000057).
+- **Everything else follows.** Assertions follow their entity, data bodies their owner,
+  containment passes along where the relation's binding says so (the
+  `places_child_in_parent_sessions` column of `relation_bindings`), a group follows its
+  members, and a relation its ends (overlapping in time when it has a time).
+- **Membership passes upward only**, epoch to session to study to dataset: being in a
+  session does not put a document in each of its epochs. A subject may be in a study
+  with no session; an entity may participate directly in an epoch; a statement's time may
+  be framed by a study. The upward closure is computed, not stored.
+- **The dataset is read; the units are filters.** NDI searches the dataset, with study,
+  session and epoch as filters served by a membership cache, so no document is invisible
+  to a read; an orphan is still reported by the integrity check. The cache is an index
+  derived from the placing facts, never a field: the writer updates it in the same commit
+  as the documents, any other writer (migration included) does too, and the integrity
+  check compares it with a rebuild. `ndi.session.database_search` keeps its signature as
+  the session-filtered view.
+
 A session is not a folder a document is filed in. A document is in a session because a
 fact places it there, and that fact is a document or a link the database already holds:
 
-- **An epoch is part of its session.**
+- **An epoch is part of its session**, exactly one ([the four experimental units]).
 - **An interaction is in a session through its time frame.** Its time, shared
   (`time_reference_id`) or inline, names its frame (`frame_id`): one or more epochs, the
-  session, or the dataset ([an interaction's time is shared or inline, and names its
-  frame]). A bare calendar date has no frame; such a manipulation belongs to its entity's
+  session, a study (amended 2026-12-22, [time places statements, participation places
+  entities]), or the dataset ([an interaction's time is shared or inline, and names its
+  frame]); a statement framed by a study is in the study, and by an epoch in the epoch
+  and, upward, its session. A bare calendar date has no frame; such a manipulation belongs to its entity's
   sessions ([a bare-date manipulation belongs to its entity's sessions]).
 - **A subject or a rig states it.** A subject (an organism or a culture) or a rig (the
   acquisition-system `device` entity) takes part from outside the session's data, so
@@ -1130,6 +1167,10 @@ fact places it there, and that fact is a document or a link the database already
   relation document per session, from it to the session entity ([every subject states its
   session], [every rig states its session]). Migration writes it from the v1
   `base.session_id`; NDI writes it when a subject or a rig is added to a session.
+  *Amended 2026-12-22* ([time places statements, participation places entities]): any
+  entity may state `participates in`, to a session or to an epoch; a study names its
+  subjects by `has participant` (RO:0000057), and a session is part of a study by
+  `isPartOf`. A subject may be in a study with no session.
 - **Probes, elements, recordings and calculations are placed by the documents that name
   them.**
 - **Assertions and data bodies follow what they are about.** An assertion has no time; it
@@ -1142,8 +1183,14 @@ fact places it there, and that fact is a document or a link the database already
   `session_less_kinds` in the binding registry); any other v2 document with no session
   membership is an orphan, reported by the integrity check. A document used by several
   sessions is one document, in every session that uses it, and is never copied or moved.
+  *Amended 2026-12-22* ([the four experimental units]): a study is dataset-level too. Its
+  `session_less_kinds` row waits on the membership cache that reads studies
+  (VH-Lab/DID-matlab#726, VH-Lab/NDI-matlab#1470): until it lands, NDI reads a study
+  through the sessions filed under it, and the registry does not list it.
 - **The session index is a cache, not a field.** The database keeps an index of every
-  membership for speed. It is rebuilt from the facts above, and is never a stored field on
+  membership for speed (*amended 2026-12-22*, [NDI reads by dataset, with units as
+  filters]: of every study, session and epoch membership, kept by every writer in the
+  same commit as its documents and compared with a rebuild by the integrity check). It is rebuilt from the facts above, and is never a stored field on
   a document: a field would bring back the `session_id` that the flat layout removed (T1).
 
 Membership is always stated, never inferred by nearness: overlap in time is an ordinary
