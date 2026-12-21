@@ -418,7 +418,10 @@ def test_the_live_derivation_reports_its_denominator_first():
     # 87 -> 88 on 2026-12-22 (Jess Haley [time places statements,
     # participation places entities]): relation_bindings 38 -> 39, a study's
     # `has participant` RO:0000057.
-    assert total == 88, f'registry row count moved: {total}'
+    # 88 -> 89 on 2026-12-22 (Jess Haley [anti-aliased decimation is a
+    # reduction]): unit_bindings 5 -> 6, Filter Cutoff Frequency NCIT:C94895
+    # (hertz, kilohertz), a pyramid level's anti-alias cutoff condition.
+    assert total == 89, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
