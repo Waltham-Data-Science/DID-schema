@@ -71,8 +71,10 @@ VERDICT per (corpus, v1 class present in it)
   UNDECIDED    no decided shape is recorded (no targets, or target_source unknown)
                -- DONE cannot even be assessed.
   CARRIED      the corpus carries some or all of the class's documents unchanged
-               as v1 (the round trip's `stored_as_v1_by_class`), each by a carry
-               register row. Not at decided shape, and the row says what it waits
+               as v1 at the END of the run (final_v1_of: the report's
+               `final_v1` census, or, in a report written before it, pass 1's
+               `stored_as_v1_by_class` plus the carries recorded after pass 1),
+               each by a carry register row. Not at decided shape, and the row says what it waits
                for: usually a per-dataset import's map (`needs_mapping`) or NDI's
                second pass. Read from the corpus, not from the ledger.
   BATCH_PASS   the per-document migrator hands the class on, and a DID batch pass
@@ -121,6 +123,17 @@ provided every carried document is under such a row and the rest are at
 decided shape; otherwise it is CARRIED with its rows listed. A report without
 it is read as before, except that rows that name the class and are malformed
 or wait for a dataset are taken as its rows.
+
+EVERY FINAL v1-STAMPED DOCUMENT (2026-12-21). The carried count is checked
+against the final v1-stamped count the report gives
+(`session_orphans.v1_not_checked`): carries recorded after pass 1 (Dab's
+stimulus_bath, carry-155/157/180; the carry-206 unnamed entities) are
+counted, a carry whose class the report does not give is listed under its
+row, and a count that does not add up (V1_UNACCOUNTED) or is not given keeps
+the corpus from DONE. A class a decision DISSOLVES (the ledger's
+`no_target_reason` "dissolved" with its `no_target_signoff`, e.g. syncgraph
+under [rig v1 ids by own file; syncgraph rebuilt]) is at its decided shape.
+A corpus whose GENERIC MIGRATION is NOT DONE is not DONE at decided shape.
 
 WHY CARRIED AND BATCH_PASS EXIST (2026-12-08). Until then the verdict was read
 from the ledger's per-document migrator emission alone. A class the migrator
@@ -604,6 +617,19 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
                  f"(target_source={tsrc}, rung3={r3})"))
     if disp == "persist" and not decided:
         return ("AT_DECIDED", f"persist 1:1 (target_source={tsrc})")
+    # A class a decision DISSOLVES has no target, and that is its decided
+    # shape: the ledger records it (`no_target_reason` "dissolved", with the
+    # `no_target_signoff` tools/coverage.py re-verifies against its document
+    # from NO_TARGET_BY_DECISION), e.g. syncgraph under [rig v1 ids by own
+    # file; syncgraph rebuilt] (2). Its documents are accounted by the round
+    # trip (not migrated by a decision, or rebuilt), not by an emission.
+    if (not targets and not decided
+            and row.get("no_target_reason") == NO_TARGET_DISSOLVED
+            and row.get("no_target_signoff")):
+        so = row["no_target_signoff"]
+        return ("AT_DECIDED",
+                (f"no target by decision ({row.get('no_target_reason_label') or 'dissolved'}; "
+                 f"{so.get('document', '?')} \"{so.get('signoff_fragment', '')}\")"))
     bp = (row.get("build_state") or {}).get("batch_pass_emits") or {}
     if bp and not decided:
         return ("BATCH_PASS",
@@ -617,6 +643,9 @@ def verdict_for(v1_class, row, docs=None, carried=0, batch=0,
 
 
 AT = "AT_DECIDED"
+# tools/coverage.py NO_TARGET_DISSOLVED: the ledger's `no_target_reason` for a
+# class a decision dissolves (no v2 target, and that is the signed answer)
+NO_TARGET_DISSOLVED = "dissolved"
 SETTLED_BY_MAP = "SETTLED_BY_MAP"
 # WAITS_FOR_DATASET: carried by a row whose decision keeps the class carried
 # until a dataset holds what its home needs (`waits_for_dataset`); accounted
@@ -630,8 +659,12 @@ WAITS_FOR_DATASET = "WAITS_FOR_DATASET"
 # SETTLED_BY_MAP is settled for generic migration, but not at decided shape in
 # a report taken before the map runs: the corpus is not DONE here while one
 # remains, and it is listed apart from CARRIED.
+# V1_UNACCOUNTED: the final v1-stamped documents the report gives are not
+# all attributed to a class and a carry row, or the count is not given
+# (final_v1_of): carries the verdict did not see, so never DONE.
+V1_UNACCOUNTED = "V1_UNACCOUNTED"
 FAIL_KINDS = ("CARRIED", SETTLED_BY_MAP, WAITS_FOR_DATASET, "BATCH_PASS",
-              "SUPERSEDED", "HUSK", "BRIDGE", "UNDECIDED")
+              "SUPERSEDED", "HUSK", "BRIDGE", "UNDECIDED", V1_UNACCOUNTED)
 
 
 ID_PATH = "(the v1 id)"
@@ -957,6 +990,30 @@ def merge_reports(reps, paths=None):
             {"class": c, "row": r, "count": n} for (c, r), n in sorted(crows.items())]
     if layout is not None:
         out["layout"] = layout
+    # the final v1-stamped count and its census (final_v1_of): summed only
+    # when every shard gives it; a shard without it leaves the corpus's not
+    # measured (Operating Rule 5)
+    v1s = [(rep.get("session_orphans") or {}).get("v1_not_checked") for rep in reps]
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in v1s):
+        out["session_orphans"] = {"v1_not_checked": sum(v1s)}
+    fvs = [rep.get("final_v1") for rep in reps]
+    if all(isinstance(f, dict) and f.get("measured") is True for f in fvs):
+        fcr = {}
+        for f in fvs:
+            for e in _entries(f.get("class_rows")):
+                k = (e.get("class") or "", e.get("row") or "")
+                fcr[k] = fcr.get(k, 0) + (e.get("count") or 0)
+        out["final_v1"] = {
+            "measured": True,
+            "v1_stamped": sum(f.get("v1_stamped") or 0 for f in fvs),
+            "class_rows": [{"class": c, "row": r, "count": n}
+                           for (c, r), n in sorted(fcr.items())]}
+    unes = [rep.get("unnamed_entity_carry") for rep in reps]
+    if any(isinstance(u, dict) for u in unes):
+        out["unnamed_entity_carry"] = {
+            "v1_sources_carried": sum((u or {}).get("v1_sources_carried") or 0 for u in unes),
+            "carry_row": next((u.get("carry_row") for u in unes
+                               if isinstance(u, dict) and u.get("carry_row")), "")}
     rt = _merge_round_trips([rep.get("whole_batch_round_trip") for rep in reps])
     if rt is not None:
         out["whole_batch_round_trip"] = rt
@@ -1032,19 +1089,110 @@ def _awaited(detail):
     return m.group(1) if m else "?"
 
 
-def corpus_counts(rep):
-    """(carried by class, batch-pass by class, carry rows used, class rows),
-    normalised. Carried is the round trip's `stored_as_v1_by_class`
-    (measured), else the report's `carried_as_v1.by_class`. Class rows is
-    class_rows_of() (None when not reported)."""
+UNCLASSED = "(class not in the report)"
+FINAL_V1_LABEL = "(final v1-stamped documents)"
+
+
+def final_v1_of(rep):
+    """What the corpus carries as v1 in the END, by class and carry row, and
+    whether that accounts for every final v1-stamped document.
+
+    WHY (corpus round 2026-12-21, DID-matlab run 50704017720). The carried
+    count used to be the round trip's `stored_as_v1_by_class`, which holds
+    pass 1's carries only. A document a batch pass or a post-pass carries
+    later was not seen: Dab's 1605 stimulus_baths (resolveDeferredBaths and
+    the bath fold, carry-155/157/180) and the unnamed entities
+    carryUnnamedEntities carries (carry-206: 1 in 20211116, 2 in PRED). A
+    corpus could then read DONE with carries the report never listed.
+
+    Read, in order:
+      * `final_v1` (DID-matlab did2.convert.finalCarryCensus, written by the
+        corpus report): every final document stamped v1, by class and carry
+        row, from the run's migration report over the documents written.
+        Used when `measured` is true.
+      * otherwise (a report written before it): pass 1's stored-as-v1 counts;
+        plus, for a class whose `carried_as_v1` notes outnumber them, the
+        notes beyond pass 1's and beyond the documents a decision did not
+        migrate (`not_migrated_by_decision_by_class`; a note left on such a
+        document is not a carry: B's 2484 syncrule_mapping); plus
+        `unnamed_entity_carry.v1_sources_carried` under its `carry_row`,
+        whose class the report does not give.
+    Either way the sum is checked against the final v1-stamped count the
+    report gives (`session_orphans.v1_not_checked`, and `final_v1.v1_stamped`
+    when present). A count that is absent is NOT MEASURED, never 0; a sum
+    that does not match is a problem the done verdict names.
+
+    Returns a dict: source, final_total (None = not measured), carried
+    {normalised class: n}, class_rows ({normalised class: {row: n}} or None),
+    unclassed {row: n}, attributed (int), problems [text]."""
     rt = rep.get("whole_batch_round_trip") or {}
     cav = rep.get("carried_as_v1") or {}
-    carried = rt.get("stored_as_v1_by_class")
-    if carried is None:
-        carried = cav.get("by_class") or {}
+    so = rep.get("session_orphans") or {}
+    fv = rep.get("final_v1")
+    final_total = so.get("v1_not_checked")
+    if not isinstance(final_total, (int, float)) or isinstance(final_total, bool):
+        final_total = None
+    problems = []
+    unclassed = {}
+    if isinstance(fv, dict) and fv.get("measured") is True:
+        source = "final_v1 (every final document stamped v1, by class and carry row)"
+        crows = class_rows_of(fv) or {}
+        carried = {c: sum(r.values()) for c, r in crows.items()}
+        stamped = fv.get("v1_stamped")
+        if isinstance(stamped, (int, float)) and not isinstance(stamped, bool):
+            if final_total is None:
+                final_total = stamped
+            elif stamped != final_total:
+                problems.append(f"final_v1 counts {stamped} v1-stamped document(s), "
+                                f"session_orphans {final_total}")
+        class_rows = crows
+    else:
+        source = ("pass 1's stored-as-v1, the carry notes beyond it, and the "
+                  "unnamed-entity carry (the report has no final_v1)")
+        stored = rt.get("stored_as_v1_by_class")
+        if stored is None:
+            stored = cav.get("by_class") or {}
+        carried = by_norm(stored)
+        notes = by_norm(cav.get("by_class") or {})
+        not_mig = by_norm(rt.get("not_migrated_by_decision_by_class") or {})
+        for c, n in notes.items():
+            extra = n - carried.get(c, 0) - not_mig.get(c, 0)
+            if extra > 0:
+                carried[c] = carried.get(c, 0) + extra
+        class_rows = class_rows_of(cav)
+        une = rep.get("unnamed_entity_carry") or {}
+        k = une.get("v1_sources_carried")
+        if isinstance(k, (int, float)) and k > 0:
+            unclassed[une.get("carry_row") or ""] = int(k)
+    attributed = sum(carried.values()) + sum(unclassed.values())
+    if final_total is None:
+        problems.append("the report gives no final v1-stamped count "
+                        "(session_orphans.v1_not_checked): NOT MEASURED")
+    elif attributed != final_total:
+        problems.append(f"{final_total} final document(s) stamped v1, "
+                        f"{attributed} attributed to a class or a carry row")
+    return {"source": source, "final_total": final_total, "carried": carried,
+            "class_rows": class_rows, "unclassed": unclassed,
+            "attributed": attributed, "problems": problems}
+
+
+def corpus_counts(rep):
+    """(carried by class, batch-pass by class, carry rows used, class rows),
+    normalised. Carried is what the corpus carries as v1 in the end
+    (final_v1_of). Class rows is class_rows_of() (None when not reported)."""
+    rt = rep.get("whole_batch_round_trip") or {}
+    cav = rep.get("carried_as_v1") or {}
+    fin = final_v1_of(rep)
     batch = rt.get("compared_after_batch_pass_by_class") or {}
-    return (by_norm(carried), by_norm(batch), cav.get("register_rows") or [],
-            class_rows_of(cav))
+    rows = list(cav.get("register_rows") or [])
+    for r in (fin["class_rows"] or {}).values():
+        for rid in r:
+            if rid and rid not in rows:
+                rows.append(rid)
+    for rid in fin["unclassed"]:
+        if rid and rid not in rows:
+            rows.append(rid)
+    return (fin["carried"], by_norm(batch), rows, fin["class_rows"])
 
 
 def run(roots, ledger_path=LEDGER, only=None, verbose=False,
@@ -1113,6 +1261,25 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         buckets = {AT: [], "SECOND_PASS": [], "MALFORMED": [],
                    **{k: [] for k in FAIL_KINDS}}
         carried_n, batch_n, rows_used, class_rows = corpus_counts(rep)
+        fin = final_v1_of(rep)
+        ft = fin["final_total"]
+        print(f"  CARRIED AS v1 AT THE END (every final document stamped v1, by "
+              f"class and carry row): "
+              f"{'not measured' if ft is None else ft} final v1-stamped document(s); "
+              f"{fin['attributed']} attributed ("
+              + (", ".join(f"{n} under {rid or '(no row)'} with {UNCLASSED}"
+                           for rid, n in sorted(fin["unclassed"].items())) + "; "
+                 if fin["unclassed"] else "")
+              + f"read from {fin['source']})"
+              + (" -- " + "; ".join(fin["problems"]) if fin["problems"] else ""))
+        for rid, n in sorted(fin["unclassed"].items()):
+            b, text = row_accounting(rid, register, corpus)
+            kind = "CARRIED" if b is None else b
+            buckets.setdefault(kind, []).append(
+                (UNCLASSED, n, f"{n} final document(s) carried as v1 under {text}; "
+                               "the report does not give their class"))
+        for prob in fin["problems"]:
+            buckets[V1_UNACCOUNTED].append((FINAL_V1_LABEL, ft or 0, prob))
         for c in present:
             row = ledger_norm.get(norm(c))
             v, detail = verdict_for(c, row, census[c], carried_n.get(norm(c), 0),
@@ -1126,7 +1293,8 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         # and [a class only a dataset map can settle is settled by the map]).
         # Reported; not folded into the GENERIC MIGRATION verdict above, whose
         # point (2) is tracked in Waltham-Data-Science/did-schema#535.
-        sbm, car = buckets[SETTLED_BY_MAP], buckets["CARRIED"]
+        sbm = buckets[SETTLED_BY_MAP]
+        car = [e for e in buckets["CARRIED"] if e[0] != UNCLASSED]
         wfd, mal = buckets[WAITS_FOR_DATASET], buckets["MALFORMED"]
         print(f"  SETTLED v2 HOMES (generic migration point 2): "
               f"{len(sbm) + len(car) + len(wfd) + len(mal)} v1 class(es) carried "
@@ -1143,16 +1311,32 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
                 "not folded into the GENERIC MIGRATION verdict (did-schema#535)")
         n_at = len(buckets[AT])
         n_sp = len(buckets["SECOND_PASS"])
-        n_fail = sum(len(buckets[k]) for k in FAIL_KINDS)
+        # entries that are not a class (final v1-stamped documents the report
+        # gives no class for, or does not attribute): they keep the corpus
+        # from DONE, and are counted apart so the class counts still add up
+        not_a_class = (UNCLASSED, FINAL_V1_LABEL)
+        n_fail = sum(1 for k in FAIL_KINDS for c, _, _ in buckets[k] if c not in not_a_class)
+        n_extra = sum(1 for k in FAIL_KINDS for c, _, _ in buckets[k] if c in not_a_class)
         print(f"  DECIDED SHAPE: {n_at}/{len(present)} AT DECIDED SHAPE (DID side); "
               f"{n_sp} reach it in the NDI SECOND PASS (not in this report); "
               f"{n_fail} NOT -- "
-              + ", ".join(f"{k} {len(buckets[k])}" for k in FAIL_KINDS if buckets[k]))
+              + ", ".join(f"{k} {n}" for k in FAIL_KINDS
+                          for n in [sum(1 for c, _, _ in buckets[k] if c not in not_a_class)] if n)
+              + (f"; and {n_extra} entr(ies) of final v1-stamped documents with no "
+                 f"class in the report (listed below)" if n_extra else ""))
+        n_fail += n_extra
         # SECOND_PASS is not a failure (the decided shape is built + e2e-green),
         # but this DID-only report cannot confirm it -- so a corpus with any
         # SECOND_PASS class is done only PENDING the NDI e2e for those.
-        done = integrity and n_fail == 0 and not partial
-        if integrity and n_fail == 0 and partial:
+        # A corpus whose generic migration is NOT DONE (its round trip loses
+        # or changes a document, or it is not flat) is not done at decided
+        # shape either: generic migration is a step on the way to done. Until
+        # 2026-12-21 the UNDECIDED syncgraph line hid that this verdict did
+        # not look (B, run 50704017720: 1174 sources not clean).
+        done = integrity and n_fail == 0 and not partial and generic != "NOT DONE"
+        if integrity and n_fail == 0 and generic == "NOT DONE":
+            verdict = "NOT DONE (every class at decided shape, but GENERIC MIGRATION is NOT DONE)"
+        elif integrity and n_fail == 0 and partial:
             verdict = "NOT MEASURED (not every shard was found)"
         elif done and n_sp:
             verdict = "DONE on the DID side; PENDING the NDI e2e for the second-pass class(es)"
