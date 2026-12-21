@@ -151,7 +151,7 @@
                     "entity"
                 ]
             },
-            "meaning": "What a time belongs to: an epoch, the session or dataset, or a group entity of epochs (a time with no reading only); on an interaction, the frame of its inline time ([frame lives on the time]).",
+            "meaning": "What a time belongs to: an epoch, the session, a study or the dataset, or a group entity of epochs (a time with no reading only); on an interaction, the frame of its inline time ([frame lives on the time]).",
             "status": "Proposed (not decided)"
         },
         "ingredient_id": {
