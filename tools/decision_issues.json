@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-21T06:00:59Z",
+    "fetched_at": "2026-12-21T14:06:06Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -507,9 +507,9 @@
         },
         "waltham-data-science/did-schema#602": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-21T10:07:05Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Unit conversions: the registry's canonical_unit/factor are unread, and percent needs a rule per value kind"
         },
         "waltham-data-science/did-schema#604": {

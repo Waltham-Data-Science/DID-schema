@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1501 decision line(s) accepted, 2 rejected; 77 cited by a class, 1424 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1506 decision line(s) accepted, 2 rejected; 77 cited by a class, 1429 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1599,6 +1599,11 @@ field). If one decides a class's disposition, that class should cite it.
 - term suggestions go through NDI Cloud. "Decided by Jess Haley, 2026-12-21 [term suggestions go" (did_v2_go_forward_class_audit.md:3427).
 - the ontology releases from V2 until V2 merges. "Decided by Jess Haley, 2026-12-21 [the ontology releases" (did_v2_go_forward_class_audit.md:3429).
 - an unsupported ontology files a lookup issue. "Decided by Jess Haley, 2026-12-21 [an unsupported ontology" (did_v2_go_forward_class_audit.md:3431).
+- every term is checked. "Decided by Jess Haley, 2026-12-22 [every term is checked]" (did_v2_go_forward_class_audit.md:3433).
+- a carry kept for missing placement is reported. "Decided by Jess Haley, 2026-12-22 [a carry kept for missing" (did_v2_go_forward_class_audit.md:3435).
+- a chemical takes its formulations' sessions. "Decided by Jess Haley, 2026-12-22 [a chemical takes its" (did_v2_go_forward_class_audit.md:3437).
+- the Haley import replaces the cloud copy under its dataset id. "Decided by Jess Haley, 2026-12-22 [the Haley import" (did_v2_go_forward_class_audit.md:3439).
+- dataset versions are preserved, not overwritten. "Decided by Jess Haley, 2026-12-22 [dataset versions are" (did_v2_go_forward_class_audit.md:3441).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

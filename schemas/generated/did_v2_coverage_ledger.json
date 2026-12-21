@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1501,
+          "accepted_lines": 1506,
           "accepted_lines_by_kind": {
-            "Decided by": 1381,
+            "Decided by": 1386,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10644,6 +10644,46 @@
               "tag": "an unsupported ontology files a lookup issue",
               "date": "2026-12-21",
               "anchor": "Decided by Jess Haley, 2026-12-21 [an unsupported ontology"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3433,
+              "kind": "Decided by",
+              "tag": "every term is checked",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [every term is checked]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3435,
+              "kind": "Decided by",
+              "tag": "a carry kept for missing placement is reported",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a carry kept for missing"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3437,
+              "kind": "Decided by",
+              "tag": "a chemical takes its formulations' sessions",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a chemical takes its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3439,
+              "kind": "Decided by",
+              "tag": "the Haley import replaces the cloud copy under its dataset id",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the Haley import"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3441,
+              "kind": "Decided by",
+              "tag": "dataset versions are preserved, not overwritten",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [dataset versions are"
             },
             {
               "document": "did_v2_image_model_plan.md",
