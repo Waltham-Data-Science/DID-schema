@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1493,
+          "accepted_lines": 1501,
           "accepted_lines_by_kind": {
-            "Decided by": 1373,
+            "Decided by": 1381,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10580,6 +10580,70 @@
               "tag": "bindings can be staged",
               "date": "2026-12-21",
               "anchor": "Decided by Jess Haley, 2026-12-21 [bindings can be staged]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3417,
+              "kind": "Decided by",
+              "tag": "adding a value to a fixed list is a widening",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [adding a value to a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3419,
+              "kind": "Decided by",
+              "tag": "every staged variable stages its binding",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [every staged variable"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3421,
+              "kind": "Decided by",
+              "tag": "a refusal hints at its kind",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [a refusal hints at its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3423,
+              "kind": "Decided by",
+              "tag": "the writer checks every row against its binding",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [the writer checks every"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3425,
+              "kind": "Decided by",
+              "tag": "only Jess Haley accepts terms into the registry",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [only Jess Haley accepts"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3427,
+              "kind": "Decided by",
+              "tag": "term suggestions go through NDI Cloud",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [term suggestions go"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3429,
+              "kind": "Decided by",
+              "tag": "the ontology releases from V2 until V2 merges",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [the ontology releases"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3431,
+              "kind": "Decided by",
+              "tag": "an unsupported ontology files a lookup issue",
+              "date": "2026-12-21",
+              "anchor": "Decided by Jess Haley, 2026-12-21 [an unsupported ontology"
             },
             {
               "document": "did_v2_image_model_plan.md",

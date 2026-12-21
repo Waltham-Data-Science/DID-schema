@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1493 decision line(s) accepted, 2 rejected; 77 cited by a class, 1416 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1501 decision line(s) accepted, 2 rejected; 77 cited by a class, 1424 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1591,6 +1591,14 @@ field). If one decides a class's disposition, that class should cite it.
 - an unused staged term is not submitted. "Decided by Jess Haley, 2026-12-21 [an unused staged term is" (did_v2_go_forward_class_audit.md:3410).
 - a staged variable stages its binding. "Decided by Jess Haley, 2026-12-21 [a staged variable stages" (did_v2_go_forward_class_audit.md:3412).
 - bindings can be staged. "Decided by Jess Haley, 2026-12-21 [bindings can be staged]" (did_v2_go_forward_class_audit.md:3414).
+- adding a value to a fixed list is a widening. "Decided by Jess Haley, 2026-12-21 [adding a value to a" (did_v2_go_forward_class_audit.md:3417).
+- every staged variable stages its binding. "Decided by Jess Haley, 2026-12-21 [every staged variable" (did_v2_go_forward_class_audit.md:3419).
+- a refusal hints at its kind. "Decided by Jess Haley, 2026-12-21 [a refusal hints at its" (did_v2_go_forward_class_audit.md:3421).
+- the writer checks every row against its binding. "Decided by Jess Haley, 2026-12-21 [the writer checks every" (did_v2_go_forward_class_audit.md:3423).
+- only Jess Haley accepts terms into the registry. "Decided by Jess Haley, 2026-12-21 [only Jess Haley accepts" (did_v2_go_forward_class_audit.md:3425).
+- term suggestions go through NDI Cloud. "Decided by Jess Haley, 2026-12-21 [term suggestions go" (did_v2_go_forward_class_audit.md:3427).
+- the ontology releases from V2 until V2 merges. "Decided by Jess Haley, 2026-12-21 [the ontology releases" (did_v2_go_forward_class_audit.md:3429).
+- an unsupported ontology files a lookup issue. "Decided by Jess Haley, 2026-12-21 [an unsupported ontology" (did_v2_go_forward_class_audit.md:3431).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
