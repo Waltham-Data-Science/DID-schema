@@ -18591,6 +18591,20 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "[d(CH2)5(1), D-Tyr(2), Thr(4), Orn(8), des-Gly-NH2(9)]-Vasotocin trifluoroacetate salt",
+            "node": "EMPTY:0000597",
+            "definition": "A synthetic vasotocin analogue used as an oxytocin and vasopressin receptor antagonist.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-22 [the Dab vasotocin antagonist is a staged EMPTY term], did_v2_go_forward_class_audit.md: \"Ok\", to the recommendation; the chemical the Dab corpus names in 79 baths with an empty node, staged as a new EMPTY term under that name (no ontology term found for this exact compound); a PubChem or ChEBI id found later is added as an equivalent; EMPTY:0000597 minted in empty-ontology (PR #71, not yet merged there)",
+            "first_used_in": "Dab corpus bath mixtures (79 baths; DID-matlab corpus run 50941397965, carry-180; VH-Lab/DID-matlab#730)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }
