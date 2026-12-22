@@ -1641,7 +1641,7 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         # A row's count is the final documents carried under it (a document
         # citing two rows is under each); a row the run used that holds none
         # at the end blocks nothing and is said so.
-        crow_ids = sorted(set(r for r in rows_used if r))
+        crow_ids = sorted({r for r in rows_used if r})
         row_docs = row_document_counts(fin)
         print(f"  CARRY ROWS (each carry register row this corpus used, classed "
               f"for settled homes from the register's kind): "

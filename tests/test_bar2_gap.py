@@ -1333,7 +1333,7 @@ def test_dab_baths_fail_only_on_the_unregistered_term_row(tmp_path, capsys):
     assert (_GM + "NOT DONE (1 v1 class(es) in this corpus, 1 carried as v1, 1 of "
             "them with no settled home: stimulus_bath 2 of 12 doc(s) with no "
             "settled home (carry-180 x2; 9 carried in all))") in out
-    rows_line = [ln for ln in out.splitlines() if "CARRY ROWS" in ln][0]
+    rows_line = next(ln for ln in out.splitlines() if "CARRY ROWS" in ln)
     assert "carry-155 x6 (stimulus_bath CARRIED) -> needs_mapping: settled by a dataset map (the Dab map) for stimulus_bath" in rows_line
     assert "carry-157 x1 (stimulus_bath CARRIED) -> needs_mapping: settled (missing the information" in rows_line
     assert "carry-180 x2 (stimulus_bath CARRIED) -> needs_mapping: NOT settled" in rows_line
