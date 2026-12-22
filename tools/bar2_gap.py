@@ -31,9 +31,31 @@ workflows call it by path.
              stated (2026-12-01, Jess Haley, [flat layout is part of generic
              migration]: "generic migration is not complete until it is built").
              Read from the report's top-level `layout`; absent means nested.
-  GENERIC MIGRATION DONE  per corpus: integrity + lossless + flat layout. This is "done" for
-             the generic stage, which is plumbing and frozen; a v1 document
-             carried unchanged is not a defect of it. The DECIDED SHAPE verdict
+  SETTLED HOMES point (2) of generic migration's done ([generic migration
+             means every class is settled]): every v1 class the corpus carries
+             as v1 has a settled v2 home. Counted as settled (Jess Haley,
+             2026-12-22, did_v2_go_forward_class_audit.md [generic migration
+             done is the census verdict, settled homes included]): a class
+             settled by a dataset map (SETTLED_BY_MAP, awaiting it), one waiting
+             for a dataset under [corpora first] (WAITS_FOR_DATASET), and
+             documents carried only as malformed (MALFORMED) or only as missing
+             the information that places them (UNPLACED), reported by id. Any
+             other carried class (CARRIED) FAILS it and is named with its
+             count. Each carry register row the corpus used is printed with
+             how it is classed (CARRY ROWS), from the row's own `kind` and its
+             `settled_by_map` / `waits_for_dataset` keys (row_accounting,
+             settled_label); a row holding only classes the NDI second pass
+             builds is said so. A final v1 count that does not add up
+             (V1_UNACCOUNTED) leaves it NOT MEASURED: a carry the verdict did
+             not see cannot be judged.
+  GENERIC MIGRATION DONE  per corpus: integrity + lossless + flat layout +
+             settled homes ([generic migration done is the census verdict,
+             settled homes included]: point (2) is counted in the verdict, not
+             printed beside it). The verdict states its denominator: the v1
+             classes in the corpus, how many are carried as v1, and how many of
+             those have no settled home, each named. The generic stage is
+             plumbing and frozen; a v1 document carried unchanged under a
+             settled kind is not a defect of it. The DECIDED SHAPE verdict
              below it is the stricter test a per-dataset v2 import answers.
 
 WHY THIS EXISTS. On 2026-08-21 a green corpus run was reported as "Bar-2 held."
@@ -1347,6 +1369,90 @@ def corpus_counts(rep):
     return (fin["carried"], by_norm(batch), rows, fin["class_rows"])
 
 
+def row_document_counts(fin):
+    """{row: final documents carried as v1 under it} from final_v1_of, or None
+    when the report does not count carries by row (no class_rows)."""
+    if fin.get("class_rows") is None and not fin.get("unclassed"):
+        return None
+    out = {}
+    for rows in (fin.get("class_rows") or {}).values():
+        for rid, n in rows.items():
+            out[rid] = out.get(rid, 0) + (n or 0)
+    for rid, n in (fin.get("unclassed") or {}).items():
+        out[rid] = out.get(rid, 0) + (n or 0)
+    return out
+
+
+def _row_docs_text(rid, row_docs):
+    if row_docs is None:
+        return "(documents under it not counted by the report)"
+    n = row_docs.get(rid, 0)
+    return f"x{n}" if n else "(no document carried under it at the end)"
+
+
+def row_classing(rid, row_docs, fin, verdict_by_class, register, corpus,
+                 ids_reported=True):
+    """One CARRY ROWS entry: the row, the final documents under it, the
+    classes they are of (with each class's verdict), and how the row is
+    classed for settled homes. A row whose documents are all of classes the
+    NDI second pass builds (SECOND_PASS: carried in DID's pass 1, given their
+    v2 home by NDI's second pass) is not a carry point 2 judges, whatever its
+    kind, so it is said so instead of being classed by kind."""
+    held = [verdict_by_class.get(c, (c, "?"))
+            for c, rows in sorted((fin.get("class_rows") or {}).items())
+            if (rows or {}).get(rid)]
+    text = f"{rid} {_row_docs_text(rid, row_docs)}"
+    if held:
+        text += " (" + ", ".join(f"{n} {v}" for n, v in held) + ")"
+    if held and all(v == "SECOND_PASS" for _, v in held):
+        return (text + " -> held only by class(es) the NDI second pass builds: "
+                "not a carry of point 2")
+    return text + " -> " + settled_label(rid, register, corpus, ids_reported)
+
+
+def settled_label(rid, register, corpus, ids_reported=True):
+    """How a carry register row is classed for settled homes (point 2 of
+    generic migration's done), read from the register: the row's own `kind`
+    and its `settled_by_map` / `waits_for_dataset` keys (row_accounting).
+    Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md [generic
+    migration done is the census verdict, settled homes included]: settled by
+    a dataset map, waiting for a dataset ([corpora first]), and carried only
+    as malformed or only as missing the information that places it, reported
+    by id, count as settled; any other row does not."""
+    r = register.get(rid)
+    if not r:
+        return "not in the register: not settled"
+    kind = r.get("kind", "?")
+    b, _ = row_accounting(rid, register, corpus)
+    if b == "MALFORMED":
+        return f"{kind}: settled (malformed, reported by id; point 3)"
+    if b == UNPLACED:
+        return (f"{kind}: settled (missing the information that places it, "
+                f"reported by id with the reason; point 3)"
+                + ("" if ids_reported else
+                   " -- but the report lists no carried ids, so its documents "
+                   "are not settled"))
+    if b == SETTLED_BY_MAP:
+        return f"{kind}: settled by a dataset map ({map_for(r, corpus)})"
+    if b == WAITS_FOR_DATASET:
+        return f"{kind}: settled, waiting for a dataset ([corpora first])"
+    if kind == "needs_mapping":
+        why = (f"its settled_by_map names no map for {corpus}"
+               if r.get("settled_by_map") else
+               "needs_mapping with no settled_by_map or waits_for_dataset")
+    else:
+        why = f"kind {kind} is none of the settled kinds"
+    return f"{kind}: NOT settled ({why})"
+
+
+def unsettled_text(name, docs, carried_n):
+    """A carried entry with no settled home, named with its count."""
+    if name == UNCLASSED:
+        return f"{docs} doc(s) {UNCLASSED}"
+    k = carried_n.get(norm(name))
+    return f"{name} {k} of {docs} doc(s) carried" if k else f"{name} {docs} doc(s)"
+
+
 def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         register_path=CARRY_REGISTER):
     ledger = load_ledger(ledger_path)
@@ -1400,16 +1506,6 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
         flat, flat_detail = flat_layout_for(rep)
         print(f"  FLAT LAYOUT (every v2 document flat, membership stated): "
               f"{flat_detail} -> {'PASS' if flat else 'FAIL'}")
-        if not integrity or loss_state == "FAIL" or not flat:
-            generic = "NOT DONE"
-        elif partial:
-            generic = "NOT MEASURED (not every shard was found)"
-        elif loss_state == "PASS":
-            generic = "DONE"
-        else:
-            generic = "NOT MEASURED"
-        print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless + flat "
-              f"layout): {generic}")
         buckets = {AT: [], "SECOND_PASS": [], "MALFORMED": [], UNPLACED: [],
                    **{k: [] for k in FAIL_KINDS}}
         carried_n, batch_n, rows_used, class_rows = corpus_counts(rep)
@@ -1432,6 +1528,7 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
                                 "the report does not give their class")))
         for prob in fin["problems"]:
             buckets[V1_UNACCOUNTED].append((FINAL_V1_LABEL, ft or 0, prob))
+        verdict_by_class = {}
         for c in present:
             row = ledger_norm.get(norm(c))
             v, detail = verdict_for(c, row, census[c], carried_n.get(norm(c), 0),
@@ -1440,6 +1537,7 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
                                     class_rows=(class_rows or {}).get(norm(c)))
             name = row["v1_class"] if row else c   # readable name when matched
             buckets.setdefault(v, []).append((name, census[c], detail))
+            verdict_by_class[norm(c)] = (name, v)
         # UNPLACED ([a carry kept for missing placement is reported]) counts
         # under part 3 only when the documents are reported by id: a report
         # that lists no carried ids leaves them CARRIED, blocking DONE.
@@ -1451,18 +1549,54 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
                            "are not reported by id")
                 for c, n, d in buckets[UNPLACED])
             buckets[UNPLACED] = []
+        # CARRY ROWS: how each carry register row this corpus used is classed
+        # for settled homes (row_accounting, from the row's own `kind` and its
+        # `settled_by_map` / `waits_for_dataset` keys).
+        # A row's count is the final documents carried under it (a document
+        # citing two rows is under each); a row the run used that holds none
+        # at the end blocks nothing and is said so.
+        crow_ids = sorted(set(r for r in rows_used if r))
+        row_docs = row_document_counts(fin)
+        print(f"  CARRY ROWS (each carry register row this corpus used, classed "
+              f"for settled homes from the register's kind): "
+              f"{len(crow_ids)} row(s)"
+              + (": " + "; ".join(
+                    row_classing(rid, row_docs, fin, verdict_by_class, register,
+                                 corpus, bool(upl_ids))
+                    for rid in crow_ids) if crow_ids else ""))
         # SETTLED v2 HOMES: point (2) of generic migration's done ([generic
         # migration means every class is settled], amended by [corpora first]
-        # and [a class only a dataset map can settle is settled by the map]).
-        # Reported; not folded into the GENERIC MIGRATION verdict above, whose
-        # point (2) is tracked in Waltham-Data-Science/did-schema#535.
+        # and [a class only a dataset map can settle is settled by the map]),
+        # folded into the GENERIC MIGRATION verdict (Jess Haley, 2026-12-22,
+        # did_v2_go_forward_class_audit.md [generic migration done is the
+        # census verdict, settled homes included]; did-schema#535): settled by
+        # a dataset map, waiting for a dataset, carried only as malformed, or
+        # only as missing the information that places them (reported by id)
+        # count as settled; any other carried class fails it and is named.
         sbm = buckets[SETTLED_BY_MAP]
         car = [e for e in buckets["CARRIED"] if e[0] != UNCLASSED]
+        car_any = buckets["CARRIED"]
         wfd, mal = buckets[WAITS_FOR_DATASET], buckets["MALFORMED"]
         upl = [e for e in buckets[UNPLACED] if e[0] != UNCLASSED]
         upl_any = buckets[UNPLACED]
+        n_carried_classes = len(sbm) + len(car) + len(wfd) + len(mal) + len(upl)
+        unsettled = [unsettled_text(c, n, carried_n) for c, n, _ in car_any]
+        # a class the NDI second pass builds is carried in DID's pass 1 only:
+        # its home is that pass, so it is not one of the carried classes
+        # point (2) judges, but it is counted so the denominator is whole
+        sp_carried = [c for c, _, _ in buckets["SECOND_PASS"]
+                      if carried_n.get(norm(c), 0)]
+        sp_text = (f"; {len(sp_carried)} more carried in DID's pass 1 for the "
+                   f"NDI second pass, which builds their home ("
+                   + ", ".join(sp_carried) + ")" if sp_carried else "")
+        if car_any:
+            settled_state = "FAIL"
+        elif buckets[V1_UNACCOUNTED]:
+            settled_state = "NOT MEASURED"
+        else:
+            settled_state = "PASS"
         print(f"  SETTLED v2 HOMES (generic migration point 2): "
-              f"{len(sbm) + len(car) + len(wfd) + len(mal) + len(upl)} v1 class(es) carried "
+              f"{n_carried_classes} v1 class(es) carried "
               f"as v1 in this corpus; "
               f"{len(sbm)} settled by a dataset map, awaiting it"
               + (" (" + "; ".join(f"{c} {n} doc(s): awaiting {_awaited(d)}"
@@ -1471,8 +1605,6 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
               + (" (" + ", ".join(c for c, _, _ in wfd) + ")" if wfd else "")
               + f"; {len(mal)} carried only as malformed, reported by id (point 3)"
               + (" (" + ", ".join(c for c, _, _ in mal) + ")" if mal else "")
-              + f"; {len(car)} carried by other register rows (CARRIED below; "
-                "whether each has a settled home is not judged here)"
               + f"; {len(upl)} carried only as missing the information that "
                 f"places them, reported by id with the reason (point 3, [a carry "
                 f"kept for missing placement is reported])"
@@ -1480,8 +1612,29 @@ def run(roots, ledger_path=LEDGER, only=None, verbose=False,
                  + f"; {len(upl_ids)} carried entity id(s): " + ", ".join(upl_ids)
                  + "; reason: " + "; ".join(REPORTED_UNPLACED_ROWS.values()) + ")"
                  if upl_any else "")
-              + ". Reported, not folded into the GENERIC MIGRATION verdict "
-                "(did-schema#535)")
+              + f"; {len(car)} carried with no settled home (under a row that is "
+                "none of the settled kinds; CARRIED below)"
+              + (" (" + "; ".join(unsettled) + ")" if unsettled else "")
+              + (f"; {len(buckets[V1_UNACCOUNTED])} problem(s) in the final v1 "
+                 "count (V1_UNACCOUNTED below), so not every carry is seen"
+                 if buckets[V1_UNACCOUNTED] else "")
+              + sp_text
+              + f" -> {settled_state}")
+        if (not integrity or loss_state == "FAIL" or not flat
+                or settled_state == "FAIL"):
+            generic = "NOT DONE"
+        elif partial:
+            generic = "NOT MEASURED (not every shard was found)"
+        elif loss_state == "PASS" and settled_state == "PASS":
+            generic = "DONE"
+        else:
+            generic = "NOT MEASURED"
+        print(f"  ==> corpus {corpus} GENERIC MIGRATION (integrity + lossless + flat "
+              f"layout + settled homes): {generic} ({len(present)} v1 class(es) in "
+              f"this corpus, {n_carried_classes} carried as v1, "
+              f"{len(car)} of them with no settled home"
+              + (": " + "; ".join(unsettled) if unsettled else "")
+              + sp_text + ")")
         n_at = len(buckets[AT])
         n_sp = len(buckets["SECOND_PASS"])
         # entries that are not a class (final v1-stamped documents the report
