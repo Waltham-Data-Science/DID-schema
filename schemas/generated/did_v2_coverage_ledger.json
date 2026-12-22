@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1523,
+          "accepted_lines": 1527,
           "accepted_lines_by_kind": {
-            "Decided by": 1403,
+            "Decided by": 1407,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10820,6 +10820,38 @@
               "tag": "unnamed entities are placed by participation",
               "date": "2026-12-22",
               "anchor": "Decided by Jess Haley, 2026-12-22 [unnamed entities are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3477,
+              "kind": "Decided by",
+              "tag": "the web library holds what is accepted; the import is reviewed where it runs",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [the web library holds"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3479,
+              "kind": "Decided by",
+              "tag": "a term suggestion from an unpublished dataset needs the submitter's no-PHI confirmation",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a term suggestion from"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3481,
+              "kind": "Decided by",
+              "tag": "a public suggestion issue carries ids, not content",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [a public suggestion"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3483,
+              "kind": "Decided by",
+              "tag": "library content rules",
+              "date": "2026-12-22",
+              "anchor": "Decided by Jess Haley, 2026-12-22 [library content rules]"
             },
             {
               "document": "did_v2_image_model_plan.md",
