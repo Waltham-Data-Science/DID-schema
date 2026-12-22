@@ -2260,6 +2260,7 @@
                 "name": "eye movement"
             },
             "class": "observation",
+            "value_kind": "angle",
             "subject_defining": false,
             "term_valued": false
         },
@@ -2269,6 +2270,7 @@
                 "name": "turning behavior"
             },
             "class": "observation",
+            "value_kind": "angle",
             "subject_defining": false,
             "term_valued": false
         },

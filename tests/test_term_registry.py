@@ -220,9 +220,11 @@ def test_the_decided_closed_value_lists():
     assert "study design" not in rows and "ethics assessment" not in rows
     # [equipment type is the device kind list] (Jess Haley, 2026-10-29): the
     # registered device kinds, n-trode's multielectrode array first; the 17th is
-    # [stimulator is SNOMED CT Stimulator] (2026-10-30)
+    # [stimulator is SNOMED CT Stimulator] (2026-10-30); the 18th is spherical
+    # treadmill EMPTY:0000598 ([terms for the library's comparison examples],
+    # 2026-12-22)
     eq = nodes("Equipment Type")
-    assert len(eq) == 17 and eq[0] == "wikidata:Q1952355" and "SNOMEDCT:36645008" in eq
+    assert len(eq) == 18 and "EMPTY:0000598" in eq and eq[0] == "wikidata:Q1952355" and "SNOMEDCT:36645008" in eq
     # [format values are the best term from any vocabulary] (Jess Haley,
     # 2026-12-11): a rig's epoch file format values are a closed list; the
     # decided formats with a node; NewStim's MAT layout is EMPTY:0000585 since
@@ -237,7 +239,7 @@ def test_the_decided_closed_value_lists():
     assert nodes("stimulus marker signal") == ["EMPTY:0000587"]
     assert "openminds:contentTypes/application_vnd.spike2.sonpy.son" in ff
     failures, _, n = ctr.check_value_sets(ctr._load(ctr.SOURCE)["terms"], reg)
-    assert failures == [] and n == 4 + 1 + 2 + 206 + 40 + 227 + 4 + 17 + 12 + 1   # epoch file format: 12 ([MPEG-4 and TIFF are epoch file formats])
+    assert failures == [] and n == 4 + 1 + 2 + 206 + 40 + 227 + 4 + 18 + 12 + 1   # epoch file format: 12 ([MPEG-4 and TIFF are epoch file formats]); Equipment Type: 18 ([terms for the library's comparison examples])
 
 
 def test_every_row_has_one_shape():
