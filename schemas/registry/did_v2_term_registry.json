@@ -18588,6 +18588,62 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "eye movement",
+      "node": "NBO:0000444",
+      "definition": "A body part movement in which an eye moves.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [terms for the library's comparison examples], did_v2_go_forward_class_audit.md: an observation variable, the recorded eye movements of the zebrafish example (NBO gives no definition; this one is written from its parent, NBO:0000001 body part movement)",
+      "first_used_in": "no dataset yet: the web library's comparison examples (zebrafish and fly)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "turning behavior",
+      "node": "GO:0035178",
+      "definition": "Fine-tuning the spatial position of an organism in response to variability in their environment. For example, reorientation of an organism in the direction of a food source.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [terms for the library's comparison examples], did_v2_go_forward_class_audit.md: an observation variable, the recorded movements of the fly example",
+      "first_used_in": "no dataset yet: the web library's comparison examples (zebrafish and fly)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "angular velocity",
+      "node": "PATO:0001413",
+      "definition": "A physical quality inhering in a bearer by virtue of the rate of the bearer's angular movement about an axis; the angle rotated in a given time.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [terms for the library's comparison examples], did_v2_go_forward_class_audit.md: the variable of an eye velocity or a turning velocity, an angular_velocity value in degrees per second (NCIT:C166097)",
+      "first_used_in": "no dataset yet: the web library's comparison examples (zebrafish and fly)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "spherical treadmill",
+      "node": "EMPTY:0000598",
+      "definition": "An air-supported ball an animal walks on, whose rotation records the animal's movement.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-22 [terms for the library's comparison examples], did_v2_go_forward_class_audit.md: a device kind (an Equipment Type value), the ball the fly example walks on; EMPTY:0000598 minted in empty-ontology #72",
+      "first_used_in": "no dataset yet: the web library's comparison examples (zebrafish and fly)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }

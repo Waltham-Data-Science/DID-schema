@@ -896,6 +896,18 @@
             "spelling": "dcat",
             "spelling_source": "W3C DCAT namespace (https://www.w3.org/TR/vocab-dcat-3/)",
             "synonyms": []
+        },
+        "nbo": {
+            "label": "Neuro Behavior Ontology",
+            "uri_base": "http://purl.obolibrary.org/obo/NBO_",
+            "uri_style": "obo_underscore",
+            "approximate": false,
+            "documentation": "Bioregistry prefix `nbo`. Behaviors, e.g. NBO:0000444 eye movement (an observation variable; Jess Haley, 2026-12-22 [terms for the library's comparison examples], did_v2_go_forward_class_audit.md).",
+            "pattern": "^\\d{7}$",
+            "pattern_source": "https://bioregistry.io/api/registry/nbo (2026-12-22)",
+            "spelling": "NBO",
+            "spelling_source": "OBO PURL: the ID space as written in uri_base",
+            "synonyms": []
         }
     },
     "uri_styles": {
