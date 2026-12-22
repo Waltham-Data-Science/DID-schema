@@ -329,3 +329,31 @@ def test_a_basis_that_does_not_resolve_fails_c3():
         [r], resolve=lambda doc, tag: {"resolved": tag != "missing", "why": "no line"})
     assert any("basis [missing]" in f for f in fails), fails
     assert not any("basis [good]" in f for f in fails)
+
+
+# ---- a settled_by_map entry scoped to classes ([Dab bath units are
+# Dabrowska's], Jess Haley, 2026-11-03: carry-155, a row for any class) ------
+
+def test_a_row_for_any_class_may_scope_its_map_to_classes():
+    v = [dict(SBM, classes=["stimulus_bath"])]
+    assert ccr.check_shape(reg(row("needs_mapping", v1_class="*", settled_by_map=v))) == []
+
+
+def test_classes_on_a_row_that_names_its_class_or_empty_fails():
+    for r in (row("needs_mapping", settled_by_map=[dict(SBM, classes=["stimulus_bath"])]),
+              row("needs_mapping", v1_class="*", settled_by_map=[dict(SBM, classes=[])]),
+              row("needs_mapping", v1_class="*", settled_by_map=[dict(SBM, classes="x")])):
+        fails = ccr.check_shape(reg(r))
+        assert any("`settled_by_map` is not {map, corpora}" in f for f in fails), (r, fails)
+
+
+def test_carry_155_is_settled_by_the_dab_map_for_baths_only():
+    import json
+    with open(ccr.REGISTER) as fh:
+        d = json.load(fh)
+    r = next(x for x in d["rows"] if x["id"] == "carry-155")
+    assert r["v1_class"] == "*"
+    assert r["settled_by_map"] == [{
+        "map": "the Dab map", "corpora": ["Dab"], "classes": ["stimulus_bath"],
+        "basis": [{"document": "did_v2_go_forward_class_audit.md",
+                   "tag": "Dab bath units are Dabrowska's"}]}]

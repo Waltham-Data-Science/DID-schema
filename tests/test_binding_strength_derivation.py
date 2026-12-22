@@ -421,7 +421,12 @@ def test_the_live_derivation_reports_its_denominator_first():
     # 88 -> 89 on 2026-12-22 (Jess Haley [anti-aliased decimation is a
     # reduction]): unit_bindings 5 -> 6, Filter Cutoff Frequency NCIT:C94895
     # (hertz, kilohertz), a pyramid level's anti-alias cutoff condition.
-    assert total == 89, f'registry row count moved: {total}'
+    # 89 -> 94 on 2026-12-22 (Jess Haley [terms for the library's comparison
+    # examples]): subject_statement_bindings 15 -> 18, `eye movement`
+    # NBO:0000444, `turning behavior` GO:0035178 and `angular velocity`
+    # PATO:0001413; unit_bindings 6 -> 8, angular velocity (Degrees Per
+    # Second) and neural firing rate wikidata:Q71762818 (hertz).
+    assert total == 94, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
@@ -429,7 +434,7 @@ def test_the_live_derivation_reports_its_denominator_first():
     # subject_statement_bindings moved 5 -> 6 on 2026-09-22 when #120 added
     # `gene expression` -> spatial_gene_expression_pyramid (TEAM-SIGN-OFF
     # [spatial_transcriptomics_family], option A on the #70 candidates comment).
-    ("subject_statement_bindings", 15),   # 6 -> 11, 2026-10-08 (see above); 11 -> 12, 2026-10-21: `culture type`; 12 -> 11 the same day: `study design` dropped; 11 -> 13, 2026-10-26: technique and data type ([dataset form terms]); 13 -> 14, 2026-12-11: `epoch file format` ([epoch file format variable]); 14 -> 15, 2026-12-11: `stimulus marker signal` ([stimulus marker signal terms])
+    ("subject_statement_bindings", 18),   # 6 -> 11, 2026-10-08 (see above); 11 -> 12, 2026-10-21: `culture type`; 12 -> 11 the same day: `study design` dropped; 11 -> 13, 2026-10-26: technique and data type ([dataset form terms]); 13 -> 14, 2026-12-11: `epoch file format` ([epoch file format variable]); 14 -> 15, 2026-12-11: `stimulus marker signal` ([stimulus marker signal terms]); 15 -> 18, 2026-12-22: `eye movement`, `turning behavior`, `angular velocity` ([terms for the library's comparison examples])
     # 26 -> 29, #73 audit 2 D5: -observes, +2 gene mappings, +2 undirected rows.
     # 29 -> 30 on 2026-09-30 (jess): `instance_of`; 30 -> 31: `awarded_to`.
     ("relation_bindings", 39),            # 31 -> 30, 2026-10-08; 30 -> 33, 2026-10-15; 33 -> 34, 2026-10-20; 34 -> 31, 2026-10-22 (-4 retired, +clock_alignment); 31 -> 33, 2026-11-01 (+2 undirected gene mappings, [undirected relation widened]); 33 -> 34, 2026-11-01 (+`connected to` RO:0002170, [probe wiring is a relation], [wiring relation term]); 34 -> 35, 2026-12-11 (+`participates in` RO:0000056, [every subject states its session], [every rig states its session]); 35 -> 36, 2026-12-11: `temporally aligned with` between rigs ([clock alignment terms]); 36 -> 38, 2026-12-18: `alternative for`, `excluded from` ([alternatives are ranked relations]); 38 -> 39, 2026-12-22: `has participant` RO:0000057 ([time places statements, participation places entities])

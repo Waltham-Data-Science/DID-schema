@@ -242,18 +242,19 @@ def test_generic_verdict_printed(tmp_path, capsys):
     # [flat layout is part of generic migration] (Jess Haley, 2026-12-01): a clean,
     # lossless corpus whose v2 documents are nested is NOT generically migrated.
     assert "FLAT LAYOUT" in out
-    assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT DONE" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout + settled homes): NOT DONE" in out
 
 
 def test_generic_done_needs_the_flat_layout(tmp_path, capsys):
     rep = {"corpus": "F", "quarantine_count": 0, "fragment_count": 0,
            "reference_integrity": {"orphan_count": 0},
-           "source_census": {"by_class": {}}, "layout": "flat"}
+           "source_census": {"by_class": {}}, "layout": "flat",
+           "session_orphans": {"v1_not_checked": 0}}
     rep.update(_rt())
     (tmp_path / "F-summary.json").write_text(json.dumps(rep))
     B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
     out = capsys.readouterr().out
-    assert "GENERIC MIGRATION (integrity + lossless + flat layout): DONE" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout + settled homes): DONE" in out
 
 
 def test_a_report_with_no_layout_is_not_flat():
@@ -523,7 +524,9 @@ def test_settled_by_map_is_listed_as_awaiting_and_the_corpus_is_not_done(tmp_pat
     assert ("1 v1 class(es) carried as v1 in this corpus; 1 settled by a dataset map, "
             "awaiting it (approach_label 2 doc(s): awaiting the Dab map); 0 waiting for "
             "a dataset ([corpora first]); 0 carried only as malformed, reported by id "
-            "(point 3); 0 carried by other register rows") in out
+            "(point 3); 0 carried only as missing the information that places "
+            "them") in out
+    assert "0 carried with no settled home" in out
     assert "CARRIED 0" not in out and "SETTLED_BY_MAP 1" in out
 
 
@@ -580,7 +583,10 @@ def _nm_rt(ids, decision=_SG_DECISION, cls="syncgraph", compared=10):
 def _nm_report(tmp, name, rep):
     rep = dict(rep, corpus=name, quarantine_count=0, fragment_count=0,
                reference_integrity={"orphan_count": 0},
-               source_census={"by_class": {}}, layout="flat")
+               source_census={"by_class": {}}, layout="flat",
+               # the final v1-stamped count (none carried): without it settled
+               # homes, and so generic migration, is NOT MEASURED
+               session_orphans={"v1_not_checked": 0})
     (Path(tmp) / f"{name}-summary.json").write_text(json.dumps(rep))
 
 
@@ -597,7 +603,7 @@ def test_not_migrated_listed_with_decisions_is_accounted(tmp_path, capsys):
     out = capsys.readouterr().out
     line = [ln for ln in out.splitlines() if "NOT MIGRATED BY A DECISION" in ln]
     assert len(line) == 1 and "13 not migrated by decision (accounted)" in line[0]
-    assert "GENERIC MIGRATION (integrity + lossless + flat layout): DONE" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout + settled homes): DONE" in out
 
 
 def test_not_migrated_one_without_decision_is_not_measured(tmp_path, capsys):
@@ -610,7 +616,7 @@ def test_not_migrated_one_without_decision_is_not_measured(tmp_path, capsys):
     B.run([str(tmp_path)], ledger_path=TOOLS.parent / "schemas" / "generated" / "did_v2_coverage_ledger.json")
     out = capsys.readouterr().out
     assert "3 not migrated by decision (NOT accounted" in out
-    assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT MEASURED" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout + settled homes): NOT MEASURED" in out
 
 
 def test_not_migrated_listing_short_of_the_count_is_not_measured():
@@ -1043,7 +1049,7 @@ def test_a_corpus_whose_generic_migration_is_not_done_is_not_done(tmp_path, caps
     p.write_text(json.dumps(rep))
     rc = B.run([str(tmp_path)], ledger_path=led)
     out = capsys.readouterr().out
-    assert "GENERIC MIGRATION (integrity + lossless + flat layout): NOT DONE" in out
+    assert "GENERIC MIGRATION (integrity + lossless + flat layout + settled homes): NOT DONE" in out
     assert "but GENERIC MIGRATION is NOT DONE" in out
     assert rc == 1
 
@@ -1123,3 +1129,227 @@ def test_shards_union_the_carried_entity_ids():
     m = B.merge_reports([a, b])
     assert m["unnamed_entity_carry"]["carried_entity_ids"] == ["id_a", "id_b"]
     assert B.unplaced_ids(m) == ["id_a", "id_b"]
+
+
+# ---- settled homes are counted in the GENERIC MIGRATION verdict ----
+# Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md [generic migration
+# done is the census verdict, settled homes included] (did-schema#535): point
+# (2) of generic migration's done is counted in the verdict, not printed beside
+# it. Settled by a dataset map, waiting for a dataset ([corpora first]), and
+# carried only as malformed or only as missing the information that places
+# them (reported by id) count as settled; any other carried class makes the
+# verdict NOT DONE and is named. DID-matlab run 50941397965 read every corpus
+# "GENERIC MIGRATION (integrity + lossless + flat layout): DONE" with Dab's
+# 1252 stimulus_bath carries (carry-155/157/180) printed beside it.
+
+_SETTLED_REG = {
+    "carry-971": {"id": "carry-971", "v1_class": "approach_label", "kind": "needs_mapping",
+                  "decision": {"tag": "settled by the map"},
+                  "settled_by_map": {"map": "the S map", "corpora": ["S"]}},
+    "carry-972": {"id": "carry-972", "v1_class": "pyraview", "kind": "needs_mapping",
+                  "decision": {"tag": "waits"},
+                  "waits_for_dataset": {"until": "a dataset holds its recording"}},
+    "carry-973": {"id": "carry-973", "v1_class": "*", "kind": "malformed",
+                  "decision": {"tag": "malformed"}},
+    "carry-974": {"id": "carry-974", "v1_class": "stimulus_bath", "kind": "needs_mapping",
+                  "decision": {"tag": "needs a reading"}},
+    "carry-975": {"id": "carry-975", "v1_class": "thing", "kind": "awaiting_home",
+                  "decision": {"tag": "awaiting a home"}},
+    "carry-976": {"id": "carry-976", "v1_class": "thing", "kind": "not_modelled",
+                  "decision": {"tag": "not modelled"}},
+}
+
+
+def _settled_report(tmp_path, census, class_rows, final=None):
+    """A clean, lossless, flat corpus report whose final v1 carries are
+    `class_rows` [(class, row, n)], with the committed-shape final_v1 census."""
+    names = sorted({c for c, _, _ in class_rows} | set(census))
+    led = _ledger(tmp_path, [_row("yes", decided=["entity"]) | {"v1_class": c}
+                             for c in names])
+    n = sum(k for _, _, k in class_rows)
+    rep = _carry_report(name="S", census=census, final=n if final is None else final,
+                        final_v1={"measured": True, "v1_stamped": n,
+                                  "class_rows": [{"class": c, "row": r, "count": k}
+                                                 for c, r, k in class_rows]})
+    rep["whole_batch_round_trip"].update(_rt()["whole_batch_round_trip"])
+    (tmp_path / "S-summary.json").write_text(json.dumps(rep))
+    reg = Path(tmp_path) / "register.json"
+    reg.write_text(json.dumps({"rows": list(_SETTLED_REG.values())}))
+    return led, reg
+
+
+_GM = "GENERIC MIGRATION (integrity + lossless + flat layout + settled homes): "
+
+
+def test_settled_kinds_only_make_generic_migration_done(tmp_path, capsys):
+    led, reg = _settled_report(
+        tmp_path, {"approach_label": 2, "pyraview": 1, "element": 5, "subject": 3},
+        [("approach_label", "carry-971", 2), ("pyraview", "carry-972", 1),
+         ("element", "carry-973", 1)])
+    rc = B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    # the verdict states its denominator, and settled carries do not block it
+    assert (_GM + "DONE (4 v1 class(es) in this corpus, 3 carried as v1, 0 of "
+            "them with no settled home)") in out
+    assert "-> PASS" in out.split("SETTLED v2 HOMES")[1].splitlines()[0]
+    # decided shape is the stricter test: a map that has not run, or a dataset
+    # that does not exist yet, is not at decided shape
+    assert "(integrity + every class at decided shape): NOT DONE" in out
+    assert rc == 1
+
+
+def test_a_carry_with_no_settled_home_makes_generic_migration_not_done(tmp_path, capsys):
+    led, reg = _settled_report(
+        tmp_path, {"approach_label": 2, "stimulus_bath": 4, "subject": 3},
+        [("approach_label", "carry-971", 2), ("stimulus_bath", "carry-974", 3)])
+    B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    # named, with its count, in the verdict line itself
+    assert (_GM + "NOT DONE (3 v1 class(es) in this corpus, 2 carried as v1, 1 of "
+            "them with no settled home: stimulus_bath 3 of 4 doc(s) carried)") in out
+    homes = [ln for ln in out.splitlines() if "SETTLED v2 HOMES" in ln]
+    assert len(homes) == 1 and homes[0].endswith("-> FAIL")
+    assert "1 carried with no settled home" in homes[0]
+    assert "not folded" not in out   # the old "reported beside" wording is gone
+    # how each register row was classed
+    rows = [ln for ln in out.splitlines() if "CARRY ROWS" in ln]
+    assert len(rows) == 1 and "2 row(s)" in rows[0]
+    assert ("carry-971 x2 (approach_label SETTLED_BY_MAP) -> needs_mapping: "
+            "settled by a dataset map (the S map)") in rows[0]
+    assert ("carry-974 x3 (stimulus_bath CARRIED) -> needs_mapping: NOT settled "
+            "(needs_mapping with no settled_by_map or waits_for_dataset)") in rows[0]
+
+
+def test_awaiting_home_and_not_modelled_kinds_are_not_settled(tmp_path, capsys):
+    led, reg = _settled_report(tmp_path, {"thing": 2},
+                               [("thing", "carry-975", 1), ("thing", "carry-976", 1)])
+    B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    assert _GM + "NOT DONE" in out and "thing 2 of 2 doc(s) carried" in out
+    assert "awaiting_home: NOT settled (kind awaiting_home is none of the settled kinds)" in out
+    assert "not_modelled: NOT settled (kind not_modelled is none of the settled kinds)" in out
+
+
+def test_a_final_v1_count_that_does_not_add_up_leaves_settled_homes_not_measured(tmp_path, capsys):
+    led, reg = _settled_report(tmp_path, {"approach_label": 2},
+                               [("approach_label", "carry-971", 2)], final=5)
+    B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    assert _GM + "NOT MEASURED" in out
+    assert "SETTLED v2 HOMES" in out and "-> NOT MEASURED" in out
+
+
+def test_settled_label_reads_the_register_kind():
+    reg = _SETTLED_REG
+    assert B.settled_label("carry-971", reg, "S").startswith("needs_mapping: settled by a dataset map")
+    assert "NOT settled (its settled_by_map names no map for T)" in B.settled_label("carry-971", reg, "T")
+    assert "waiting for a dataset" in B.settled_label("carry-972", reg, "S")
+    assert B.settled_label("carry-973", reg, "S").startswith("malformed: settled")
+    assert "NOT settled" in B.settled_label("carry-974", reg, "S")
+    assert B.settled_label("carry-999", reg, "S") == "not in the register: not settled"
+    assert "point 3" in B.settled_label("carry-206", _REG_206, "S")
+    assert "are not settled" in B.settled_label("carry-206", _REG_206, "S",
+                                                ids_reported=False)
+
+
+def test_a_row_held_only_by_second_pass_classes_is_said_so():
+    fin = {"class_rows": {"stimuluspresentation": {"carry-045": 11}}}
+    text = B.row_classing("carry-045", {"carry-045": 11}, fin,
+                          {"stimuluspresentation": ("stimulus_presentation", "SECOND_PASS")},
+                          B.load_carry_register(), "B")
+    assert text == ("carry-045 x11 (stimulus_presentation SECOND_PASS) -> held only by "
+                    "class(es) the NDI second pass builds: not a carry of point 2")
+
+
+def test_the_committed_register_classes_the_corpus_rows():
+    # the rows DID-matlab run 50941397965 carried under, as the committed
+    # register classes them for settled homes
+    reg = B.load_carry_register()
+    assert len(reg) > 0   # denominator
+    # Dab's stimulus_bath: carry-180 (an unregistered term) is not settled;
+    # carry-155's baths are settled by the Dab map, for stimulus_bath in Dab
+    # only (Jess Haley, 2026-11-03 [Dab bath units are Dabrowska's]); carry-157
+    # is missing the information that places it (Jess Haley, 2026-12-22 [a
+    # bath with no clock record is missing information])
+    assert "NOT settled" in B.settled_label("carry-180", reg, "Dab", classes=["stimulus_bath"])
+    assert ("settled by a dataset map (the Dab map) for stimulus_bath"
+            in B.settled_label("carry-155", reg, "Dab", classes=["stimulus_bath"]))
+    assert "NOT settled" in B.settled_label("carry-155", reg, "JH", classes=["stimulus_bath"])
+    assert "NOT settled" in B.settled_label("carry-155", reg, "Dab", classes=["treatment"])
+    assert "NOT settled" in B.settled_label("carry-155", reg, "Dab")   # class not known
+    assert B.row_accounting("carry-157", reg, "Dab")[0] == B.UNPLACED
+    assert "carry-157" not in B.UNPLACED_IDS_IN_REPORT
+    assert B.settled_label("carry-170", reg, "Dab").startswith("malformed: settled")
+    assert "the Dab map" in B.settled_label("carry-165", reg, "Dab")
+    assert "the JH dataset map" in B.settled_label("carry-147", reg, "JH")
+    assert "waiting for a dataset" in B.settled_label("carry-198", reg, "PRED")
+
+
+def test_second_pass_carries_are_counted_apart_and_do_not_block(tmp_path, capsys):
+    # 20211116 and B on run 50941397965: stimulus_presentation carried in DID's
+    # pass 1 (carry-045, kind not_modelled) for NDI's second pass to build
+    led, reg = _settled_report(tmp_path, {"stimulus_presentation": 2, "subject": 3},
+                               [("stimulus_presentation", "carry-976", 2)])
+    B.run([str(tmp_path)], ledger_path=led, register_path=reg)
+    out = capsys.readouterr().out
+    assert (_GM + "DONE (2 v1 class(es) in this corpus, 0 carried as v1, 0 of them "
+            "with no settled home; 1 more carried in DID's pass 1 for the NDI "
+            "second pass, which builds their home (stimulus_presentation))") in out
+    assert "carry-976 x2 (stimulus_presentation SECOND_PASS) -> held only by" in out
+
+
+# ---- carry-155 settled for Dab's baths; carry-157 missing information ----
+# Jess Haley, 2026-11-03 [Dab bath units are Dabrowska's]: Dab's bath rows in
+# "osm" or "saturation" (carry-155) are settled by the Dabrowska dataset map.
+# carry-155 is a row for any class (a unit spelling the unit table does not
+# read), so its `settled_by_map` entry names `classes`. Jess Haley, 2026-12-22
+# [a bath with no clock record is missing information]: carry-157 counts under
+# point (3), reported by id. DID-matlab run 50941397965 read Dab's 1252 baths
+# carried under carry-155 (1172), carry-157 (1) and carry-180 (79).
+
+def test_a_settled_by_map_entry_with_classes_settles_only_those_classes():
+    row = {"id": "carry-9", "v1_class": "*", "kind": "needs_mapping",
+           "settled_by_map": [{"map": "the Dab map", "corpora": ["Dab"],
+                               "classes": ["stimulus_bath"]}]}
+    assert B.map_for(row, "Dab", "stimulus_bath") == "the Dab map"
+    assert B.map_for(row, "Dab", "stimulusbath") == "the Dab map"   # normalised
+    assert B.map_for(row, "Dab", "treatment") is None
+    assert B.map_for(row, "Dab") is None
+    assert B.map_for(row, "JH", "stimulus_bath") is None
+
+
+def test_dab_baths_fail_only_on_the_unregistered_term_row(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["manipulation"]) | {"v1_class": "stimulus_bath"}])
+    rows = [("stimulus_bath", "carry-155", 6), ("stimulus_bath", "carry-157", 1),
+            ("stimulus_bath", "carry-180", 2)]
+    rep = _carry_report(name="Dab", census={"stimulus_bath": 12}, final=9,
+                        final_v1={"measured": True, "v1_stamped": 9,
+                                  "class_rows": [{"class": c, "row": r, "count": k}
+                                                 for c, r, k in rows]})
+    rep["whole_batch_round_trip"].update(_rt()["whole_batch_round_trip"])
+    (tmp_path / "Dab-summary.json").write_text(json.dumps(rep))
+    B.run([str(tmp_path)], ledger_path=led)   # the committed register
+    out = capsys.readouterr().out
+    assert (_GM + "NOT DONE (1 v1 class(es) in this corpus, 1 carried as v1, 1 of "
+            "them with no settled home: stimulus_bath 2 of 12 doc(s) with no "
+            "settled home (carry-180 x2; 9 carried in all))") in out
+    rows_line = next(ln for ln in out.splitlines() if "CARRY ROWS" in ln)
+    assert "carry-155 x6 (stimulus_bath CARRIED) -> needs_mapping: settled by a dataset map (the Dab map) for stimulus_bath" in rows_line
+    assert "carry-157 x1 (stimulus_bath CARRIED) -> needs_mapping: settled (missing the information" in rows_line
+    assert "carry-180 x2 (stimulus_bath CARRIED) -> needs_mapping: NOT settled" in rows_line
+
+
+def test_carry_157_alone_is_unplaced_without_a_listed_id(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["manipulation"]) | {"v1_class": "stimulus_bath"}])
+    rep = _carry_report(name="Dab", census={"stimulus_bath": 3}, final=1,
+                        final_v1={"measured": True, "v1_stamped": 1,
+                                  "class_rows": [{"class": "stimulus_bath",
+                                                  "row": "carry-157", "count": 1}]})
+    rep["whole_batch_round_trip"].update(_rt()["whole_batch_round_trip"])
+    (tmp_path / "Dab-summary.json").write_text(json.dumps(rep))
+    B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert _GM + "DONE (1 v1 class(es) in this corpus, 1 carried as v1, 0 of them" in out
+    assert "UNPLACED    stimulus_bath" in out
+    assert "carry-157: a bath whose epoch has no clock record" in out
+    assert "carry-206:" not in out   # only the reason of a row this corpus holds
