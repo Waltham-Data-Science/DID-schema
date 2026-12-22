@@ -92,6 +92,10 @@
                 {
                     "node": "SNOMEDCT:36645008",
                     "name": "Stimulator"
+                },
+                {
+                    "node": "EMPTY:0000598",
+                    "name": "spherical treadmill"
                 }
             ]
         },
@@ -2249,6 +2253,37 @@
                     "name": "active-low pulse"
                 }
             ]
+        },
+        {
+            "variable": {
+                "node": "NBO:0000444",
+                "name": "eye movement"
+            },
+            "class": "observation",
+            "subject_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "GO:0035178",
+                "name": "turning behavior"
+            },
+            "class": "observation",
+            "subject_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "PATO:0001413",
+                "name": "angular velocity"
+            },
+            "class": [
+                "observation",
+                "calculation"
+            ],
+            "value_kind": "angular_velocity",
+            "subject_defining": false,
+            "term_valued": false
         }
     ],
     "relation_bindings": [
@@ -3475,6 +3510,30 @@
                 {
                     "node": "om:kilohertz",
                     "name": "kilohertz"
+                }
+            ]
+        },
+        {
+            "variable": {
+                "node": "PATO:0001413",
+                "name": "angular velocity"
+            },
+            "source_units": [
+                {
+                    "node": "NCIT:C166097",
+                    "name": "Degrees Per Second"
+                }
+            ]
+        },
+        {
+            "variable": {
+                "node": "wikidata:Q71762818",
+                "name": "neural firing rate"
+            },
+            "source_units": [
+                {
+                    "node": "om:hertz",
+                    "name": "hertz"
                 }
             ]
         }
