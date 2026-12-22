@@ -45,6 +45,10 @@ read as "v2 is missing a field". This checks, and fails on any of:
       (carry-022: the Dab map in Dab, the JH dataset map in JH), and an entry
       may name `basis`, the decision lines (document and tag) that name that
       map as the home in those corpora, each of which must resolve (C3).
+      On a row for any class (`*`) an entry may also name `classes`, a
+      non-empty list of v1 class names: it then settles only those classes'
+      documents (carry-155's Dab stimulus_bath rows, [Dab bath units are
+      Dabrowska's]).
       A row may instead carry `waits_for_dataset` {until, basis}: its decision
       keeps the class carried until a dataset holds what its home needs
       ([corpora first], Jess Haley, 2026-12-11: "one that waits for a
@@ -142,11 +146,13 @@ def _check_settled_by_map(r, where, kind, scope):
     seen = set()
     for e in entries:
         if not (isinstance(e, dict) and {"map", "corpora"} <= set(e)
-                and set(e) <= {"map", "corpora", "basis"}
+                and set(e) <= {"map", "corpora", "basis", "classes"}
                 and _text(e["map"]) and isinstance(e["corpora"], list) and e["corpora"]
                 and all(_text(c) for c in e["corpora"])
-                and ("basis" not in e or _basis_ok(e["basis"]))):
-            out.append(f"C1 {where}: `settled_by_map` is not {{map, corpora}} (an optional basis; "
+                and ("basis" not in e or _basis_ok(e["basis"]))
+                and ("classes" not in e or _classes_ok(e["classes"], r))):
+            out.append(f"C1 {where}: `settled_by_map` is not {{map, corpora}} (an optional basis "
+                       f"and, on a row for any class, optional classes; "
                        f"or a list of them) with a map name and a non-empty list of "
                        f"corpus names {tag}")
             continue
@@ -156,6 +162,14 @@ def _check_settled_by_map(r, where, kind, scope):
                        f"twice {tag}")
         seen |= set(e["corpora"])
     return out
+
+
+def _classes_ok(c, r):
+    """A `settled_by_map` entry's `classes`: a non-empty list of v1 class
+    names, on a row for any class (`*`) only; a row that names its class
+    already settles only that class."""
+    return (r.get("v1_class") == "*" and isinstance(c, list) and c
+            and all(_text(x) for x in c))
 
 
 def _basis_ok(b):

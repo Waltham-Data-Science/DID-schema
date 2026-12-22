@@ -1266,8 +1266,19 @@ def test_the_committed_register_classes_the_corpus_rows():
     # register classes them for settled homes
     reg = B.load_carry_register()
     assert len(reg) > 0   # denominator
-    for rid in ("carry-155", "carry-157", "carry-180"):   # Dab's stimulus_bath
-        assert "NOT settled" in B.settled_label(rid, reg, "Dab"), rid
+    # Dab's stimulus_bath: carry-180 (an unregistered term) is not settled;
+    # carry-155's baths are settled by the Dab map, for stimulus_bath in Dab
+    # only (Jess Haley, 2026-11-03 [Dab bath units are Dabrowska's]); carry-157
+    # is missing the information that places it (Jess Haley, 2026-12-22 [a
+    # bath with no clock record is missing information])
+    assert "NOT settled" in B.settled_label("carry-180", reg, "Dab", classes=["stimulus_bath"])
+    assert ("settled by a dataset map (the Dab map) for stimulus_bath"
+            in B.settled_label("carry-155", reg, "Dab", classes=["stimulus_bath"]))
+    assert "NOT settled" in B.settled_label("carry-155", reg, "JH", classes=["stimulus_bath"])
+    assert "NOT settled" in B.settled_label("carry-155", reg, "Dab", classes=["treatment"])
+    assert "NOT settled" in B.settled_label("carry-155", reg, "Dab")   # class not known
+    assert B.row_accounting("carry-157", reg, "Dab")[0] == B.UNPLACED
+    assert "carry-157" not in B.UNPLACED_IDS_IN_REPORT
     assert B.settled_label("carry-170", reg, "Dab").startswith("malformed: settled")
     assert "the Dab map" in B.settled_label("carry-165", reg, "Dab")
     assert "the JH dataset map" in B.settled_label("carry-147", reg, "JH")
@@ -1285,3 +1296,60 @@ def test_second_pass_carries_are_counted_apart_and_do_not_block(tmp_path, capsys
             "with no settled home; 1 more carried in DID's pass 1 for the NDI "
             "second pass, which builds their home (stimulus_presentation))") in out
     assert "carry-976 x2 (stimulus_presentation SECOND_PASS) -> held only by" in out
+
+
+# ---- carry-155 settled for Dab's baths; carry-157 missing information ----
+# Jess Haley, 2026-11-03 [Dab bath units are Dabrowska's]: Dab's bath rows in
+# "osm" or "saturation" (carry-155) are settled by the Dabrowska dataset map.
+# carry-155 is a row for any class (a unit spelling the unit table does not
+# read), so its `settled_by_map` entry names `classes`. Jess Haley, 2026-12-22
+# [a bath with no clock record is missing information]: carry-157 counts under
+# point (3), reported by id. DID-matlab run 50941397965 read Dab's 1252 baths
+# carried under carry-155 (1172), carry-157 (1) and carry-180 (79).
+
+def test_a_settled_by_map_entry_with_classes_settles_only_those_classes():
+    row = {"id": "carry-9", "v1_class": "*", "kind": "needs_mapping",
+           "settled_by_map": [{"map": "the Dab map", "corpora": ["Dab"],
+                               "classes": ["stimulus_bath"]}]}
+    assert B.map_for(row, "Dab", "stimulus_bath") == "the Dab map"
+    assert B.map_for(row, "Dab", "stimulusbath") == "the Dab map"   # normalised
+    assert B.map_for(row, "Dab", "treatment") is None
+    assert B.map_for(row, "Dab") is None
+    assert B.map_for(row, "JH", "stimulus_bath") is None
+
+
+def test_dab_baths_fail_only_on_the_unregistered_term_row(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["manipulation"]) | {"v1_class": "stimulus_bath"}])
+    rows = [("stimulus_bath", "carry-155", 6), ("stimulus_bath", "carry-157", 1),
+            ("stimulus_bath", "carry-180", 2)]
+    rep = _carry_report(name="Dab", census={"stimulus_bath": 12}, final=9,
+                        final_v1={"measured": True, "v1_stamped": 9,
+                                  "class_rows": [{"class": c, "row": r, "count": k}
+                                                 for c, r, k in rows]})
+    rep["whole_batch_round_trip"].update(_rt()["whole_batch_round_trip"])
+    (tmp_path / "Dab-summary.json").write_text(json.dumps(rep))
+    B.run([str(tmp_path)], ledger_path=led)   # the committed register
+    out = capsys.readouterr().out
+    assert (_GM + "NOT DONE (1 v1 class(es) in this corpus, 1 carried as v1, 1 of "
+            "them with no settled home: stimulus_bath 2 of 12 doc(s) with no "
+            "settled home (carry-180 x2; 9 carried in all))") in out
+    rows_line = [ln for ln in out.splitlines() if "CARRY ROWS" in ln][0]
+    assert "carry-155 x6 (stimulus_bath CARRIED) -> needs_mapping: settled by a dataset map (the Dab map) for stimulus_bath" in rows_line
+    assert "carry-157 x1 (stimulus_bath CARRIED) -> needs_mapping: settled (missing the information" in rows_line
+    assert "carry-180 x2 (stimulus_bath CARRIED) -> needs_mapping: NOT settled" in rows_line
+
+
+def test_carry_157_alone_is_unplaced_without_a_listed_id(tmp_path, capsys):
+    led = _ledger(tmp_path, [_row("yes", decided=["manipulation"]) | {"v1_class": "stimulus_bath"}])
+    rep = _carry_report(name="Dab", census={"stimulus_bath": 3}, final=1,
+                        final_v1={"measured": True, "v1_stamped": 1,
+                                  "class_rows": [{"class": "stimulus_bath",
+                                                  "row": "carry-157", "count": 1}]})
+    rep["whole_batch_round_trip"].update(_rt()["whole_batch_round_trip"])
+    (tmp_path / "Dab-summary.json").write_text(json.dumps(rep))
+    B.run([str(tmp_path)], ledger_path=led)
+    out = capsys.readouterr().out
+    assert _GM + "DONE (1 v1 class(es) in this corpus, 1 carried as v1, 0 of them" in out
+    assert "UNPLACED    stimulus_bath" in out
+    assert "carry-157: a bath whose epoch has no clock record" in out
+    assert "carry-206:" not in out   # only the reason of a row this corpus holds
