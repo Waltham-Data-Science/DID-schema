@@ -426,7 +426,10 @@ def test_the_live_derivation_reports_its_denominator_first():
     # NBO:0000444, `turning behavior` GO:0035178 and `angular velocity`
     # PATO:0001413; unit_bindings 6 -> 8, angular velocity (Degrees Per
     # Second) and neural firing rate wikidata:Q71762818 (hertz).
-    assert total == 94, f'registry row count moved: {total}'
+    # 94 -> 95 on 2026-12-23 (Jess Haley, 2026-12-22 [a study is on the
+    # dataset-level list]): session_less_kinds 9 -> 10, entity type Study
+    # NCIT:C63536.
+    assert total == 95, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
@@ -440,7 +443,7 @@ def test_the_live_derivation_reports_its_denominator_first():
     ("relation_bindings", 39),            # 31 -> 30, 2026-10-08; 30 -> 33, 2026-10-15; 33 -> 34, 2026-10-20; 34 -> 31, 2026-10-22 (-4 retired, +clock_alignment); 31 -> 33, 2026-11-01 (+2 undirected gene mappings, [undirected relation widened]); 33 -> 34, 2026-11-01 (+`connected to` RO:0002170, [probe wiring is a relation], [wiring relation term]); 34 -> 35, 2026-12-11 (+`participates in` RO:0000056, [every subject states its session], [every rig states its session]); 35 -> 36, 2026-12-11: `temporally aligned with` between rigs ([clock alignment terms]); 36 -> 38, 2026-12-18: `alternative for`, `excluded from` ([alternatives are ranked relations]); 38 -> 39, 2026-12-22: `has participant` RO:0000057 ([time places statements, participation places entities])
     ("entity_field_bindings", 1),         # 3 -> 1: only entity.type, 2026-10-08
     ("entity_type_bindings", 19),         # new 2026-10-08
-    ("session_less_kinds", 9),            # new 2026-12-10 ([dataset-level documents have no session membership]), 7 rows; 7 -> 8, 2026-12-11: class `migration` ([migration record restored]); 8 -> 9, 2026-12-11: protocol ([relations place by link and by containment])
+    ("session_less_kinds", 10),           # new 2026-12-10 ([dataset-level documents have no session membership]), 7 rows; 7 -> 8, 2026-12-11: class `migration` ([migration record restored]); 8 -> 9, 2026-12-11: protocol ([relations place by link and by containment]); 9 -> 10, 2026-12-23: Study ([a study is on the dataset-level list], Jess Haley, 2026-12-22)
 ])
 def test_the_live_registry_lists_have_the_sizes_the_record_claims(list_name,
                                                                   expected):

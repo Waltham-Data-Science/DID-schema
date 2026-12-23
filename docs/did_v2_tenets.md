@@ -1184,9 +1184,10 @@ fact places it there, and that fact is a document or a link the database already
   membership is an orphan, reported by the integrity check. A document used by several
   sessions is one document, in every session that uses it, and is never copied or moved.
   *Amended 2026-12-22* ([the four experimental units]): a study is dataset-level too. Its
-  `session_less_kinds` row waits on the membership cache that reads studies
-  (VH-Lab/DID-matlab#726, VH-Lab/NDI-matlab#1470): until it lands, NDI reads a study
-  through the sessions filed under it, and the registry does not list it.
+  `session_less_kinds` row ([a study is on the dataset-level list]) lands after the
+  membership cache that reads studies and NDI's dataset-first reads
+  (VH-Lab/DID-matlab#726, VH-Lab/NDI-matlab#1470), which read a study as a filter over
+  the dataset.
 - **The session index is a cache, not a field.** The database keeps an index of every
   membership for speed (*amended 2026-12-22*, [NDI reads by dataset, with units as
   filters]: of every study, session and epoch membership, kept by every writer in the
