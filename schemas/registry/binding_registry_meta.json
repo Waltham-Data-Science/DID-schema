@@ -2286,6 +2286,32 @@
             "value_kind": "angular_velocity",
             "subject_defining": false,
             "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "NCIT:C41210",
+                "name": "Stimulus"
+            },
+            "class": "manipulation",
+            "value_kind": "item",
+            "subject_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "wikidata:Q71762818",
+                "name": "neural firing rate"
+            },
+            "class": [
+                "tuning_curve_calculation",
+                "orientation_direction_tuning_calculation",
+                "contrast_tuning_calculation",
+                "spatial_frequency_tuning_calculation",
+                "temporal_frequency_tuning_calculation"
+            ],
+            "value_kind": "tuning_curve",
+            "subject_defining": false,
+            "term_valued": false
         }
     ],
     "relation_bindings": [
