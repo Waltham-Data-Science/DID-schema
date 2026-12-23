@@ -441,7 +441,10 @@ def test_the_live_derivation_reports_its_denominator_first():
     # 98 -> 102 on 2026-12-23 (Jess Haley [the pyramid reduction terms],
     # did-schema#628): the new `condition_bindings` list, four rows
     # (statistic, filter type, filter order, Filter Cutoff Frequency).
-    assert total == 102, f'registry row count moved: {total}'
+    # 102 -> 103 on 2026-12-23 (Jess Haley, 2026-12-22 [a study is on the
+    # dataset-level list]): session_less_kinds 9 -> 10, entity type Study
+    # NCIT:C63536.
+    assert total == 103, f'registry row count moved: {total}'
     assert f'{total} row(s)' in lines[0]
 
 
@@ -456,7 +459,7 @@ def test_the_live_derivation_reports_its_denominator_first():
     ("entity_field_bindings", 1),         # 3 -> 1: only entity.type, 2026-10-08
     ("entity_type_bindings", 19),         # new 2026-10-08
     ("condition_bindings", 4),            # new 2026-12-23 ([the pyramid reduction terms], did-schema#628): statistic, filter type, filter order, Filter Cutoff Frequency
-    ("session_less_kinds", 9),            # new 2026-12-10 ([dataset-level documents have no session membership]), 7 rows; 7 -> 8, 2026-12-11: class `migration` ([migration record restored]); 8 -> 9, 2026-12-11: protocol ([relations place by link and by containment])
+    ("session_less_kinds", 10),           # new 2026-12-10 ([dataset-level documents have no session membership]), 7 rows; 7 -> 8, 2026-12-11: class `migration` ([migration record restored]); 8 -> 9, 2026-12-11: protocol ([relations place by link and by containment]); 9 -> 10, 2026-12-23: Study ([a study is on the dataset-level list], Jess Haley, 2026-12-22)
 ])
 def test_the_live_registry_lists_have_the_sizes_the_record_claims(list_name,
                                                                   expected):

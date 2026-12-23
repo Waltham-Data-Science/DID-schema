@@ -176,15 +176,17 @@ def test_dataset_level_kinds_are_a_closed_list():
     reads the list and reports any other v2 document with no session
     membership as an orphan. Decided by Jess Haley, 2026-12-11 [migration
     record restored] and [orphan report unchanged]: the `migration` record is
-    a session-less kind, the only one added."""
+    a session-less kind, the only one added. Decided by Jess Haley,
+    2026-12-22 [a study is on the dataset-level list]: a study joins the
+    list; strains and products stay off it."""
     reg = json.loads(REG.read_text())
     rows = reg["session_less_kinds"]
     types = {r["entity_type"]["node"] for r in rows if "entity_type" in r}
     classes = {r["class_name"] for r in rows if "class_name" in r}
     assert types == {"NCIT:C47824", "NCIT:C25190", "OBI:0000245", "NCIT:C16644",
-                     "IAO:0000311", "IAO:0000010", "OBI:0000272"}
-    # strain, product, study
-    assert not types & {"NCIT:C14419", "schema:Product", "NCIT:C63536"}
+                     "IAO:0000311", "IAO:0000010", "OBI:0000272", "NCIT:C63536"}
+    # strain, product
+    assert not types & {"NCIT:C14419", "schema:Product"}
     assert classes == {"method", "migration"}
     assert len(rows) == len(types) + len(classes), "one row per kind"
     bound = {r["node"]: r["type"] for r in reg["entity_type_bindings"]}
