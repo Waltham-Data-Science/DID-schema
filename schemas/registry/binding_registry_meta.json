@@ -2312,6 +2312,32 @@
             "value_kind": "tuning_curve",
             "subject_defining": false,
             "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "EMPTY:0000397",
+                "name": "dF/F"
+            },
+            "class": [
+                "tuning_curve_calculation",
+                "orientation_direction_tuning_calculation",
+                "contrast_tuning_calculation",
+                "spatial_frequency_tuning_calculation",
+                "temporal_frequency_tuning_calculation"
+            ],
+            "value_kind": "tuning_curve",
+            "subject_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "NCIT:C46126",
+                "name": "Ordinal Position"
+            },
+            "class": "calculation",
+            "value_kind": "count",
+            "subject_defining": false,
+            "term_valued": false
         }
     ],
     "relation_bindings": [
