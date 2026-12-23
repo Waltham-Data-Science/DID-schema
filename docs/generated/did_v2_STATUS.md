@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1527 decision line(s) accepted, 2 rejected; 77 cited by a class, 1450 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1532 decision line(s) accepted, 2 rejected; 77 cited by a class, 1455 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1625,6 +1625,11 @@ field). If one decides a class's disposition, that class should cite it.
 - a term suggestion from an unpublished dataset needs the submitter's no-PHI confirmation. "Decided by Jess Haley, 2026-12-22 [a term suggestion from" (did_v2_go_forward_class_audit.md:3479).
 - a public suggestion issue carries ids, not content. "Decided by Jess Haley, 2026-12-22 [a public suggestion" (did_v2_go_forward_class_audit.md:3481).
 - library content rules. "Decided by Jess Haley, 2026-12-22 [library content rules]" (did_v2_go_forward_class_audit.md:3483).
+- the Dab vasotocin antagonist is a staged EMPTY term. "Decided by Jess Haley, 2026-12-22 [the Dab vasotocin" (did_v2_go_forward_class_audit.md:3485).
+- generic migration done is the census verdict, settled homes included. "Decided by Jess Haley, 2026-12-22 [generic migration done" (did_v2_go_forward_class_audit.md:3487).
+- a v1 misspelling of a registered term is corrected in migration. "Decided by Jess Haley, 2026-12-22 [a v1 misspelling of a" (did_v2_go_forward_class_audit.md:3489).
+- a bath with no clock record is missing information. "Decided by Jess Haley, 2026-12-22 [a bath with no clock" (did_v2_go_forward_class_audit.md:3491).
+- terms for the library's comparison examples. "Decided by Jess Haley, 2026-12-22 [terms for the library's" (did_v2_go_forward_class_audit.md:3493).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
