@@ -498,12 +498,17 @@ or the status board.
 
 ## 6. Open caveats (true at the heads named in the notes)
 
-- **No corpus is reported done.** On DID-matlab 82453f4 (Test code run
-  39907038888, 2026-10-23) every corpus passes integrity, and the done report
-  reads "DONE on the DID side; PENDING the NDI e2e for the second-pass
-  class(es)" for 20211116, B, Dab, JH and Soph. The classes [v1 passthroughs accepted]
-  kept as v1 now each need a settled v2 home ([generic migration means every
-  class is settled], #535), so a corpus holding one is not done.
+- **Generic migration is done for all six corpora** (20211116, B, Dab, JH,
+  PRED, Soph), by the census verdict that counts settled homes
+  ([generic migration done is the census verdict, settled homes included]):
+  DID-matlab Test code run 51157767972 (V2 after #732) for five, and Soph run
+  51253209403 (V2 168b7605) for Soph; did-schema #535, #522 and #589 are closed.
+  The classes still carried as v1 each have a settled home: a dataset map (Dab,
+  JH), a dataset not yet imported (PRED's pyraview), or a report by id
+  (malformed or missing information). No corpus is reported done in the per-corpus
+  sense: Dab and JH wait for their dataset maps, PRED's pyraview for a dataset,
+  and the second-pass classes for the NDI end-to-end ("DONE on the DID side;
+  PENDING the NDI e2e").
 - **Strict modes.** DID-matlab `cache.m` arms RequiredDependencies,
   NonVacuousFields, BindingConformance (since #631, 2026-12-10), TermRegistry,
   RetiredClasses, ValueInlineOrBody, QuantityShape, UnitBindings and
