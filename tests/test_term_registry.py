@@ -407,3 +407,46 @@ def test_unit_bindings_name_registered_terms():
     assert "registered as 'time'" in text
     assert "has another row" in text
     assert "not a non-empty list" in text
+
+
+def test_condition_bindings_name_registered_terms():
+    """R17 (did-schema#628, [the pyramid reduction terms], Jess Haley,
+    2026-12-22): the shipped `condition_bindings` rows all resolve, and the
+    rule can fail -- an unregistered value, a renamed variable, an unknown
+    class, an unknown value form, values on a non-term form, a value listed
+    twice, a second row for one variable and class, and an unregistered
+    requires_condition term are each reported."""
+    terms = ctr._load(ctr.SOURCE)["terms"]
+    reg = ctr._load(os.path.join(ctr.ROOT, "schemas", "registry", "binding_registry_meta.json"))
+    classes = {"data_body", "sampled_body", "opaque_body"}
+    failures, n_rows, n_terms = ctr.check_condition_bindings(terms, reg, classes)
+    assert failures == [] and n_rows == 4 and n_terms >= n_rows
+    by_var = {r["variable"]["name"]: r for r in reg["condition_bindings"]}
+    assert by_var["filter order"]["value_form"] == "count"
+    assert by_var["filter type"]["value_form"] == "term"
+    assert len(by_var["filter type"]["values"]) == 6
+    assert by_var["Filter Cutoff Frequency"]["value_form"] == "numeric"
+    assert "values" not in by_var["statistic"]
+    bw = {"node": "wikidata:Q1018162", "name": "Butterworth filter"}
+    order = {"node": "EMPTY:0000394", "name": "filter order"}
+    bad = {"condition_bindings": [
+        {"variable": {"node": "EMPTY:0000596", "name": "filter type"}, "class": "data_body",
+         "value_form": "term",
+         "values": [bw, bw, {"node": "wikidata:Q0", "name": "no such filter"}]},
+        {"variable": {"node": "EMPTY:0000596", "name": "Filter Type"}, "class": ["data_body", "nobody"],
+         "value_form": "integer"},
+        {"variable": order, "class": "sampled_body", "value_form": "count", "values": [],
+         "requires_condition": {"variable": {"node": "EMPTY:9999999", "name": "x"}}},
+        {"variable": order, "class": [], "value_form": "count"},
+    ]}
+    failures, _, _ = ctr.check_condition_bindings(terms, bad, classes)
+    text = "\n".join(failures)
+    assert "listed twice" in text
+    assert "wikidata:Q0 is not in the term registry" in text
+    assert "registered as 'filter type'" in text
+    assert "class 'nobody' is not a class of the schema tree" in text
+    assert "another row for class 'data_body'" in text
+    assert "value_form 'integer' is not one of" in text
+    assert "values are listed but value_form is 'count'" in text
+    assert "EMPTY:9999999 is not in the term registry" in text
+    assert "not a class name or a non-empty list" in text
