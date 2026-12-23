@@ -190,7 +190,9 @@ def test_derivations_match_an_independent_recomputation():
                                         # 2026-10-29 [allowed units are source units]
                                         + len(reg["unit_bindings"])
                                         # 2026-12-10 [dataset-level documents have no session membership]
-                                        + len(reg["session_less_kinds"]))
+                                        + len(reg["session_less_kinds"])
+                                        # 2026-12-23 [the pyramid reduction terms], did-schema#628
+                                        + len(reg["condition_bindings"]))
 
     md = subprocess.run(["find", os.path.join(REPO_ROOT, "docs"), "-name", "*.md"],
                         capture_output=True, text=True, check=True)

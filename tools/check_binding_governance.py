@@ -130,6 +130,10 @@ REGISTRY_LISTS = {
     # membership]): the closed list of session-less kinds. Normative; names
     # no field.
     "session_less_kinds": True,
+    # 2026-12-22 (Jess Haley [the pyramid reduction terms], did-schema#628):
+    # the bindings of a `conditions` entry's variable (value form, closed
+    # list, the condition it stands beside). Normative; names no field.
+    "condition_bindings": True,
 }
 
 # A CURIE-looking token: a prefix, a colon, then a local part. Deliberately

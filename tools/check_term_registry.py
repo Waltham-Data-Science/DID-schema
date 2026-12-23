@@ -75,6 +75,16 @@ per meaning, so this checks, and fails on any of:
       case, a synonym is not the row's own name, not listed twice in a row, and
       not another row's name or synonym (one spelling, one term).
 
+  R17 `condition_bindings` (binding_registry_meta.json; did-schema#628,
+      Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md [the pyramid
+      reduction terms]): each row names a registered variable, a `class` (a
+      class name or a non-empty list of them) that is a class of the schema
+      tree, one row per variable and class, a `value_form` of term, numeric,
+      count, text or logical, `values` only with term (a list of registered
+      terms, each once), and a `requires_condition` (when given) whose
+      variable and values are registered terms. DID-matlab's did2.build
+      checks documents against the rows (did2.schema.conditionBindingProblems).
+
   R11 the canonical-unit list (tools/canonical_units.py; T14; Jess Haley
       2026-10-22 [units bound]): every value-kind cell declares the listed
       canonical slots, every listed unit term with a node is registered under
@@ -446,6 +456,82 @@ def check_unit_bindings(terms, bindings):
     return failures, len(rows), n_units
 
 
+CONDITION_VALUE_FORMS = ("term", "numeric", "count", "text", "logical")
+
+
+def check_condition_bindings(terms, bindings, class_names=None):
+    """R17 (did-schema#628; Jess Haley, 2026-12-22 [the pyramid reduction
+    terms]): each `condition_bindings` row names a registered variable, a
+    class (or list of classes) the schema tree holds, one row per variable
+    and class, a known `value_form`, `values` only with `term` (registered
+    terms, each once), and a `requires_condition` whose terms are
+    registered. CLASS_NAMES is the set of class names (None: not checked).
+    Returns (failures, rows, terms compared)."""
+    by_node = {(t.get("node") or "").lower(): t for t in terms if t.get("node")}
+    failures, seen, n_terms = [], set(), 0
+    rows = bindings.get("condition_bindings", [])
+
+    def term(where, v):
+        nonlocal n_terms
+        n_terms += 1
+        if not (isinstance(v, dict) and v.get("node") and v.get("name")):
+            failures.append(f"R17 {where}: {v!r} is not a {{node, name}} term")
+            return
+        t = by_node.get(v["node"].lower())
+        if t is None:
+            failures.append(f"R17 {where}: {v['node']} is not in the term registry")
+        elif t["name"] != v["name"]:
+            failures.append(f"R17 {where}: {v['node']} is named {v['name']!r}, "
+                            f"registered as {t['name']!r}")
+
+    def term_list(where, vals):
+        if not isinstance(vals, list):
+            failures.append(f"R17 {where}: values is not a list")
+            return
+        nodes = [(v.get("node") or "").lower() for v in vals if isinstance(v, dict)]
+        if len(nodes) != len(set(nodes)):
+            failures.append(f"R17 {where}: a value is listed twice")
+        for v in vals:
+            term(where + " value", v)
+
+    if not isinstance(rows, list):
+        return ["R17 condition_bindings is not a list"], 0, 0
+    for i, row in enumerate(rows):
+        var = row.get("variable") or {}
+        where = f"condition_bindings[{i}] ({var.get('name', '?')})"
+        term(where + " variable", var)
+        classes = row.get("class")
+        classes = [classes] if isinstance(classes, str) else classes
+        if not (isinstance(classes, list) and classes
+                and all(isinstance(c, str) and c for c in classes)):
+            failures.append(f"R17 {where}: class is not a class name or a non-empty list of them")
+            classes = []
+        for c in classes:
+            if class_names is not None and c not in class_names:
+                failures.append(f"R17 {where}: class {c!r} is not a class of the schema tree")
+            key = ((var.get("node") or "").lower(), c)
+            if key in seen:
+                failures.append(f"R17 {where}: the variable has another row for class {c!r}")
+            seen.add(key)
+        form = row.get("value_form")
+        if form not in CONDITION_VALUE_FORMS:
+            failures.append(f"R17 {where}: value_form {form!r} is not one of "
+                            f"{', '.join(CONDITION_VALUE_FORMS)}")
+        if "values" in row:
+            if form != "term":
+                failures.append(f"R17 {where}: values are listed but value_form is {form!r}, not term")
+            term_list(where, row["values"])
+        need = row.get("requires_condition")
+        if need is not None:
+            if not isinstance(need, dict) or "variable" not in need:
+                failures.append(f"R17 {where}: requires_condition is not {{variable, values}}")
+            else:
+                term(where + " requires_condition variable", need["variable"])
+                if "values" in need:
+                    term_list(where + " requires_condition", need["values"])
+    return failures, len(rows), n_terms
+
+
 def check_value_sets(terms, bindings):
     """R9. Returns (failures, report lines, number of listed values)."""
     by_node = {(t.get("node") or "").lower(): t for t in terms if t.get("node")}
@@ -533,6 +619,16 @@ def main():
         ufail, n_urows, n_units = check_unit_bindings(terms, bindings)
         print(f"R15: {n_urows} unit_bindings row(s), {n_units} source unit(s) compared with the registry")
         failures = failures + ufail
+        import schema_paths as SP
+        class_names = set()
+        for f in SP.class_files(ROOT):
+            d = _load(f)
+            if "document_class" in d:
+                class_names.add(d["document_class"]["class_name"])
+        cfail, n_crows, n_cterms = check_condition_bindings(terms, bindings, class_names)
+        print(f"R17: {n_crows} condition_bindings row(s), {n_cterms} term(s) compared with the "
+              f"registry, classes compared with {len(class_names)} class name(s)")
+        failures = failures + cfail
     else:
         print("R8 NOT CHECKED: no built binding_registry_meta.json")
     cfail, creport = check_canonical_units(terms)
