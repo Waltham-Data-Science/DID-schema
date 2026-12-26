@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type {
   Binding,
   BindingRegistryMeta,
+  BindingShape,
   IndexEntry,
   NodeRef,
   RelationTerm,
@@ -20,6 +21,8 @@ const PREFERRED_COLUMNS = [
   "variable",
   "method",
   "class",
+  "value_kind",
+  "shapes",
   "values",
   "ontology",
   "root_node",
@@ -32,6 +35,8 @@ const COLUMN_LABELS: Record<string, string> = {
   variable: "Variable",
   method: "Method",
   class: "Class",
+  value_kind: "Value kind",
+  shapes: "Shapes (class → value kind)",
   values: "Values",
   ontology: "Ontology",
   root_node: "Root node",
@@ -98,7 +103,10 @@ export function BindingRegistry({ entry }: Props) {
           admissible term set (<code>values</code> or an <code>ontology</code>{" "}
           subtree). Rows flagged <span className="flag-tag">subject-defining</span>{" "}
           are the kind ingestion invariant (D9): a subject is expected to carry ≥1
-          assertion whose variable matches one.
+          assertion whose variable matches one. A row whose classes take
+          different value kinds lists each pairing in <code>shapes</code>{" "}
+          (class → value kind) instead of one <code>class</code> and{" "}
+          <code>value_kind</code>.
         </p>
         <BindingTable bindings={bindings} emptyLabel="No bindings declared." />
       </section>
@@ -253,13 +261,41 @@ function BindingCell({
       </>
     );
   }
-  if (column === "class" && typeof value === "string") {
-    return <span className="enum-chip">{value}</span>;
+  if (column === "class" && (typeof value === "string" || Array.isArray(value))) {
+    return <ClassChips value={value as string | string[]} />;
+  }
+  // a row that pairs different classes with different value kinds lists the
+  // pairs in `shapes` ([shared variables are split by measurement])
+  if (column === "shapes" && Array.isArray(value)) {
+    return (
+      <>
+        {(value as BindingShape[]).map((s, i) => (
+          <div key={i}>
+            <ClassChips value={s.class} />
+            <span className="rel-arrow"> → </span>
+            <code>{s.value_kind}</code>
+          </div>
+        ))}
+      </>
+    );
   }
   if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
     return <code>{String(value)}</code>;
   }
   return <code>{JSON.stringify(value)}</code>;
+}
+
+function ClassChips({ value }: { value: string | string[] }) {
+  const classes = Array.isArray(value) ? value : [value];
+  return (
+    <>
+      {classes.map((c) => (
+        <span key={c} className="enum-chip">
+          {c}
+        </span>
+      ))}
+    </>
+  );
 }
 
 // One row of the relation bindings: term, backing node, carrier class, typed

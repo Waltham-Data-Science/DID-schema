@@ -290,6 +290,27 @@ def test_synthetic_b7_leaf_selection_gap(synthetic):
     assert f["count"] == 1, f
 
 
+def test_synthetic_b7_counts_a_shaped_row_under_each_shape(synthetic):
+    """A row that lists its class/value-kind pairs in `shapes` (Jess Haley,
+    2026-12-26 [shared variables are split by measurement]) is counted under
+    each shape's class, and is one normative row."""
+    path = Path(synthetic).parent / "registry" / "binding_registry_meta.json"
+    reg = json.loads(path.read_text())
+    reg["subject_statement_bindings"].append(
+        {"variable": {"node": "EMPTY:0000398", "name": "neural response"},
+         "shapes": [{"class": "calculation", "value_kind": "harmonic_component"},
+                    {"class": ["tuning_curve_calculation", "contrast_tuning_calculation"],
+                     "value_kind": "tuning_curve"}]})
+    path.write_text(json.dumps(reg))
+    f = TOOL.run(synthetic)["findings"]["B7_d9_leaf_selection_gap"]
+    assert f["normative_rows"] == 3, f
+    assert f["normative_dimensional_rows"] == 1, f
+    assert f["count"] == 0, f
+    assert f["normative_rows_by_target_class"] == {
+        "term_assertion": 2, "calculation": 1,
+        "tuning_curve_calculation | contrast_tuning_calculation": 1}, f
+
+
 def test_synthetic_b8_unregistered_prefix(synthetic):
     """The `time:` repair, generalised: a CURIE whose prefix expands to nothing
     is a binding that LOOKS governed and is not."""
