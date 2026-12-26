@@ -1822,30 +1822,107 @@ def test_binding_registry_meta_present():
     assert in_index["binding_registry_meta"].get("is_meta") is True
 
 
+_DIRECTIONS = ("assertion", "observation", "manipulation", "calculation")
+
+
+def _binding_shape_problems(b, concrete):
+    """What is wrong with the class/value-kind pairing of one
+    subject_statement_bindings row. A row pairs its classes with one value
+    kind (`class`, `value_kind`), or lists the pairs in `shapes`, never both
+    (Jess Haley, 2026-12-26 [shared variables are split by measurement],
+    did_v2_go_forward_class_audit.md: neural response is a harmonic component
+    on a calculation and a tuning curve on the tuning calculators). Each shape
+    is checked as a row's own pair is; no (class, value_kind) pair repeats;
+    `values` stays on the row."""
+    var = b.get("variable")
+    if "shapes" in b:
+        if "class" in b or "value_kind" in b:
+            return [f"{var}: `shapes` beside a top-level class/value_kind"]
+        if not (isinstance(b["shapes"], list) and b["shapes"]):
+            return [f"{var}: `shapes` is not a non-empty list"]
+        shapes = b["shapes"]
+    else:
+        shapes = [b]
+    out, pairs = [], set()
+    for s in shapes:
+        if s is not b and set(s) != {"class", "value_kind"}:
+            out.append(f"{var}: a shape holds class and value_kind only: {s}")
+            continue
+        if "class" not in s:
+            out.append(f"{var}: no class")
+            continue
+        # a row may allow more than one direction (Developmental Stage, 2026-10-22)
+        for c in (s["class"] if isinstance(s["class"], list) else [s["class"]]):
+            if not _leaf_ok(concrete, c):
+                out.append(f"{c} must be a concrete leaf")
+            # a direction names its kind beside it since 2026-10-08 (composition)
+            if c in _DIRECTIONS and s.get("value_kind") not in concrete:
+                out.append(f"{var}: {c} needs a value_kind")
+            pair = (c, s.get("value_kind"))
+            if pair in pairs:
+                out.append(f"{var}: {pair} given twice")
+            pairs.add(pair)
+    return out
+
+
+def _concrete_classes():
+    return {r[1]["document_class"]["class_name"]: r[1]["document_class"]
+            for r in RECORDS.values()}
+
+
 def test_subject_statement_bindings_well_formed():
     """Each subject_statement_bindings row carries a NodeRef `variable` and a
-    concrete statement leaf `class`; no `value` (the leaf fixes the type).
+    concrete statement leaf `class` (or `shapes`, each a concrete leaf with its
+    value kind); no `value` (the leaf fixes the type).
     (`test_binding_examples_well_formed` until 2026-10-21, when the illustrative
     `binding_examples` block was deleted.)"""
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     assert "bindings" not in reg  # renamed -> subject_statement_bindings
     assert "binding_examples" not in reg  # deleted 2026-10-21 (Jess Haley)
-    concrete = {r[1]["document_class"]["class_name"]: r[1]["document_class"]
-                for r in RECORDS.values()}
+    concrete = _concrete_classes()
+    n = 0
     for b in reg["subject_statement_bindings"]:
+        n += 1
         assert set(b["variable"]) >= {"node", "name"}
-        # a row may allow more than one direction (Developmental Stage, 2026-10-22)
-        for c in (b["class"] if isinstance(b["class"], list) else [b["class"]]):
-            assert _leaf_ok(concrete, c), f"{c} must be a concrete leaf"
-            # a direction names its kind beside it since 2026-10-08 (composition)
-            if c in ("assertion", "observation", "manipulation", "calculation"):
-                assert b.get("value_kind") in concrete, f"{b} needs a value_kind"
+        problems = _binding_shape_problems(b, concrete)
+        assert not problems, problems
         assert "data_type" not in b, "the leaf class replaces data_type"
         if "method" in b:
             assert set(b["method"]) >= {"node", "name"}
         if "values" in b:  # values are ontology-term NodeRefs, not bare strings
             assert all(isinstance(v, dict) and {"node", "name"} <= set(v)
                        for v in b["values"]), f"values must be NodeRefs: {b}"
+    assert n > 0
+    # the one `shapes` row today: neural response, [shared variables are split
+    # by measurement]
+    shaped = [b for b in reg["subject_statement_bindings"] if "shapes" in b]
+    assert [b["variable"]["node"] for b in shaped] == ["EMPTY:0000398"], shaped
+    assert [s["value_kind"] for s in shaped[0]["shapes"]] == \
+        ["harmonic_component", "tuning_curve"], shaped
+
+
+def test_binding_shapes_rules_refuse_bad_rows():
+    """The `shapes` rules each refuse a row that breaks them (a check that
+    could not fail would prove nothing)."""
+    concrete = _concrete_classes()
+    v = {"node": "EMPTY:0000398", "name": "neural response"}
+    good = {"variable": v, "shapes": [
+        {"class": "calculation", "value_kind": "harmonic_component"},
+        {"class": ["tuning_curve_calculation"], "value_kind": "tuning_curve"}]}
+    assert _binding_shape_problems(good, concrete) == []
+    bad = {
+        "both": dict(good, **{"class": "calculation"}),
+        "empty": {"variable": v, "shapes": []},
+        "bare direction": {"variable": v, "shapes": [{"class": "calculation", "value_kind": "nope"}]},
+        "not a leaf": {"variable": v, "shapes": [{"class": "no_such_class", "value_kind": "tuning_curve"}]},
+        "repeated pair": {"variable": v, "shapes": [
+            {"class": "calculation", "value_kind": "harmonic_component"},
+            {"class": ["calculation"], "value_kind": "harmonic_component"}]},
+        "values on a shape": {"variable": v, "shapes": [
+            {"class": "calculation", "value_kind": "harmonic_component", "values": []}]},
+    }
+    for why, row in bad.items():
+        assert _binding_shape_problems(row, concrete), why
 
 
 def test_relation_bindings_present():

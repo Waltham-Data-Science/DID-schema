@@ -643,11 +643,15 @@ def run(veta=VETA):
     by_class_norm = {}
     for e in ssb:
         # a row may name more than one class (Developmental Stage: observation
-        # or calculation; Jess Haley 2026-10-22 [developmental stage])
-        c = e.get("class")
-        c = " | ".join(c) if isinstance(c, list) else c
-        by_class_norm.setdefault(c, 0)
-        by_class_norm[c] += 1
+        # or calculation; Jess Haley 2026-10-22 [developmental stage]), or list
+        # its class/value-kind pairs in `shapes` (neural response; Jess Haley
+        # 2026-12-26 [shared variables are split by measurement]): a shaped row
+        # is counted once under each of its shapes' classes
+        for s in (e.get("shapes") or [e]):
+            c = s.get("class")
+            c = " | ".join(c) if isinstance(c, list) else c
+            by_class_norm.setdefault(c, 0)
+            by_class_norm[c] += 1
     dim_norm = [e for e in ssb if e.get("class") != "term_assertion"]
     r["findings"]["B7_d9_leaf_selection_gap"] = {
         # the count IS the gap: how many dimensional leaves a strict registry
