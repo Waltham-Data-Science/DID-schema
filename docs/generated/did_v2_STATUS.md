@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1539 decision line(s) accepted, 2 rejected; 77 cited by a class, 1462 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1541 decision line(s) accepted, 2 rejected; 77 cited by a class, 1464 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1637,6 +1637,8 @@ field). If one decides a class's disposition, that class should cite it.
 - lookups for every prefix did-schema knows. "Decided by Jess Haley, 2026-12-26 [lookups for every prefix" (did_v2_go_forward_class_audit.md:3503).
 - linked-session search follows home-database writes. "Decided by Jess Haley, 2026-12-26 [linked-session search" (did_v2_go_forward_class_audit.md:3505).
 - shared variables are split by measurement. "Decided by Jess Haley, 2026-12-26 [shared variables are" (did_v2_go_forward_class_audit.md:3507).
+- contrast sensitivity is its own variable. "Decided by Jess Haley, 2026-12-26 [contrast sensitivity is" (did_v2_go_forward_class_audit.md:3509).
+- an unmatched stimulus log is carried as v1. "Decided by Jess Haley, 2026-12-26 [an unmatched stimulus" (did_v2_go_forward_class_audit.md:3511).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
