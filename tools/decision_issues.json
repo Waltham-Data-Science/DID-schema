@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-23T06:07:37Z",
+    "fetched_at": "2026-12-26T15:32:48Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -416,9 +416,9 @@
         },
         "waltham-data-science/did-schema#522": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-23T12:07:29Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Generic migration: classes below stage 3 not yet shown done (check of 2026-12-09)"
         },
         "waltham-data-science/did-schema#527": {
@@ -430,9 +430,9 @@
         },
         "waltham-data-science/did-schema#535": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": "reopened",
+            "closed_at": "2026-12-23T12:07:27Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Generic migration: every v1 class gets a settled v2 home, every v2 class defensible"
         },
         "waltham-data-science/did-schema#554": {
@@ -479,9 +479,9 @@
         },
         "waltham-data-science/did-schema#589": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-23T12:07:31Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Corpus carries blocking done (2026-12-16 round)"
         },
         "waltham-data-science/did-schema#591": {

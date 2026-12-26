@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1532 decision line(s) accepted, 2 rejected; 77 cited by a class, 1455 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1539 decision line(s) accepted, 2 rejected; 77 cited by a class, 1462 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1630,6 +1630,13 @@ field). If one decides a class's disposition, that class should cite it.
 - a v1 misspelling of a registered term is corrected in migration. "Decided by Jess Haley, 2026-12-22 [a v1 misspelling of a" (did_v2_go_forward_class_audit.md:3489).
 - a bath with no clock record is missing information. "Decided by Jess Haley, 2026-12-22 [a bath with no clock" (did_v2_go_forward_class_audit.md:3491).
 - terms for the library's comparison examples. "Decided by Jess Haley, 2026-12-22 [terms for the library's" (did_v2_go_forward_class_audit.md:3493).
+- the statistics a pyramid level names. "Decided by Jess Haley, 2026-12-26 [the statistics a pyramid" (did_v2_go_forward_class_audit.md:3495).
+- a decimated level names its filter. "Decided by Jess Haley, 2026-12-26 [a decimated level names" (did_v2_go_forward_class_audit.md:3497).
+- retracting an entity retracts the relations that place it. "Decided by Jess Haley, 2026-12-26 [retracting an entity" (did_v2_go_forward_class_audit.md:3499).
+- Claude builds the pyramid writer option. "Decided by Jess Haley, 2026-12-26 [Claude builds the" (did_v2_go_forward_class_audit.md:3501).
+- lookups for every prefix did-schema knows. "Decided by Jess Haley, 2026-12-26 [lookups for every prefix" (did_v2_go_forward_class_audit.md:3503).
+- linked-session search follows home-database writes. "Decided by Jess Haley, 2026-12-26 [linked-session search" (did_v2_go_forward_class_audit.md:3505).
+- shared variables are split by measurement. "Decided by Jess Haley, 2026-12-26 [shared variables are" (did_v2_go_forward_class_audit.md:3507).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
