@@ -2773,7 +2773,7 @@
         "element.direct",
         "element.type"
       ],
-      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes); or name a subject other than the element's own `subject_id` ([element whose probe maps name another subject is malformed]: Dab's 2 bath stimulators); or a row's `type` differs from the element's `element.type` ([probe map type mismatch is malformed]; 0 in any corpus, VH-Lab/DID-matlab#486), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects); and the stimulus log of an epoch with no presentation whose stimulator's own probe-map rows name several subjects, so which animal received the stimuli is not known (DID-matlab did2.convert.resolveEpochProbemap, [stimulus log fallback names the stimulator's subject]). One v1 fault seen from several places: a v1 probe-map row that does not agree with its element (another subject, or another type); and an epochfiles_ingested kept only because every probe-map row without a home is an unwirable row naming its own subject on an element carried under this row (malformed by dependency: the note names the element; DID-matlab did2.convert.resolveEpochProbemap, [an epoch file kept for a malformed element is malformed], Jess Haley, 2026-12-11)",
+      "when": "the element's probe-map rows name two or more subject strings, while a v1 element names one subject (Dab: 4 probes); or name a subject other than the element's own `subject_id` ([element whose probe maps name another subject is malformed]: Dab's 2 bath stimulators); or a row's `type` differs from the element's `element.type` ([probe map type mismatch is malformed]; 0 in any corpus, VH-Lab/DID-matlab#486), so the generic stage carries the element whole as v1 (DID-matlab +migrators_j/element.m, did2.convert.probemapSubjects) (the stimulus log of an epoch with no presentation whose stimulator's own rows name several subjects was carried here under [stimulus log fallback names the stimulator's subject]; since [an unmatched stimulus log is carried as v1] every log with no presentation is carry-222). One v1 fault seen from several places: a v1 probe-map row that does not agree with its element (another subject, or another type); and an epochfiles_ingested kept only because every probe-map row without a home is an unwirable row naming its own subject on an element carried under this row (malformed by dependency: the note names the element; DID-matlab did2.convert.resolveEpochProbemap, [an epoch file kept for a malformed element is malformed], Jess Haley, 2026-12-11)",
       "kind": "malformed",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
@@ -3758,6 +3758,26 @@
       "resolved_by": "each dataset's import (not yet written)",
       "kind_basis": "proposed",
       "scope": "field"
+    },
+    {
+      "id": "carry-222",
+      "v1_class": "daqreader_mfdaq_epochdata_ingested",
+      "fields": [
+        "files",
+        "daqreader_epochdata_ingested.epochtable"
+      ],
+      "when": "an ingested stimulus-system archive (only channel_list.bin and an evmktx event file, owned by no recording) whose epoch has no stimulus presentation its stimulator matches, so the stimulus log has no statement to be a body of and the archive is carried whole as v1; no manipulation of the subject is written for it ([an unmatched stimulus log is carried as v1], which replaces [stimulus log fallback is a manipulation]). No corpus has the case (2,659 of 2,659 logs matched one presentation, VH-Lab/DID-matlab#487) (DID-matlab did2.convert.resolveEpochProbemap, counted stimulus_log_kept_no_presentation)",
+      "kind": "needs_mapping",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "an unmatched stimulus log is carried as v1"
+      },
+      "homes": [
+        "each file a data body (opaque_body) of a statement of the epoch: a stimulus presentation decoded from the log, or a manipulation of the subject the stimulator delivered it to"
+      ],
+      "decides": "what the stimulator's raw event log records in that dataset, which statement owns it, and of which subject",
+      "resolved_by": "the dataset's import map",
+      "kind_basis": "stated"
     }
   ]
 }

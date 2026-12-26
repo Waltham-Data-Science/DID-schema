@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1539,
+          "accepted_lines": 1541,
           "accepted_lines_by_kind": {
-            "Decided by": 1419,
+            "Decided by": 1421,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10948,6 +10948,22 @@
               "tag": "shared variables are split by measurement",
               "date": "2026-12-26",
               "anchor": "Decided by Jess Haley, 2026-12-26 [shared variables are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3509,
+              "kind": "Decided by",
+              "tag": "contrast sensitivity is its own variable",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [contrast sensitivity is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3511,
+              "kind": "Decided by",
+              "tag": "an unmatched stimulus log is carried as v1",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [an unmatched stimulus"
             },
             {
               "document": "did_v2_image_model_plan.md",
