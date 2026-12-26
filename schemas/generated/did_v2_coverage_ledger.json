@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1532,
+          "accepted_lines": 1539,
           "accepted_lines_by_kind": {
-            "Decided by": 1412,
+            "Decided by": 1419,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10892,6 +10892,62 @@
               "tag": "terms for the library's comparison examples",
               "date": "2026-12-22",
               "anchor": "Decided by Jess Haley, 2026-12-22 [terms for the library's"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3495,
+              "kind": "Decided by",
+              "tag": "the statistics a pyramid level names",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [the statistics a pyramid"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3497,
+              "kind": "Decided by",
+              "tag": "a decimated level names its filter",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [a decimated level names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3499,
+              "kind": "Decided by",
+              "tag": "retracting an entity retracts the relations that place it",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [retracting an entity"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3501,
+              "kind": "Decided by",
+              "tag": "Claude builds the pyramid writer option",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [Claude builds the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3503,
+              "kind": "Decided by",
+              "tag": "lookups for every prefix did-schema knows",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [lookups for every prefix"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3505,
+              "kind": "Decided by",
+              "tag": "linked-session search follows home-database writes",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [linked-session search"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3507,
+              "kind": "Decided by",
+              "tag": "shared variables are split by measurement",
+              "date": "2026-12-26",
+              "anchor": "Decided by Jess Haley, 2026-12-26 [shared variables are"
             },
             {
               "document": "did_v2_image_model_plan.md",
