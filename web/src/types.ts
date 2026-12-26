@@ -370,10 +370,24 @@ export interface NodeRef {
 // term NodeRef) or an ontology subtree (ontology + root_node). `subject_defining`
 // flags the kind-defining rows (the D9 ingest invariant). Shape is intentionally
 // open; the browser renders whatever columns are present.
+// One class/value-kind pairing of a subject_statement_bindings row. `class` is
+// one class name or a list of them (Developmental Stage: observation or
+// calculation).
+export interface BindingShape {
+  class: string | string[];
+  value_kind: string;
+}
+
+// A row pairs its classes with one value kind (`class`, `value_kind`), or lists
+// the pairs in `shapes`, never both (Jess Haley, 2026-12-26 [shared variables
+// are split by measurement]: neural response is a harmonic component on a
+// calculation and a tuning curve on the tuning calculators).
 export interface Binding {
   variable?: NodeRef;
   method?: NodeRef;
-  class?: string;
+  class?: string | string[];
+  value_kind?: string;
+  shapes?: BindingShape[];
   values?: Array<NodeRef | string>;
   ontology?: string;
   root_node?: string;

@@ -2331,6 +2331,31 @@
         },
         {
             "variable": {
+                "node": "EMPTY:0000398",
+                "name": "neural response"
+            },
+            "shapes": [
+                {
+                    "class": "calculation",
+                    "value_kind": "harmonic_component"
+                },
+                {
+                    "class": [
+                        "tuning_curve_calculation",
+                        "orientation_direction_tuning_calculation",
+                        "contrast_tuning_calculation",
+                        "spatial_frequency_tuning_calculation",
+                        "temporal_frequency_tuning_calculation",
+                        "speed_tuning_calculation"
+                    ],
+                    "value_kind": "tuning_curve"
+                }
+            ],
+            "subject_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
                 "node": "NCIT:C46126",
                 "name": "Ordinal Position"
             },
@@ -3152,7 +3177,7 @@
             "strength": "required"
         }
     ],
-    "notes": "subject_statement_bindings are keyed on the variable (+ method on interactions) and name the statement class that carries it: its direction (assertion, observation, manipulation, calculation; a list where more than one is allowed) and `value_kind`. There is no separately-named value_set. Only a term-valued row carries an admissible-set spec (values or ontology+root_node); a dimensional row needs none. Rows flagged subject_defining make the subject-kind ingestion invariant precise: a subject is expected to carry >=1 term assertion whose variable matches a subject_defining binding (checked at ingest). relation_bindings enumerate the admissible relation terms (D6): the value carried on directed_relation.relation / undirected_relation.relation is a member of this set. class pins the term to its carrier and thus its endpoint symmetry: a directed_relation carries child_types -> parent_types (matching the schema child/parent deps), an undirected_relation carries a symmetric relatum_types and relatum_role (matching its single relatum_id dep; `member_types`/`member_role` until Jess Haley 2026-11-01 [undirected registry columns are relata]). Endpoint types may be entity, statement or value classes (#73 items 22, 27). The abstract type `entity` means 'any entity'; [] = unconstrained. The undirected rows (paired_with, same_as, #73 audit 2 D5; the symmetric orthologous and alias gene mappings, [undirected relation widened]) carry relatum_types. directed_relation.relation and undirected_relation.relation declare a binding whose values are GENERATED from these rows at build time, so the field and the registry cannot disagree. A relation `node` is its ontology term (Jess Haley 2026-10-22 [vocabulary nodes]; \"\" only where no node is decided). ordered marks terms where the membership's `order` field is meaningful (T20); timed marks event edges that may carry a method/time anchor. A `clock_alignment` row binds clock_alignment.relation (Jess Haley 2026-10-22 [clock alignment relation bound]): the one kind did2.convert.resolveClockAlignment's bodies write, passing nothing. A subject_statement_bindings row may name more than one subtree: `ontology` + `root_node`, plus `additional_roots` [{ontology, root_node}].",
+    "notes": "subject_statement_bindings are keyed on the variable (+ method on interactions) and name the statement class that carries it: its direction (assertion, observation, manipulation, calculation; a list where more than one is allowed) and `value_kind`. There is no separately-named value_set. A variable that different classes carry with different value kinds lists them in `shapes` instead (Jess Haley, 2026-12-26 [shared variables are split by measurement], did_v2_go_forward_class_audit.md): a list of {class, value_kind} pairs, each well formed as a row's own `class` and `value_kind` would be (`class` a concrete leaf or a list of them; a bare direction with a concrete value kind beside it), and no (class, value_kind) pair given twice. A row has `class` and `value_kind`, or `shapes`, never both; `values`, `subject_defining` and `term_valued` stay on the row. `neural response` (EMPTY:0000398) is such a row: a harmonic component on a calculation (stimulus_response_scalar) and a tuning curve on the tuning calculators. Only a term-valued row carries an admissible-set spec (values or ontology+root_node); a dimensional row needs none. Rows flagged subject_defining make the subject-kind ingestion invariant precise: a subject is expected to carry >=1 term assertion whose variable matches a subject_defining binding (checked at ingest). relation_bindings enumerate the admissible relation terms (D6): the value carried on directed_relation.relation / undirected_relation.relation is a member of this set. class pins the term to its carrier and thus its endpoint symmetry: a directed_relation carries child_types -> parent_types (matching the schema child/parent deps), an undirected_relation carries a symmetric relatum_types and relatum_role (matching its single relatum_id dep; `member_types`/`member_role` until Jess Haley 2026-11-01 [undirected registry columns are relata]). Endpoint types may be entity, statement or value classes (#73 items 22, 27). The abstract type `entity` means 'any entity'; [] = unconstrained. The undirected rows (paired_with, same_as, #73 audit 2 D5; the symmetric orthologous and alias gene mappings, [undirected relation widened]) carry relatum_types. directed_relation.relation and undirected_relation.relation declare a binding whose values are GENERATED from these rows at build time, so the field and the registry cannot disagree. A relation `node` is its ontology term (Jess Haley 2026-10-22 [vocabulary nodes]; \"\" only where no node is decided). ordered marks terms where the membership's `order` field is meaningful (T20); timed marks event edges that may carry a method/time anchor. A `clock_alignment` row binds clock_alignment.relation (Jess Haley 2026-10-22 [clock alignment relation bound]): the one kind did2.convert.resolveClockAlignment's bodies write, passing nothing. A subject_statement_bindings row may name more than one subtree: `ontology` + `root_node`, plus `additional_roots` [{ontology, root_node}].",
     "entity_type_bindings": [
         {
             "type": "organism",
