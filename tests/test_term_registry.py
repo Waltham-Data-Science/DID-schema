@@ -426,7 +426,19 @@ def test_condition_bindings_name_registered_terms():
     assert by_var["filter type"]["value_form"] == "term"
     assert len(by_var["filter type"]["values"]) == 6
     assert by_var["Filter Cutoff Frequency"]["value_form"] == "numeric"
-    assert "values" not in by_var["statistic"]
+    # did-schema#643 (Jess Haley, 2026-12-26, [the statistics a pyramid level
+    # names]): the statistic's closed list, on reduced levels only; [a
+    # decimated level names its filter]: the three filter rows are required
+    stat = by_var["statistic"]
+    assert [v["node"] for v in stat["values"]] == [
+        "NCIT:C53319", "NCIT:C25564", "STATO:0000150", "NCIT:C25697", "NCIT:C53320",
+        "wikidata:Q4202129", "EMPTY:0000595", "NCIT:C28007"]
+    assert stat["values_when"] == {"field": "redundant", "equals": True}
+    assert "required" not in stat
+    for name in ("filter type", "filter order", "Filter Cutoff Frequency"):
+        assert by_var[name]["required"] is True
+        assert by_var[name]["requires_condition"]["values"] == [
+            {"node": "EMPTY:0000595", "name": "anti-aliased decimation"}]
     bw = {"node": "wikidata:Q1018162", "name": "Butterworth filter"}
     order = {"node": "EMPTY:0000394", "name": "filter order"}
     bad = {"condition_bindings": [
@@ -450,3 +462,44 @@ def test_condition_bindings_name_registered_terms():
     assert "values are listed but value_form is 'count'" in text
     assert "EMPTY:9999999 is not in the term registry" in text
     assert "not a class name or a non-empty list" in text
+
+
+def test_condition_bindings_values_when_and_required():
+    """R17's did-schema#643 keys (Jess Haley, 2026-12-26, [the statistics a
+    pyramid level names], [a decimated level names its filter]): the rule
+    fails on a values_when with no values, a values_when that is not {field,
+    equals}, a field the class does not hold, a required that is not a
+    boolean, and a required with no requires_condition; the shipped
+    `redundant` field is found on data_body through the class files."""
+    import schema_paths as SP
+    terms = ctr._load(ctr.SOURCE)["terms"]
+    docs = [d for d in (ctr._load(f) for f in SP.class_files(ctr.ROOT)) if "document_class" in d]
+    fields = ctr.class_field_names(docs)
+    assert "redundant" in fields["data_body"] and "redundant" in fields["sampled_body"]
+    reg = ctr._load(os.path.join(ctr.ROOT, "schemas", "registry", "binding_registry_meta.json"))
+    classes = set(fields)
+    failures, _, _ = ctr.check_condition_bindings(terms, reg, classes, fields)
+    assert failures == []
+    stat = {"node": "STATO:0000039", "name": "statistic"}
+    mean = {"node": "NCIT:C53319", "name": "Arithmetic Mean"}
+    order = {"node": "EMPTY:0000394", "name": "filter order"}
+    need = {"variable": stat, "values": [{"node": "EMPTY:0000595", "name": "anti-aliased decimation"}]}
+    bad = {"condition_bindings": [
+        {"variable": stat, "class": "data_body", "value_form": "term",
+         "values_when": {"field": "redundant", "equals": True}},
+        {"variable": stat, "class": "sampled_body", "value_form": "term", "values": [mean],
+         "values_when": {"field": "redundant"}},
+        {"variable": stat, "class": "opaque_body", "value_form": "term", "values": [mean],
+         "values_when": {"field": "no_such_field", "equals": True}},
+        {"variable": order, "class": "data_body", "value_form": "count",
+         "requires_condition": need, "required": "yes"},
+        {"variable": order, "class": "sampled_body", "value_form": "count", "required": True},
+    ]}
+    failures, _, _ = ctr.check_condition_bindings(terms, bad, classes, fields)
+    text = "\n".join(failures)
+    assert "values_when is given but no values" in text
+    assert "values_when is not {field, equals}" in text
+    assert "values_when field 'no_such_field' is not a field of class 'opaque_body'" in text
+    assert "required is not true or false" in text
+    assert "required is true but there is no requires_condition" in text
+    assert len(failures) == 5, failures

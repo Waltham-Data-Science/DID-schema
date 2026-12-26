@@ -82,8 +82,14 @@ per meaning, so this checks, and fails on any of:
       tree, one row per variable and class, a `value_form` of term, numeric,
       count, text or logical, `values` only with term (a list of registered
       terms, each once), and a `requires_condition` (when given) whose
-      variable and values are registered terms. DID-matlab's did2.build
-      checks documents against the rows (did2.schema.conditionBindingProblems).
+      variable and values are registered terms. did-schema#643 (Jess Haley,
+      2026-12-26, [the statistics a pyramid level names], [a decimated level
+      names its filter]) adds two keys: `values_when` {field, equals} only
+      beside `values`, its field a field of every class the row names
+      (inherited fields count) and `equals` one JSON scalar; and `required`
+      true or false, true only beside a `requires_condition`. DID-matlab's
+      did2.build checks documents against the rows
+      (did2.schema.conditionBindingProblems).
 
   R11 the canonical-unit list (tools/canonical_units.py; T14; Jess Haley
       2026-10-22 [units bound]): every value-kind cell declares the listed
@@ -459,14 +465,20 @@ def check_unit_bindings(terms, bindings):
 CONDITION_VALUE_FORMS = ("term", "numeric", "count", "text", "logical")
 
 
-def check_condition_bindings(terms, bindings, class_names=None):
+def check_condition_bindings(terms, bindings, class_names=None, class_fields=None):
     """R17 (did-schema#628; Jess Haley, 2026-12-22 [the pyramid reduction
     terms]): each `condition_bindings` row names a registered variable, a
     class (or list of classes) the schema tree holds, one row per variable
     and class, a known `value_form`, `values` only with `term` (registered
     terms, each once), and a `requires_condition` whose terms are
-    registered. CLASS_NAMES is the set of class names (None: not checked).
-    Returns (failures, rows, terms compared)."""
+    registered; a `values_when` {field, equals} only beside `values`, its
+    field a field of each class the row names; a `required` true or false,
+    true only beside `requires_condition` (did-schema#643, [the statistics a
+    pyramid level names], [a decimated level names its filter]).
+    CLASS_NAMES is the set of class names (None: not checked); CLASS_FIELDS
+    maps a class name to its field names, inherited ones included (None: the
+    `values_when` field is not checked). Returns (failures, rows, terms
+    compared)."""
     by_node = {(t.get("node") or "").lower(): t for t in terms if t.get("node")}
     failures, seen, n_terms = [], set(), 0
     rows = bindings.get("condition_bindings", [])
@@ -529,7 +541,56 @@ def check_condition_bindings(terms, bindings, class_names=None):
                 term(where + " requires_condition variable", need["variable"])
                 if "values" in need:
                     term_list(where + " requires_condition", need["values"])
+        if "values_when" in row:
+            when = row["values_when"]
+            if "values" not in row:
+                failures.append(f"R17 {where}: values_when is given but no values")
+            if not (isinstance(when, dict) and set(when) == {"field", "equals"}
+                    and isinstance(when["field"], str) and when["field"]
+                    and isinstance(when["equals"], (bool, int, float, str))):
+                failures.append(f"R17 {where}: values_when is not {{field, equals}} with a field "
+                                f"name and one scalar")
+            elif class_fields is not None:
+                for c in classes:
+                    if c in class_fields and when["field"] not in class_fields[c]:
+                        failures.append(f"R17 {where}: values_when field {when['field']!r} is not "
+                                        f"a field of class {c!r}")
+        if "required" in row:
+            if not isinstance(row["required"], bool):
+                failures.append(f"R17 {where}: required is not true or false")
+            elif row["required"] and need is None:
+                failures.append(f"R17 {where}: required is true but there is no requires_condition")
     return failures, len(rows), n_terms
+
+
+def class_field_names(class_docs):
+    """{class name: its field names, inherited ones included}, from the
+    parsed class files CLASS_DOCS (a superclass the files do not hold adds
+    nothing)."""
+    own, supers = {}, {}
+    for d in class_docs:
+        dc = d.get("document_class") or {}
+        name = dc.get("class_name")
+        if not name:
+            continue
+        own[name] = {f.get("name") for f in d.get("fields", []) if isinstance(f, dict)}
+        supers[name] = [s.get("class_name") for s in dc.get("superclasses") or []
+                        if isinstance(s, dict)]
+    out = {}
+
+    def resolve(name, seen):
+        if name in out:
+            return out[name]
+        names = set(own.get(name, set()))
+        for s in supers.get(name, []):
+            if s and s not in seen:
+                names |= resolve(s, seen | {s})
+        out[name] = names
+        return names
+
+    for name in own:
+        resolve(name, {name})
+    return out
 
 
 def check_value_sets(terms, bindings):
@@ -621,11 +682,14 @@ def main():
         failures = failures + ufail
         import schema_paths as SP
         class_names = set()
+        class_docs = []
         for f in SP.class_files(ROOT):
             d = _load(f)
             if "document_class" in d:
                 class_names.add(d["document_class"]["class_name"])
-        cfail, n_crows, n_cterms = check_condition_bindings(terms, bindings, class_names)
+                class_docs.append(d)
+        cfail, n_crows, n_cterms = check_condition_bindings(
+            terms, bindings, class_names, class_field_names(class_docs))
         print(f"R17: {n_crows} condition_bindings row(s), {n_cterms} term(s) compared with the "
               f"registry, classes compared with {len(class_names)} class name(s)")
         failures = failures + cfail
