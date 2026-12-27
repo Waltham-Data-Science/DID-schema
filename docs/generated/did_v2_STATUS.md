@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1583 decision line(s) accepted, 2 rejected; 77 cited by a class, 1506 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1592 decision line(s) accepted, 2 rejected; 77 cited by a class, 1515 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1681,6 +1681,15 @@ field). If one decides a class's disposition, that class should cite it.
 - new calculators are generic. "Decided by Jess Haley, 2026-12-27 [new calculators are" (did_v2_go_forward_class_audit.md:3591).
 - pyramid mean levels may round. "Decided by Jess Haley, 2026-12-27 [pyramid mean levels may" (did_v2_go_forward_class_audit.md:3593).
 - the writer's further kinds. "Decided by Jess Haley, 2026-12-27 [the writer's further" (did_v2_go_forward_class_audit.md:3595).
+- mapping tables travel with the dataset. "Decided by Jess Haley, 2026-12-27 [mapping tables travel" (did_v2_go_forward_class_audit.md:3597).
+- rows that left the folder are listed. "Decided by Jess Haley, 2026-12-27 [rows that left the" (did_v2_go_forward_class_audit.md:3599).
+- epochs from a table. "Decided by Jess Haley, 2026-12-27 [epochs from a table]" (did_v2_go_forward_class_audit.md:3601).
+- the order of an import's steps. "Decided by Jess Haley, 2026-12-27 [the order of an import's" (did_v2_go_forward_class_audit.md:3603).
+- reshaping scripts live in NDI-matlab. "Decided by Jess Haley, 2026-12-27 [reshaping scripts live" (did_v2_go_forward_class_audit.md:3605).
+- the template folder on disk. "Decided by Jess Haley, 2026-12-27 [the template folder on" (did_v2_go_forward_class_audit.md:3607).
+- a re-import matches migrated identifiers. "Decided by Jess Haley, 2026-12-27 [a re-import matches" (did_v2_go_forward_class_audit.md:3609).
+- the epoch keys merge before the migration work. "Decided by Jess Haley, 2026-12-27 [the epoch keys merge" (did_v2_go_forward_class_audit.md:3611).
+- Haley's means are aggregates. "Decided by Jess Haley, 2026-12-27 [Haley's means are" (did_v2_go_forward_class_audit.md:3613).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

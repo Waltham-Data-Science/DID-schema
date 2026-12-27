@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1583,
+          "accepted_lines": 1592,
           "accepted_lines_by_kind": {
-            "Decided by": 1463,
+            "Decided by": 1472,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11300,6 +11300,78 @@
               "tag": "the writer's further kinds",
               "date": "2026-12-27",
               "anchor": "Decided by Jess Haley, 2026-12-27 [the writer's further"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3597,
+              "kind": "Decided by",
+              "tag": "mapping tables travel with the dataset",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [mapping tables travel"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3599,
+              "kind": "Decided by",
+              "tag": "rows that left the folder are listed",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [rows that left the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3601,
+              "kind": "Decided by",
+              "tag": "epochs from a table",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [epochs from a table]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3603,
+              "kind": "Decided by",
+              "tag": "the order of an import's steps",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the order of an import's"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3605,
+              "kind": "Decided by",
+              "tag": "reshaping scripts live in NDI-matlab",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [reshaping scripts live"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3607,
+              "kind": "Decided by",
+              "tag": "the template folder on disk",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the template folder on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3609,
+              "kind": "Decided by",
+              "tag": "a re-import matches migrated identifiers",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a re-import matches"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3611,
+              "kind": "Decided by",
+              "tag": "the epoch keys merge before the migration work",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the epoch keys merge"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3613,
+              "kind": "Decided by",
+              "tag": "Haley's means are aggregates",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [Haley's means are"
             },
             {
               "document": "did_v2_image_model_plan.md",
