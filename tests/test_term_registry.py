@@ -418,9 +418,9 @@ def test_condition_bindings_name_registered_terms():
     requires_condition term are each reported."""
     terms = ctr._load(ctr.SOURCE)["terms"]
     reg = ctr._load(os.path.join(ctr.ROOT, "schemas", "registry", "binding_registry_meta.json"))
-    classes = {"data_body", "sampled_body", "opaque_body"}
+    classes = {"data_body", "sampled_body", "opaque_body", "assertion"}
     failures, n_rows, n_terms = ctr.check_condition_bindings(terms, reg, classes)
-    assert failures == [] and n_rows == 4 and n_terms >= n_rows
+    assert failures == [] and n_rows == 5 and n_terms >= n_rows
     by_var = {r["variable"]["name"]: r for r in reg["condition_bindings"]}
     assert by_var["filter order"]["value_form"] == "count"
     assert by_var["filter type"]["value_form"] == "term"
@@ -439,6 +439,15 @@ def test_condition_bindings_name_registered_terms():
         assert by_var[name]["required"] is True
         assert by_var[name]["requires_condition"]["values"] == [
             {"node": "EMPTY:0000595", "name": "anti-aliased decimation"}]
+    # did-schema#653 (Jess Haley, 2026-12-27, [rig file kinds state their
+    # role]): a rig file format assertion's role, a closed list of six, not
+    # required until DID-matlab#741 and NDI-matlab#1497 write it
+    role = by_var["epoch file role"]
+    assert role["class"] == "assertion" and role["value_form"] == "term"
+    assert [v["node"] for v in role["values"]] == [
+        "EMPTY:0000601", "EMPTY:0000602", "EMPTY:0000603", "EMPTY:0000604",
+        "EMPTY:0000605", "NCIT:C17649"]
+    assert role["required"] is False and "requires_condition" not in role
     bw = {"node": "wikidata:Q1018162", "name": "Butterworth filter"}
     order = {"node": "EMPTY:0000394", "name": "filter order"}
     bad = {"condition_bindings": [
