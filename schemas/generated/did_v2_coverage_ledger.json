@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1569,
+          "accepted_lines": 1583,
           "accepted_lines_by_kind": {
-            "Decided by": 1449,
+            "Decided by": 1463,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11188,6 +11188,118 @@
               "tag": "a value carries its statistics",
               "date": "2026-12-27",
               "anchor": "Decided by Jess Haley, 2026-12-27 [a value carries its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3569,
+              "kind": "Decided by",
+              "tag": "an unknown zero point is stated",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [an unknown zero point is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3571,
+              "kind": "Decided by",
+              "tag": "kind-defining statements",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [kind-defining"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3573,
+              "kind": "Decided by",
+              "tag": "calculation inputs are ordered",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [calculation inputs are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3575,
+              "kind": "Decided by",
+              "tag": "a relation may share a method",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a relation may share a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3577,
+              "kind": "Decided by",
+              "tag": "one term for maximum",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [one term for maximum]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3579,
+              "kind": "Decided by",
+              "tag": "two software links",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [two software links]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3581,
+              "kind": "Decided by",
+              "tag": "one consistency batch",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [one consistency batch]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3583,
+              "kind": "Decided by",
+              "tag": "descriptions hold the current meaning",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [descriptions hold the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3585,
+              "kind": "Decided by",
+              "tag": "stale text batch of 2026-12-27",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [stale text batch of"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3587,
+              "kind": "Decided by",
+              "tag": "an open stay passes context",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [an open stay passes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3589,
+              "kind": "Decided by",
+              "tag": "a session may stand alone",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a session may stand"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3591,
+              "kind": "Decided by",
+              "tag": "new calculators are generic",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [new calculators are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3593,
+              "kind": "Decided by",
+              "tag": "pyramid mean levels may round",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [pyramid mean levels may"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3595,
+              "kind": "Decided by",
+              "tag": "the writer's further kinds",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the writer's further"
             },
             {
               "document": "did_v2_image_model_plan.md",
