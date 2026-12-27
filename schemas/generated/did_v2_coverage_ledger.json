@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1546,
+          "accepted_lines": 1592,
           "accepted_lines_by_kind": {
-            "Decided by": 1426,
+            "Decided by": 1472,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11004,6 +11004,374 @@
               "tag": "the writer's name is a setting",
               "date": "2026-12-27",
               "anchor": "Decided by Jess Haley, 2026-12-27 [the writer's name is a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3523,
+              "kind": "Decided by",
+              "tag": "recording epochs are keyed by session",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [recording epochs are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3525,
+              "kind": "Decided by",
+              "tag": "a calculation key includes its inputs and parameters",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a calculation key"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3527,
+              "kind": "Decided by",
+              "tag": "a relation carries its own time",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a relation carries its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3529,
+              "kind": "Decided by",
+              "tag": "the epoch of a relation is its time's frame",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the epoch of a relation"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3531,
+              "kind": "Decided by",
+              "tag": "epoch sync commits without a preview",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [epoch sync commits"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3533,
+              "kind": "Decided by",
+              "tag": "rig file kinds state their role",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [rig file kinds state"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3535,
+              "kind": "Decided by",
+              "tag": "an epoch's rig is found through its data",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [an epoch's rig is found"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3537,
+              "kind": "Decided by",
+              "tag": "one epoch group per rig setup",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [one epoch group per rig"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3539,
+              "kind": "Decided by",
+              "tag": "a file takes its rig file kind's format",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a file takes its rig"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3541,
+              "kind": "Decided by",
+              "tag": "an epoch's files are read from the database",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [an epoch's files are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3543,
+              "kind": "Decided by",
+              "tag": "a file row can leave the file in place",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a file row can leave the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3545,
+              "kind": "Decided by",
+              "tag": "formats are matched by node",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [formats are matched by"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3547,
+              "kind": "Decided by",
+              "tag": "one definition of a recording epoch",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [one definition of a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3549,
+              "kind": "Decided by",
+              "tag": "acquisition changes before the Haley import",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [acquisition changes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3551,
+              "kind": "Decided by",
+              "tag": "files belong to the data they hold",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [files belong to the data"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3553,
+              "kind": "Decided by",
+              "tag": "every time names its frame",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [every time names its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3555,
+              "kind": "Decided by",
+              "tag": "a calculation's time is its data's extent",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a calculation's time is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3557,
+              "kind": "Decided by",
+              "tag": "a clock alignment names its device pair",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a clock alignment names"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3559,
+              "kind": "Decided by",
+              "tag": "fit coefficients carry their uncertainty",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [fit coefficients carry"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3561,
+              "kind": "Decided by",
+              "tag": "common units are registered",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [common units are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3563,
+              "kind": "Decided by",
+              "tag": "fixed units are machine-readable",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [fixed units are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3565,
+              "kind": "Decided by",
+              "tag": "gain takes a ratio",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [gain takes a ratio]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3567,
+              "kind": "Decided by",
+              "tag": "a value carries its statistics",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a value carries its"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3569,
+              "kind": "Decided by",
+              "tag": "an unknown zero point is stated",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [an unknown zero point is"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3571,
+              "kind": "Decided by",
+              "tag": "kind-defining statements",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [kind-defining"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3573,
+              "kind": "Decided by",
+              "tag": "calculation inputs are ordered",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [calculation inputs are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3575,
+              "kind": "Decided by",
+              "tag": "a relation may share a method",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a relation may share a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3577,
+              "kind": "Decided by",
+              "tag": "one term for maximum",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [one term for maximum]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3579,
+              "kind": "Decided by",
+              "tag": "two software links",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [two software links]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3581,
+              "kind": "Decided by",
+              "tag": "one consistency batch",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [one consistency batch]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3583,
+              "kind": "Decided by",
+              "tag": "descriptions hold the current meaning",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [descriptions hold the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3585,
+              "kind": "Decided by",
+              "tag": "stale text batch of 2026-12-27",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [stale text batch of"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3587,
+              "kind": "Decided by",
+              "tag": "an open stay passes context",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [an open stay passes"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3589,
+              "kind": "Decided by",
+              "tag": "a session may stand alone",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a session may stand"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3591,
+              "kind": "Decided by",
+              "tag": "new calculators are generic",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [new calculators are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3593,
+              "kind": "Decided by",
+              "tag": "pyramid mean levels may round",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [pyramid mean levels may"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3595,
+              "kind": "Decided by",
+              "tag": "the writer's further kinds",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the writer's further"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3597,
+              "kind": "Decided by",
+              "tag": "mapping tables travel with the dataset",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [mapping tables travel"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3599,
+              "kind": "Decided by",
+              "tag": "rows that left the folder are listed",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [rows that left the"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3601,
+              "kind": "Decided by",
+              "tag": "epochs from a table",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [epochs from a table]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3603,
+              "kind": "Decided by",
+              "tag": "the order of an import's steps",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the order of an import's"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3605,
+              "kind": "Decided by",
+              "tag": "reshaping scripts live in NDI-matlab",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [reshaping scripts live"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3607,
+              "kind": "Decided by",
+              "tag": "the template folder on disk",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the template folder on"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3609,
+              "kind": "Decided by",
+              "tag": "a re-import matches migrated identifiers",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a re-import matches"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3611,
+              "kind": "Decided by",
+              "tag": "the epoch keys merge before the migration work",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the epoch keys merge"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3613,
+              "kind": "Decided by",
+              "tag": "Haley's means are aggregates",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [Haley's means are"
             },
             {
               "document": "did_v2_image_model_plan.md",
