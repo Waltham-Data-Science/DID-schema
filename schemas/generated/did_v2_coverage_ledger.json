@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1568,
+          "accepted_lines": 1569,
           "accepted_lines_by_kind": {
-            "Decided by": 1448,
+            "Decided by": 1449,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11180,6 +11180,14 @@
               "tag": "gain takes a ratio",
               "date": "2026-12-27",
               "anchor": "Decided by Jess Haley, 2026-12-27 [gain takes a ratio]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3567,
+              "kind": "Decided by",
+              "tag": "a value carries its statistics",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a value carries its"
             },
             {
               "document": "did_v2_image_model_plan.md",
