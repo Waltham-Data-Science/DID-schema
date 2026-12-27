@@ -29,8 +29,8 @@ VH-Lab/NDI-matlab#1264 and the release plan, VH-Lab/NDI-matlab#788.
 |---|---|
 | [v2 writer design] | `did_v2_go_forward_class_audit.md` on `main` |
 | [alternatives are ranked relations] | `did_v2_go_forward_class_audit.md` on `main` |
-| [documents are versioned] | `did_v2_go_forward_class_audit.md` on branch `claude/documents-versioned` (did-schema PR #603, open). The root-class fields `version`, `version_reason`, `version_by` and `retracted` are on that branch too, not yet on `main` |
-| database versioning API | DID-matlab `V2` after VH-Lab/DID-matlab#700 (merged 2026-12-19): `did2.database.sqlitedb` methods `currentVersion`, `update`, `retract`, `history`, `getAt`, `createRelease`, `releases`, `releaseMembers`, `getAsOf`, `searchAsOf`, `changesSince`, `erase`, `erasures`; `search` leaves retracted documents out unless `IncludeRetracted` is true |
+| [documents are versioned] | `did_v2_go_forward_class_audit.md` on `main` (did-schema PR #603, merged 2026-12-20), with the root-class fields `version`, `version_reason`, `version_by` and `retracted` in `schemas/did_v2/document.json` |
+| database versioning API | DID-matlab `V2` after VH-Lab/DID-matlab#700 (merged 2026-12-19), and `commitBatch` (section 7.3) on DID-matlab `V2` since; at the commit did-schema's sibling lock names it is not yet: `did2.database.sqlitedb` methods `currentVersion`, `update`, `retract`, `history`, `getAt`, `createRelease`, `releases`, `releaseMembers`, `getAsOf`, `searchAsOf`, `changesSince`, `erase`, `erasures`; `search` leaves retracted documents out unless `IncludeRetracted` is true |
 | document builder | DID-matlab `did2.build.document`, `did2.build.statement`, `did2.build.directedRelation`, `did2.build.term`, `did2.build.unregisteredTerms` |
 | deterministic ids | DID-matlab `did2.convert.mintId` (SHA-256 of source, role and ordinal, in `did.ido`'s format) |
 | NDI object layer | NDI-matlab `V2`: `ndi.entity(container, doc)`; `ndi.statement` and `ndi.relation` are to be built (VH-Lab/NDI-matlab#1451) |
@@ -48,6 +48,7 @@ what this spec says. Each is cited by its tag where it applies.
 | files and arrays | [a row attaches a file with an @file column], [an @file column writes an opaque body] | 9.6 |
 | pyramids | [the makers suggest pyramid levels for big data], [the default pyramid reductions]; with [pyramids are a data-body option] (tracked in VH-Lab/NDI-matlab#1007) | 9.7 |
 | staged terms and bindings | [a listed staged term passes], [any field can take a suggested term], [staging an exact match is refused], [an unused staged term is not submitted], [a staged variable stages its binding], [bindings can be staged], [adding a value to a fixed list is a widening], [every staged variable stages its binding], [a refusal hints at its kind], [the writer checks every row against its binding], [term suggestions go through NDI Cloud], [an unsupported ontology files a lookup issue], [every term is checked] | 10 |
+| placement (Q1, Q5) | [time places statements, participation places entities] (tracked in VH-Lab/NDI-matlab#1470) | 5.3 |
 | retractions | [a retraction lists its dependents], [retracting a statement retracts the bodies it owns], [retracting an entity retracts the relations that place it] | 11 |
 
 ---
@@ -170,10 +171,10 @@ change three of the four:
 | kind | key | notes |
 |---|---|---|
 | organism, session, recording epoch | dataset + `local_identifier` | the dataset is the one `where` writes into. A session written with no dataset is its own scope |
-| dataset-level entity | dataset + `local_identifier` | the entity types of the binding registry's `session_less_kinds` (dataset, person, organization, grant, ...), strains (Organism Strain, NCIT:C14419) and products (schema:Product) |
-| any other entity | owning session + `local_identifier` | the owning session is named by the row's `session` column (section 5.3); see open question Q1 |
-| statement | entity + variable + method + time + conditions + the value's identifying edges | assertions have no time |
-| relation | child + relation + parent, + time when given | `order` is content, never key |
+| dataset-level entity | dataset + `local_identifier` | the entity types of the binding registry's `session_less_kinds` (dataset, person, organization, grant, study, ...), strains (Organism Strain, NCIT:C14419) and products (schema:Product). A study (NCIT:C63536) is dataset-level ([the four experimental units]: "it is dataset-level and links to its sessions and subjects by relations") and is on `session_less_kinds` ([a study is on the dataset-level list]) |
+| any other entity | owning session + `local_identifier` | the owning session is named by the row's `session` column, which also places the entity there (section 5.3) |
+| statement | class + entity + variable + method + time + conditions + the value's identifying edges | assertions have no time |
+| relation | class + child + relation + parent, + time when given | `order` is content, never key |
 
 `local_identifier` is a required column of every entity template, the key
 column; a row without one is refused.
@@ -197,8 +198,14 @@ column; a row without one is refused.
   JSON (section 6.1), compared as a set: their order on the list sheet does not
   matter. No conditions is the empty set.
 - **the value's identifying edges** are the edges the value kind's own class
-  declares (a dose's `formulation_id` and `ingredient_id`), each compared by
+  declares (a dose's `formulation_id` and `ingredient_id`) and the statement's
+  `value_id` edge (a value held in another document is a value link too, under
+  [a statement key includes its conditions and value links]), each compared by
   the resolved target id; absent is empty.
+- **class** is the document's class chain, as a sorted set. Two statements of
+  different classes (an observation and a manipulation of the same variable,
+  entity, method and time) are never the same statement, so the class is part
+  of every statement and relation key.
 - A relation's time is `time_reference_id` (a directed relation declares no
   inline time).
 - A relation's `order` is not compared for the key. A row whose key is found
@@ -295,8 +302,29 @@ a key present in both is the same document.
 An entity of any kind but organism, session, epoch or a dataset-level kind
 (section 4) is keyed by its owning session. Its row names that session in a `session` column (the session's
 `local_identifier`). This is a lookup scope, not a stored field: v2 stores no
-`session_id` (T21). How a newly written entity is placed in that session so a
-re-run finds it again is open question Q1.
+`session_id` (T21).
+
+[time places statements, participation places entities] places an entity in a
+unit "when a placed statement names it, or a relation states it (`participates
+in` a session or an epoch, for any entity ...)", and "a group follows its
+members". That answers Q1 and Q5 (section 14):
+
+- **The row places the entity.** A session-keyed entity row that is not a group
+  also writes a `participates in` (RO:0000056) relation from the entity to its
+  `session`, a second document of the row listed in the preview, unless the
+  call or the database already holds that relation.
+- **`epoch`** (an optional column, not on a group's template): the
+  `local_identifier` of a recording epoch of that session. The `participates
+  in` relation then goes to the epoch, and the entity is in the session too
+  (membership passes upward). An epoch that is not in the row's session is
+  refused (`epoch not in session`).
+- **A group** writes no relation of its own: it is placed through its members,
+  by a `member of` row of the same call from a member placed in that session (or
+  a placing relation from the group to the session).
+- **A new session-keyed entity that nothing places is refused** (`not placed`):
+  a re-run could not find it. It is placed by its participation, a placing
+  relation row, an interaction of the same call framed by the session, or, for
+  a group, its members.
 
 ## 6. Modes
 
@@ -388,16 +416,32 @@ VH-Lab/NDI-matlab#1264).
 ### 7.3 The transaction
 
 A commit writes every planned document (new documents, new versions,
-retractions) in one database transaction: all of it, or nothing.
+retractions) in one database transaction: within one database, all of it, or
+nothing.
 
-**What exists and what is missing.** `did2.database.sqlitedb.add` writes a list
-in one transaction; `update` and `retract` each write one document in a
-transaction of its own. A batch with adds, new versions and retractions needs
-one transaction across all three. **Builder's choice:** the database gains one
-method that takes the three lists (with each new version's `BasedOn`, reason
+**The database method.** `did2.database.sqlitedb.add` writes a list in one
+transaction; `update` and `retract` each write one document in a transaction
+of its own. A batch with adds, new versions and retractions needs one
+transaction across all three. **Builder's choice:** the database method
+`commitBatch` takes the three lists (with each new version's `BasedOn`, reason
 and author) and commits them together, with the same refusals as `add`,
-`update` and `retract`. This is a DID-matlab change; until it lands, the writer
-cannot be all-or-nothing for a mixed batch.
+`update` and `retract`. It is on DID-matlab `V2`; at the commit did-schema's
+sibling lock names it is not yet.
+
+**A dataset with linked sessions.** [a linked session's documents are written to
+its folder]: "A document that belongs to a linked session (its entities, their
+participations, its statements) is written to that session's folder database,
+whether it is added through the session, the dataset or the v2 writer; only
+dataset-level documents and the link itself are written to the dataset's
+database." So one call may write to several databases. **Builder's choice
+(reported to the team):** two database files cannot share one transaction, so
+each database commits on its own: one `commitBatch` per database written, the
+linked sessions' folders first and the dataset's last, each with the call's
+provenance. A new version or a retraction goes to the database that holds the
+document. The call stops at the first part refused; `REPORT.parts` lists each
+database's part (its adds, new versions, retractions and whether it committed),
+and `REPORT.partial` is true when an earlier part had already committed (its
+documents stay). `committed` is true only when every part committed.
 
 ### 7.4 Provenance
 
@@ -443,8 +487,8 @@ document a row writes:
 - a retraction also retracts the bodies a retracted statement owns and the
   relations that place a retracted entity (section 11).
 
-Whether an entity row's `session` column also writes the relation that places
-it is still under discussion (Q1/Q5).
+- a session-keyed entity row (not a group) also writes the `participates in`
+  relation that places it, unless it is already held (section 5.3).
 
 ## 9. Templates
 
@@ -842,7 +886,7 @@ nothing written. A third run with Mouse 2's note changed and
 row 2 lists `notes` old and new.
 
 The document row 1 writes (the root-class fields as the database writes them;
-`version` once [documents are versioned] is on `main`):
+`version` as [documents are versioned] adds it):
 
 ```json
 {
@@ -971,6 +1015,7 @@ that only relations point at (the session-index question).
 *Recommendation:* decide that question first; until then, the writer refuses an
 entity row of such a type unless the same call also writes the document that
 places it in the row's `session`.
+*Settled by Jess Haley, 2026-12-22 [time places statements, participation places entities] (`did_v2_go_forward_class_audit.md`): the row's `participates in` relation, a placing relation, an interaction framed by the session, or for a group its members, place the entity; an entity nothing places is refused (section 5.3).*
 
 **Q2. What records a commit's provenance?** [v2 writer design] says every
 commit records provenance. Each version carries `version_by` and
@@ -1011,6 +1056,7 @@ the session column to place the entity.
 (subjects and rigs: `participates in`; epochs: `isPartOf`): the row writes that
 relation too when it is absent, listed in the preview as a second document of
 the row. Membership still comes from a relation, never from `where`.
+*Settled by Jess Haley, 2026-12-22 [time places statements, participation places entities] (`did_v2_go_forward_class_audit.md`): yes; the row writes `participates in` to its session, or to the epoch its `epoch` column names; a group is placed by its members (section 5.3).*
 
 **Q6. What does retracting a document do to the documents that point at it?** A
 retracted organism may have statements, relations and calculations pointing at
@@ -1065,8 +1111,8 @@ For review; each is described where it is marked above.
 10. One new database method commits adds, new versions and retractions in one
     transaction (section 7.3).
 11. One row writes its own document, plus the bodies of `@file`, `@data` and
-    pyramid levels and what a retraction retracts with it (section 8; Q5 may
-    add a placing relation).
+    pyramid levels, an entity's placing relation, and what a retraction
+    retracts with it (section 8).
 12. Templates generated at call time from the loaded schema (section 9).
 13. Control columns `@row`, `@index`, `@reason`, `@file`, `@format` and `@data`
     (sections 9.1, 9.6).
@@ -1083,13 +1129,15 @@ For review; each is described where it is marked above.
 21. `@format` required with `@file`; `@data`'s shape (section 9.6).
 22. The pyramid suggestion thresholds and factors (section 9.7).
 23. A committed report's `commit_id` (section 7.4).
+24. The class chain is part of every statement and relation key (section 4.1).
+25. One commit per database across a dataset's linked folders, with
+    `REPORT.parts` and `REPORT.partial` (section 7.3).
 
 ## 16. What the implementations need that does not exist yet
 
 | piece | repository |
 |---|---|
-| `version`, `version_reason`, `version_by`, `retracted` on the root class | did-schema PR #603 |
-| one transaction for adds, new versions and retractions (section 7.3) | DID-matlab |
+| one transaction for adds, new versions and retractions (section 7.3) | DID-matlab (`commitBatch`, on `V2`; not yet at the locked commit) |
 | `createRelease` refusing staged terms; the staged-term and staged-binding lists (section 10) | DID-matlab |
 | the commit log, and each version's link to the write that produced it (section 7.4) | DID-matlab |
 | `ndi.statement`, `ndi.relation`, `ndi.v2.batch`, the template generator, the writer | NDI-matlab (VH-Lab/NDI-matlab#1451), NDI-python |
