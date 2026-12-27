@@ -44,10 +44,14 @@
         },
         "clock_owner_id": {
             "classes": [
+                "directed_relation",
                 "interaction",
                 "time_reference"
             ],
             "must_refer_to": {
+                "directed_relation": [
+                    "entity"
+                ],
                 "interaction": [
                     "entity"
                 ],
@@ -55,7 +59,7 @@
                     "entity"
                 ]
             },
-            "meaning": "Whose clock counted a relative reading, a device ([time readings have no clock term]); on an interaction, its inline time's.",
+            "meaning": "Whose clock counted a relative reading, a device ([time readings have no clock term]); on an interaction or a directed relation, its inline time's.",
             "status": "Proposed (not decided)"
         },
         "coordinate_system_id": {
@@ -140,10 +144,14 @@
         },
         "frame_id": {
             "classes": [
+                "directed_relation",
                 "interaction",
                 "time_reference"
             ],
             "must_refer_to": {
+                "directed_relation": [
+                    "entity"
+                ],
                 "interaction": [
                     "entity"
                 ],
@@ -151,7 +159,7 @@
                     "entity"
                 ]
             },
-            "meaning": "What a time belongs to: an epoch, the session, a study or the dataset, or a group entity of epochs (a time with no reading only); on an interaction, the frame of its inline time ([frame lives on the time]).",
+            "meaning": "What a time belongs to: an epoch, the session, a study or the dataset, or a group entity of epochs (a time with no reading only); on an interaction or a directed relation, the frame of its inline time ([frame lives on the time]).",
             "status": "Proposed (not decided)"
         },
         "ingredient_id": {
@@ -278,10 +286,14 @@
         },
         "origin_id": {
             "classes": [
+                "directed_relation",
                 "interaction",
                 "time_reference"
             ],
             "must_refer_to": {
+                "directed_relation": [
+                    "document"
+                ],
                 "interaction": [
                     "document"
                 ],
@@ -289,7 +301,7 @@
                     "document"
                 ]
             },
-            "meaning": "What a relative reading counts from: an epoch, a device, the session or dataset, an interaction or another time ([what a time is measured from]); on an interaction, its inline time's.",
+            "meaning": "What a relative reading counts from: an epoch, a device, the session or dataset, an interaction or another time ([what a time is measured from]); on an interaction or a directed relation, its inline time's.",
             "status": "Proposed (not decided)"
         },
         "output_id": {

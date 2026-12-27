@@ -345,6 +345,32 @@ def test_an_interaction_has_one_time_shared_or_inline():
         assert r in rules, r
 
 
+def test_a_directed_relation_declares_the_interaction_inline_time():
+    """[a relation carries its own time] (Jess Haley, 2026-12-27; did-schema
+    #652 step 1): `directed_relation` carries an inline time as an
+    interaction does. The schema has no include mechanism, so this pins the
+    two declarations equal (the field leaf for leaf, documentation included
+    below the top level; the three inline-time edges whole) so they cannot
+    drift. Optional, and no rule is declared on the relation yet.
+    DENOMINATOR: 1 field and 3 edges on each of 2 classes."""
+    _t, it = BUILT["interaction"]
+    _t, dr = BUILT["directed_relation"]
+    a, b = dict(_field(it, "time_reference")), dict(_field(dr, "time_reference"))
+    assert "[a relation carries its own time]" in b["documentation"]
+    assert "[the epoch of a relation is its time's frame]" in b["documentation"]
+    a.pop("documentation")
+    b.pop("documentation")
+    assert a == b
+    assert b["mustBeNonEmpty"] is False
+    it_edges = {e["name"]: e for e in it["depends_on"]}
+    dr_edges = {e["name"]: e for e in dr["depends_on"]}
+    for n in ("frame_id", "origin_id", "clock_owner_id"):
+        assert dr_edges[n] == it_edges[n], n
+        assert dr_edges[n]["mustBeNonEmpty"] is False, n
+    assert dr_edges["time_reference_id"]["mustBeNonEmpty"] is False
+    assert not dr.get("rules")
+
+
 def test_an_entity_carries_no_time_edge():
     """[times are linked from the time, not the epoch]: a time names its entity
     by `frame_id`."""
