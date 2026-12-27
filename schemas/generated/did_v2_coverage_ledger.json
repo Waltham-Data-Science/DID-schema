@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1544,
+          "accepted_lines": 1546,
           "accepted_lines_by_kind": {
-            "Decided by": 1424,
+            "Decided by": 1426,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10988,6 +10988,22 @@
               "tag": "the default pyramid reductions",
               "date": "2026-12-27",
               "anchor": "Decided by Jess Haley, 2026-12-27 [the default pyramid"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3519,
+              "kind": "Decided by",
+              "tag": "dimension terms go through the term check",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [dimension terms go"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3521,
+              "kind": "Decided by",
+              "tag": "the writer's name is a setting",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the writer's name is a"
             },
             {
               "document": "did_v2_image_model_plan.md",
