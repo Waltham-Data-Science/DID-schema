@@ -4,8 +4,9 @@
 decision.** It builds Jess Haley's decision of 2026-12-18 [v2 writer design]
 (`did_v2_go_forward_class_audit.md`), with [documents are versioned] and
 [alternatives are ranked relations] (same document, same date) and the tenets
-(`did_v2_tenets.md`, T1-T22). Where this spec says more than those lines, the
-extra is marked one of two ways:
+(`did_v2_tenets.md`, T1-T22), and the team's later answers to its questions and
+to the writer builds (section "The writer answers" below). Where this spec says
+more than those lines, the extra is marked one of two ways:
 
 - **Builder's choice:** a mechanical detail the decision leaves open (a name, a
   shape, an order). The team catches these in review (CLAUDE.md rule 4,
@@ -28,11 +29,27 @@ VH-Lab/NDI-matlab#1264 and the release plan, VH-Lab/NDI-matlab#788.
 |---|---|
 | [v2 writer design] | `did_v2_go_forward_class_audit.md` on `main` |
 | [alternatives are ranked relations] | `did_v2_go_forward_class_audit.md` on `main` |
-| [documents are versioned] | `did_v2_go_forward_class_audit.md` on branch `claude/documents-versioned` (did-schema PR #603, open). The root-class fields `version`, `version_reason`, `version_by` and `retracted` are on that branch too, not yet on `main` |
-| database versioning API | DID-matlab `V2` after VH-Lab/DID-matlab#700 (merged 2026-12-19): `did2.database.sqlitedb` methods `currentVersion`, `update`, `retract`, `history`, `getAt`, `createRelease`, `releases`, `releaseMembers`, `getAsOf`, `searchAsOf`, `changesSince`, `erase`, `erasures`; `search` leaves retracted documents out unless `IncludeRetracted` is true |
+| [documents are versioned] | `did_v2_go_forward_class_audit.md` on `main` (did-schema PR #603, merged 2026-12-20), with the root-class fields `version`, `version_reason`, `version_by` and `retracted` in `schemas/did_v2/document.json` |
+| database versioning API | DID-matlab `V2` after VH-Lab/DID-matlab#700 (merged 2026-12-19), and `commitBatch` (section 7.3) on DID-matlab `V2` since; at the commit did-schema's sibling lock names it is not yet: `did2.database.sqlitedb` methods `currentVersion`, `update`, `retract`, `history`, `getAt`, `createRelease`, `releases`, `releaseMembers`, `getAsOf`, `searchAsOf`, `changesSince`, `erase`, `erasures`; `search` leaves retracted documents out unless `IncludeRetracted` is true |
 | document builder | DID-matlab `did2.build.document`, `did2.build.statement`, `did2.build.directedRelation`, `did2.build.term`, `did2.build.unregisteredTerms` |
 | deterministic ids | DID-matlab `did2.convert.mintId` (SHA-256 of source, role and ordinal, in `did.ido`'s format) |
 | NDI object layer | NDI-matlab `V2`: `ndi.entity(container, doc)`; `ndi.statement` and `ndi.relation` are to be built (VH-Lab/NDI-matlab#1451) |
+
+### The writer answers
+
+Decision lines in `did_v2_go_forward_class_audit.md` (all Jess Haley) that
+track VH-Lab/NDI-matlab#1451 or Waltham-Data-Science/did-schema#604 and change
+what this spec says. Each is cited by its tag where it applies.
+
+| subject | decisions | section |
+|---|---|---|
+| natural keys | [every entity row has a local identifier], [dataset-level entities are keyed by dataset], [a product is dataset-level], [a statement key includes its conditions and value links], [order is part of a relation key only where the child may repeat], settled by [order is never part of a relation key] | 4 |
+| provenance | [every write records its provenance] | 7.4 |
+| files and arrays | [a row attaches a file with an @file column], [an @file column writes an opaque body] | 9.6 |
+| pyramids | [the makers suggest pyramid levels for big data], [the default pyramid reductions]; with [pyramids are a data-body option] (tracked in VH-Lab/NDI-matlab#1007) | 9.7 |
+| staged terms and bindings | [a listed staged term passes], [any field can take a suggested term], [staging an exact match is refused], [an unused staged term is not submitted], [a staged variable stages its binding], [bindings can be staged], [adding a value to a fixed list is a widening], [every staged variable stages its binding], [a refusal hints at its kind], [the writer checks every row against its binding], [term suggestions go through NDI Cloud], [an unsupported ontology files a lookup issue], [every term is checked] | 10 |
+| placement (Q1, Q5) | [time places statements, participation places entities] (tracked in VH-Lab/NDI-matlab#1470) | 5.3 |
+| retractions | [a retraction lists its dependents], [retracting a statement retracts the bodies it owns], [retracting an entity retracts the relations that place it] | 11 |
 
 ---
 
@@ -68,9 +85,10 @@ word (`create`, `suggest_terms`, `include_retracted`). Tables are MATLAB
 
 Every write call has the same shape. In neutral pseudocode:
 
-    report = <class>.create(where, rows, Mode="update", Reason="", By="", StagedTerms=none)
+    report = <class>.create(where, rows, Mode="update", Reason="", By="", StagedTerms=none,
+                            StagedBindings=none, InputFile="")
     report = <class>.preview(where, rows, <the same options>)
-    report = <class>.retract(where, rows, Reason=<required>, By="")
+    report = <class>.retract(where, rows, Reason=<required>, By="", KeepDependents=false)
     T      = <class>.template(<kind>, <options>)
     report = ndi.entity.relate(where, child, relation, parent, <relation columns>)
     report = ndi.v2.batch(where, {entities: rows, statements: rows, relations: rows}, <options>)
@@ -86,6 +104,12 @@ Every write call has the same shape. In neutral pseudocode:
   retraction in the call (section 6.3).
 - **`StagedTerms`**: terms not yet in the registry, each with a label and a
   definition (section 10).
+- **`StagedBindings`**: bindings staged with a staged variable, or widening a
+  registered binding (section 10.2). **Builder's choice:** the option's name.
+- **`InputFile`**: the file the rows were read from; its name and SHA-256 go
+  into the commit log (section 7.4). **Builder's choice:** the option's name.
+- **`KeepDependents`**: a retraction leaves the documents that point at the
+  retracted one in place ([a retraction lists its dependents]; section 11).
 - **`preview`** is `create` with nothing written: it returns the report a commit
   would produce (section 7).
 - **`retract`** is `create` with `Mode="retract"`; it needs a reason.
@@ -93,7 +117,7 @@ Every write call has the same shape. In neutral pseudocode:
 **Builder's choice: `relate`'s arguments.** `child` and `parent` are entity
 objects, document ids or `local_identifier`s; `relation` is a term or the exact
 name of a bound relation; the remaining relation columns (`order`, the time,
-`notes`, ...) are name-value options. It builds one relation row per
+`notes`, ...) are name-value options (`order` is content, not key: section 4). It builds one relation row per
 (child, parent) pair and calls `ndi.relation.create` with them. An entity
 object's instance form `e.relate(relation, parent, ...)` writes into `e`'s own
 database (the object already knows where it lives).
@@ -123,14 +147,37 @@ when the binding has one.
 From the decision: "natural keys are dataset + `local_identifier` for organisms,
 sessions and epochs, owning session + `local_identifier` for other entities,
 entity + variable + method + time for statements, and child + relation + parent
-(+ order or time) for relations, so a re-run never duplicates".
+(+ order or time) for relations, so a re-run never duplicates". Later answers
+change three of the four:
+
+- [every entity row has a local identifier]: the writer requires
+  `local_identifier` on every entity row it writes, whatever the type's binding
+  requires; `name` stays the display name.
+- [dataset-level entities are keyed by dataset]: "a dataset-level entity's
+  natural key is dataset + `local_identifier`, as an organism's is" (people,
+  organizations, strains and the other session-less kinds); [a product is
+  dataset-level]: a product (schema:Product) "is keyed by dataset like a
+  strain, so one product shared across sessions is one document".
+- [a statement key includes its conditions and value links]: "a statement's
+  natural key is entity + variable + method + time plus its conditions and its
+  value's identifying edges (such as `formulation_id` and `ingredient_id`)".
+- [order is never part of a relation key] (which settles [order is part of a
+  relation key only where the child may repeat]): "no relation lets the same
+  child appear more than once under one parent, so a relation's `order` is
+  never part of its natural key: changing it writes a new version of the same
+  relation; a pipeline that repeats a step uses two method documents with the
+  same parameters, one per position".
 
 | kind | key | notes |
 |---|---|---|
 | organism, session, recording epoch | dataset + `local_identifier` | the dataset is the one `where` writes into. A session written with no dataset is its own scope |
-| any other entity | owning session + `local_identifier` | the owning session is named by the row's `session` column (section 5.3); see open question Q1 |
-| statement | entity + variable + method + time | assertions have no time; see Q3 |
-| relation | child + relation + parent, + `order` or time when given | see Q4 |
+| dataset-level entity | dataset + `local_identifier` | the entity types of the binding registry's `session_less_kinds` (dataset, person, organization, grant, study, ...), strains (Organism Strain, NCIT:C14419) and products (schema:Product). A study (NCIT:C63536) is dataset-level ([the four experimental units]: "it is dataset-level and links to its sessions and subjects by relations") and is on `session_less_kinds` ([a study is on the dataset-level list]) |
+| any other entity | owning session + `local_identifier` | the owning session is named by the row's `session` column, which also places the entity there (section 5.3) |
+| statement | class + entity + variable + method + time + conditions + the value's identifying edges | assertions have no time |
+| relation | class + child + relation + parent, + time when given | `order` is content, never key |
+
+`local_identifier` is a required column of every entity template, the key
+column; a row without one is refused.
 
 ### 4.1 How a key is compared
 
@@ -147,9 +194,27 @@ entity + variable + method + time for statements, and child + relation + parent
 - **time** is `time_reference_id` when given, else the inline time: its frame
   id, `origin_relation`, `start` and `end` in canonical form (seconds, or the
   ISO 8601 text as written with its zone). An absent time is empty.
-- **order** is the integer as given; absent is "unordered".
+- **conditions** are the statement's `conditions` entries, each in canonical
+  JSON (section 6.1), compared as a set: their order on the list sheet does not
+  matter. No conditions is the empty set.
+- **the value's identifying edges** are the edges the value kind's own class
+  declares (a dose's `formulation_id` and `ingredient_id`) and the statement's
+  `value_id` edge (a value held in another document is a value link too, under
+  [a statement key includes its conditions and value links]), each compared by
+  the resolved target id; absent is empty.
+- **class** is the document's class chain, as a sorted set. Two statements of
+  different classes (an observation and a manipulation of the same variable,
+  entity, method and time) are never the same statement, so the class is part
+  of every statement and relation key.
 - A relation's time is `time_reference_id` (a directed relation declares no
   inline time).
+- A relation's `order` is not compared for the key. A row whose key is found
+  and whose `order` differs is a changed content (section 6): a new version of
+  the same relation.
+
+So two treatments of one animal at one moment by one method that differ in
+their formulation, or in their conditions, are two statements; a row that
+re-ranks an alternative or moves a member writes a new version.
 
 ### 4.2 Ids
 
@@ -183,7 +248,7 @@ For every edge `<e>_id` the class declares (`depends_on`), the template has:
 |---|---|
 | `<e>_id` | a document id |
 | `<e>` | a `local_identifier` |
-| `<e>_session` | the owning session's `local_identifier`, the scope of `<e>` when the target is not an organism, session or epoch |
+| `<e>_session` | the owning session's `local_identifier`, the scope of `<e>` when the target is keyed by its owning session (not an organism, session, epoch or dataset-level entity: section 4) |
 
 Examples: a statement's `entity_id` edge gives `entity_id`, `entity`,
 `entity_session`; a relation's `child_id` and `parent_id` give `child_id`,
@@ -210,9 +275,9 @@ For each edge cell, in order:
 1. `<e>_id` given: the id must name a stored document, or a document an earlier
    row of the same call creates. Its class must be one the edge allows.
 2. `<e>` given: find the entities with that `local_identifier` in the scope
-   (the dataset, for organisms, sessions and epochs; the session that
-   `<e>_session` names, for others), among stored documents and rows of the same
-   call. Exactly one must match.
+   (the dataset, for organisms, sessions, epochs and dataset-level entities;
+   the session that `<e>_session` names, for others), among stored documents
+   and rows of the same call. Exactly one must match.
 3. Both given: they must name the same document.
 4. Refused, with the row number, the column and the value: no match
    (`unresolved`), more than one (`ambiguous`), a disagreement (`edge
@@ -234,11 +299,32 @@ a key present in both is the same document.
 
 ### 5.3 The `session` column on an entity row
 
-An entity of any kind but organism, session or epoch is keyed by its owning
-session. Its row names that session in a `session` column (the session's
+An entity of any kind but organism, session, epoch or a dataset-level kind
+(section 4) is keyed by its owning session. Its row names that session in a `session` column (the session's
 `local_identifier`). This is a lookup scope, not a stored field: v2 stores no
-`session_id` (T21). How a newly written entity is placed in that session so a
-re-run finds it again is open question Q1.
+`session_id` (T21).
+
+[time places statements, participation places entities] places an entity in a
+unit "when a placed statement names it, or a relation states it (`participates
+in` a session or an epoch, for any entity ...)", and "a group follows its
+members". That answers Q1 and Q5 (section 14):
+
+- **The row places the entity.** A session-keyed entity row that is not a group
+  also writes a `participates in` (RO:0000056) relation from the entity to its
+  `session`, a second document of the row listed in the preview, unless the
+  call or the database already holds that relation.
+- **`epoch`** (an optional column, not on a group's template): the
+  `local_identifier` of a recording epoch of that session. The `participates
+  in` relation then goes to the epoch, and the entity is in the session too
+  (membership passes upward). An epoch that is not in the row's session is
+  refused (`epoch not in session`).
+- **A group** writes no relation of its own: it is placed through its members,
+  by a `member of` row of the same call from a member placed in that session (or
+  a placing relation from the group to the session).
+- **A new session-keyed entity that nothing places is refused** (`not placed`):
+  a re-run could not find it. It is placed by its participation, a placing
+  relation row, an interaction of the same call framed by the session, or, for
+  a group, its members.
 
 ## 6. Modes
 
@@ -294,8 +380,9 @@ Both `preview` and `create` run the same stages; `create` then commits.
 
 1. **Read** the rows (table or struct), and any list sheets.
 2. **Parse** every cell by its column's declared type (section 9.2).
-3. **Terms**: check every term cell against the term registry and the call's
-   staged terms (section 10).
+3. **Terms and bindings**: check every term cell against the term registry
+   and the call's staged terms, and every statement row against its
+   variable's registered or staged binding (section 10).
 4. **Edges**: resolve every edge cell (section 5.2).
 5. **Derive** the fields the person does not give (section 9.1).
 6. **Build** each document with `did2.build` (its validation, rules and strict
@@ -314,9 +401,11 @@ Denominator first (CLAUDE.md rule 5):
 |---|---|
 | `rows` | how many rows were given (per sheet, for list sheets) |
 | `outcomes` | counts by outcome: `create`, `new version`, `unchanged`, `retract`, `refused` (they sum to `rows`) |
-| `per_row` | one entry per row: row number, outcome, the document id (minted or found), the class, the current version it was compared with, and for a new version the fields that changed (path, old, new) |
-| `refusals` | one entry per problem: row number, sheet, column, the cell as given, a code (`unresolved`, `ambiguous`, `wrong type`, `not in registry`, `exists`, `stale`, ...) and a sentence |
-| `staged_terms` | the staged terms the plan uses, and which rows use each |
+| `per_row` | one entry per row: row number, outcome, the document id (minted or found), the class, the current version it was compared with, for a new version the fields that changed (path, old, new), the ids of every document the row writes (section 8), and for a retraction its dependents (section 11) |
+| `refusals` | one entry per problem: row number, sheet, column, the cell as given, a code (`unresolved`, `ambiguous`, `wrong type`, `not in registry`, `exists`, `stale`, ...), a sentence, and for a binding refusal its hint and both fixes (section 10.3) |
+| `staged_terms` | the staged terms the plan uses, which rows use each, and the registered terms that may match each (section 10.1) |
+| `staged_bindings` | the staged bindings the plan uses or stages, and which rows use each (section 10.2) |
+| `pyramid_suggestions` | one per array value too big to show at screen resolution in one read and given without levels: the levels suggested and why (section 9.7) |
 | `documents` | the documents the commit would write, counted by class (a row can write more than one: section 8) |
 | `committed` | false for `preview`; for `create`, true only when the transaction committed |
 
@@ -327,23 +416,53 @@ VH-Lab/NDI-matlab#1264).
 ### 7.3 The transaction
 
 A commit writes every planned document (new documents, new versions,
-retractions) in one database transaction: all of it, or nothing.
+retractions) in one database transaction: within one database, all of it, or
+nothing.
 
-**What exists and what is missing.** `did2.database.sqlitedb.add` writes a list
-in one transaction; `update` and `retract` each write one document in a
-transaction of its own. A batch with adds, new versions and retractions needs
-one transaction across all three. **Builder's choice:** the database gains one
-method that takes the three lists (with each new version's `BasedOn`, reason
+**The database method.** `did2.database.sqlitedb.add` writes a list in one
+transaction; `update` and `retract` each write one document in a transaction
+of its own. A batch with adds, new versions and retractions needs one
+transaction across all three. **Builder's choice:** the database method
+`commitBatch` takes the three lists (with each new version's `BasedOn`, reason
 and author) and commits them together, with the same refusals as `add`,
-`update` and `retract`. This is a DID-matlab change; until it lands, the writer
-cannot be all-or-nothing for a mixed batch.
+`update` and `retract`. It is on DID-matlab `V2`; at the commit did-schema's
+sibling lock names it is not yet.
+
+**A dataset with linked sessions.** [a linked session's documents are written to
+its folder]: "A document that belongs to a linked session (its entities, their
+participations, its statements) is written to that session's folder database,
+whether it is added through the session, the dataset or the v2 writer; only
+dataset-level documents and the link itself are written to the dataset's
+database." So one call may write to several databases. **Builder's choice
+(reported to the team):** two database files cannot share one transaction, so
+each database commits on its own: one `commitBatch` per database written, the
+linked sessions' folders first and the dataset's last, each with the call's
+provenance. A new version or a retraction goes to the database that holds the
+document. The call stops at the first part refused; `REPORT.parts` lists each
+database's part (its adds, new versions, retractions and whether it committed),
+and `REPORT.partial` is true when an earlier part had already committed (its
+documents stay). `committed` is true only when every part committed.
 
 ### 7.4 Provenance
 
 Each new version carries `version`, `version_reason` and `version_by`
-(written by the database, [documents are versioned]). What records the commit
-itself (who ran which call, from which file, with which writer version) is open
-question Q2.
+(written by the database, [documents are versioned]). The commit itself is
+recorded as [every write records its provenance] decided: "every write of the
+v2 writer is recorded in a commit log inside the database, one row per write
+(when, by whom, the writer software and its version, the input file's name and
+SHA-256, the ids and versions written), beside the erasure log, not as a v2
+document; every document version names the write that produced it; and a
+release exports the log entries of the versions it holds (for example as a PROV
+summary), so a published dataset carries its provenance".
+
+- The writer passes the call's provenance with the commit: `By`, the writer
+  software and its version, the `InputFile`'s name and SHA-256 (none when the
+  rows did not come from a file), and the call that made the write. The
+  database writes the log row and links each version it writes to it, in the
+  same transaction.
+- **Builder's choice:** the report of a committed call carries the log row's
+  id (`commit_id`).
+- The log and the version link are a DID-matlab change (section 16).
 
 ## 8. What one row writes
 
@@ -354,11 +473,22 @@ question Q2.
 | relation template | one `directed_relation` document |
 | `ndi.v2.batch` | the union, in one transaction |
 
-**Builder's choice:** one row writes exactly one document. Anything else the
+**Builder's choice:** one row writes one document, its own. Anything else the
 person means to say about an entity (its species, strain, sex, its session) is a
 statement or relation row of its own, in the same `ndi.v2.batch` when it should
-land together. The one exception under discussion is Q1/Q5 (whether an entity
-row's `session` column also writes the relation that places it).
+land together. The exceptions are decided ones, and the preview lists every
+document a row writes:
+
+- a statement row with an `@file` column also writes the `opaque_body` it owns
+  ([a row attaches a file with an @file column], [an @file column writes an
+  opaque body]; section 9.6);
+- a statement row whose value is given as an array (`@data`) also writes the
+  `sampled_body` it owns, and one more per pyramid level (section 9.6, 9.7);
+- a retraction also retracts the bodies a retracted statement owns and the
+  relations that place a retracted entity (section 11).
+
+- a session-keyed entity row (not a group) also writes the `participates in`
+  relation that places it, unless it is already held (section 5.3).
 
 ## 9. Templates
 
@@ -379,7 +509,10 @@ A template's main table has:
 
 1. **Control columns** (**Builder's choice**, prefixed `@` so no field can
    collide): `@row` (an optional label the list sheets point at; default: the
-   row number) and `@reason` (section 6.3).
+   row number) and `@reason` (section 6.3). A statement template also has
+   `@file` and `@format` (section 9.6, [a row attaches a file with an @file
+   column]) and, when the template is asked for with the option `Data`,
+   `@data` (section 9.6).
 2. **Key columns** first, then every other column, in the class chain's
    root-first order.
 3. **One column per leaf field path** of the class chain (for a statement: the
@@ -459,6 +592,78 @@ closed binding list), `unit choices` (from `unit_bindings` when the variable has
 one), `documentation` (the class file's text), and `derived from` (for the
 optional canonical columns). The look is mockups to Jess.
 
+### 9.6 Files and arrays: a row's data body
+
+[a row attaches a file with an @file column]: "a template row attaches a file
+with an `@file` control column naming its path; the row's statement gets a data
+body (`opaque_body` or `sampled_body`, T6) it owns, written in the same
+all-or-nothing commit, and a missing file refuses the commit". [an @file column
+writes an opaque body]: "A row's `@file` column always writes an `opaque_body`;
+a `sampled_body` comes from a value given as an array. To be revisited only if
+an import needs NDI to read raw binary files directly."
+
+- **`@file`**: the path of the file to attach. The row's statement gets an
+  `opaque_body` it owns (its `owner_id` edge points at the statement), and the
+  statement's value is that body, so its value columns stay blank. The file is
+  ingested into the database in the same commit; a path that names no file is
+  refused at preview, with its row.
+- **`@format`** (**Builder's choice**): the attached file's format, a
+  registered term (its node or name). `opaque_body` requires `format`
+  (`require_inherited`), so a row with `@file` and no `@format` is refused.
+- **`@data`** (**Builder's choice**: the column's name and shape): the value
+  given as an array, which writes a `sampled_body` the statement owns. The cell
+  holds the array, its dimensions (one per array dimension, each with its term
+  and extent), the covariates known along them (such as the sample times), and
+  optionally its pyramid levels (section 9.7). The array's element type is the
+  body's data type. Like `@file`, it leaves the value columns blank. It is a
+  structured cell, not text: it is given in the struct form of the rows
+  (section 9.4).
+- A row gives at most one of `@file` and `@data`.
+
+### 9.7 Pyramid levels
+
+[pyramids are a data-body option] (tracked in VH-Lab/NDI-matlab#1007): "the v2
+writer gets an option to write pyramid-style data bodies for big data". Each
+level is a `redundant` `sampled_body` that sits on the full-resolution body it
+reduces, a reduction of the full data ([a pyramid level is a reduction of the
+full data], [pyramid levels are coarser versions of the signal they sit on]);
+the statistics a level may name are those of [the statistics a pyramid level
+names]. Those lines (all tracked in VH-Lab/NDI-matlab#1007) say what a level
+holds; this section says only how a writer row asks for levels.
+
+- **Asking for levels.** The `@data` cell may list its levels, each with its
+  reduction factor along each dimension and its reduction (a statistic, or the
+  min/max envelope), and for an anti-aliased decimation its filter. The writer
+  computes every level from the full data and writes it in the same commit.
+- **Suggestions.** [the makers suggest pyramid levels for big data]: "The
+  writer's plan and preview suggest pyramid levels for a data body too large to
+  show at screen resolution in one read (about a million samples per channel
+  for a time series, or about 4,096 pixels on a side or a deep stack for an
+  image), with as many levels, at a fixed factor, as it takes for the coarsest
+  to fit a screen width (about 2,000 samples, or 1,024 pixels on a side). The
+  person accepts or overrides; nothing is added without them." An `@data` cell
+  with no levels writes none; the report lists the suggestion
+  (`pyramid_suggestions`: the row, the levels, and a sentence saying why), and
+  the person accepts it by passing those levels back, or gives their own.
+  **Builder's choice:** the thresholds as written: a time series is a body with
+  a dimension of at least 1,000,000 samples along time; only that dimension is
+  reduced, by a factor of 10 per level, until it has at most 2,000 samples. An
+  image is a body with at least two spatial dimensions, one of more than 4,096
+  positions or more than 4,096 x 4,096 in all; each spatial dimension of more
+  than 1,024 positions is halved per level until it has at most 1,024. Other
+  dimensions (channels, frames) are never reduced and never make a body big.
+  The cell may say `suggested` (take the suggestion as it is) or `none` (write
+  no level and stop the suggestion).
+- **The default reduction.** [the default pyramid reductions]: "the reduction a
+  suggested pyramid level names by default is the min/max envelope (its
+  length-2 dimension of minimum observed value (STATO:0000150) and Maximum
+  (NCIT:C25564)) for a time series; the median (NCIT:C28007) for an image,
+  taken as the lower of the two middle values on an even block, so every value
+  is one the block holds and the level keeps the image's type; and the mode
+  (NCIT:C53320) for a logical image (a mask). Every level keeps its body's
+  element type. The suggestion always shows the reduction, and the person can
+  change it."
+
 ## 10. Terms
 
 From the decision: "terms not in the registry may be staged (label + definition)
@@ -468,24 +673,126 @@ term-registry viewer is built".
 - Every term cell is checked against the term registry
   (`schemas/registry/did_v2_term_registry.json`, via DID-matlab's
   `TermRegistry` strict mode). A term the registry holds passes.
-- A term the registry does not hold passes only when the call stages it: the
-  `StagedTerms` option is a table with `label` and `definition` (both required)
-  and, optionally, `ontology` (where the person thinks it belongs) and `node`
-  (a candidate CURIE). Otherwise it is refused (`not in registry`) with its row.
+- [every term is checked]: "Every term the writer writes is checked against its
+  registered or staged binding, a data body's dimension term included".
+- A term the registry does not hold passes only when it is staged (section
+  10.1). Otherwise it is refused (`not in registry`) with its row, and the
+  refusal shows the registered terms that may match it.
+
+### 10.1 Staged terms
+
+- **What may be staged.** [any field can take a suggested term]: "Every
+  vocabulary field may take a staged term, a statement's variable included."
+  [adding a value to a fixed list is a widening]: "A field with a fixed list of
+  values (a relation's name, an entity's `type`, a variable's listed `values`)
+  can take a staged value: adding a value to the list is a binding widening,
+  staged and reviewed the same way, and a release waits for it like any staged
+  term" (section 10.2).
+- **How.** The `StagedTerms` option is a table with `label` and `definition`
+  (both required) and, optionally, `ontology` (where the person thinks it
+  belongs) and `node` (a candidate CURIE).
+- **Registered terms first** ([any field can take a suggested term]): "Before a
+  new term is staged, the writer and its interface show the registered terms
+  that may match and ask the user to confirm none does, then guide them to a
+  term in an existing ontology, and only then to a new EMPTY term (T19's
+  order)." So a staged term is refused until the person has answered both:
+  - [staging an exact match is refused]: "Staging a label that is the name or
+    an exact synonym of a registered term is refused, naming the registered
+    term; weaker matches are shown as suggestions only."
+  - when registered terms may match, the staged row confirms none does;
+  - when a search of existing ontologies finds a term with that label, the
+    staged row confirms it is not the meaning, or gives its node instead.
+  **Builder's choice:** the two confirmations are the `StagedTerms` columns
+  `no_registered_match` and `no_ontology_match` (true or false); the ranking
+  of "may match" (name, then synonym, then shared words, then containment) and
+  the look of the flow are mockups to Jess.
+- **A listed staged term passes.** [a listed staged term passes]: "A term the
+  database already lists as staged and open passes in a later writer call
+  without being staged again; staging it again with a different definition is
+  still refused."
 - **Builder's choice:** a staged term is written into the document as
   `{node: "", name: <label>}` (the shape `did2.build.term('', name)` already
   takes). The database keeps a list of the staged terms in use: label,
   definition, optional ontology and node, the field paths that use it, who
-  staged it and when. This list is database state, not a v2 document.
-- **`suggestTerms(where)`** gathers the staged terms the database holds into one
-  submission: per term, the label, the definition, the optional ontology and
-  node, the fields that use it, how many current documents use it, and one
-  example row. The submission's form and where it goes are
-  Waltham-Data-Science/did-schema#605; the flow's look is mockups to Jess.
+  staged it and when. This list is database state, not a v2 document; a commit
+  adds the call's staged terms to it in the same transaction.
+
+### 10.2 Staged bindings
+
+- [a staged variable stages its binding]: "Staging a variable also stages its
+  binding, at least its value kind and unit, through the same contribution
+  workflow as terms ([one contribution workflow for terms and bindings]); the
+  writer checks rows using the variable against that staged binding until both
+  are registered." [every staged variable stages its binding]: the same for a
+  condition's or covariate's variable; [every term is checked]: "staging a
+  dimension term stages its binding".
+- [bindings can be staged]: "A binding can be staged when it is new (a
+  registered variable that has none) or widens an existing binding without
+  changing what its values mean (another statement direction, another accepted
+  source unit, a wider ontology branch for a term); existing statements stay
+  valid and new ones are checked against the widened row until it is
+  registered. A new value kind for an existing variable is refused: the writer
+  says why and offers, in T19's order, a registered variable that fits, a term
+  from an existing ontology, or staging a new, more specific variable with its
+  own binding. Changing a registered variable's kind is a registry change
+  through the contribution workflow, not something an import stages."
+- **Builder's choice:** a staged binding is a row of the `StagedBindings`
+  option: the variable (or, for a fixed list, the field), the value kind, the
+  directions, the units, the ontologies of its terms, and the values it adds to
+  a fixed list. A staged value written into a fixed list stages its widening
+  itself. Like staged terms, the database lists the open staged bindings, and a
+  later call's rows are checked against them.
+
+### 10.3 Every row is checked against its binding
+
+[the writer checks every row against its binding]: "The writer checks each
+statement row against its variable's registered or staged binding (direction,
+unit, ontology, value kind) and refuses a row outside it". A refusal never
+stages anything. [a refusal hints at its kind]: "The person decides whether a
+refusal is a row to change or a change to stage, and nothing is staged by a
+refusal." Each binding refusal carries a hint and both fixes:
+
+| refused | hint |
+|---|---|
+| a unit | a likely gap when it is a unit of the same quantity as an allowed one; a likely error when unknown or of another quantity |
+| a direction | a likely error when a rule settles it (an assertion with a time, T21); otherwise can't tell |
+| a term outside the binding's ontologies | a likely error when a term with the same label is in an allowed ontology; otherwise can't tell |
+| a new value kind | points to a better-fitting or new variable |
+
+**Builder's choice:** a refusal's `hint` is one of `likely error`, `likely gap`,
+`can't tell` or `another variable`, with `hint_reason` (the check it rests on)
+and `fixes` (`row`: how to change the row; `stage`: what to stage instead). A
+unit's quantity is read as the registry's `canonical_unit`. [the writer checks
+every row against its binding] also says: "Before each dataset import (Haley,
+Dabrowska, Babu), its rows are run through `preview` and the refusals are
+brought to Jess Haley, sorted into likely row errors and likely registry gaps,
+before the import runs."
+
+### 10.4 Submission, release and resolution
+
+- **`suggestTerms(where)`** gathers the staged terms and bindings the database
+  holds into one submission: per term, the label, the definition, the optional
+  ontology and node, the fields that use it, how many current documents use it,
+  and one example row; and the open staged bindings.
+- [an unused staged term is not submitted]: "A staged term that no current
+  document uses is left out of the submission suggestTerms builds and is
+  reported as unused; it stays on the database's list."
+- [an unsupported ontology files a lookup issue]: "`suggestTerms` marks a
+  staged term whose suggested ontology is unsupported (not in
+  ndi-ontology-matlab, not a prefix did-schema knows)", and the relay files the
+  lookup issue.
+- [term suggestions go through NDI Cloud]: "A user needs no GitHub account to
+  suggest a term or binding. `ndi.v2.suggestTerms` builds the submission and,
+  for now, saves it to a file; a signed-in user sends it through an NDI Cloud
+  endpoint, which files the issues ... An issue names the submitter by their
+  NDI Cloud name, never their email." The relay and its review flow are
+  Waltham-Data-Science/did-schema#605 and Waltham-Data-Science/ndi-cloud-node#177;
+  the button and the flow's look are mockups to Jess.
 - **A release refuses staged terms:** `createRelease` refuses while any current,
-  not retracted document holds a staged term, and names them. **Builder's
-  choice:** this check is in the database's `createRelease` (a DID-matlab
-  change; today it has none).
+  not retracted document holds a staged term, and names them ([adding a value
+  to a fixed list is a widening]: a release waits for a staged widening too).
+  **Builder's choice:** this check is in the database's `createRelease` (a
+  DID-matlab change).
 - **Builder's choice:** when a staged term is registered, the writer's
   `resolveStagedTerms(where, map)` (label to node) writes a new version of each
   document that uses it, with the reason "staged term <label> registered as
@@ -514,8 +821,29 @@ relations]).
 - `changesSince(release)` lists a retraction as a change with `retracted` true
   and the reason (it does today).
 - A retracted key found in `update` mode is written again (section 6).
-- What a retraction does to documents that point at the retracted one is open
-  question Q6.
+
+### 11.1 Dependents
+
+[a retraction lists its dependents] (the answer to Q6): "the preview of a
+retraction lists every current document that points at the retracted one, and
+the retraction is refused unless those are retracted in the same call or the
+call says `KeepDependents`; dependents that stay show the retraction's reason
+through the link."
+
+Two kinds of dependent are retracted with it, not asked for:
+
+- [retracting a statement retracts the bodies it owns]: "Retracting a statement
+  also retracts the data bodies it owns, and the preview lists them first".
+- [retracting an entity retracts the relations that place it]: "Retracting an
+  entity also retracts the relations that place it (its participation, its
+  membership), and the preview lists them first".
+
+So a retraction's `per_row` entry lists, in order, the bodies or placing
+relations retracted with it, then every other current document that points at
+it; the call is refused unless each of those others is retracted by a row of
+the same call, or `KeepDependents` is true; the refusal names each dependent
+that stays by its id. **Builder's choice:** a document that points at a placing
+relation retracted with an entity is a dependent of that retraction too.
 
 ## 12. Treatments and measurements are statements
 
@@ -558,7 +886,7 @@ nothing written. A third run with Mouse 2's note changed and
 row 2 lists `notes` old and new.
 
 The document row 1 writes (the root-class fields as the database writes them;
-`version` once [documents are versioned] is on `main`):
+`version` as [documents are versioned] adds it):
 
 ```json
 {
@@ -593,7 +921,9 @@ number as measured (`source_numeric`, `source_unit`), `approximate`, and a
 `entity` needs no `entity_session` (organisms are dataset-scoped); `frame`
 names a session (dataset-scoped) by `local_identifier`. The key of row w1 is
 (mouse_0001's id, NCIT:C81328, no method, frame session_2026_12_01 +
-2026-12-01T09:30 America/New_York).
+2026-12-01T09:30 America/New_York, conditions {fasting: true}, no value links)
+([a statement key includes its conditions and value links]: a mass has no
+identifying edges of its own).
 
 Sheet `conditions`:
 
@@ -634,7 +964,9 @@ key has not changed.
 
 `ndi.relation.template(<member of>)`. `member of` is an ordered relation
 (`relation_bindings`), and a group is "another entity", keyed by its owning
-session, so the parent needs `parent_session`.
+session, so the parent needs `parent_session`. `order` is content, not key
+([order is never part of a relation key]): each row's key is (child,
+`member of`, cohort_A).
 
 | @row | child | parent | parent_session | order |
 |---|---|---|---|---|
@@ -643,6 +975,8 @@ session, so the parent needs `parent_session`.
 | r3 | mouse_0003 | cohort_A | session_2026_12_01 | 2 |
 
 `order` is counted from 0, as `did2.build.directedRelation` counts it.
+A later run that swaps rows r1 and r2's orders writes a new version of each of
+those two relations (`changed`: `order`), not two more relations.
 If `cohort_A` is not found in that session the rows are refused:
 
 | row | column | value | code | sentence |
@@ -668,9 +1002,10 @@ and nothing is written. With the group entity written first (or in the same
 
 ## 14. Open questions for the team
 
-Each is about meaning; each recommendation is Proposed (not decided).
+Each is about meaning; each recommendation is Proposed (not decided) unless a
+decision line follows it.
 
-**Q1. How is a non-organism, non-session, non-epoch entity placed in its owning
+**Q1. How is an entity keyed by its owning session (section 4) placed in that
 session, so a re-run finds it by (session, `local_identifier`)?** T21 places
 subjects and rigs by `participates in`, epochs by `isPartOf`, and probes,
 elements and groups by the documents that name them. A group or probe the
@@ -680,6 +1015,7 @@ that only relations point at (the session-index question).
 *Recommendation:* decide that question first; until then, the writer refuses an
 entity row of such a type unless the same call also writes the document that
 places it in the row's `session`.
+*Settled by Jess Haley, 2026-12-22 [time places statements, participation places entities] (`did_v2_go_forward_class_audit.md`): the row's `participates in` relation, a placing relation, an interaction framed by the session, or for a group its members, place the entity; an entity nothing places is refused (section 5.3).*
 
 **Q2. What records a commit's provenance?** [v2 writer design] says every
 commit records provenance. Each version carries `version_by` and
@@ -710,7 +1046,7 @@ version of the same relation, not a second relation beside the old one.
 *Recommendation:* order is part of the key only when the binding says the child
 may appear more than once under one parent; otherwise order is content, and a
 changed order is a new version.
-*Decided by Jess Haley, 2026-12-21 [order is part of a relation key only where the child may repeat] (`did_v2_go_forward_class_audit.md`).*
+*Decided by Jess Haley, 2026-12-21 [order is part of a relation key only where the child may repeat] (`did_v2_go_forward_class_audit.md`), then settled by Jess Haley, 2026-12-21 [order is never part of a relation key]: no relation lets the same child appear more than once under one parent, so `order` is never part of a relation's key (section 4).*
 
 **Q5. Does an entity row's `session` column write the relation that places the
 entity?** For a subject or rig, T21's placing fact is a `participates in`
@@ -720,6 +1056,7 @@ the session column to place the entity.
 (subjects and rigs: `participates in`; epochs: `isPartOf`): the row writes that
 relation too when it is absent, listed in the preview as a second document of
 the row. Membership still comes from a relation, never from `where`.
+*Settled by Jess Haley, 2026-12-22 [time places statements, participation places entities] (`did_v2_go_forward_class_audit.md`): yes; the row writes `participates in` to its session, or to the epoch its `epoch` column names; a group is placed by its members (section 5.3).*
 
 **Q6. What does retracting a document do to the documents that point at it?** A
 retracted organism may have statements, relations and calculations pointing at
@@ -728,7 +1065,7 @@ it.
 retracted one; the retraction is refused unless those are retracted in the same
 call, or the call says `KeepDependents` (then they stay, and a link from them
 shows the retraction's reason).
-*Decided by Jess Haley, 2026-12-20 [a retraction lists its dependents] (`did_v2_go_forward_class_audit.md`): the recommendation above.*
+*Decided by Jess Haley, 2026-12-20 [a retraction lists its dependents] (`did_v2_go_forward_class_audit.md`): the recommendation above; with [retracting a statement retracts the bodies it owns] and [retracting an entity retracts the relations that place it] (section 11.1).*
 
 **Q7. How does a template row attach a file or a data body?** The makers the
 writer replaces (images, the lightsheet pyramid, spatial gene expression, source
@@ -738,7 +1075,7 @@ carries bytes.
 gets a body (`opaque_body` or `sampled_body`, T6) owned by it, written in the
 same transaction, with the file ingested as `did2.database.sqlitedb.add` does
 today.
-*Decided by Jess Haley, 2026-12-21 [a row attaches a file with an @file column] (`did_v2_go_forward_class_audit.md`).*
+*Decided by Jess Haley, 2026-12-21 [a row attaches a file with an @file column] (`did_v2_go_forward_class_audit.md`); the body is always an `opaque_body` by [an @file column writes an opaque body] (section 9.6).*
 
 **Q8. What is the key of an entity whose type does not require a
 `local_identifier`?** `entity_type_bindings` requires `local_identifier` only
@@ -748,8 +1085,8 @@ edge rule never resolves by name.
 *Recommendation:* the writer requires `local_identifier` on every entity row it
 writes (the key column), whatever the type's binding requires; `name` stays the
 display name.
-
 *Decided by Jess Haley, 2026-12-20 [every entity row has a local identifier] (`did_v2_go_forward_class_audit.md`): the recommendation above.*
+
 ## 15. Builder's choices, in one list
 
 For review; each is described where it is marked above.
@@ -773,25 +1110,36 @@ For review; each is described where it is marked above.
 9. Any refusal commits nothing (section 7.2).
 10. One new database method commits adds, new versions and retractions in one
     transaction (section 7.3).
-11. One row writes one document (section 8; Q5 may add a second).
+11. One row writes its own document, plus the bodies of `@file`, `@data` and
+    pyramid levels, an entity's placing relation, and what a retraction
+    retracts with it (section 8).
 12. Templates generated at call time from the loaded schema (section 9).
-13. Control columns `@row`, `@index`, `@reason` (and `@file` if Q7 is answered
-    so) (section 9.1).
+13. Control columns `@row`, `@index`, `@reason`, `@file`, `@format` and `@data`
+    (sections 9.1, 9.6).
 14. The derived-field list (section 9.1).
 15. The cell-parsing table, and a series as one JSON-array cell (section 9.2).
 16. List sheets named by field path, keyed by `@row` and `@index` (section 9.3).
 17. `toStruct` / `toTable` and the struct shape (section 9.4).
 18. Staged terms written as `{node: "", name: label}` and listed in database
-    state; the release check in `createRelease`; `resolveStagedTerms`
-    (section 10).
+    state; the confirmations `no_registered_match` and `no_ontology_match`; the
+    release check in `createRelease`; `resolveStagedTerms` (section 10).
+19. The `StagedBindings` and `InputFile` option names; a staged binding's
+    columns (sections 2, 10.2).
+20. A refusal's `hint`, `hint_reason` and `fixes` (section 10.3).
+21. `@format` required with `@file`; `@data`'s shape (section 9.6).
+22. The pyramid suggestion thresholds and factors (section 9.7).
+23. A committed report's `commit_id` (section 7.4).
+24. The class chain is part of every statement and relation key (section 4.1).
+25. One commit per database across a dataset's linked folders, with
+    `REPORT.parts` and `REPORT.partial` (section 7.3).
 
 ## 16. What the implementations need that does not exist yet
 
 | piece | repository |
 |---|---|
-| `version`, `version_reason`, `version_by`, `retracted` on the root class | did-schema PR #603 |
-| one transaction for adds, new versions and retractions (section 7.3) | DID-matlab |
-| `createRelease` refusing staged terms; the staged-term list (section 10) | DID-matlab |
+| one transaction for adds, new versions and retractions (section 7.3) | DID-matlab (`commitBatch`, on `V2`; not yet at the locked commit) |
+| `createRelease` refusing staged terms; the staged-term and staged-binding lists (section 10) | DID-matlab |
+| the commit log, and each version's link to the write that produced it (section 7.4) | DID-matlab |
 | `ndi.statement`, `ndi.relation`, `ndi.v2.batch`, the template generator, the writer | NDI-matlab (VH-Lab/NDI-matlab#1451), NDI-python |
 | the term viewer and the `suggestTerms` submission | did-schema #605 |
 | the v1 makers refusing to write into a v2 dataset, naming the replacement call | NDI-matlab (VH-Lab/NDI-matlab#1264) |
