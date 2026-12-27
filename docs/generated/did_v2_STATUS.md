@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1546 decision line(s) accepted, 2 rejected; 77 cited by a class, 1469 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1568 decision line(s) accepted, 2 rejected; 77 cited by a class, 1491 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1644,6 +1644,28 @@ field). If one decides a class's disposition, that class should cite it.
 - the default pyramid reductions. "Decided by Jess Haley, 2026-12-27 [the default pyramid" (did_v2_go_forward_class_audit.md:3517).
 - dimension terms go through the term check. "Decided by Jess Haley, 2026-12-27 [dimension terms go" (did_v2_go_forward_class_audit.md:3519).
 - the writer's name is a setting. "Decided by Jess Haley, 2026-12-27 [the writer's name is a" (did_v2_go_forward_class_audit.md:3521).
+- recording epochs are keyed by session. "Decided by Jess Haley, 2026-12-27 [recording epochs are" (did_v2_go_forward_class_audit.md:3523).
+- a calculation key includes its inputs and parameters. "Decided by Jess Haley, 2026-12-27 [a calculation key" (did_v2_go_forward_class_audit.md:3525).
+- a relation carries its own time. "Decided by Jess Haley, 2026-12-27 [a relation carries its" (did_v2_go_forward_class_audit.md:3527).
+- the epoch of a relation is its time's frame. "Decided by Jess Haley, 2026-12-27 [the epoch of a relation" (did_v2_go_forward_class_audit.md:3529).
+- epoch sync commits without a preview. "Decided by Jess Haley, 2026-12-27 [epoch sync commits" (did_v2_go_forward_class_audit.md:3531).
+- rig file kinds state their role. "Decided by Jess Haley, 2026-12-27 [rig file kinds state" (did_v2_go_forward_class_audit.md:3533).
+- an epoch's rig is found through its data. "Decided by Jess Haley, 2026-12-27 [an epoch's rig is found" (did_v2_go_forward_class_audit.md:3535).
+- one epoch group per rig setup. "Decided by Jess Haley, 2026-12-27 [one epoch group per rig" (did_v2_go_forward_class_audit.md:3537).
+- a file takes its rig file kind's format. "Decided by Jess Haley, 2026-12-27 [a file takes its rig" (did_v2_go_forward_class_audit.md:3539).
+- an epoch's files are read from the database. "Decided by Jess Haley, 2026-12-27 [an epoch's files are" (did_v2_go_forward_class_audit.md:3541).
+- a file row can leave the file in place. "Decided by Jess Haley, 2026-12-27 [a file row can leave the" (did_v2_go_forward_class_audit.md:3543).
+- formats are matched by node. "Decided by Jess Haley, 2026-12-27 [formats are matched by" (did_v2_go_forward_class_audit.md:3545).
+- one definition of a recording epoch. "Decided by Jess Haley, 2026-12-27 [one definition of a" (did_v2_go_forward_class_audit.md:3547).
+- acquisition changes before the Haley import. "Decided by Jess Haley, 2026-12-27 [acquisition changes" (did_v2_go_forward_class_audit.md:3549).
+- files belong to the data they hold. "Decided by Jess Haley, 2026-12-27 [files belong to the data" (did_v2_go_forward_class_audit.md:3551).
+- every time names its frame. "Decided by Jess Haley, 2026-12-27 [every time names its" (did_v2_go_forward_class_audit.md:3553).
+- a calculation's time is its data's extent. "Decided by Jess Haley, 2026-12-27 [a calculation's time is" (did_v2_go_forward_class_audit.md:3555).
+- a clock alignment names its device pair. "Decided by Jess Haley, 2026-12-27 [a clock alignment names" (did_v2_go_forward_class_audit.md:3557).
+- fit coefficients carry their uncertainty. "Decided by Jess Haley, 2026-12-27 [fit coefficients carry" (did_v2_go_forward_class_audit.md:3559).
+- common units are registered. "Decided by Jess Haley, 2026-12-27 [common units are" (did_v2_go_forward_class_audit.md:3561).
+- fixed units are machine-readable. "Decided by Jess Haley, 2026-12-27 [fixed units are" (did_v2_go_forward_class_audit.md:3563).
+- gain takes a ratio. "Decided by Jess Haley, 2026-12-27 [gain takes a ratio]" (did_v2_go_forward_class_audit.md:3565).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
