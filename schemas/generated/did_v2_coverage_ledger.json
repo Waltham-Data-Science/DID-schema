@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1541,
+          "accepted_lines": 1544,
           "accepted_lines_by_kind": {
-            "Decided by": 1421,
+            "Decided by": 1424,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -10964,6 +10964,30 @@
               "tag": "an unmatched stimulus log is carried as v1",
               "date": "2026-12-26",
               "anchor": "Decided by Jess Haley, 2026-12-26 [an unmatched stimulus"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3513,
+              "kind": "Decided by",
+              "tag": "a linked session's documents are written to its folder",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [a linked session's"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3515,
+              "kind": "Decided by",
+              "tag": "the participation check reads both databases",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the participation check"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3517,
+              "kind": "Decided by",
+              "tag": "the default pyramid reductions",
+              "date": "2026-12-27",
+              "anchor": "Decided by Jess Haley, 2026-12-27 [the default pyramid"
             },
             {
               "document": "did_v2_image_model_plan.md",
