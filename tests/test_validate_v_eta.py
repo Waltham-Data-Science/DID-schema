@@ -577,3 +577,96 @@ def test_a_pinned_edge_the_edge_registry_does_not_list_is_refused(tree):
           lambda d: d["names"]["method_id"].pop("version_link"))
     rc, out = _run(tree)
     assert rc != 0 and "is not the class files' pinned edges" in out
+
+
+# ---------------------------------------------------------------------------
+# [one consistency batch] D5 (one blank per type) and D6 (cardinality keys
+# derived one from the other), Jess Haley 2026-12-27,
+# did_v2_go_forward_class_audit.md
+# ---------------------------------------------------------------------------
+
+def _first_field(d, name):
+    return next(f for f in d["fields"] if f["name"] == name)
+
+
+def test_a_blank_that_is_not_its_types_blank_is_refused(tree):
+    _edit(_f(tree, "entity.json"),
+          lambda d: _first_field(d, "name").__setitem__("blank_value", []))
+    rc, out = _run(tree)
+    assert rc == 1 and "entity.name (char, mustBeScalar True) blank []" in out, out
+
+
+def test_a_double_blank_written_as_an_integer_is_refused(tree):
+    def plant(d):
+        grams = next(s for s in _first_field(d, "mass")["fields"] if s["name"] == "grams")
+        grams["blank_value"] = 0
+    _edit(_f(tree, "mass.json"), plant)
+    rc, out = _run(tree)
+    assert rc == 1 and "mass.mass.grams (double, mustBeScalar True) blank 0" in out, out
+
+
+def test_a_pending_blank_that_now_conforms_must_leave_the_list(tree):
+    path = "document.version"
+    assert path in V.BLANK_PENDING
+    _edit(_f(tree, "document.json"),
+          lambda d: _first_field(d, "version").__setitem__("blank_value", 0))
+    rc, out = _run(tree)
+    assert rc == 1 and "document.version now has its type's blank 0" in out, out
+
+
+def test_a_pending_blank_naming_no_field_is_refused():
+    t = V.Tree(VETA)
+    n, bad = V.r21_one_blank_per_type(t, dict(V.BLANK_PENDING, **{"no_class.no_field": 0}))
+    assert n > 0
+    assert bad == ["BLANK_PENDING names no_class.no_field, which is no field: remove it"], bad
+
+
+def test_the_canonical_blank_table():
+    assert V.canonical_blank({"type": "double", "mustBeScalar": True}) == 0.0
+    assert V.canonical_blank({"type": "double", "mustBeScalar": False}) == []
+    assert V.canonical_blank({"type": "ontology_term", "mustBeScalar": False}) == V.TERM_BLANK
+    assert V.canonical_blank({"type": "mass", "mustBeScalar": True}) == {}
+    assert not V._same_blank(0, 0.0) and not V._same_blank(False, 0)
+
+
+def test_every_edge_states_multiple():
+    edges = []
+    for p in glob.glob(os.path.join(VETA, "**", "*.json"), recursive=True):
+        with open(p) as fh:
+            edges += [(p, e) for e in json.load(fh).get("depends_on", [])]
+    assert len(edges) >= 46, len(edges)    # the denominator: 46 edges on 2026-12-28
+    assert [(p, e["name"]) for p, e in edges if not isinstance(e.get("multiple"), bool)] == []
+
+
+def test_an_edge_without_multiple_is_refused(tree):
+    _edit(_f(tree, "statement.json"),
+          lambda d: d["depends_on"][0].pop("multiple"))
+    rc, out = _run(tree)
+    assert rc == 1 and "statement.entity_id does not state `multiple`" in out, out
+
+
+def test_a_multiple_edge_without_min_count_is_refused(tree):
+    def plant(d):
+        e = next(x for x in d["depends_on"] if x["name"] == "item_id")
+        e.pop("min_count")
+    _edit(_f(tree, "item.json"), plant)
+    rc, out = _run(tree)
+    assert rc == 1 and "item.item_id is `multiple` and does not state both" in out, out
+
+
+def test_a_min_count_that_contradicts_must_be_non_empty_is_refused(tree):
+    def plant(d):
+        e = next(x for x in d["depends_on"] if x["name"] == "item_id")
+        e["min_count"] = 1
+    _edit(_f(tree, "item.json"), plant)
+    rc, out = _run(tree)
+    assert rc == 1 and "item.item_id min_count 1 says mustBeNonEmpty true" in out, out
+
+
+def test_a_pending_cardinality_that_now_agrees_must_leave_the_list(tree):
+    def plant(d):
+        e = next(x for x in d["depends_on"] if x["name"] == "owner_id")
+        e["mustBeNonEmpty"] = True
+    _edit(_f(tree, "data_body.json"), plant)
+    rc, out = _run(tree)
+    assert rc == 1 and "data_body.owner_id now agrees with its min_count" in out, out

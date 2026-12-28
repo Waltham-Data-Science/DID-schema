@@ -22,7 +22,8 @@
             "name": "product_id",
             "mustBeNonEmpty": false,
             "documentation": "Optional: the bought product/lot, for a mixture bought ready-made (PBS tablets, saline).",
-            "must_refer_to_document_class": "entity"
+            "must_refer_to_document_class": "entity",
+            "multiple": false
         }
     ],
     "file": [],

@@ -13,7 +13,8 @@
             "name": "coordinate_system_id",
             "mustBeNonEmpty": true,
             "documentation": "The coordinate system the coordinates are in. REQUIRED: a position with no coordinate system is only numbers (item 9).",
-            "must_refer_to_document_class": "coordinate_system"
+            "must_refer_to_document_class": "coordinate_system",
+            "multiple": false
         }
     ],
     "file": [],

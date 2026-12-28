@@ -6,6 +6,114 @@
         "`renamed_from` lists the names a row had before the decided renames ([field renames for consistency], [timestamps, entity_type and text_kind], [document_creation_timestamp]); on the flat-switch branch (did-schema #414) the class files hold the decided names, and DID-matlab and NDI-matlab read and write the new names when the schema says \"layout\": \"flat\" (siblings first, CLAUDE.md section 3). `text_kind` is the decided closed marker of a text field with a known syntax (file_path, file_pattern, curie, hash; [timestamps, entity_type and text_kind]; its fifth marker, code_class, is no longer allowed: T22 stores no code class name, [tenets T21 and T22]), also declared on the field in its class file.",
         "Read by tools/field_name_census.py (report-only): a tree name with no row, a row naming no tree name, a row whose type is not the tree's, the recorded targets and text kinds, and a decided aspect whose tag does not resolve are reported, not failed."
     ],
+    "entry_shapes": {
+        "_comment": [
+            "The entry shapes (Decided by Jess Haley, 2026-12-27 [one consistency batch], did_v2_go_forward_class_audit.md, D3 of Waltham-Data-Science/did-schema#670: \"the four entry shapes named in T6 and the field-name registry\"). T6's \"one entry shape\" is four: the condition entry, the covariate entry, the fit entry and the kind cell.",
+            "Each shape lists its `slots` and the declarations it covers (`declared_at`: glob patterns over the dotted path `class.field.slot`, or `<kind cell>` for every value kind's cell). A covered declaration may hold a subset of its shape's slots (a statistic entry holds the condition entry's numeric slots only; a fit constraint holds no `statistics`). A kind cell's slots outside the shape's are its canonical slots (`grams`, `seconds`, ...).",
+            "Read by tools/field_name_census.py, which fails (E6) on a covered declaration holding a slot its shape does not list, a declaration two shapes cover, and a pattern covering nothing. The shape names, slot lists and coverage are Proposed (not decided)."
+        ],
+        "shapes": {
+            "condition entry": {
+                "meaning": "One named setting or circumstance: a `variable` term and one value form (`numeric` with its units and tolerance, `count`, `term`, `text` or `logical`). The shape of a statement's or relation's `conditions`, a method's `parameters`, and a value's `statistics`.",
+                "slots": [
+                    "variable",
+                    "unit",
+                    "source_unit",
+                    "approximate",
+                    "term",
+                    "numeric",
+                    "source_numeric",
+                    "tolerance",
+                    "count",
+                    "text",
+                    "logical"
+                ],
+                "declared_at": [
+                    "*.conditions",
+                    "*.parameters",
+                    "*.statistics"
+                ],
+                "status": "Decided: that the entries are named shapes ([one consistency batch]); Proposed (not decided): the shape's name, its slot list and the declarations it covers",
+                "decision": [
+                    "Decided by Jess Haley, 2026-12-27 [one consistency batch] (did_v2_go_forward_class_audit.md)"
+                ]
+            },
+            "covariate entry": {
+                "meaning": "A condition entry laid along a value's dimensions, column-wise: the condition entry's slots plus `along`, the regular-grid slots (`origin`, `spacing`, `source_origin`, `source_spacing`), the key-document slots (`key`, `index`) and `cyclic`.",
+                "slots": [
+                    "variable",
+                    "unit",
+                    "source_unit",
+                    "approximate",
+                    "term",
+                    "numeric",
+                    "source_numeric",
+                    "tolerance",
+                    "count",
+                    "text",
+                    "logical",
+                    "along",
+                    "origin",
+                    "spacing",
+                    "source_origin",
+                    "source_spacing",
+                    "key",
+                    "index",
+                    "cyclic"
+                ],
+                "declared_at": [
+                    "data.covariates"
+                ],
+                "status": "Decided: that the entries are named shapes ([one consistency batch]); Proposed (not decided): the shape's name, its slot list and the declarations it covers",
+                "decision": [
+                    "Decided by Jess Haley, 2026-12-27 [one consistency batch] (did_v2_go_forward_class_audit.md)"
+                ]
+            },
+            "fit entry": {
+                "meaning": "One named quantity of a model fit: a `variable` term and its `symbol` in the fit's equation, with its number, units and tolerance, and for a coefficient its `power` and `statistics`. The shape of a fit's coefficients, constraints, independent variables and dependent variable.",
+                "slots": [
+                    "variable",
+                    "symbol",
+                    "numeric",
+                    "unit",
+                    "source_numeric",
+                    "source_unit",
+                    "approximate",
+                    "tolerance",
+                    "power",
+                    "statistics"
+                ],
+                "declared_at": [
+                    "*.coefficients",
+                    "*.constraints",
+                    "*.independent_variables",
+                    "*.dependent_variable"
+                ],
+                "status": "Decided: that the entries are named shapes ([one consistency batch]); Proposed (not decided): the shape's name, its slot list and the declarations it covers",
+                "decision": [
+                    "Decided by Jess Haley, 2026-12-27 [one consistency batch] (did_v2_go_forward_class_audit.md)"
+                ]
+            },
+            "kind cell": {
+                "meaning": "A value kind's cell, the field named for its kind: its canonical slot(s), with the source number and unit as written, `approximate`, `tolerance`, and for a quantity its `aggregate` and `statistics`.",
+                "slots": [
+                    "source_unit",
+                    "source_numeric",
+                    "approximate",
+                    "tolerance",
+                    "aggregate",
+                    "statistics"
+                ],
+                "declared_at": [
+                    "<kind cell>"
+                ],
+                "status": "Decided: that the entries are named shapes ([one consistency batch]); Proposed (not decided): the shape's name, its slot list and the declarations it covers",
+                "decision": [
+                    "Decided by Jess Haley, 2026-12-27 [one consistency batch] (did_v2_go_forward_class_audit.md)"
+                ]
+            }
+        }
+    },
     "names": {
         "acceleration": {
             "type": "acceleration",
@@ -564,7 +672,7 @@
         },
         "entity_type": {
             "type": "ontology_term",
-            "meaning": "What kind of entity an entity is: one term from the closed `entity_type` list (organism, cell culture, tissue, cell, Group, device, Session, Data Set, Person, software, \u2026); a finer kind is a term assertion about it (T1).",
+            "meaning": "What kind of entity an entity is: one term from the closed `entity_type` list (organism, cell culture, tissue, cell, Group, device, Session, Data Set, Person, software, …); a finer kind is a term assertion about it (T1).",
             "status": "Decided: name ([timestamps, entity_type and text_kind]), meaning ([field meanings batch 5]); Proposed (not decided): type",
             "decided": {
                 "name": {
@@ -573,7 +681,7 @@
                 },
                 "meaning": {
                     "tag": "field meanings batch 5",
-                    "what": "the meaning reads \"What kind of entity an entity is: one term from the closed `entity_type` list (organism, cell culture, tissue, cell, Group, device, Session, Data Set, Person, software, \u2026); a finer kind is a term assertion about it (T1).\""
+                    "what": "the meaning reads \"What kind of entity an entity is: one term from the closed `entity_type` list (organism, cell culture, tissue, cell, Group, device, Session, Data Set, Person, software, …); a finer kind is a term assertion about it (T1).\""
                 }
             },
             "decision": [

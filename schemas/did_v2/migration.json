@@ -13,13 +13,15 @@
             "name": "entity_id",
             "mustBeNonEmpty": true,
             "documentation": "The entity the run migrated: the dataset entity, or the session entity when the run has no dataset (Jess Haley, 2026-11-01 [migration record points at the dataset]; restored 2026-12-11 [migration record restored], did_v2_go_forward_class_audit.md, after the flat switch removed the `session_id` edge that carried it). One `migration` document per dataset ([one migration document per dataset]). A `migration` document has no session membership: it is a session-less kind (binding_registry_meta.json `session_less_kinds`).",
-            "must_refer_to_document_class": "entity"
+            "must_refer_to_document_class": "entity",
+            "multiple": false
         },
         {
             "name": "software_id",
             "mustBeNonEmpty": true,
             "documentation": "The software that ran the migration, an entity of type software with its version stated as an assertion (Jess Haley, 2026-12-11 [migration record restored], did_v2_go_forward_class_audit.md: the record \"records its tool by `software_id` instead of text parameters\"). The same meaning as an interaction's `software_id`: the program that produced the documents.",
             "must_refer_to_document_class": "entity",
+            "multiple": false,
             "version_link": "pinned"
         }
     ],
@@ -288,8 +290,13 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Open by design: no binding on this slot, because what it may hold depends on the entry's `variable`; a `subject_statement_bindings` row with `values` closes it per variable (Jess Haley 2026-11-10 [unbound term fields sorted], did_v2_go_forward_class_audit.md).",
-                            "constraints": {},
+                            "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                            "constraints": {
+                                "binding": {
+                                    "keyed_by": "variable",
+                                    "strength": "preferred"
+                                }
+                            },
                             "fields": [
                                 {
                                     "name": "node",

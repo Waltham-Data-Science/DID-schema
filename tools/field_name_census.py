@@ -90,7 +90,23 @@ name"). The run fails on any of
       fact; what check_duplicate_field_declarations failed on);
   E4  a field named like an envelope key;
   E5  a class file's `text_kind` that is not the registry row's, or outside
-      the decided closed set.
+      the decided closed set;
+  E6  an ENTRY SHAPE out of step with its declarations (Jess Haley,
+      2026-12-27 [one consistency batch] D3: "the four entry shapes named in
+      T6 and the field-name registry"): the registry's `entry_shapes` names
+      each shape, its slots and the declarations it covers (`declared_at`,
+      glob patterns over the dotted path `class.field.slot`, or `<kind cell>`);
+      the run fails on a covered declaration holding a slot its shape does not
+      list, a declaration two shapes cover, and a pattern that covers nothing.
+      A kind cell's slots outside the shape's are its canonical slots,
+      reported, not failed.
+
+NESTED SLOTS (report only; [one consistency batch] D3, "extend
+`field_name_census` to nested slots"): every slot below a top-level field, by
+its own name, with the types it is declared with and where. A nested name with
+more than one type is listed, not failed: which of two types a name keeps is
+the team's (operating rule 4). Entry-like declarations (a nested block with a
+`variable` slot) that no entry shape covers are listed too.
 A name's one MEANING is its one registry row; whether that meaning's wording
 is right is the team's review ([field meanings reviewed in batches]), not a
 check.
@@ -355,6 +371,95 @@ def slot_leaves(sh, prefix):
 
 
 # --------------------------------------------------------------------------
+# nested slots and entry shapes ([one consistency batch] D3)
+# --------------------------------------------------------------------------
+
+def nested_decls(classes):
+    """[(class, dotted path, declaration)] for every slot BELOW a top-level
+    field of every class's own fields, at any depth (path `class.field.slot`)."""
+    out = []
+
+    def walk(cn, fs, prefix):
+        for f in fs or []:
+            if not f.get("name"):
+                continue
+            p = f"{prefix}.{f['name']}"
+            out.append((cn, p, f))
+            walk(cn, f.get("fields"), p)
+
+    for cn in sorted(classes):
+        for top in fields_of(classes, cn):
+            walk(cn, top.get("fields"), f"{cn}.{top['name']}")
+    return out
+
+
+def nested_census(classes):
+    """{slot name: {type: [path]}} over every nested slot, and the names with
+    more than one type."""
+    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    rows = nested_decls(classes)
+    for _cn, p, f in rows:
+        t = f.get("type")
+        by[f["name"]][str(tuple(t) if isinstance(t, list) else t)].append(p)
+    names = {n: {t: sorted(ps) for t, ps in ts.items()} for n, ts in sorted(by.items())}
+    multi = {n: ts for n, ts in names.items() if len(ts) > 1}
+    return {"declarations": len(rows), "names": names, "multi_type": multi}
+
+
+def entry_shape_check(classes, registry):
+    """E6 and the entry-shape report: each shape of the registry's
+    `entry_shapes` against the declarations (top-level or nested) its
+    `declared_at` covers. None when
+    the registry has no `entry_shapes` (not measured)."""
+    import fnmatch
+    spec = (registry or {}).get("entry_shapes") if isinstance(registry, dict) else None
+    if not isinstance(spec, dict) or not isinstance(spec.get("shapes"), dict):
+        return None
+    shapes = spec["shapes"]
+    nested = {p: f for _cn, p, f in nested_decls(classes)}
+    for cn in classes:       # a top-level field may be an entry (`statement.conditions`)
+        for f in fields_of(classes, cn):
+            nested.setdefault(f"{cn}.{f['name']}", f)
+    kinds = set(value_kinds(classes))
+    cells = {}
+    for k in kinds:
+        for f in fields_of(classes, k):
+            if f["name"] == k:
+                cells[f"{k}.{k}"] = f
+    covered = collections.defaultdict(list)    # path -> [shape]
+    out = {"shapes": {}, "extra_slots": [], "double_cover": [], "empty_patterns": [],
+           "canonical_slots": {}, "uncovered_entries": []}
+    for name, sh in sorted(shapes.items()):
+        slots = list(sh.get("slots") or [])
+        hits = []
+        for pat in sh.get("declared_at") or []:
+            if pat == KIND_CELL:
+                got = sorted(cells)
+            else:
+                got = sorted(p for p in nested if fnmatch.fnmatchcase(p, pat))
+            if not got:
+                out["empty_patterns"].append({"shape": name, "pattern": pat})
+            hits.extend(g for g in got if g not in hits)
+        for p in hits:
+            covered[p].append(name)
+            f = cells.get(p) or nested.get(p)
+            have = [k["name"] for k in f.get("fields") or [] if k.get("name")]
+            extra = [x for x in have if x not in slots]
+            if p in cells:
+                out["canonical_slots"][p] = extra
+            elif extra:
+                out["extra_slots"].append({"shape": name, "path": p, "slots": extra})
+        out["shapes"][name] = {"slots": len(slots), "declarations": len(hits)}
+    out["double_cover"] = [{"path": p, "shapes": s} for p, s in sorted(covered.items())
+                           if len(s) > 1]
+    out["uncovered_entries"] = sorted(
+        p for p, f in nested.items()
+        if p not in covered and any(k.get("name") == "variable" for k in f.get("fields") or []))
+    out["covered"] = len(covered)
+    return out
+
+
+# --------------------------------------------------------------------------
 # the census
 # --------------------------------------------------------------------------
 
@@ -501,11 +606,13 @@ def census(classes, registry=None, edge_registry=None):
         "class_field_names": class_field,
         "flattened": flattened, "registry": reg,
         "chain_duplicates": chain_duplicates, "text_kind_mismatch": text_kind_mismatch,
+        "nested": nested_census(classes),
+        "entry_shapes": entry_shape_check(classes, registry) if registry is not None else None,
     }
 
 
 def violations(c):
-    """The --enforce findings (E1-E5 in the module docstring), as text lines."""
+    """The --enforce findings (E1-E6 in the module docstring), as text lines."""
     v = []
     for x in c["collisions"]:
         if x["kind"] in (TYPE, SHAPE):
@@ -524,6 +631,15 @@ def violations(c):
     for x in c["text_kind_mismatch"]:
         v.append(f"E5 {x['class']}.{x['name']} text_kind `{x['text_kind']}`, "
                  f"registry row says `{x['registry']}`")
+    es = c.get("entry_shapes")
+    if es is not None:
+        for x in es["extra_slots"]:
+            v.append(f"E6 {x['path']} is a `{x['shape']}` and holds slot(s) the shape does "
+                     f"not list: {', '.join(x['slots'])}")
+        for x in es["double_cover"]:
+            v.append(f"E6 {x['path']} is covered by two entry shapes: {', '.join(x['shapes'])}")
+        for x in es["empty_patterns"]:
+            v.append(f"E6 entry shape `{x['shape']}` pattern `{x['pattern']}` covers no declaration")
     return v
 
 
@@ -814,6 +930,31 @@ def report(c, files_read, reg_why, show_classes=False, out=print, edge_reg_why=N
             f"unknown aspects: {len(e['unknown_aspects'])}; "
             f"status disagreeing with `decided`: {len(e['status_mismatch'])}"
             + (f" ({', '.join(e['status_mismatch'])})" if e["status_mismatch"] else ""))
+    n = c.get("nested")
+    if n is not None:
+        out("")
+        out(f"NESTED SLOTS: {n['declarations']} declaration(s) below a top-level field, "
+            f"{len(n['names'])} distinct slot name(s); with more than one type: "
+            f"{len(n['multi_type'])} (reported, not failed)")
+        for name, ts in n["multi_type"].items():
+            out(f"  {name:<20} " + " | ".join(
+                f"{t} x{len(ps)} (e.g. {ps[0]})" for t, ps in sorted(ts.items())))
+    es = c.get("entry_shapes")
+    out("")
+    if es is None:
+        out("ENTRY SHAPES: NOT MEASURED (the field-name registry was not read, or holds "
+            "no `entry_shapes`)")
+    else:
+        out(f"ENTRY SHAPES: {len(es['shapes'])} shape(s) named, {es['covered']} declaration(s) "
+            f"covered")
+        for name, x in es["shapes"].items():
+            out(f"  {name:<20} {x['slots']} slot(s), {x['declarations']} declaration(s)")
+        out(f"  covered declarations holding a slot their shape does not list: "
+            f"{len(es['extra_slots'])}; covered twice: {len(es['double_cover'])}; "
+            f"patterns covering nothing: {len(es['empty_patterns'])}")
+        out(f"  entry-like declarations (a `variable` slot) no shape covers: "
+            f"{len(es['uncovered_entries'])}"
+            + (f" ({', '.join(es['uncovered_entries'])})" if es["uncovered_entries"] else ""))
     if show_classes:
         out("")
         out(f"FLATTENED FIELD LIST PER CLASS ({c['classes']} classes; a statement adds "
@@ -840,7 +981,7 @@ def main(argv=None):
                     help="also print every class's flattened field list")
     ap.add_argument("--json", metavar="OUT", help="write the census as JSON to OUT")
     ap.add_argument("--enforce", action="store_true",
-                    help="fail on E1-E5 (see the module docstring)")
+                    help="fail on E1-E6 (see the module docstring)")
     a = ap.parse_args(argv)
     try:
         classes, files_read = load_classes(a.root)
@@ -859,7 +1000,7 @@ def main(argv=None):
             json.dump(to_json(c), fh, indent=2, sort_keys=True)
             fh.write("\n")
     v = violations(c)
-    print(f"ONE MEANING PER NAME: {len(v)} violation(s) (E1-E5) over {c['names']} name(s), "
+    print(f"ONE MEANING PER NAME: {len(v)} violation(s) (E1-E6) over {c['names']} name(s), "
           f"{len(c['shared_slots'])} shared value slot path(s), {c['classes']} class chain(s); "
           f"slot paths decided separately, reported not failed: "
           f"{', '.join(p for p in SLOT_TYPES_DECIDED_SEPARATELY if p in c['slot_type_conflicts']) or 'none'}; "

@@ -462,8 +462,13 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Categorical positions, sized by the extents of the `along` dimensions: each a TERM ({node, name}) or a LABEL ({name}, no node: meaningful only locally, e.g. a cluster number). One value form (rule `covariate_one_value_form`). (`labels` until 2026-10-19.) Open by design: no binding on this slot, because what it may hold depends on the entry's `variable`; a `subject_statement_bindings` row with `values` closes it per variable (Jess Haley 2026-11-10 [unbound term fields sorted], did_v2_go_forward_class_audit.md).",
-                    "constraints": {},
+                    "documentation": "Categorical positions, sized by the extents of the `along` dimensions: each a TERM ({node, name}) or a LABEL ({name}, no node: meaningful only locally, e.g. a cluster number). One value form (rule `covariate_one_value_form`). (`labels` until 2026-10-19.) Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                    "constraints": {
+                        "binding": {
+                            "keyed_by": "variable",
+                            "strength": "preferred"
+                        }
+                    },
                     "fields": [
                         {
                             "name": "node",
