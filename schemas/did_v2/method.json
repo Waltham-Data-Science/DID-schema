@@ -27,7 +27,7 @@
         {
             "name": "epoch_id",
             "mustBeNonEmpty": false,
-            "documentation": "OPTIONAL scope: settings that apply to ONE epoch.",
+            "documentation": "OPTIONAL: the one epoch these settings apply to. It means \"applies to\" only: which recording a statement or relation was made in is the frame of its time, not this edge ([the epoch of a relation is its time's frame]).",
             "must_refer_to_document_class": "entity",
             "multiple": false
         },

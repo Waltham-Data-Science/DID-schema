@@ -351,8 +351,11 @@ def test_a_directed_relation_declares_the_interaction_inline_time():
     interaction does. The schema has no include mechanism, so this pins the
     two declarations equal (the field leaf for leaf, documentation included
     below the top level; the three inline-time edges whole) so they cannot
-    drift. Optional, and no rule is declared on the relation yet.
-    DENOMINATOR: 1 field and 3 edges on each of 2 classes."""
+    drift. Optional. The interaction's time rules are declared on the
+    relation (did-schema#652 step 4, after DID-matlab confirmed them on a
+    relation), all but interaction_has_time (a relation may be timeless)
+    and method_shared_and_own (not a time rule).
+    DENOMINATOR: 1 field and 3 edges on each of 2 classes; 8 rules."""
     _t, it = BUILT["interaction"]
     _t, dr = BUILT["directed_relation"]
     a, b = dict(_field(it, "time_reference")), dict(_field(dr, "time_reference"))
@@ -368,7 +371,16 @@ def test_a_directed_relation_declares_the_interaction_inline_time():
         assert dr_edges[n] == it_edges[n], n
         assert dr_edges[n]["mustBeNonEmpty"] is False, n
     assert dr_edges["time_reference_id"]["mustBeNonEmpty"] is False
-    assert not dr.get("rules")
+    assert "epoch_id" not in dr_edges   # [the epoch of a relation is its time's frame]
+    want = ["time_shared_or_inline", "absolute_reading_no_origin", "relative_reading_owner",
+            "reading_one_epoch_frame", "reading_end_not_before_start", "origin_acyclic",
+            "origin_relation_with_frame_or_origin", "clock_owner_with_inline_time"]
+    assert [r["name"] for r in dr["rules"]] == want
+    it_rules = {r["name"]: r for r in it["rules"]}
+    for r in dr["rules"]:
+        assert r["name"] in it_rules, r["name"]
+        assert r["fields"] == it_rules[r["name"]]["fields"], r["name"]
+    assert set(it_rules) - set(want) == {"method_shared_and_own", "interaction_has_time"}
 
 
 def test_an_entity_carries_no_time_edge():

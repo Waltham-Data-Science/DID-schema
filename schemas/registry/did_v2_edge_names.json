@@ -112,14 +112,10 @@
         },
         "epoch_id": {
             "classes": [
-                "directed_relation",
                 "ingestion_manifest",
                 "method"
             ],
             "must_refer_to": {
-                "directed_relation": [
-                    "entity"
-                ],
                 "ingestion_manifest": [
                     "entity"
                 ],
@@ -127,7 +123,7 @@
                     "entity"
                 ]
             },
-            "meaning": "The recording epoch (an entity of type recording epoch) a document is scoped to or was made for.",
+            "meaning": "The recording epoch (an entity of type recording epoch) a document applies to: the epoch a method's settings apply to, or the epoch an ingestion manifest's files were ingested for. Which recording a statement or relation was made in is its time's frame, not this edge ([the epoch of a relation is its time's frame]).",
             "status": "Proposed (not decided)"
         },
         "formulation_id": {
