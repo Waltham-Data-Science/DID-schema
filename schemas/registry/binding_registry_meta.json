@@ -3642,6 +3642,10 @@
                     "name": "Maximum"
                 },
                 {
+                    "node": "STATO:0000151",
+                    "name": "maximum observed value"
+                },
+                {
                     "node": "STATO:0000150",
                     "name": "minimum observed value"
                 },

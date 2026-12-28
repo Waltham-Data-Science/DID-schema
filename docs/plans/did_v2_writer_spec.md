@@ -43,9 +43,9 @@ what this spec says. Each is cited by its tag where it applies.
 
 | subject | decisions | section |
 |---|---|---|
-| natural keys | [every entity row has a local identifier], [dataset-level entities are keyed by dataset], [a product is dataset-level], [a statement key includes its conditions and value links], [order is part of a relation key only where the child may repeat], settled by [order is never part of a relation key] | 4 |
-| provenance | [every write records its provenance] | 7.4 |
-| files and arrays | [a row attaches a file with an @file column], [an @file column writes an opaque body] | 9.6 |
+| natural keys | [every entity row has a local identifier], [dataset-level entities are keyed by dataset], [a product is dataset-level], [a statement key includes its conditions and value links], [a calculation key includes its inputs and parameters], [calculation inputs are ordered], [a value carries its statistics], [order is part of a relation key only where the child may repeat], settled by [order is never part of a relation key] | 4 |
+| provenance | [every write records its provenance], [files belong to the data they hold], [mapping tables travel with the dataset] | 7.4 |
+| files and arrays | [a row attaches a file with an @file column], [an @file column writes an opaque body], [a file row can leave the file in place] | 9.6 |
 | pyramids | [the makers suggest pyramid levels for big data], [the default pyramid reductions]; with [pyramids are a data-body option] (tracked in VH-Lab/NDI-matlab#1007) | 9.7 |
 | staged terms and bindings | [a listed staged term passes], [any field can take a suggested term], [staging an exact match is refused], [an unused staged term is not submitted], [a staged variable stages its binding], [bindings can be staged], [adding a value to a fixed list is a widening], [every staged variable stages its binding], [a refusal hints at its kind], [the writer checks every row against its binding], [term suggestions go through NDI Cloud], [an unsupported ontology files a lookup issue], [every term is checked] | 10 |
 | placement (Q1, Q5) | [time places statements, participation places entities] (tracked in VH-Lab/NDI-matlab#1470) | 5.3 |
@@ -86,7 +86,7 @@ word (`create`, `suggest_terms`, `include_retracted`). Tables are MATLAB
 Every write call has the same shape. In neutral pseudocode:
 
     report = <class>.create(where, rows, Mode="update", Reason="", By="", StagedTerms=none,
-                            StagedBindings=none, InputFile="")
+                            StagedBindings=none, InputFile="", Inputs=none)
     report = <class>.preview(where, rows, <the same options>)
     report = <class>.retract(where, rows, Reason=<required>, By="", KeepDependents=false)
     T      = <class>.template(<kind>, <options>)
@@ -108,6 +108,12 @@ Every write call has the same shape. In neutral pseudocode:
   registered binding (section 10.2). **Builder's choice:** the option's name.
 - **`InputFile`**: the file the rows were read from; its name and SHA-256 go
   into the commit log (section 7.4). **Builder's choice:** the option's name.
+- **`Inputs`**: every file the rows were made from (the rows' file, a mapping
+  table, a reshaping configuration, a probe map, ...), each listed in the
+  commit log with its name, SHA-256 and original path, and each one marked
+  `copy` kept by the database (section 7.4). `InputFile`, when given too, is
+  the first of them. **Builder's choice:** the option's name and the `copy`
+  flag.
 - **`KeepDependents`**: a retraction leaves the documents that point at the
   retracted one in place ([a retraction lists its dependents]; section 11).
 - **`preview`** is `create` with nothing written: it returns the report a commit
@@ -161,6 +167,16 @@ change three of the four:
 - [a statement key includes its conditions and value links]: "a statement's
   natural key is entity + variable + method + time plus its conditions and its
   value's identifying edges (such as `formulation_id` and `ingredient_id`)".
+- [a value carries its statistics]: a quantity value's `aggregate` (what the
+  value is: mean, median, maximum, ...; absent for a single measurement) is
+  "part of the statement's key", so a mean and a median of one quantity are
+  two statements.
+- [a calculation key includes its inputs and parameters]: "a calculation's
+  natural key includes its `input_id` set and its method's canonical
+  parameters, so one technique run on two inputs, or with two parameter
+  settings, gives two calculations"; [calculation inputs are ordered]: "a
+  calculation's key uses its inputs in their given order, not sorted, so 'A
+  minus B' and 'B minus A' are two calculations".
 - [order is never part of a relation key] (which settles [order is part of a
   relation key only where the child may repeat]): "no relation lets the same
   child appear more than once under one parent, so a relation's `order` is
@@ -173,7 +189,8 @@ change three of the four:
 | organism, session, recording epoch | dataset + `local_identifier` | the dataset is the one `where` writes into. A session written with no dataset is its own scope |
 | dataset-level entity | dataset + `local_identifier` | the entity types of the binding registry's `session_less_kinds` (dataset, person, organization, grant, study, ...), strains (Organism Strain, NCIT:C14419) and products (schema:Product). A study (NCIT:C63536) is dataset-level ([the four experimental units]: "it is dataset-level and links to its sessions and subjects by relations") and is on `session_less_kinds` ([a study is on the dataset-level list]) |
 | any other entity | owning session + `local_identifier` | the owning session is named by the row's `session` column, which also places the entity there (section 5.3) |
-| statement | class + entity + variable + method + time + conditions + the value's identifying edges | assertions have no time |
+| statement | class + entity + variable + method + time + conditions + the value's identifying edges + the value's `aggregate` | assertions have no time |
+| calculation | the statement key + its inputs, in the order given + its method's parameters | |
 | relation | class + child + relation + parent, + time when given | `order` is content, never key |
 
 `local_identifier` is a required column of every entity template, the key
@@ -190,7 +207,8 @@ column; a row without one is refused.
 - **entity** in a statement key is the resolved entity id (section 5), so the
   same entity reached by id or by `local_identifier` is the same key.
 - **method** is `method_id` when given, else `method.term`'s node, else empty.
-  Method parameters are not part of the key.
+  Method parameters are not part of a statement's key; they are part of a
+  calculation's (below).
 - **time** is `time_reference_id` when given, else the inline time: its frame
   id, `origin_relation`, `start` and `end` in canonical form (seconds, or the
   ISO 8601 text as written with its zone). An absent time is empty.
@@ -202,6 +220,19 @@ column; a row without one is refused.
   `value_id` edge (a value held in another document is a value link too, under
   [a statement key includes its conditions and value links]), each compared by
   the resolved target id; absent is empty.
+- **aggregate** is the value's `aggregate` term, compared by node ([a value
+  carries its statistics]); absent is empty. A value kind with no `aggregate`
+  field has an empty one. The value's `statistics` entries are content, not
+  key. NDI-matlab `+ndi/+v2/+writer/plan.m` `keyOf` does not yet compare
+  `aggregate`; VH-Lab/NDI-matlab#1500 builds it.
+- **inputs** (a calculation only) are its `input_id` targets, each the resolved
+  target id, as a list in the order given ([calculation inputs are ordered]):
+  {A, B} and {B, A} are two keys. The same inputs in the same order, given
+  twice in one call, are a duplicate (section 4.3).
+- **parameters** (a calculation only) are the inline method's `parameters`
+  entries, each in canonical JSON (section 6.1), compared as a set ([a
+  calculation key includes its inputs and parameters]). No parameters is the
+  empty set.
 - **class** is the document's class chain, as a sorted set. Two statements of
   different classes (an observation and a manipulation of the same variable,
   entity, method and time) are never the same statement, so the class is part
@@ -456,10 +487,27 @@ release exports the log entries of the versions it holds (for example as a PROV
 summary), so a published dataset carries its provenance".
 
 - The writer passes the call's provenance with the commit: `By`, the writer
-  software and its version, the `InputFile`'s name and SHA-256 (none when the
-  rows did not come from a file), and the call that made the write. The
-  database writes the log row and links each version it writes to it, in the
-  same transaction.
+  software and its version, the input files (none when the rows did not come
+  from a file), and the call that made the write. The database writes the log
+  row and links each version it writes to it, in the same transaction.
+- **The input files.** [files belong to the data they hold]: "files are
+  attached only to the documents whose data they hold; the probe-map file and
+  the input file list go to the write's provenance (each input file's name,
+  SHA-256 and original path)". So the commit lists every file the rows were
+  made from (`InputFile` and `Inputs`, section 2), in the order given, each
+  with its name, SHA-256 and original path; the same file given twice is
+  listed once.
+  A path that names a file on this computer is hashed, and a SHA-256 the
+  caller gives must match its bytes; a file not on this computer needs its
+  SHA-256 given. The report lists the inputs (`inputs`), in a preview too.
+- **Kept copies.** [mapping tables travel with the dataset]: "the mapping
+  tables and reshaping configuration a write uses are named among its input
+  files in the commit's provenance, and the database keeps a copy of each,
+  stored by its SHA-256 beside the commit log (not as a v2 document), so a
+  later user adding sessions reuses exactly what the lab used". An input
+  marked `copy` is checked against its SHA-256 and kept in the database's
+  input store under that SHA-256, in the same commit; a copy already stored
+  is shared, and a mismatch refuses the commit.
 - **Builder's choice:** the report of a committed call carries the log row's
   id (`commit_id`).
 - The log and the version link are a DID-matlab change (section 16).
@@ -479,9 +527,10 @@ statement or relation row of its own, in the same `ndi.v2.batch` when it should
 land together. The exceptions are decided ones, and the preview lists every
 document a row writes:
 
-- a statement row with an `@file` column also writes the `opaque_body` it owns
-  ([a row attaches a file with an @file column], [an @file column writes an
-  opaque body]; section 9.6);
+- a statement row with an `@file` or `@location` column also writes the
+  `opaque_body` it owns ([a row attaches a file with an @file column], [an
+  @file column writes an opaque body], [a file row can leave the file in
+  place]; section 9.6);
 - a statement row whose value is given as an array (`@data`) also writes the
   `sampled_body` it owns, and one more per pyramid level (section 9.6, 9.7);
 - a retraction also retracts the bodies a retracted statement owns and the
@@ -510,9 +559,9 @@ A template's main table has:
 1. **Control columns** (**Builder's choice**, prefixed `@` so no field can
    collide): `@row` (an optional label the list sheets point at; default: the
    row number) and `@reason` (section 6.3). A statement template also has
-   `@file` and `@format` (section 9.6, [a row attaches a file with an @file
-   column]) and, when the template is asked for with the option `Data`,
-   `@data` (section 9.6).
+   `@file`, `@location` and `@format` (section 9.6, [a row attaches a file
+   with an @file column], [a file row can leave the file in place]) and, when
+   the template is asked for with the option `Data`, `@data` (section 9.6).
 2. **Key columns** first, then every other column, in the class chain's
    root-first order.
 3. **One column per leaf field path** of the class chain (for a statement: the
@@ -607,9 +656,19 @@ an import needs NDI to read raw binary files directly."
   statement's value is that body, so its value columns stay blank. The file is
   ingested into the database in the same commit; a path that names no file is
   refused at preview, with its row.
+- **`@location`** (**Builder's choice**: the column's name): [a file row can
+  leave the file in place]: "a writer file row can record a file by location
+  without copying it into the database, as `ndi.setup.V2.attachFile`
+  `'Ingest', false` does". The row gets the same `opaque_body` an `@file` row
+  gets, with the same id, but the body records the file's full path (a
+  relative path is taken from the current folder) and nothing is copied into
+  the database. For a file recorded by location its path is content: the same
+  bytes at a new path write a new version of the same body. For an `@file`
+  file the path is not content.
 - **`@format`** (**Builder's choice**): the attached file's format, a
   registered term (its node or name). `opaque_body` requires `format`
-  (`require_inherited`), so a row with `@file` and no `@format` is refused.
+  (`require_inherited`), so a row with `@file` or `@location` and no `@format`
+  is refused.
 - **`@data`** (**Builder's choice**: the column's name and shape): the value
   given as an array, which writes a `sampled_body` the statement owns. The cell
   holds the array, its dimensions (one per array dimension, each with its term
@@ -618,7 +677,7 @@ an import needs NDI to read raw binary files directly."
   body's data type. Like `@file`, it leaves the value columns blank. It is a
   structured cell, not text: it is given in the struct form of the rows
   (section 9.4).
-- A row gives at most one of `@file` and `@data`.
+- A row gives at most one of `@file`, `@location` and `@data`.
 
 ### 9.7 Pyramid levels
 
@@ -1114,8 +1173,8 @@ For review; each is described where it is marked above.
     pyramid levels, an entity's placing relation, and what a retraction
     retracts with it (section 8).
 12. Templates generated at call time from the loaded schema (section 9).
-13. Control columns `@row`, `@index`, `@reason`, `@file`, `@format` and `@data`
-    (sections 9.1, 9.6).
+13. Control columns `@row`, `@index`, `@reason`, `@file`, `@location`,
+    `@format` and `@data` (sections 9.1, 9.6).
 14. The derived-field list (section 9.1).
 15. The cell-parsing table, and a series as one JSON-array cell (section 9.2).
 16. List sheets named by field path, keyed by `@row` and `@index` (section 9.3).
@@ -1123,10 +1182,10 @@ For review; each is described where it is marked above.
 18. Staged terms written as `{node: "", name: label}` and listed in database
     state; the confirmations `no_registered_match` and `no_ontology_match`; the
     release check in `createRelease`; `resolveStagedTerms` (section 10).
-19. The `StagedBindings` and `InputFile` option names; a staged binding's
-    columns (sections 2, 10.2).
+19. The `StagedBindings`, `InputFile` and `Inputs` option names and the
+    `copy` flag; a staged binding's columns (sections 2, 7.4, 10.2).
 20. A refusal's `hint`, `hint_reason` and `fixes` (section 10.3).
-21. `@format` required with `@file`; `@data`'s shape (section 9.6).
+21. `@format` required with `@file` or `@location`; `@data`'s shape (section 9.6).
 22. The pyramid suggestion thresholds and factors (section 9.7).
 23. A committed report's `commit_id` (section 7.4).
 24. The class chain is part of every statement and relation key (section 4.1).
@@ -1140,6 +1199,8 @@ For review; each is described where it is marked above.
 | one transaction for adds, new versions and retractions (section 7.3) | DID-matlab (`commitBatch`, on `V2`; not yet at the locked commit) |
 | `createRelease` refusing staged terms; the staged-term and staged-binding lists (section 10) | DID-matlab |
 | the commit log, and each version's link to the write that produced it (section 7.4) | DID-matlab |
+| the commit's input list and the input store (section 7.4) | DID-matlab (`commitBatch`'s `Provenance.inputs` and `inputPath`, on `V2`; not yet at the locked commit) |
+| `aggregate` in a statement's key (section 4.1) | NDI-matlab (VH-Lab/NDI-matlab#1500) |
 | `ndi.statement`, `ndi.relation`, `ndi.v2.batch`, the template generator, the writer | NDI-matlab (VH-Lab/NDI-matlab#1451), NDI-python |
 | the term viewer and the `suggestTerms` submission | did-schema #605 |
 | the v1 makers refusing to write into a v2 dataset, naming the replacement call | NDI-matlab (VH-Lab/NDI-matlab#1264) |
