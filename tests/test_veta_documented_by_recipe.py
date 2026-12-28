@@ -32,7 +32,11 @@ def test_a_recipe_can_cite_its_source():
     row = [r for r in rows if r["relation"]["node"] == "schema:subjectOf"]
     assert len(row) == 1
     assert row[0]["relation"]["name"] == "subjectOf"
-    assert row[0]["child_types"] == ["entity", "formulation"]
+    # classes and entity types in their own columns (Jess Haley, 2026-12-27
+    # [one consistency batch], the v2 schema review's D1)
+    assert row[0]["child_classes"] == ["entity", "formulation"]
+    assert row[0]["child_entity_types"] == []
     # web_resource retired 2026-10-08 (signed): a recipe cites a protocol or a publication
     # and code: a dataset is documented by its analysis code (2026-10-08)
-    assert row[0]["parent_types"] == ["protocol", "publication", "software"]
+    assert row[0]["parent_entity_types"] == ["protocol", "publication", "software"]
+    assert row[0]["parent_classes"] == []

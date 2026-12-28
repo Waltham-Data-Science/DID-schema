@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://did-schema.example.org/meta/binding_registry_meta.json",
     "title": "Binding registry for DID/NDI V_eta",
-    "description": "Three coordinated registries, one per binding shape: subject_statement_bindings (keyed by variable, for statement leaves), relation_bindings (keyed by relation term, for edges), and entity_field_bindings (keyed by class+field, for a controlled-term field named directly on an entity -- e.g. an entity's `entity_type`). subject_statement_bindings map a statement's variable (and, on interactions, method) to the statement class that carries it (its direction: assertion, observation, manipulation or calculation, with the value kind it takes; T3 since 2026-10-08). A term-valued row additionally pins the admissible term set as an enumerated values list (each an ontology term) or an ontology subtree (ontology + root_node). Rows flagged subject_defining are the kind-defining variables (D9). relation_bindings map a relation term to its carrier class (directed_relation, with child -> parent endpoints, / undirected_relation, with a symmetric member set) and the admissible endpoint entity types. Every relation name and entity type has a node (Jess Haley 2026-10-22 [vocabulary nodes]); code matches a relation or an entity type by its node. Consumer tooling resolves a value or endpoint against the matching binding at validation time. unit_bindings (Jess Haley, 2026-10-29 [allowed units are source units], did_v2_go_forward_class_audit.md): one row per variable node, `{variable, source_units}`: the closed list of units a SOURCE may give that variable's value in (the value's `source_unit`), each converted to the value class's canonical unit. Seeded with time and spatial position ([allowed units are closed source_unit lists]); condition variables in use are added as they are decided. Checked by tools/check_term_registry.py R15; enforcement is DID-matlab's.",
+    "description": "Three coordinated registries, one per binding shape: subject_statement_bindings (keyed by variable, for statement leaves), relation_bindings (keyed by relation term, for edges), and entity_field_bindings (keyed by class+field, for a controlled-term field named directly on an entity -- e.g. an entity's `entity_type`). subject_statement_bindings map a statement's variable (and, on interactions, method) to the statement class that carries it (its direction: assertion, observation, manipulation or calculation, with the value kind it takes; T3 since 2026-10-08). A term-valued row additionally pins the admissible term set as an enumerated values list (each an ontology term) or an ontology subtree (ontology + root_node). Rows flagged subject_defining are the kind-defining variables (D9). relation_bindings map a relation term to its carrier class (directed_relation, with child -> parent endpoints, / undirected_relation, with a symmetric member set) and the admissible endpoint entity types. Every relation name and entity type has a node (Jess Haley 2026-10-22 [vocabulary nodes]); code matches a relation or an entity type by its node. Consumer tooling resolves a value or endpoint against the matching binding at validation time. unit_bindings (Jess Haley, 2026-10-29 [allowed units are source units], did_v2_go_forward_class_audit.md): one row per variable node, `{variable, source_units}`: the closed list of units a SOURCE may give that variable's value in (the value's `source_unit`), each converted to the value class's canonical unit. Seeded with time and spatial position ([allowed units are closed source_unit lists]); condition variables in use are added as they are decided. Checked by tools/check_term_registry.py R15; enforcement is DID-matlab's. Every entity_type_bindings and relation_bindings row carries `handle`, the snake_case name NDI's and DID's code use for it (`dataset`, `member_of`: DID-matlab did2.build.vocabulary, NDI-matlab ndi.v2.vocabNodes); code matches a row by its node, then by its handle, then by its stored name. A relation_bindings row gives each side's admissible endpoints in two lists, `<side>_entity_types` (entity types, by handle, matched against an entity's type by node) and `<side>_classes` (classes; `entity` is any entity), for side `child` and `parent` on a directed row and `relatum` on an undirected one; an endpoint is admitted when either list admits it, and a side whose lists are both empty is unconstrained (Decided by Jess Haley, 2026-12-27 [one consistency batch], did_v2_go_forward_class_audit.md; D1 of the 2026-12-27 v2 schema review; read by DID-matlab did2.validate.relationEndpointRules).",
     "subject_statement_bindings": [
         {
             "variable": {
@@ -2371,29 +2371,32 @@
                 "node": "BFO:0000050",
                 "name": "part of"
             },
+            "handle": "part_of",
             "class": "directed_relation",
             "child_role": "the part (a portion of the whole's own material; or a software component, part of its program: [software components are named as their repo calls them], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)",
             "parent_role": "the whole (or the program, a software entity at its version)",
-            "child_types": [
+            "child_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity",
+                "material",
                 "software"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity",
+                "material",
                 "software"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "assertions",
@@ -2404,19 +2407,22 @@
                 "node": "schema:isPartOf",
                 "name": "isPartOf"
             },
+            "handle": "included_in",
             "class": "directed_relation",
             "child_role": "the record (a session, a study), or a recording epoch filed under its session (as DID-matlab's migration and NDI write it where membership is stated: [session membership is stated, not stored], 2026-11-30)",
             "parent_role": "the record it is filed under (a study, a dataset), or the session of a recording epoch",
-            "child_types": [
-                "Session",
-                "Study",
-                "recording epoch"
+            "child_entity_types": [
+                "session",
+                "study",
+                "epoch"
             ],
-            "parent_types": [
-                "Study",
-                "Data Set",
-                "Session"
+            "child_classes": [],
+            "parent_entity_types": [
+                "study",
+                "dataset",
+                "session"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2427,16 +2433,19 @@
                 "node": "RO:0000056",
                 "name": "participates in"
             },
+            "handle": "participates_in",
             "class": "directed_relation",
             "child_role": "the participant: any entity, one relation per session or epoch it takes part in (Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md [time places statements, participation places entities]: \"`participates in` a session or an epoch, for any entity\"); subjects (an organism or a cell culture, as [getsubjects is organisms and cultures] reads subject) state one per session they belong to ([every subject states its session], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md), and rigs (the acquisition-system device entity) one per session they were used in ([every rig states its session], Jess Haley, 2026-12-11)",
             "parent_role": "the Session or the recording epoch the participant takes part in; an entity that participates in an epoch is in that epoch's session too, since membership passes upward only (epoch to session to study to dataset, [time places statements, participation places entities]); migration writes the relation from the v1 document's base.session_id, NDI whenever the subject or rig is added to a session, and the membership index reads it",
-            "child_types": [
+            "child_entity_types": [],
+            "child_classes": [
                 "entity"
             ],
-            "parent_types": [
-                "Session",
-                "recording epoch"
+            "parent_entity_types": [
+                "session",
+                "epoch"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2447,16 +2456,19 @@
                 "node": "RO:0000057",
                 "name": "has participant"
             },
+            "handle": "has_participant",
             "class": "directed_relation",
             "child_role": "the study (an entity of type Study), which names its subjects by this relation and holds no membership itself (Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md [the four experimental units]: a study \"links to its sessions and subjects by relations\"; [time places statements, participation places entities]: \"a study's 'has participant'\")",
             "parent_role": "a subject of the study (an organism or a cell culture, as [getsubjects is organisms and cultures] reads subject); it is in the study, with or without a session of it",
-            "child_types": [
-                "Study"
+            "child_entity_types": [
+                "study"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organism",
-                "cell culture"
+                "culture"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2467,27 +2479,30 @@
                 "node": "RO:0001025",
                 "name": "located in"
             },
+            "handle": "contained_in",
             "class": "directed_relation",
             "child_role": "the contained (a physical entity located in or on the container for a while)",
             "parent_role": "the container (a physical entity); a record filed under a record uses included_in",
-            "child_types": [
+            "child_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "material entity",
+                "material",
                 "device",
-                "Group"
+                "group"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "material entity",
+                "material",
                 "device",
-                "Group"
+                "group"
             ],
+            "parent_classes": [],
             "timed": true,
             "ordered": false,
             "passes": "context",
@@ -2498,25 +2513,29 @@
                 "node": "RO:0002350",
                 "name": "member of"
             },
+            "handle": "member_of",
             "class": "directed_relation",
             "child_role": "the member, or a step of a method pipeline (a `method`, [multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md))",
             "parent_role": "the group (an entity of type group, T20), or a pipeline (a software entity whose programs are its ordered members, [pipeline steps use member of]), or a method pipeline (a Group whose steps are `method` documents, ordered from 0, [multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md))",
-            "child_types": [
+            "child_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity",
+                "material",
                 "software",
-                "method",
-                "recording epoch"
+                "epoch"
             ],
-            "parent_types": [
-                "Group",
+            "child_classes": [
+                "method"
+            ],
+            "parent_entity_types": [
+                "group",
                 "software"
             ],
+            "parent_classes": [],
             "timed": true,
             "ordered": true,
             "passes": "distributive",
@@ -2527,11 +2546,14 @@
                 "node": "prov:wasDerivedFrom",
                 "name": "wasDerivedFrom"
             },
+            "handle": "derived_from",
             "class": "directed_relation",
             "child_role": "the derived entity: a new entity constructed from, transformed from or updated from a pre-existing one (prov:wasDerivedFrom; Jess Haley 2026-10-22 [derived from general], [derived from label])",
             "parent_role": "the pre-existing entity it was derived from, which may continue to exist",
-            "child_types": [],
-            "parent_types": [],
+            "child_entity_types": [],
+            "child_classes": [],
+            "parent_entity_types": [],
+            "parent_classes": [],
             "timed": true,
             "ordered": false,
             "passes": "nothing",
@@ -2542,27 +2564,30 @@
                 "node": "ENVO:01003004",
                 "name": "derives from part of"
             },
+            "handle": "sample_of",
             "class": "directed_relation",
             "child_role": "the portion taken (a sample, an aliquot, a passaged culture): it derives from part of the source, which continues to exist",
             "parent_role": "the source it was taken from",
-            "child_types": [
+            "child_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity"
+                "material"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity"
+                "material"
             ],
+            "parent_classes": [],
             "timed": true,
             "ordered": false,
             "passes": "assertions",
@@ -2573,27 +2598,30 @@
                 "node": "RO:0002437",
                 "name": "biotically interacts with"
             },
+            "handle": "encountered",
             "class": "directed_relation",
             "child_role": "the encountering subject",
             "parent_role": "the encountered subject",
-            "child_types": [
+            "child_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity"
+                "material"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity"
+                "material"
             ],
+            "parent_classes": [],
             "timed": true,
             "ordered": false,
             "passes": "nothing",
@@ -2604,15 +2632,18 @@
                 "node": "schema:author",
                 "name": "author"
             },
+            "handle": "has_author",
             "class": "directed_relation",
             "child_role": "the dataset",
             "parent_role": "the author (person)",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
-                "Person"
+            "child_classes": [],
+            "parent_entity_types": [
+                "person"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": true,
             "passes": "nothing",
@@ -2623,15 +2654,18 @@
                 "node": "schema:citation",
                 "name": "citation"
             },
+            "handle": "cites",
             "class": "directed_relation",
             "child_role": "the citing dataset",
             "parent_role": "the cited publication",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "publication"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2642,15 +2676,18 @@
                 "node": "schema:funding",
                 "name": "funding"
             },
+            "handle": "funded_by",
             "class": "directed_relation",
             "child_role": "the funded dataset",
             "parent_role": "the funding",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
-                "Grant"
+            "child_classes": [],
+            "parent_entity_types": [
+                "funding"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2661,15 +2698,18 @@
                 "node": "schema:funder",
                 "name": "funder"
             },
+            "handle": "issued_by",
             "class": "directed_relation",
             "child_role": "the funding",
             "parent_role": "the issuing organization",
-            "child_types": [
-                "Grant"
+            "child_entity_types": [
+                "funding"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2680,15 +2720,18 @@
                 "node": "schema:affiliation",
                 "name": "affiliation"
             },
+            "handle": "affiliated_with",
             "class": "directed_relation",
             "child_role": "the person",
             "parent_role": "the organization",
-            "child_types": [
-                "Person"
+            "child_entity_types": [
+                "person"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2699,18 +2742,21 @@
                 "node": "schema:subjectOf",
                 "name": "subjectOf"
             },
+            "handle": "documented_by",
             "class": "directed_relation",
             "child_role": "the documented entity or recipe",
             "parent_role": "the document (a protocol, a publication, or code)",
-            "child_types": [
+            "child_entity_types": [],
+            "child_classes": [
                 "entity",
                 "formulation"
             ],
-            "parent_types": [
+            "parent_entity_types": [
                 "protocol",
                 "publication",
                 "software"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2721,16 +2767,19 @@
                 "node": "schema:maintainer",
                 "name": "maintainer"
             },
+            "handle": "has_custodian",
             "class": "directed_relation",
             "child_role": "the dataset",
             "parent_role": "the custodian (person/org)",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
-                "Person",
+            "child_classes": [],
+            "parent_entity_types": [
+                "person",
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2741,16 +2790,19 @@
                 "node": "schema:contributor",
                 "name": "contributor"
             },
+            "handle": "contributed_by",
             "class": "directed_relation",
             "child_role": "the dataset",
             "parent_role": "the contributor (person/org)",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
-                "Person",
+            "child_classes": [],
+            "parent_entity_types": [
+                "person",
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2761,16 +2813,19 @@
                 "node": "schema:copyrightHolder",
                 "name": "copyrightHolder"
             },
+            "handle": "copyright_holder",
             "class": "directed_relation",
             "child_role": "the dataset",
             "parent_role": "the copyright holder (org/person)",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organization",
-                "Person"
+                "person"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": true,
             "passes": "nothing",
@@ -2781,15 +2836,18 @@
                 "node": "SIO:000497",
                 "name": "is version of"
             },
+            "handle": "alternative_of",
             "class": "directed_relation",
             "child_role": "the dataset version",
             "parent_role": "the alternative version",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
-                "Data Set"
+            "child_classes": [],
+            "parent_entity_types": [
+                "dataset"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2800,15 +2858,18 @@
                 "node": "schema:isBasedOn",
                 "name": "isBasedOn"
             },
+            "handle": "input_data",
             "class": "directed_relation",
             "child_role": "the derived dataset",
             "parent_role": "the input dataset/resource",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
-                "Data Set"
+            "child_classes": [],
+            "parent_entity_types": [
+                "dataset"
             ],
+            "parent_classes": [],
             "timed": true,
             "ordered": false,
             "passes": "nothing",
@@ -2819,15 +2880,18 @@
                 "node": "EMPTY:0000378",
                 "name": "follows protocol"
             },
+            "handle": "follows_protocol",
             "class": "directed_relation",
             "child_role": "the dataset",
             "parent_role": "the protocol",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "protocol"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2838,15 +2902,18 @@
                 "node": "schema:parentOrganization",
                 "name": "parentOrganization"
             },
+            "handle": "suborganization_of",
             "class": "directed_relation",
             "child_role": "the child organization",
             "parent_role": "the parent organization",
-            "child_types": [
+            "child_entity_types": [
                 "organization"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2857,22 +2924,25 @@
                 "node": "EMPTY:0000382",
                 "name": "instance of"
             },
+            "handle": "instance_of",
             "class": "directed_relation",
             "child_role": "the instance (a unit of a product, a member of a strain)",
             "parent_role": "the product or strain it is an instance of",
-            "child_types": [
+            "child_entity_types": [
                 "organism",
-                "cell culture",
+                "culture",
                 "tissue",
                 "cell",
-                "Group",
+                "group",
                 "device",
-                "material entity"
+                "material"
             ],
-            "parent_types": [
-                "Product",
-                "Organism Strain"
+            "child_classes": [],
+            "parent_entity_types": [
+                "product",
+                "strain"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "assertions",
@@ -2883,16 +2953,19 @@
                 "node": "schema:fundedItem",
                 "name": "fundedItem"
             },
+            "handle": "awarded_to",
             "class": "directed_relation",
             "child_role": "the funding (award)",
             "parent_role": "the recipient (person/org)",
-            "child_types": [
-                "Grant"
+            "child_entity_types": [
+                "funding"
             ],
-            "parent_types": [
-                "Person",
+            "child_classes": [],
+            "parent_entity_types": [
+                "person",
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -2903,13 +2976,16 @@
                 "node": "EMPTY:0000386",
                 "name": "orthologous gene mapping"
             },
+            "handle": "orthologous_gene_mapping",
             "class": "directed_relation",
             "child_role": "the mapped gene list",
             "parent_role": "the target gene list",
-            "child_types": [
+            "child_entity_types": [],
+            "child_classes": [
                 "term"
             ],
-            "parent_types": [
+            "parent_entity_types": [],
+            "parent_classes": [
                 "term"
             ],
             "timed": false,
@@ -2922,13 +2998,16 @@
                 "node": "EMPTY:0000381",
                 "name": "gene alias mapping"
             },
+            "handle": "gene_alias_mapping",
             "class": "directed_relation",
             "child_role": "the mapped gene list",
             "parent_role": "the target gene list",
-            "child_types": [
+            "child_entity_types": [],
+            "child_classes": [
                 "term"
             ],
-            "parent_types": [
+            "parent_entity_types": [],
+            "parent_classes": [
                 "term"
             ],
             "timed": false,
@@ -2941,9 +3020,11 @@
                 "node": "EMPTY:0000380",
                 "name": "paired with"
             },
+            "handle": "paired_with",
             "class": "undirected_relation",
             "relatum_role": "an entity in a pair (e.g. littermates, a bilateral pair of sites)",
-            "relatum_types": [
+            "relatum_entity_types": [],
+            "relatum_classes": [
                 "entity"
             ],
             "timed": false,
@@ -2956,9 +3037,11 @@
                 "node": "owl:sameAs",
                 "name": "sameAs"
             },
+            "handle": "same_as",
             "class": "undirected_relation",
             "relatum_role": "entities that are the same thing recorded twice (e.g. one animal under two local identifiers)",
-            "relatum_types": [
+            "relatum_entity_types": [],
+            "relatum_classes": [
                 "entity"
             ],
             "timed": false,
@@ -2971,9 +3054,11 @@
                 "node": "EMPTY:0000386",
                 "name": "orthologous gene mapping"
             },
+            "handle": "orthologous_gene_mapping",
             "class": "undirected_relation",
             "relatum_role": "one of the two gene lists of a symmetric mapping (v1 geneListMapping with symmetric true; [undirected relation widened])",
-            "relatum_types": [
+            "relatum_entity_types": [],
+            "relatum_classes": [
                 "term"
             ],
             "timed": false,
@@ -2986,9 +3071,11 @@
                 "node": "EMPTY:0000381",
                 "name": "gene alias mapping"
             },
+            "handle": "gene_alias_mapping",
             "class": "undirected_relation",
             "relatum_role": "one of the two gene lists of a symmetric mapping (v1 geneListMapping with symmetric true; [undirected relation widened])",
-            "relatum_types": [
+            "relatum_entity_types": [],
+            "relatum_classes": [
                 "term"
             ],
             "timed": false,
@@ -3001,15 +3088,18 @@
                 "node": "OBI:0000647",
                 "name": "has_supplier"
             },
+            "handle": "sold_by",
             "class": "directed_relation",
             "child_role": "the product",
             "parent_role": "the vendor",
-            "child_types": [
-                "Product"
+            "child_entity_types": [
+                "product"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -3020,15 +3110,18 @@
                 "node": "schema:producer",
                 "name": "producer"
             },
+            "handle": "developed_by",
             "class": "directed_relation",
             "child_role": "the software",
             "parent_role": "its developer",
-            "child_types": [
+            "child_entity_types": [
                 "software"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -3039,15 +3132,18 @@
                 "node": "schema:provider",
                 "name": "provider"
             },
+            "handle": "hosted_by",
             "class": "directed_relation",
             "child_role": "the dataset",
             "parent_role": "an organization hosting a copy of it",
-            "child_types": [
-                "Data Set"
+            "child_entity_types": [
+                "dataset"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "organization"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -3058,15 +3154,18 @@
                 "node": "EMPTY:0000379",
                 "name": "distributed as"
             },
+            "handle": "distributed_as",
             "class": "directed_relation",
             "child_role": "the strain",
             "parent_role": "a product it is distributed as",
-            "child_types": [
-                "Organism Strain"
+            "child_entity_types": [
+                "strain"
             ],
-            "parent_types": [
-                "Product"
+            "child_classes": [],
+            "parent_entity_types": [
+                "product"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -3077,15 +3176,18 @@
                 "node": "RO:0002170",
                 "name": "connected to"
             },
+            "handle": "connected_to",
             "class": "directed_relation",
             "child_role": "the probe (an element entity of type device) wired to the acquisition system's channels; one condition per channel type (variable: the channel-type term of [channel types]; value: that type's channel numbers, as a matrix) says which channels (Jess Haley 2026-11-01 [probe wiring is a relation], [wiring relation term])",
             "parent_role": "the rig whose channels the probe is wired to: the rig's device entity (an `entity` of type device, Jess Haley 2026-11-19 [acquisition system is a device entity], did_v2_standing_wiring_plan.md). The `acquisition_configuration` document is no longer a parent: DID-matlab aa9f25b9 (#532) wires every probe to the device, and NDI-matlab 05829899 (#1311) writes it",
-            "child_types": [
+            "child_entity_types": [
                 "device"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "device"
             ],
+            "parent_classes": [],
             "timed": true,
             "ordered": false,
             "passes": "nothing",
@@ -3096,13 +3198,16 @@
                 "node": "EMPTY:0000440",
                 "name": "temporally aligned with"
             },
+            "handle": "temporally_aligned_with",
             "class": "clock_alignment",
             "child_role": "the timeline mapped from (`input_id`)",
             "parent_role": "the timeline mapped to (`output_id`)",
-            "child_types": [
+            "child_entity_types": [],
+            "child_classes": [
                 "time_reference"
             ],
-            "parent_types": [
+            "parent_entity_types": [],
+            "parent_classes": [
                 "time_reference"
             ],
             "timed": false,
@@ -3115,15 +3220,18 @@
                 "node": "EMPTY:0000440",
                 "name": "temporally aligned with"
             },
+            "handle": "temporally_aligned_with",
             "class": "directed_relation",
             "child_role": "the rig whose clock's times are mapped (a v1 filefind rule's daqsystem1, whose epochs hold the synchronization file); the method names the technique ([rig clock alignment shape], [clock alignment terms], Jess Haley, 2026-12-11, did_v2_go_forward_class_audit.md)",
             "parent_role": "the rig whose clock the times are mapped onto (a v1 filefind rule's daqsystem2)",
-            "child_types": [
+            "child_entity_types": [
                 "device"
             ],
-            "parent_types": [
+            "child_classes": [],
+            "parent_entity_types": [
                 "device"
             ],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -3134,11 +3242,14 @@
                 "node": "EMPTY:0000593",
                 "name": "alternative for"
             },
+            "handle": "alternative_for",
             "class": "directed_relation",
             "child_role": "one of several results produced for the parent (for example a calculation made by one of several methods or programs; alternatives coexist as separate documents distinguished by method and software); `order` is its rank, rank 1 being the preferred one, and it may be unranked (-1); the reason is the relation's `notes` [alternatives are ranked relations] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md)",
             "parent_role": "the entity whose data was analysed",
-            "child_types": [],
-            "parent_types": [],
+            "child_entity_types": [],
+            "child_classes": [],
+            "parent_entity_types": [],
+            "parent_classes": [],
             "timed": false,
             "ordered": true,
             "passes": "nothing",
@@ -3149,11 +3260,14 @@
                 "node": "EMPTY:0000594",
                 "name": "excluded from"
             },
+            "handle": "excluded_from",
             "class": "directed_relation",
             "child_role": "the epoch, trial or other document an analysis leaves out; the reason is given on the relation: a stated rule as a `conditions` entry whose variable is exclusion criterion (OBI:0500028), else free text in `notes` [alternatives are ranked relations] (Jess Haley, 2026-12-18, did_v2_go_forward_class_audit.md)",
             "parent_role": "the analysis that leaves the child out",
-            "child_types": [],
-            "parent_types": [],
+            "child_entity_types": [],
+            "child_classes": [],
+            "parent_entity_types": [],
+            "parent_classes": [],
             "timed": false,
             "ordered": false,
             "passes": "nothing",
@@ -3181,6 +3295,7 @@
     "entity_type_bindings": [
         {
             "type": "organism",
+            "handle": "organism",
             "node": "COB:0000022",
             "description": "one whole living individual",
             "requires": [
@@ -3189,6 +3304,7 @@
         },
         {
             "type": "cell culture",
+            "handle": "culture",
             "node": "OBI:0001876",
             "description": "a mass grown as one, whose members are never entities: a bacterial lawn, a cell culture",
             "requires": [
@@ -3197,6 +3313,7 @@
         },
         {
             "type": "tissue",
+            "handle": "tissue",
             "node": "UBERON:0000479",
             "description": "part of an organism: a slice, a biopsy, a region",
             "requires": [
@@ -3205,6 +3322,7 @@
         },
         {
             "type": "cell",
+            "handle": "cell",
             "node": "CL:0000000",
             "description": "one cell",
             "requires": [
@@ -3213,6 +3331,7 @@
         },
         {
             "type": "Group",
+            "handle": "group",
             "node": "NCIT:C43359",
             "description": "an entity whose members are entities, by `member_of`: a cohort, an ensemble; or a method pipeline, whose ordered members are `method` documents ([multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md))",
             "requires": [
@@ -3221,6 +3340,7 @@
         },
         {
             "type": "device",
+            "handle": "device",
             "node": "COB:0001300",
             "description": "an instrument or a piece of apparatus",
             "requires": [
@@ -3229,6 +3349,7 @@
         },
         {
             "type": "material entity",
+            "handle": "material",
             "node": "BFO:0000040",
             "description": "a non-living object or substance: an agar plate",
             "requires": [
@@ -3237,6 +3358,7 @@
         },
         {
             "type": "Organism Strain",
+            "handle": "strain",
             "node": "NCIT:C14419",
             "description": "a genetically defined line; its members are `instance_of` it",
             "requires": [
@@ -3245,6 +3367,7 @@
         },
         {
             "type": "Product",
+            "handle": "product",
             "node": "schema:Product",
             "description": "something bought: a reagent, a device model; units are `instance_of` it",
             "requires": [
@@ -3253,6 +3376,7 @@
         },
         {
             "type": "software",
+            "handle": "software",
             "node": "IAO:0000010",
             "description": "a program, at a version",
             "requires": [
@@ -3261,6 +3385,7 @@
         },
         {
             "type": "Person",
+            "handle": "person",
             "node": "NCIT:C25190",
             "description": "a person",
             "requires": [
@@ -3269,6 +3394,7 @@
         },
         {
             "type": "organization",
+            "handle": "organization",
             "node": "OBI:0000245",
             "description": "an institution, a lab, a company, a funder",
             "requires": [],
@@ -3281,6 +3407,7 @@
         },
         {
             "type": "Grant",
+            "handle": "funding",
             "node": "NCIT:C16644",
             "description": "a grant or award",
             "requires": [
@@ -3289,6 +3416,7 @@
         },
         {
             "type": "Data Set",
+            "handle": "dataset",
             "node": "NCIT:C47824",
             "description": "a published body of data, at a version",
             "requires": [
@@ -3297,6 +3425,7 @@
         },
         {
             "type": "Study",
+            "handle": "study",
             "node": "NCIT:C63536",
             "description": "a unit of research with its own question and design",
             "requires": [
@@ -3305,6 +3434,7 @@
         },
         {
             "type": "publication",
+            "handle": "publication",
             "node": "IAO:0000311",
             "description": "an article or preprint",
             "requires": [
@@ -3313,6 +3443,7 @@
         },
         {
             "type": "protocol",
+            "handle": "protocol",
             "node": "OBI:0000272",
             "description": "a written procedure",
             "requires": [
@@ -3321,6 +3452,7 @@
         },
         {
             "type": "Session",
+            "handle": "session",
             "node": "NCIT:C67447",
             "description": "a period of work: one sitting at the rig, one day of an assay",
             "requires": [
@@ -3329,6 +3461,7 @@
         },
         {
             "type": "recording epoch",
+            "handle": "epoch",
             "node": "EMPTY:0000383",
             "description": "one recording: the files written for one stretch of time, by one or more acquisition systems",
             "requires": [

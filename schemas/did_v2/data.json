@@ -495,7 +495,7 @@
                 },
                 {
                     "name": "text",
-                    "type": "string",
+                    "type": "char",
                     "blank_value": [],
                     "default_value": [],
                     "mustBeNonEmpty": false,

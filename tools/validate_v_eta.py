@@ -725,11 +725,13 @@ def r16_value_inline_or_body(t):
 # The slots of a quantity cell that are not canonicals (T14, source_unit plan,
 # time_reference CHANGE 7).
 # `source_numeric` is `source_value` renamed (did_v2_numeric_shape_plan.md [one shape
-# for measured numbers], Jess Haley 2026-11-17); both are declared until the old shape goes.
+# for measured numbers], Jess Haley 2026-11-17). `source_text` is the datetime cell's
+# raw text, its `source_value` until [three renames finished] (Jess Haley, 2026-12-28,
+# did_v2_go_forward_class_audit.md): the last `source_value`, so the old name is gone.
 # `aggregate` and `statistics` say what the value is and what is reported beside it
 # (Decided by Jess Haley, 2026-12-27 [a value carries its statistics],
 # did_v2_go_forward_class_audit.md).
-_NOT_CANONICAL = ("source_unit", "source_value", "source_numeric", "approximate", "tolerance",
+_NOT_CANONICAL = ("source_unit", "source_text", "source_numeric", "approximate", "tolerance",
                   "aggregate", "statistics")
 
 
@@ -1017,7 +1019,7 @@ def d6_quantity_list(t):
                         "says (\"all value classes, including count, score, gain, ph\"); "
                         "`has_source_unit` marks the ones measured in a unit. No other "
                         "definition of a quantity is applied here. `canonicals` are the cell's slots other than "
-                        "source_unit, source_value, source_numeric, approximate and tolerance; "
+                        "source_unit, source_text, source_numeric, approximate and tolerance; "
                         "`source_unit_values` is null where the cell declares no closed list; "
                         "`named_by` lists every nested field whose type is the class."),
         "quantities": rows,

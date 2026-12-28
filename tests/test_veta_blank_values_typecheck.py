@@ -94,9 +94,17 @@ def _numeric(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
-def _accepts(ftype, blank):
-    """True when validateTypeShape would let `blank` pass for `ftype`."""
+def _accepts(ftype, blank, is_list=False):
+    """True when validateTypeShape would let `blank` pass for `ftype`.
+
+    IS_LIST is the field's `mustBeScalar: false`. A `char` list is a list of
+    text, checked as `string` is (VH-Lab/DID-matlab#760, `validateTypeShape`'s
+    `isList`; Decided by Jess Haley, 2026-12-27 [one consistency batch], the
+    2026-12-27 v2 schema review's D7).
+    """
     v = [] if blank is None else blank          # jsondecode(null) -> []
+    if is_list and ftype == "char":
+        ftype = "string"
 
     if ftype in CHAR_ONLY_TYPES:
         return isinstance(v, str)
@@ -239,7 +247,7 @@ def _scan():
                 ftype = "structure"   # a choice of value leaves reads as a composite
             blank = f.get("blank_value")
             stats["by_type"][ftype] = stats["by_type"].get(ftype, 0) + 1
-            if not _accepts(ftype, blank):
+            if not _accepts(ftype, blank, f.get("mustBeScalar") is False):
                 if _structure_blank_is_rebuilt(ftype, blank):
                     stats["structure_blanks_rebuilt"] += 1
                 else:
@@ -304,7 +312,9 @@ def test_every_timestamp_blank_is_char():
     def walk(fields, path, cls):
         for f in fields or []:
             here = path + [f.get("name", "<unnamed>")]
-            if f.get("type") in CHAR_ONLY_TYPES:
+            # a `char` list is a list of text, not a char-only scalar (D7)
+            if f.get("type") in CHAR_ONLY_TYPES and not (
+                    f.get("type") == "char" and f.get("mustBeScalar") is False):
                 rows.append((cls, ".".join(here), f.get("type"),
                              f.get("blank_value"), f.get("default_value")))
             walk(f.get("fields"), here, cls)
