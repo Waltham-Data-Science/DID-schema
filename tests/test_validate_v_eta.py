@@ -630,10 +630,12 @@ def test_the_canonical_blank_table():
 
 
 def test_every_edge_states_multiple():
+    edges = []
     for p in glob.glob(os.path.join(VETA, "**", "*.json"), recursive=True):
         with open(p) as fh:
-            for e in json.load(fh).get("depends_on", []):
-                assert isinstance(e.get("multiple"), bool), (p, e["name"])
+            edges += [(p, e) for e in json.load(fh).get("depends_on", [])]
+    assert len(edges) >= 46, len(edges)    # the denominator: 46 edges on 2026-12-28
+    assert [(p, e["name"]) for p, e in edges if not isinstance(e.get("multiple"), bool)] == []
 
 
 def test_an_edge_without_multiple_is_refused(tree):
