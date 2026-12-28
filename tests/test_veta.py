@@ -3762,6 +3762,9 @@ def test_t15_ordered_flags_match_the_table():
     # the sync policy's rule list left V2 with the policy ([configuration shape
     # removed], Jess Haley, 2026-12-15)
     assert ordered == [
+        # Decided by Jess Haley, 2026-12-27 [calculation inputs are ordered]
+        # (did_v2_go_forward_class_audit.md; did-schema#666)
+        ("calculation", "input_id"),
         ("data", "key_id"),
         ("dose", "ingredient_id"),   # 2026-10-21 [dose per ingredient]
         ("formulation", "ingredient_id"),
