@@ -13,7 +13,8 @@
             "name": "formulation_id",
             "mustBeNonEmpty": true,
             "documentation": "What was given. A '1x' / '10x' strength is a formulation of its own, made from the stock.",
-            "must_refer_to_document_class": "formulation"
+            "must_refer_to_document_class": "formulation",
+            "multiple": false
         },
         {
             "name": "ingredient_id",

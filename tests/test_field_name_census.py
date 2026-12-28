@@ -574,3 +574,114 @@ def test_the_text_kind_closed_set_is_the_meta_schema_enum_without_code_class():
     assert len(enums) == 1, enums
     assert tuple(enums[0]) == FNC.TEXT_KINDS
     assert "code_class" not in FNC.TEXT_KINDS
+
+
+# ---------------------------------------------------------------------------
+# nested slots and entry shapes (Jess Haley, 2026-12-27 [one consistency
+# batch] D3, did_v2_go_forward_class_audit.md)
+# ---------------------------------------------------------------------------
+
+def _entry_tree():
+    t = _base_tree()
+    t["statement.json"] = _cls("statement", [
+        _field("notes"),
+        _field("conditions", "structure", fields=[
+            _field("variable", "ontology_term"), _field("numeric", "matrix"),
+            _field("term", "ontology_term")])],
+        ["base"], abstract=True, value_kind={"root": "value", "count": 1})
+    t["value/mass.json"] = _cls("mass", [_field("mass", "mass", fields=[
+        _field("grams", "double"), _field("source_numeric", "double"),
+        _field("statistics", "structure", fields=[
+            _field("variable", "ontology_term"), _field("numeric", "double")])])],
+        ["value"])
+    return t
+
+
+def _shapes(**over):
+    shapes = {
+        "condition entry": {"slots": ["variable", "numeric", "term"],
+                            "declared_at": ["*.conditions", "*.statistics"]},
+        "kind cell": {"slots": ["source_numeric", "statistics"],
+                      "declared_at": ["<kind cell>"]},
+    }
+    shapes.update(over)
+    return {"names": {}, "entry_shapes": {"shapes": shapes}}
+
+
+def test_nested_slots_with_two_types_are_reported_not_failed(tmp_path):
+    root = _tree(tmp_path, _entry_tree(), _shapes())
+    c, _ = _census(root)
+    # `numeric`: matrix on the condition, double on the statistic
+    assert set(c["nested"]["multi_type"]["numeric"]) == {"matrix", "double"}, c["nested"]
+    assert c["nested"]["declarations"] > 0
+    assert not [v for v in FNC.violations(c) if "numeric" in v]
+
+
+def test_the_entry_shapes_cover_their_declarations(tmp_path):
+    root = _tree(tmp_path, _entry_tree(), _shapes())
+    c, _ = _census(root)
+    es = c["entry_shapes"]
+    assert es["shapes"]["condition entry"]["declarations"] == 2, es
+    assert es["shapes"]["kind cell"]["declarations"] == 1, es
+    assert es["canonical_slots"] == {"mass.mass": ["grams"]}, es
+    assert not [v for v in FNC.violations(c) if v.startswith("E6")]
+
+
+def test_a_covered_declaration_with_a_slot_its_shape_lacks_fails(tmp_path):
+    shapes = _shapes(**{"condition entry": {"slots": ["variable", "numeric"],
+                                            "declared_at": ["*.conditions"]}})
+    shapes["entry_shapes"]["shapes"]["condition entry"]["declared_at"].append("*.statistics")
+    root = _tree(tmp_path, _entry_tree(), shapes)
+    v = FNC.violations(_census(root)[0])
+    assert any(x.startswith("E6 statement.conditions") and "term" in x for x in v), v
+
+
+def test_a_declaration_two_shapes_cover_fails(tmp_path):
+    shapes = _shapes(**{"fit entry": {"slots": ["variable", "numeric"],
+                                      "declared_at": ["mass.mass.statistics"]}})
+    root = _tree(tmp_path, _entry_tree(), shapes)
+    v = FNC.violations(_census(root)[0])
+    assert any("covered by two entry shapes" in x for x in v), v
+
+
+def test_a_pattern_covering_nothing_fails(tmp_path):
+    shapes = _shapes(**{"covariate entry": {"slots": ["variable"],
+                                            "declared_at": ["data.covariates"]}})
+    root = _tree(tmp_path, _entry_tree(), shapes)
+    v = FNC.violations(_census(root)[0])
+    assert any("pattern `data.covariates` covers no declaration" in x for x in v), v
+
+
+def test_no_entry_shapes_is_not_measured_never_clean(tmp_path):
+    root = _tree(tmp_path, _entry_tree(), {"names": {}})
+    c, _ = _census(root)
+    assert c["entry_shapes"] is None
+    lines = []
+    FNC.report(c, 1, None, out=lines.append)
+    assert any(x.startswith("ENTRY SHAPES: NOT MEASURED") for x in lines), lines
+
+
+def test_the_live_registry_names_four_entry_shapes_covering_every_entry():
+    c, _ = _census(REPO)
+    es = c["entry_shapes"]
+    assert sorted(es["shapes"]) == ["condition entry", "covariate entry", "fit entry",
+                                    "kind cell"]
+    assert all(x["declarations"] > 0 for x in es["shapes"].values()), es["shapes"]
+    assert es["uncovered_entries"] == [], es["uncovered_entries"]
+    assert not [v for v in FNC.violations(c) if v.startswith("E6")]
+
+
+def test_every_live_entry_term_is_bound_keyed_by_variable():
+    """[one consistency batch] D3: the entry `term` slot is bound
+    `keyed_by: variable` in every condition and covariate entry."""
+    classes, _ = FNC.load_classes(REPO)
+    nested = {p: f for _cn, p, f in FNC.nested_decls(classes)}
+    for cn in classes:
+        for f in FNC.fields_of(classes, cn):
+            nested.setdefault(f"{cn}.{f['name']}", f)
+    entries = [p for p, f in nested.items()
+               if {"variable", "term"} <= {k["name"] for k in f.get("fields") or []}]
+    assert len(entries) >= 10, entries
+    for p in entries:
+        term = next(k for k in nested[p]["fields"] if k["name"] == "term")
+        assert (term.get("constraints") or {}).get("binding", {}).get("keyed_by") == "variable", p

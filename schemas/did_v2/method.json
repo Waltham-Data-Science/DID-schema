@@ -14,25 +14,29 @@
             "mustBeNonEmpty": false,
             "documentation": "Which program this method runs in, or configures.",
             "must_refer_to_document_class": "entity",
+            "multiple": false,
             "version_link": "pinned"
         },
         {
             "name": "entity_id",
             "mustBeNonEmpty": false,
             "documentation": "OPTIONAL scope: settings that apply to ONE entity. (`subject_id` until 2026-10-08.)",
-            "must_refer_to_document_class": "entity"
+            "must_refer_to_document_class": "entity",
+            "multiple": false
         },
         {
             "name": "epoch_id",
             "mustBeNonEmpty": false,
             "documentation": "OPTIONAL scope: settings that apply to ONE epoch.",
-            "must_refer_to_document_class": "entity"
+            "must_refer_to_document_class": "entity",
+            "multiple": false
         },
         {
             "name": "parent_id",
             "mustBeNonEmpty": false,
             "documentation": "The named method (procedure and settings) this one is a variant of. LINEAGE ONLY -- it records origin, not precedence, and the variant carries a COMPLETE copy of every setting rather than a diff. Named for its role (T15: `parent_id`, the generic lineage edge). It may name a PIPELINE: an `entity` of type Group whose steps are `method` documents `member of` it ([a method's parent may be a pipeline] (Jess Haley, 2026-12-02, did_v2_go_forward_class_audit.md): `method.parent_id` refers to `method,entity`), as a v1 modification of a multi-step settings document is a variant of its pipeline.",
-            "must_refer_to_document_class": "method,entity"
+            "must_refer_to_document_class": "method,entity",
+            "multiple": false
         }
     ],
     "file": [],
@@ -300,8 +304,13 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Open by design: no binding on this slot, because what it may hold depends on the entry's `variable`; a `subject_statement_bindings` row with `values` closes it per variable (Jess Haley 2026-11-10 [unbound term fields sorted], did_v2_go_forward_class_audit.md).",
-                    "constraints": {},
+                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                    "constraints": {
+                        "binding": {
+                            "keyed_by": "variable",
+                            "strength": "preferred"
+                        }
+                    },
                     "fields": [
                         {
                             "name": "node",

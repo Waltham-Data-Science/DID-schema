@@ -13,7 +13,8 @@
             "name": "referent_id",
             "mustBeNonEmpty": true,
             "documentation": "The document the reference point is ON: an image, a probe, a subject (bregma), an atlas. REQUIRED -- a coordinate system always says whose space it is (item 9).",
-            "must_refer_to_document_class": "document"
+            "must_refer_to_document_class": "document",
+            "multiple": false
         }
     ],
     "file": [],

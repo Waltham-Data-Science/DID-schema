@@ -40,7 +40,7 @@
                         {
                             "name": "visual_response_anova_p",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -53,7 +53,7 @@
                         {
                             "name": "across_stimuli_anova_p",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,

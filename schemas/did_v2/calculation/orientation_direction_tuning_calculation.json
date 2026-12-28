@@ -40,7 +40,7 @@
                         {
                             "name": "visual_response_anova_p",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -53,7 +53,7 @@
                         {
                             "name": "across_stimuli_anova_p",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -81,7 +81,7 @@
                         {
                             "name": "circular_variance",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -94,7 +94,7 @@
                         {
                             "name": "direction_circular_variance",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -107,7 +107,7 @@
                         {
                             "name": "hotelling_t2_p",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -120,7 +120,7 @@
                         {
                             "name": "direction_hotelling_t2_p",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -133,7 +133,7 @@
                         {
                             "name": "direction_dot_product_p",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -146,7 +146,7 @@
                         {
                             "name": "orientation_preference",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -159,7 +159,7 @@
                         {
                             "name": "direction_preference",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -200,7 +200,7 @@
                         {
                             "name": "half_maximum_above",
                             "type": "double",
-                            "blank_value": 0,
+                            "blank_value": 0.0,
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,

@@ -12,7 +12,7 @@ schemas/registry/did_v2_class_dispositions.json if the class is new, then run
 
 TWO KINDS OF THING
 ------------------
-RULES (R1-R20) are checks only. A failure names the file and what is wrong;
+RULES (R1-R21) are checks only. A failure names the file and what is wrong;
 the fix is an edit to the JSON.
 
 DERIVED pieces (D1-D6) are copies of a fact held elsewhere, so they are
@@ -296,13 +296,32 @@ def r5_retired(t):
 
 VERSION_LINKS = {"pinned", "current"}
 
+# [one consistency batch] D6 (Jess Haley, 2026-12-27, did_v2_go_forward_class_audit.md:
+# "cardinality keys derived one from the other"): on an edge that declares
+# `min_count`, `mustBeNonEmpty` is `min_count >= 1`. The two edges below say
+# `min_count` 1 and 2 with `mustBeNonEmpty` false. did2.build already refuses
+# them with fewer ids (document.m, the min_count check), but setting
+# `mustBeNonEmpty` true makes them required edges in DID-matlab's validator
+# (cache.m requiredDependencies, RequiredDependencies armed by default), which
+# CLAUDE.md section 3 (2) lands siblings first. Listed until then; the list
+# may only shrink.
+CARDINALITY_PENDING = {
+    ("data_body", "owner_id"): False,
+    ("undirected_relation", "relatum_id"): False,
+}
 
-def r6_edges(t):
+
+def r6_edges(t, pending=None):
     """T15: a repeated edge has one name, not `name_#` (three v1 tombstone
     families excepted); min_count/max_count only beside `multiple`; a
     `version_link` is `pinned` or `current` ([documents are versioned] (iv)),
-    and the edge-name registry's `version_link` lists exactly the pinned ones."""
-    bad, n = [], 0
+    and the edge-name registry's `version_link` lists exactly the pinned ones.
+    [one consistency batch] D6: every edge states `multiple`; a `multiple`
+    edge, and only one, states `min_count` and `ordered`; and where
+    `min_count` is stated, `mustBeNonEmpty` is `min_count >= 1`
+    (CARDINALITY_PENDING excepted)."""
+    pending = CARDINALITY_PENDING if pending is None else pending
+    bad, n, seen = [], 0, set()
     for cn, (_, _, d) in t.classes.items():
         for e in d.get("depends_on", []):
             n += 1
@@ -311,11 +330,32 @@ def r6_edges(t):
             if ("min_count" in e or "max_count" in e) and not e.get("multiple") \
                     and not e["name"].endswith("_#"):
                 bad.append(f"{cn}.{e['name']} carries min/max_count without `multiple`")
+            if not isinstance(e.get("multiple"), bool):
+                bad.append(f"{cn}.{e['name']} does not state `multiple` (true or false; D6)")
+            elif e["multiple"] and not ("min_count" in e and "ordered" in e):
+                bad.append(f"{cn}.{e['name']} is `multiple` and does not state both "
+                           f"`min_count` and `ordered` (D6)")
+            elif not e["multiple"] and "ordered" in e:
+                bad.append(f"{cn}.{e['name']} states `ordered` without `multiple` (D6)")
+            if isinstance(e.get("min_count"), int):
+                derived = e["min_count"] >= 1
+                key = (cn, e["name"])
+                if key in pending:
+                    seen.add(key)
+                    if bool(e.get("mustBeNonEmpty")) == derived:
+                        bad.append(f"{cn}.{e['name']} now agrees with its min_count: "
+                                   f"remove it from CARDINALITY_PENDING")
+                elif bool(e.get("mustBeNonEmpty")) != derived:
+                    bad.append(f"{cn}.{e['name']} min_count {e['min_count']} says "
+                               f"mustBeNonEmpty {str(derived).lower()}, it says "
+                               f"{str(bool(e.get('mustBeNonEmpty'))).lower()} (D6)")
             # [documents are versioned] (iv): an edge follows its target's
             # current version unless it pins one (a provenance edge)
             if e.get("version_link", "current") not in VERSION_LINKS:
                 bad.append(f"{cn}.{e['name']} version_link {e.get('version_link')!r} is not "
                            f"one of {sorted(VERSION_LINKS)}")
+    for cn, name in sorted(set(pending) - seen):
+        bad.append(f"CARDINALITY_PENDING names {cn}.{name}, which states no min_count: remove it")
     # the edge-name registry's `version_link` mirrors the class files
     reg_path = SP.registry("did_v2_edge_names.json", t.root)
     reg = (None, reg_path, load(reg_path)) if os.path.exists(reg_path) else None
@@ -834,6 +874,202 @@ def r19_leaf_choices(t):
     return n, bad
 
 
+
+# ---------------------------------------------------------------------------
+# R21 one blank per type (Jess Haley, 2026-12-27 [one consistency batch] D5,
+# did_v2_go_forward_class_audit.md: "one blank per type checked by
+# `validate_v_eta`"). Which blank each type takes is Proposed (not decided):
+# the type's own empty value, `[]` for every list, the empty term for an
+# ontology term, `{}` for a block (a structure, a value cell, a choice of
+# leaves). A field whose blank differs today is listed in BLANK_PENDING with
+# the blank it has: changing it changes what DID-matlab writes into a blank
+# document (cache.m buildBlockFromEntries) and what its NonVacuousFields check
+# reads as blank (holdsOnlyBlanks compares a value with `blank_value`), so each
+# waits for the team (and DID-matlab where it reads it). The list may only
+# shrink: an entry that conforms, has another blank, or names no field fails.
+# ---------------------------------------------------------------------------
+
+SCALAR_BLANKS = {"char": "", "did_uid": "", "timestamp": "", "number_or_text": "",
+                 "boolean": False, "double": 0.0, "integer": 0}
+TERM_BLANK = {"node": "", "name": ""}
+
+
+def canonical_blank(f):
+    """The one blank a field of this type and scalarity takes (R21)."""
+    t = f.get("type")
+    if t == "ontology_term":
+        return TERM_BLANK
+    if f.get("mustBeScalar") is False:
+        return []
+    if isinstance(t, str) and t in SCALAR_BLANKS:
+        return SCALAR_BLANKS[t]
+    return {}
+
+
+def _same_blank(a, b):
+    """Equal as JSON and of one Python type, so 0 is not 0.0 and False is not 0."""
+    return type(a) is type(b) and json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+BLANK_PENDING = {
+    # double_left_empty: a double metric whose blank is [] (39):
+    #   NonVacuousFields (DID-matlab cache.m holdsOnlyBlanks) treats a value
+    #   equal to blank_value as blank, so 0.0 here would make a stored 0.0 read
+    #   as not stated. Which blank a metric has is the team's.
+    'contrast_tuning_calculation.contrast_tuning.interpolated_values.half_maximum_below': [],
+    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.half_maximum_below': [],
+    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.preferred_value': [],
+    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.relative_max_gain': [],
+    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.saturation_index': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.interpolated_values.full_width_half_height': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.interpolated_values.half_maximum_below': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.direction_preference': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.direction_preferred_null_ratio': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.direction_preferred_null_ratio_rectified': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.half_width_at_half_maximum': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.orientation_preference': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.orientation_preferred_orthogonal_ratio': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.orientation_preferred_orthogonal_ratio_rectified': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.bandwidth': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.half_maximum_above': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.half_maximum_below': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.high_pass_index': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.low_pass_index': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.preferred_value': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.bandwidth': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.half_maximum_above': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.half_maximum_below': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.preferred_value': [],
+    'speed_tuning_calculation.speed_tuning.model_fit.metrics.nested_f_test_p': [],
+    'speed_tuning_calculation.speed_tuning.model_fit.metrics.partial_r2': [],
+    'speed_tuning_calculation.speed_tuning.model_fit.metrics.spatial_frequency_preference': [],
+    'speed_tuning_calculation.speed_tuning.model_fit.metrics.speed_tuning_index': [],
+    'speed_tuning_calculation.speed_tuning.model_fit.metrics.temporal_frequency_preference': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.bandwidth': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.half_maximum_above': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.half_maximum_below': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.high_pass_index': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.low_pass_index': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.preferred_value': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.bandwidth': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.half_maximum_above': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.half_maximum_below': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.preferred_value': [],
+    # integer_sentinel: an integer whose blank says something: -1 (no key, no
+    #   order), 1 (a document's first version), [] (no harmonic, no power).
+    'contrast_sensitivity_calculation.contrast_sensitivity.harmonic': [],
+    'data.covariates.key': -1,
+    'directed_relation.order': -1,
+    'document.version': 1,
+    'model_fit.model_fit.coefficients.power': [],
+    'polynomial.polynomial.coefficients.power': [],
+    'tuning_curve.tuning_curve.harmonic': [],
+    # integer_array_zero: a statistic entry's `count`, an array with blank 0.
+    'acceleration.acceleration.statistics.count': 0,
+    'angle.angle.statistics.count': 0,
+    'angular_velocity.angular_velocity.statistics.count': 0,
+    'area.area.statistics.count': 0,
+    'capacitance.capacitance.statistics.count': 0,
+    'charge.charge.statistics.count': 0,
+    'concentration.concentration.statistics.count': 0,
+    'conductance.conductance.statistics.count': 0,
+    'contrast_sensitivity_calculation.contrast_sensitivity.model_fit.coefficients.statistics.count': 0,
+    'contrast_tuning_calculation.contrast_tuning.model_fit.coefficients.statistics.count': 0,
+    'current.current.statistics.count': 0,
+    'energy.energy.statistics.count': 0,
+    'force.force.statistics.count': 0,
+    'fraction.fraction.statistics.count': 0,
+    'frequency.frequency.statistics.count': 0,
+    'gain.gain.statistics.count': 0,
+    'humidity.humidity.statistics.count': 0,
+    'intensity.intensity.statistics.count': 0,
+    'irradiance.irradiance.statistics.count': 0,
+    'length.length.statistics.count': 0,
+    'mass.mass.statistics.count': 0,
+    'model_fit.model_fit.coefficients.statistics.count': 0,
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.coefficients.statistics.count': 0,
+    'ph.ph.statistics.count': 0,
+    'polynomial.polynomial.coefficients.statistics.count': 0,
+    'power.power.statistics.count': 0,
+    'pressure.pressure.statistics.count': 0,
+    'resistance.resistance.statistics.count': 0,
+    'score.score.statistics.count': 0,
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.coefficients.statistics.count': 0,
+    'speed_tuning_calculation.speed_tuning.model_fit.coefficients.statistics.count': 0,
+    'substance_amount.substance_amount.statistics.count': 0,
+    'temperature.temperature.statistics.count': 0,
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.coefficients.statistics.count': 0,
+    'velocity.velocity.statistics.count': 0,
+    'voltage.voltage.statistics.count': 0,
+    'volume.volume.statistics.count': 0,
+    # boolean_unknown: a flag whose blank is null (not stated), not false.
+    'contrast_sensitivity_calculation.contrast_sensitivity.significance.modulated_response': None,
+    # cell_list_braces: a kind cell declared as a list (mustBeScalar false) with
+    #   the blank of one cell.
+    'datetime.datetime': {},
+    'label.label': {},
+    'polynomial.polynomial': {},
+    'position.position': {},
+    # nested_quantity_number: a nested quantity (a field typed by a value kind)
+    #   whose blank is the number 0.0, not a cell.
+    'chemical.chemical.concentration': 0.0,
+    'dose.dose.count': 0.0,
+    'dose.dose.ingredients.count': 0.0,
+    'dose.dose.ingredients.mass': 0.0,
+    'dose.dose.ingredients.substance_amount': 0.0,
+    'dose.dose.ingredients.volume': 0.0,
+    'dose.dose.mass': 0.0,
+    'dose.dose.substance_amount': 0.0,
+    'dose.dose.volume': 0.0,
+    'formulation.formulation.ingredients.concentration': 0.0,
+    'formulation.formulation.ingredients.count': 0.0,
+    'formulation.formulation.ingredients.mass': 0.0,
+    'formulation.formulation.ingredients.substance_amount': 0.0,
+    'formulation.formulation.ingredients.volume': 0.0,
+    'formulation.formulation.osmolarity': 0.0,
+    'formulation.formulation.ph': 0.0,
+    'time_reference.clock_tolerance': 0.0,
+    # nested_time_full_cell: a nested time whose blank is a whole cell of blanks.
+    'directed_relation.time_reference.clock_tolerance': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+    'directed_relation.time_reference.repeat.gap': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+    'directed_relation.time_reference.repeat.period': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+    'interaction.time_reference.clock_tolerance': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+    'interaction.time_reference.repeat.gap': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+    'interaction.time_reference.repeat.period': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+    'time_reference.repeat.gap': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+    'time_reference.repeat.period': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
+}
+
+
+def r21_one_blank_per_type(t, pending=None):
+    """[one consistency batch] D5: every field's `blank_value` is its type's
+    one blank (canonical_blank), or is listed in BLANK_PENDING with the blank
+    it has."""
+    pending = BLANK_PENDING if pending is None else pending
+    bad, n, seen = [], 0, set()
+    for cn, (_, _, d) in sorted(t.classes.items()):
+        for p, f in walk_fields(d.get("fields")):
+            n += 1
+            path = f"{cn}.{p}"
+            want, have = canonical_blank(f), f.get("blank_value")
+            if path in pending:
+                seen.add(path)
+                if _same_blank(have, want):
+                    bad.append(f"{path} now has its type's blank {json.dumps(want)}: "
+                               f"remove it from BLANK_PENDING")
+                elif not _same_blank(have, pending[path]):
+                    bad.append(f"{path} blank {json.dumps(have)} is neither its type's "
+                               f"{json.dumps(want)} nor BLANK_PENDING's "
+                               f"{json.dumps(pending[path])}")
+            elif not _same_blank(have, want):
+                bad.append(f"{path} ({f.get('type')}, mustBeScalar "
+                           f"{f.get('mustBeScalar')}) blank {json.dumps(have)}: one blank per "
+                           f"type is {json.dumps(want)} (R21)")
+    for path in sorted(set(pending) - seen):
+        bad.append(f"BLANK_PENDING names {path}, which is no field: remove it")
+    return n, bad
+
+
 def _strip_docs(x):
     if isinstance(x, dict):
         return {k: _strip_docs(v) for k, v in x.items() if k != "documentation"}
@@ -863,6 +1099,7 @@ RULES = [
     ("R18 a nested quantity names its value class", lambda c: r18_quantity_references(c["tree"])),
     ("R19 a choice of value leaves can be told apart", lambda c: r19_leaf_choices(c["tree"])),
     ("R20 the layout key is gone", lambda c: r20_layout_key(c["meta"])),
+    ("R21 one blank per type", lambda c: r21_one_blank_per_type(c["tree"])),
 ]
 
 def r20_layout_key(meta):
