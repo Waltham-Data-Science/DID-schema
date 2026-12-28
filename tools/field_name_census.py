@@ -309,9 +309,12 @@ def directions(classes):
 # --------------------------------------------------------------------------
 
 def shape(f):
-    """The nested shape of a declaration: its type and, recursively, its slots."""
+    """The nested shape of a declaration: its type and, recursively, its slots.
+    A choice of value leaves (`"type": ["time", "datetime"]`, [a field may be
+    typed as one of two value leaves]) is held as a tuple, so the shape hashes."""
     kids = sorted((k["name"], shape(k)) for k in f.get("fields") or [] if k.get("name"))
-    return (f.get("type"), tuple(kids))
+    t = f.get("type")
+    return (tuple(t) if isinstance(t, list) else t, tuple(kids))
 
 
 def shape_text(sh):

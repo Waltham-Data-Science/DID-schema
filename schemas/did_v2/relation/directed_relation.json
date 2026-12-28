@@ -24,8 +24,31 @@
         {
             "name": "time_reference_id",
             "mustBeNonEmpty": false,
-            "documentation": "Optional: when an EVENT relation happened (e.g. `encountered`, or a `derived_from` creation event), as ONE shared `time_reference`, as interactions have one time (Jess Haley 2026-12-02 [a directed relation has one time]; the stale uniqueness setting `referent_unique_by` is dropped). A later time names the event by `origin_id`. Empty for timeless relations (part_of). Split-anchored intervals have no instance (every markvalidinterval call site passes one reference for both ends), so there are no `start_anchor`/`end_anchor` edges.",
+            "documentation": "Optional: when an EVENT relation happened (e.g. `encountered`, or a `derived_from` creation event), as ONE shared `time_reference`, as interactions have one time (Jess Haley 2026-12-02 [a directed relation has one time]; the stale uniqueness setting `referent_unique_by` is dropped). A later time names the event by `origin_id`. Empty for timeless relations (part_of). Split-anchored intervals have no instance (every markvalidinterval call site passes one reference for both ends), so there are no `start_anchor`/`end_anchor` edges. The relation's own moment may instead be the inline `time_reference`, never both ([a directed relation has one time]).",
             "must_refer_to_document_class": "time_reference",
+            "multiple": false
+        },
+        {
+            "name": "frame_id",
+            "mustBeNonEmpty": false,
+            "documentation": "For an inline `time_reference` only: What the time belongs to ([frame lives on the time]): an epoch, the session, a study ([the four experimental units], [time places statements, participation places entities], Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md: \"a statement's time may be framed by a study\") or the dataset, or a standing group entity of epochs, the last only for a time with no reading ([group of epochs frames a statement]; rule reading_one_epoch_frame). An epoch's times are found by this edge ([times are linked from the time, not the epoch], Jess Haley 2026-12-02). With no `origin_id` a relative reading counts from its frame ([what a time is measured from]). An inline time names its frame here, as a shared time does on its own document; the session index and every frame query read it as they read a shared time's (Decided by Jess Haley, 2026-12-10 [an interaction's time is shared or inline, and names its frame], did_v2_go_forward_class_audit.md).",
+            "must_refer_to_document_class": "entity",
+            "multiple": true,
+            "min_count": 0,
+            "ordered": false
+        },
+        {
+            "name": "origin_id",
+            "mustBeNonEmpty": false,
+            "documentation": "For an inline `time_reference` only: Optional: what a relative reading counts from ([what a time is measured from]): an epoch, a device (its own continuous clock), the session or dataset, an interaction, or another time. Origins do not loop (rule origin_acyclic). Never beside a date reading (rule absolute_reading_no_origin).",
+            "must_refer_to_document_class": "document",
+            "multiple": false
+        },
+        {
+            "name": "clock_owner_id",
+            "mustBeNonEmpty": false,
+            "documentation": "For an inline `time_reference` only: Optional: whose clock counted the seconds, a device entity ([time readings have no clock term]); required when the origin is an epoch or a device (rule relative_reading_owner, checked by did2.build.checkTimeOrigins, which holds the origin).",
+            "must_refer_to_document_class": "entity",
             "multiple": false
         },
         {
@@ -241,6 +264,259 @@
             "ontology": null,
             "documentation": "An optional position in an ordered relation, counted from 0; -1 (the blank) means unordered (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md): e.g. author position on a dataset `has_author` edge, a member's position on an ordered group's `member_of` edge (T20). Counts from 0 (T14): the first author is 0 (Decided by Jess Haley, 2026-10-21 [author order from 0], did_v2_study_plan.md). -1 (the blank) = unordered, as for `data.covariates.document`: 0 is a real position. Named `sequence` until the T20 rename (TEAM-SIGN-OFF [tenet T20, group entities], 2026-10-21).",
             "constraints": {}
+        },
+        {
+            "name": "time_reference",
+            "type": "structure",
+            "blank_value": {},
+            "default_value": {},
+            "mustBeNonEmpty": false,
+            "mustBeScalar": true,
+            "mustNotHaveNaN": false,
+            "queryable": true,
+            "ontology": null,
+            "documentation": "Optional: the relation's own time, inline, declared as an interaction's inline `time_reference` is. A relation has one time: this, or a shared `time_reference_id`, never both ([a directed relation has one time]). The time is part of the relation's key: the same child, relation and parent at two times are two relations ([a relation carries its own time]). Its edges are the relation's own `frame_id`, `origin_id` and `clock_owner_id`. An epoch scope is a time framed by the epoch, and `epoch_id` retires for it (did-schema#652) ([the epoch of a relation is its time's frame]).",
+            "constraints": {},
+            "fields": [
+                {
+                    "name": "origin_relation",
+                    "type": "ontology_term",
+                    "blank_value": {
+                        "node": "",
+                        "name": ""
+                    },
+                    "default_value": {
+                        "node": "",
+                        "name": ""
+                    },
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": true,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "As on `time_reference.origin_relation`, for the inline time (its origin is the carrying document's `origin_id`, else its `frame_id`). How the time stands to its origin (`origin_id`, else its frame), one registered term whose definition fixes what any number counts from (Jess Haley 2026-12-02 [a time states its relation to its origin], [origin relations are RO and BFO terms], which supersedes [origin relation terms]). All three are inclusive: `happens during` (RO:0002092), the time starts at or after the origin's start and ends at or before its end, numbers counting from the origin's start; `preceded by` (BFO:0000062), the time starts at or after the origin's end, numbers counting from that end; `precedes` (BFO:0000063), the time ends at or before the origin's start, numbers counting back from that start. The number is optional; there is no separate boundary field. A frame with neither a relation nor a reading is not a time. v1's `time:intervalDuring` migrates to `happens during`. AMENDED 2026-12-02 (Jess Haley, [a bare date-time has no frame and no origin relation]): required only when the time has a frame or an origin (rule origin_relation_with_frame_or_origin); a date-time reading with no stated origin has no frame and no origin_relation.",
+                    "constraints": {
+                        "binding": {
+                            "root": "time_origin_relation",
+                            "expansion": "value_set",
+                            "values": [
+                                {
+                                    "node": "RO:0002092",
+                                    "name": "happens during"
+                                },
+                                {
+                                    "node": "BFO:0000062",
+                                    "name": "preceded by"
+                                },
+                                {
+                                    "node": "BFO:0000063",
+                                    "name": "precedes"
+                                }
+                            ],
+                            "strength": "required",
+                            "source": "value_set"
+                        }
+                    },
+                    "fields": [
+                        {
+                            "name": "node",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "name",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The human-readable label.",
+                            "constraints": {}
+                        }
+                    ]
+                },
+                {
+                    "name": "value",
+                    "type": "structure",
+                    "blank_value": {},
+                    "default_value": {},
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": true,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "The inline time's reading: `start` and `end`, as on `time_reference.value`.",
+                    "constraints": {},
+                    "fields": [
+                        {
+                            "name": "start",
+                            "type": [
+                                "time",
+                                "datetime"
+                            ],
+                            "blank_value": {},
+                            "default_value": {},
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The first instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]). Typed as a choice of value leaves, as the shared time's ends are (Decided by Jess Haley, 2026-12-03 [a time's start and end are time or datetime cells], [a field may be typed as one of two value leaves]; T5 [inline times declare repeat and clock tolerance]: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]). `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "end",
+                            "type": [
+                                "time",
+                                "datetime"
+                            ],
+                            "blank_value": {},
+                            "default_value": {},
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The last instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]). Typed as a choice of value leaves, as the shared time's ends are (Decided by Jess Haley, 2026-12-03 [a time's start and end are time or datetime cells], [a field may be typed as one of two value leaves]; T5 [inline times declare repeat and clock tolerance]: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]). `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
+                            "constraints": {}
+                        }
+                    ]
+                },
+                {
+                    "name": "repeat",
+                    "type": "structure",
+                    "blank_value": {},
+                    "default_value": {},
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": true,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "Optional: a regular repeat of the time (Jess Haley 2026-11-09 [repeat on a time]; 2026-12-01 [regular repeats stay on the time]: if the onsets can be written as a count and a period, use repeat; irregular onsets go in a data body, [many onsets are data]). `value.start` / `value.end` describe the first occurrence; a repeat needs a start. At least one of `period` and `gap` is given; with both, period = (end - start) + gap.",
+                    "constraints": {},
+                    "fields": [
+                        {
+                            "name": "count",
+                            "type": "integer",
+                            "blank_value": 0,
+                            "default_value": 0,
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The number of occurrences, including the first (at least 1).",
+                            "constraints": {
+                                "minimum": 1
+                            }
+                        },
+                        {
+                            "name": "period",
+                            "type": "time",
+                            "blank_value": {
+                                "seconds": 0.0,
+                                "source_unit": {
+                                    "node": "",
+                                    "name": ""
+                                },
+                                "source_numeric": 0.0,
+                                "approximate": false,
+                                "tolerance": {}
+                            },
+                            "default_value": {
+                                "seconds": 0.0,
+                                "source_unit": {
+                                    "node": "",
+                                    "name": ""
+                                },
+                                "source_numeric": 0.0,
+                                "approximate": false,
+                                "tolerance": {}
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Start to start, a time value cell keeping its source unit and value ([repeat on a time]).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "gap",
+                            "type": "time",
+                            "blank_value": {
+                                "seconds": 0.0,
+                                "source_unit": {
+                                    "node": "",
+                                    "name": ""
+                                },
+                                "source_numeric": 0.0,
+                                "approximate": false,
+                                "tolerance": {}
+                            },
+                            "default_value": {
+                                "seconds": 0.0,
+                                "source_unit": {
+                                    "node": "",
+                                    "name": ""
+                                },
+                                "source_numeric": 0.0,
+                                "approximate": false,
+                                "tolerance": {}
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "End to next start, a time value cell keeping its source unit and value ([repeat on a time]).",
+                            "constraints": {}
+                        }
+                    ]
+                },
+                {
+                    "name": "clock_tolerance",
+                    "type": "time",
+                    "blank_value": {
+                        "seconds": 0.0,
+                        "source_unit": {
+                            "node": "",
+                            "name": ""
+                        },
+                        "source_numeric": 0.0,
+                        "approximate": false,
+                        "tolerance": {}
+                    },
+                    "default_value": {
+                        "seconds": 0.0,
+                        "source_unit": {
+                            "node": "",
+                            "name": ""
+                        },
+                        "source_numeric": 0.0,
+                        "approximate": false,
+                        "tolerance": {}
+                    },
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": true,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "The stated precision of the TIMELINE these times are expressed on -- NOT of any one value. ABSENT = no stated tolerance. De-encoded from NDI's `approx_` clocktype prefix, which documents +/-5 s in a docstring (+ndi/+time/clocktype.m:21,23,26): approx_utc -> clock_tolerance {seconds: 5}; the clock type itself is not stored ([time readings have no clock term]: readers derive it from the origin and the owner). The migrator supplies the 5 from writer semantics -- transcription, not invention. It stays on the one time class ([time readings have no clock term]: `clock_tolerance` stays and carries v1's `approx_`), for a date reading and a seconds reading alike.",
+                    "constraints": {}
+                }
+            ]
         },
         {
             "name": "roles",
