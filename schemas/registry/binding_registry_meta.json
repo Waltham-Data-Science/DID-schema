@@ -3771,10 +3771,6 @@
                     "name": "Arithmetic Mean"
                 },
                 {
-                    "node": "NCIT:C25564",
-                    "name": "Maximum"
-                },
-                {
                     "node": "STATO:0000151",
                     "name": "maximum observed value"
                 },
