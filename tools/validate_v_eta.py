@@ -726,7 +726,11 @@ def r16_value_inline_or_body(t):
 # time_reference CHANGE 7).
 # `source_numeric` is `source_value` renamed (did_v2_numeric_shape_plan.md [one shape
 # for measured numbers], Jess Haley 2026-11-17); both are declared until the old shape goes.
-_NOT_CANONICAL = ("source_unit", "source_value", "source_numeric", "approximate", "tolerance")
+# `aggregate` and `statistics` say what the value is and what is reported beside it
+# (Decided by Jess Haley, 2026-12-27 [a value carries its statistics],
+# did_v2_go_forward_class_audit.md).
+_NOT_CANONICAL = ("source_unit", "source_value", "source_numeric", "approximate", "tolerance",
+                  "aggregate", "statistics")
 
 
 def value_cells(t):
