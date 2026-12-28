@@ -129,6 +129,54 @@ def test_fit_coefficients_carry_approximate_tolerance_and_statistics():
         assert _strip(coef["statistics"]) == mass_stats, cls
 
 
+TUNING_FITS = ("orientation_direction_tuning", "contrast_tuning", "contrast_sensitivity",
+               "spatial_frequency_tuning", "temporal_frequency_tuning", "speed_tuning")
+
+
+def _calculator_coefficients():
+    """{calculator: its `model_fit.coefficients` fields}, for every class under
+    calculation/ whose own block declares a `model_fit` with `coefficients`."""
+    out = {}
+    files = sorted(glob.glob(os.path.join(V, "calculation", "*.json")))
+    assert files, "no calculation class files read"
+    for p in files:
+        d = _load(p)
+        cn = d["document_class"]["class_name"]
+        blk = next((x for x in d["fields"] if x["name"] == cn.replace("_calculation", "")), None)
+        fit = next((x for x in (blk or {}).get("fields", []) if x["name"] == "model_fit"), None)
+        coef = next((x for x in (fit or {}).get("fields", []) if x["name"] == "coefficients"), None)
+        if coef:
+            out[cn.replace("_calculation", "")] = {x["name"]: x for x in coef["fields"]}
+    return out
+
+
+def test_tuning_fit_coefficients_match_model_fits():
+    """Decided by Jess Haley, 2026-12-28 [tuning fits carry their uncertainty]
+    (did_v2_go_forward_class_audit.md; did-schema#658): each tuning calculator
+    keeps its own copy of the fit's coefficients, and every copy declares
+    `approximate`, `tolerance` and `statistics` IDENTICALLY to `model_fit`'s and
+    `polynomial`'s, documentation included, so a copy edited alone fails here.
+    The calculators' other coefficient slots match `model_fit`'s too (`power`
+    is a model_fit/polynomial slot, [a coefficient entry names its power], and
+    is not part of this decision)."""
+    calcs = _calculator_coefficients()
+    assert sorted(calcs) == sorted(TUNING_FITS), f"read {len(calcs)}: {sorted(calcs)}"
+    ref = {}
+    for cls in ("model_fit", "polynomial"):
+        d = _load(os.path.join(V, "value", f"{cls}.json"))
+        cell = next(x for x in d["fields"] if x["name"] == cls)
+        ref[cls] = {x["name"]: x for x in next(
+            x for x in cell["fields"] if x["name"] == "coefficients")["fields"]}
+    mf = ref["model_fit"]
+    for cls, coef in sorted(calcs.items()):
+        for n in ("approximate", "tolerance", "statistics"):
+            assert n in coef, f"{cls}.model_fit.coefficients.{n}"
+            assert coef[n] == mf[n] == ref["polynomial"][n], f"{cls}.{n} differs from model_fit's"
+        assert set(coef) == set(mf) - {"power"}, (cls, sorted(coef))
+        for n, f in coef.items():
+            assert f == mf[n], f"{cls}.model_fit.coefficients.{n} differs from model_fit's"
+
+
 def test_the_terms_are_registered():
     nodes = {t["node"] for t in _load(REGISTRY)["terms"]}
     assert len(nodes) > 1000, f"read {len(nodes)} registered nodes"
