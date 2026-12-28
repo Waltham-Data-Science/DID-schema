@@ -3379,7 +3379,7 @@ def test_the_epoch_id_edge_is_spelled_the_same_way_everywhere():
     # bytes are an opaque_body of the stimulator's term_manipulation.
     # 3 -> 2 (2026-12-28, did-schema#652 step 4): directed_relation.epoch_id
     # retired ([the epoch of a relation is its time's frame]).
-    assert {"ingestion_manifest", "method"} <= set(holders), (
+    assert len(holders) >= 2 and {"ingestion_manifest", "method"} <= set(holders), (
         "expected at least the two known holders (ingestion_manifest, "
         f"method); got {sorted(holders)!r}")
     assert "directed_relation" not in holders, sorted(holders)
