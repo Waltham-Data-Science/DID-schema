@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1593,
+          "accepted_lines": 1596,
           "accepted_lines_by_kind": {
-            "Decided by": 1473,
+            "Decided by": 1476,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11380,6 +11380,30 @@
               "tag": "tuning fits carry their uncertainty",
               "date": "2026-12-28",
               "anchor": "Decided by Jess Haley, 2026-12-28 [tuning fits carry their"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3617,
+              "kind": "Decided by",
+              "tag": "a file's role is what it holds",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [a file's role is what it"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3619,
+              "kind": "Decided by",
+              "tag": "ingested segments are NDI binary format",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [ingested segments are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3621,
+              "kind": "Decided by",
+              "tag": "wiring files stay the epoch's files in migration",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [wiring files stay the"
             },
             {
               "document": "did_v2_image_model_plan.md",
