@@ -67,7 +67,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The bound on this value: the true value lies between `value - minus` and `value + plus`, in counts. Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
+                    "documentation": "The bound on this value: the true value lies between the stated value less `minus` and the stated value plus `plus`, in counts. Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
                     "constraints": {},
                     "fields": [
                         {

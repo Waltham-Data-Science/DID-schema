@@ -334,12 +334,12 @@ function RelationRow({ term }: { term: RelationTerm }) {
       <td>
         {directed ? (
           <span title={roleHint(term)}>
-            {typeChips(term.child_types)}
+            {typeChips(sideTypes(term, "child"))}
             <span className="rel-arrow"> → </span>
-            {typeChips(term.parent_types)}
+            {typeChips(sideTypes(term, "parent"))}
           </span>
         ) : (
-          typeChips(term.relatum_types)
+          typeChips(sideTypes(term, "relatum"))
         )}
       </td>
       <td>
@@ -355,6 +355,19 @@ function RelationRow({ term }: { term: RelationTerm }) {
       </td>
     </tr>
   );
+}
+
+// One side's admissible endpoints: its classes, then its entity types (by
+// handle), as DID-matlab's relationEndpointTypes lists them ([one consistency
+// batch] D1). Empty when the side is unconstrained.
+function sideTypes(
+  term: RelationTerm,
+  side: "child" | "parent" | "relatum",
+): string[] {
+  return [
+    ...((term[`${side}_classes`] as string[] | undefined) ?? []),
+    ...((term[`${side}_entity_types`] as string[] | undefined) ?? []),
+  ];
 }
 
 function roleHint(term: RelationTerm): string | undefined {

@@ -13,8 +13,10 @@ BASE = ROOT / "schemas" / "did_v2" / "document.json"   # the root class, `base` 
 INTERACTION = ROOT / "schemas" / "did_v2" / "interaction.json"
 PASSES = {"assertions", "distributive", "context", "nothing"}
 # entity types are stored by their ontology label since 2026-10-22 (Jess Haley
-# [vocabulary nodes] L2); culture is "cell culture" (OBI:0001876) since 2026-11-11 ([culture renamed cell culture])
-PHYSICAL = ["organism", "cell culture", "tissue", "cell", "Group", "device", "material entity"]
+# [vocabulary nodes] L2); the endpoint lists name them by handle, in
+# `<side>_entity_types` (Jess Haley, 2026-12-27 [one consistency batch], the
+# 2026-12-27 v2 schema review's D1)
+PHYSICAL = ["organism", "culture", "tissue", "cell", "group", "device", "material"]
 
 
 def _rows():
@@ -73,8 +75,9 @@ def test_part_of_is_physical_and_records_use_included_in():
     # [software components are named as their repo calls them] (Jess Haley,
     # 2026-12-11, did_v2_go_forward_class_audit.md): a software component is
     # "part of" its program, so `software` joins the physical types
-    assert part["child_types"] == PHYSICAL + ["software"]
-    assert part["parent_types"] == PHYSICAL + ["software"]
+    assert part["child_entity_types"] == PHYSICAL + ["software"]
+    assert part["parent_entity_types"] == PHYSICAL + ["software"]
+    assert part["child_classes"] == [] and part["parent_classes"] == []
     inc = _row("schema:isPartOf")
     assert inc["relation"]["name"] == "isPartOf"
     assert inc["passes"] == "nothing"
@@ -82,8 +85,8 @@ def test_part_of_is_physical_and_records_use_included_in():
     # stated (DID-matlab epochMint and NDI write it: [session membership is
     # stated, not stored], 2026-11-30), so the row takes the epoch as a child
     # and the Session as its parent
-    assert set(inc["child_types"]) == {"Session", "Study", "recording epoch"}
-    assert set(inc["parent_types"]) == {"Study", "Data Set", "Session"}
+    assert set(inc["child_entity_types"]) == {"session", "study", "epoch"}
+    assert set(inc["parent_entity_types"]) == {"study", "dataset", "session"}
 
 
 def test_subjects_and_rigs_participate_in_their_sessions():
@@ -101,8 +104,8 @@ def test_subjects_and_rigs_participate_in_their_sessions():
     r = _row("RO:0000056")
     assert r["relation"]["name"] == "participates in"
     assert r["class"] == "directed_relation"
-    assert r["child_types"] == ["entity"]
-    assert set(r["parent_types"]) == {"Session", "recording epoch"}
+    assert r["child_classes"] == ["entity"] and r["child_entity_types"] == []
+    assert set(r["parent_entity_types"]) == {"session", "epoch"}
     assert r["passes"] == "nothing"
     assert r["timed"] is False
     assert r["places_child_in_parent_sessions"] is False
@@ -120,14 +123,14 @@ def test_a_study_names_its_subjects_by_has_participant():
     r = _row("RO:0000057")
     assert r["relation"]["name"] == "has participant"
     assert r["class"] == "directed_relation"
-    assert r["child_types"] == ["Study"]
-    assert set(r["parent_types"]) == {"organism", "cell culture"}
+    assert r["child_entity_types"] == ["study"]
+    assert set(r["parent_entity_types"]) == {"organism", "culture"}
     assert r["passes"] == "nothing"
     assert r["timed"] is False
     assert r["places_child_in_parent_sessions"] is False
     # a session is part of a study by the existing `isPartOf` row
     inc = _row("schema:isPartOf")
-    assert "Session" in inc["child_types"] and "Study" in inc["parent_types"]
+    assert "session" in inc["child_entity_types"] and "study" in inc["parent_entity_types"]
 
 
 def test_the_containment_rows_pass_membership():
@@ -196,3 +199,30 @@ def test_dataset_level_kinds_are_a_closed_list():
             assert bound.get(t["node"]) == t["name"], t
     assert (ROOT / "schemas" / "did_v2" / "method.json").is_file()
     assert (ROOT / "schemas" / "did_v2" / "migration.json").is_file()
+
+
+def test_every_binding_row_has_one_code_handle():
+    """Decided by Jess Haley, 2026-12-27 [one consistency batch]
+    (did_v2_go_forward_class_audit.md; the 2026-12-27 v2 schema review's D1): a
+    `handle` column on every entity_type_bindings and relation_bindings row, the
+    snake_case name code uses (DID-matlab did2.build.vocabulary, NDI-matlab
+    ndi.v2.vocabNodes), beside the node and the stored label. One handle per
+    node: the two rows of one relation (directed and undirected, or the
+    clock_alignment row and its directed twin) share it."""
+    reg = json.loads(REG.read_text())
+    seen = 0
+    for table, node_of in (("entity_type_bindings", lambda r: r["node"]),
+                           ("relation_bindings", lambda r: r["relation"]["node"])):
+        rows = reg[table]
+        assert rows, f"no {table} rows read"
+        seen += len(rows)
+        h_node = {}
+        for r in rows:
+            h = r.get("handle")
+            assert isinstance(h, str) and h and h == h.lower() and " " not in h, (table, r)
+            assert h_node.setdefault(h, node_of(r)) == node_of(r), (table, h)
+        assert len(set(h_node.values())) == len(h_node), f"{table}: a node with two handles"
+    print(f"DENOMINATOR: {seen} binding row(s) inspected")
+    ent = {r["node"]: r["handle"] for r in reg["entity_type_bindings"]}
+    assert ent["NCIT:C47824"] == "dataset" and ent["OBI:0001876"] == "culture"
+    assert ent["EMPTY:0000383"] == "epoch"

@@ -51,7 +51,7 @@
                     "constraints": {}
                 },
                 {
-                    "name": "source_value",
+                    "name": "source_text",
                     "type": "char",
                     "blank_value": "",
                     "default_value": "",
@@ -60,7 +60,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The raw input string, preserved.",
+                    "documentation": "The date-time as the source wrote it, unparsed: the raw text, preserved (as a quantity keeps `source_numeric`). Was `source_value` (Decided by Jess Haley, 2026-12-28 [three renames finished], did_v2_go_forward_class_audit.md).",
                     "constraints": {}
                 },
                 {
@@ -86,7 +86,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The bound on this value: the true value lies between `value - minus` and `value + plus`, in seconds. Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
+                    "documentation": "The bound on this value: the true value lies between the stated value less `minus` and the stated value plus `plus`, in seconds. Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
                     "constraints": {},
                     "fields": [
                         {

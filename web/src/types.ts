@@ -399,18 +399,25 @@ export interface Binding {
 // A D6 relation binding: the admissible value on directed_relation.relation /
 // undirected_relation.relation, pinned to its carrier `class` with typed endpoints.
 // `relation` is a {node, name} NodeRef (same shape as a binding's variable/method).
-// A directed_relation carries child_types/parent_types (matching the schema
-// child/parent deps); an undirected_relation carries a symmetric relatum_types
+// A directed_relation carries child_* / parent_* endpoint lists (matching the
+// schema child/parent deps); an undirected_relation carries a symmetric relatum_*
 // (its relatum_id dep; `member_types` until [undirected registry columns are relata]).
+// Each side is split into `<side>_entity_types` (entity types, by handle) and
+// `<side>_classes` (classes; `entity` is any entity), and every row has the code
+// `handle` (Jess Haley, 2026-12-27 [one consistency batch], the v2 schema review's D1).
 export interface RelationTerm {
   relation: NodeRef;
+  handle?: string;
   class: string; // "directed_relation" | "undirected_relation"
   child_role?: string;
   parent_role?: string;
-  child_types?: string[];
-  parent_types?: string[];
+  child_entity_types?: string[];
+  child_classes?: string[];
+  parent_entity_types?: string[];
+  parent_classes?: string[];
   relatum_role?: string;
-  relatum_types?: string[];
+  relatum_entity_types?: string[];
+  relatum_classes?: string[];
   ordered?: boolean;
   timed?: boolean;
   [k: string]: unknown;

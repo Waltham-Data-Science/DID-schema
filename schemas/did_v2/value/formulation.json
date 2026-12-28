@@ -41,7 +41,7 @@
             "constraints": {},
             "fields": [
                 {
-                    "name": "type",
+                    "name": "formulation_type",
                     "type": "ontology_term",
                     "blank_value": {
                         "node": "",
@@ -56,7 +56,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Optional: what kind of mixture this is -- the standard recipe or medium it is (e.g. S-Complete, LB, NGM). It classifies the formulation; what it IS stays its ingredients (or its product). Left out for a one-off mixture (a day's dilution). Bound like `statement.variable`.",
+                    "documentation": "Optional: what kind of mixture this is -- the standard recipe or medium it is (e.g. S-Complete, LB, NGM). It classifies the formulation; what it IS stays its ingredients (or its product). Left out for a one-off mixture (a day's dilution). Bound like `statement.variable`. Was `type` (Decided by Jess Haley, 2026-12-28 [three renames finished], did_v2_go_forward_class_audit.md), as `entity.type` became `entity_type`.",
                     "constraints": {
                         "binding": {
                             "strength": "preferred",

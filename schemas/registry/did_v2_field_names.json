@@ -669,9 +669,9 @@
             ]
         },
         "file_paths": {
-            "type": "string",
+            "type": "char",
             "meaning": "The files' original paths at ingestion, as an ordered list (one epoch's files; the v1 leading `epochid://<epoch_id>` entry is dropped).",
-            "status": "Decided: name ([manifest file list is file_paths]), meaning ([manifest file list is file_paths]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): type",
+            "status": "Decided: name ([manifest file list is file_paths]), meaning ([manifest file list is file_paths]), text_kind ([timestamps, entity_type and text_kind]), type ([one consistency batch])",
             "text_kind": "file_path",
             "decided": {
                 "name": {
@@ -685,11 +685,16 @@
                 "text_kind": {
                     "tag": "timestamps, entity_type and text_kind",
                     "what": "text fields with a known syntax carry a closed `text_kind` marker"
+                },
+                "type": {
+                    "tag": "one consistency batch",
+                    "what": "a list of text is `char` with mustBeScalar false, as every other list is its primitive"
                 }
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [manifest file list is file_paths] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-27 [one consistency batch] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "fill_value": {
@@ -836,9 +841,9 @@
             ]
         },
         "global_identifiers": {
-            "type": "string",
+            "type": "char",
             "meaning": "Identifiers an entity is known by outside the dataset, each a CURIE with a registered prefix, or a full IRI where no prefix exists.",
-            "status": "Decided: name ([field renames for consistency]), meaning ([field meanings batch 5]), text_kind ([timestamps, entity_type and text_kind]); Proposed (not decided): type",
+            "status": "Decided: name ([field renames for consistency]), meaning ([field meanings batch 5]), text_kind ([timestamps, entity_type and text_kind]), type ([one consistency batch])",
             "text_kind": "curie",
             "decided": {
                 "name": {
@@ -852,12 +857,17 @@
                 "meaning": {
                     "tag": "field meanings batch 5",
                     "what": "the meaning reads \"Identifiers an entity is known by outside the dataset, each a CURIE with a registered prefix, or a full IRI where no prefix exists.\""
+                },
+                "type": {
+                    "tag": "one consistency batch",
+                    "what": "a list of text is `char` with mustBeScalar false, as every other list is its primitive"
                 }
             },
             "decision": [
                 "Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md)",
                 "Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md)",
-                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-16 [field meanings batch 5] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-27 [one consistency batch] (did_v2_go_forward_class_audit.md)"
             ],
             "renamed_from": [
                 "global_identifier"

@@ -97,7 +97,8 @@ def test_channel_wiring_is_a_relation_and_the_recording_names_its_system():
     # the configuration parent was admitted until DID-matlab rewired (#532,
     # aa9f25b9) and NDI-matlab wrote the device (#1311, 05829899), siblings
     # first; now the device is the only parent.
-    assert rows[0]["parent_types"] == ["device"] and rows[0]["timed"] is True
+    assert rows[0]["parent_entity_types"] == ["device"] and rows[0]["parent_classes"] == []
+    assert rows[0]["timed"] is True
     assert "device" in {t["type"] for t in reg["entity_type_bindings"]}
     # [acquisition configuration renamed] (Jess Haley 2026-11-19): a move, not a copy
     assert SP.class_path("acquisition_system") is None
@@ -1625,10 +1626,11 @@ def test_strain_is_an_entity_with_a_recursive_pedigree():
     assert gi["mustBeScalar"] is False, "global_identifiers must be repeatable"
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     # by node (Jess Haley 2026-10-22 [vocabulary nodes] L1): derived_from,
-    # instance_of; entity types by their label (L2)
+    # instance_of; entity types by handle ([one consistency batch] D1)
     rel = {r["relation"]["node"]: r for r in reg["relation_bindings"]}
-    assert rel["prov:wasDerivedFrom"]["child_types"] == [] and rel["prov:wasDerivedFrom"]["parent_types"] == []
-    assert "Organism Strain" in rel["EMPTY:0000382"]["parent_types"]
+    assert all(rel["prov:wasDerivedFrom"][f"{side}_{col}"] == []
+               for side in ("child", "parent") for col in ("entity_types", "classes"))
+    assert "strain" in rel["EMPTY:0000382"]["parent_entity_types"]
 
 
 def test_term_assertion_keeps_its_inline_value_and_gains_strain_id():
@@ -1641,10 +1643,11 @@ def test_term_assertion_keeps_its_inline_value_and_gains_strain_id():
     assert "term_assertion" not in RECORDS
     assert "strain_id" not in _flat_dep_names("assertion")
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
-    # instance_of by node, endpoint types by label ([vocabulary nodes] L1, L2)
+    # instance_of by node ([vocabulary nodes] L1), endpoint types by handle
+    # ([one consistency batch] D1)
     io = next(r for r in reg["relation_bindings"] if r["relation"]["node"] == "EMPTY:0000382")
     assert io["relation"]["name"] == "instance of"
-    assert set(io["parent_types"]) == {"Product", "Organism Strain"}
+    assert set(io["parent_entity_types"]) == {"product", "strain"}
 
 
 def test_numbered_edge_families_declare_cardinality():
@@ -1977,12 +1980,28 @@ def test_relation_bindings_present():
     assert all({"node", "name"} <= set(r["relation"]) for r in rows)
     # directed endpoints are child/parent, matching the schema directed_relation
     # child/parent deps (not the old advisory `category`).
-    # (undirected rows carry a symmetric `relatum_types` instead, #73 audit 2 D5;
-    # `member_types` until Jess Haley 2026-11-01 [undirected registry columns are relata])
-    assert all({"relation", "class", "child_types", "parent_types"} <= set(r)
-               for r in rows if r["class"] == "directed_relation")
-    assert all({"relation", "class", "relatum_types", "relatum_role"} <= set(r)
+    # (undirected rows carry a symmetric `relatum_*` instead, #73 audit 2 D5;
+    # `member_types` until Jess Haley 2026-11-01 [undirected registry columns are relata]).
+    # Each side is split into `<side>_entity_types` (by handle) and `<side>_classes`,
+    # and every row has a `handle` (Jess Haley, 2026-12-27 [one consistency batch],
+    # the 2026-12-27 v2 schema review's D1); the mixed `<side>_types` column is gone.
+    directed_cols = {"child_entity_types", "child_classes", "parent_entity_types",
+                     "parent_classes"}
+    assert all({"relation", "handle", "class"} | directed_cols <= set(r)
+               for r in rows if r["class"] != "undirected_relation")
+    assert all({"relation", "handle", "class", "relatum_entity_types", "relatum_classes",
+                "relatum_role"} <= set(r)
                for r in rows if r["class"] == "undirected_relation")
+    assert not any(k in ("child_types", "parent_types", "relatum_types")
+                   for r in rows for k in r), "a mixed `<side>_types` column is back"
+    assert all(isinstance(r["handle"], str) and r["handle"] == r["handle"].strip().lower()
+               and " " not in r["handle"] and r["handle"] for r in rows), \
+        "a relation handle is snake_case"
+    # one handle per node, and one node per handle
+    h_node = {}
+    for r in rows:
+        assert h_node.setdefault(r["handle"], r["relation"]["node"]) == r["relation"]["node"]
+    assert len(set(h_node.values())) == len(h_node)
     assert not any(k.startswith("member_") for r in rows for k in r), \
         "a member_* column is back ([undirected registry columns are relata])"
     # clock_alignment.relation is bound to its own rows since 2026-10-22
@@ -1996,7 +2015,7 @@ def test_relation_bindings_present():
     # relatum_types
     assert {r["relation"]["node"] for r in rows if r["class"] == "undirected_relation"} == {
         "EMPTY:0000380", "owl:sameAs", "EMPTY:0000386", "EMPTY:0000381"}
-    assert all("relatum_types" not in r for r in rows
+    assert all(not any(k.startswith("relatum_") for k in r) for r in rows
                if r["class"] == "directed_relation")
     # written as the registry entry's `spelling` since 2026-10-19 (signed,
     # did_v2_prefix_spelling_plan.md); it was lowercase from 2026-10-08
@@ -2007,25 +2026,27 @@ def test_relation_bindings_present():
     # `hosted_by` came back 2026-10-15 (jess) with a different child: the DATASET
     # a host keeps a copy of, not a web_resource (which no longer exists).
     # Entity types are stored by their label since 2026-10-22 ([vocabulary nodes] L2).
+    # Entity types are named by their handle since 2026-12-27 ([one consistency batch] D1).
     hosted, developed = by_node["schema:provider"], by_node["schema:producer"]
-    assert hosted["child_types"] == ["Data Set"]
-    assert hosted["parent_types"] == ["organization"]
-    assert developed["child_types"] == ["software"]
-    assert developed["parent_types"] == ["organization"]
-    assert by_node["EMPTY:0000379"]["child_types"] == ["Organism Strain"]  # distributed_as
-    assert by_node["EMPTY:0000379"]["parent_types"] == ["Product"]
-    # every endpoint type is a real class or an entity `type` (2026-10-08)
-    ent = RECORDS["entity"][1]
-    known = {r[1]["document_class"]["class_name"] for r in RECORDS.values()} | {
-        v["name"] for v in next(f for f in ent["fields"] if f["name"] == "entity_type")[
-            "constraints"]["binding"]["values"]}
+    assert hosted["child_entity_types"] == ["dataset"]
+    assert hosted["parent_entity_types"] == ["organization"]
+    assert developed["child_entity_types"] == ["software"]
+    assert developed["parent_entity_types"] == ["organization"]
+    assert by_node["EMPTY:0000379"]["child_entity_types"] == ["strain"]  # distributed_as
+    assert by_node["EMPTY:0000379"]["parent_entity_types"] == ["product"]
+    # every endpoint class is a real class, and every endpoint entity type the
+    # handle of an entity_type_bindings row (2026-10-08; split by D1)
+    classes = {r[1]["document_class"]["class_name"] for r in RECORDS.values()}
+    handles = {e["handle"] for e in reg["entity_type_bindings"]}
     for r in rows:
-        for t in r.get("child_types", []) + r.get("parent_types", []) + \
-                r.get("relatum_types", []):
-            assert t in known, f"{r['relation']['name']} endpoint {t} unknown"
+        for side in ("child", "parent", "relatum"):
+            for t in r.get(f"{side}_classes", []):
+                assert t in classes, f"{r['relation']['name']} endpoint class {t} unknown"
+            for t in r.get(f"{side}_entity_types", []):
+                assert t in handles, f"{r['relation']['name']} endpoint type {t} unknown"
     # member_of: a member of a group entity (Jess Haley 2026-10-22 [member_of endpoints]),
     # or a program of a software pipeline (2026-11-12 [pipeline steps use member of])
-    assert by_node["RO:0002350"]["parent_types"] == ["Group", "software"]
+    assert by_node["RO:0002350"]["parent_entity_types"] == ["group", "software"]
     # every relation has a node (Jess Haley 2026-10-22 [vocabulary nodes]); the
     # clock alignment kind, the last without one, took EMPTY:0000440 on 2026-11-10
     # ([culture and alignment nodes])
@@ -2034,8 +2055,8 @@ def test_relation_bindings_present():
     for gone in ("recorded_by", "measured_distance_to", "aliquot_of", "passage_of"):
         assert gone not in vocab, f"{gone} was retired 2026-10-22"
     # entity-layer endpoint types match what the migrators mint (has_author)
-    assert by_node["schema:author"]["child_types"] == ["Data Set"]
-    assert by_node["schema:author"]["parent_types"] == ["Person"]
+    assert by_node["schema:author"]["child_entity_types"] == ["dataset"]
+    assert by_node["schema:author"]["parent_entity_types"] == ["person"]
 
 
 def test_stored_vocabulary_names_are_the_labels_of_their_nodes():
@@ -2067,13 +2088,16 @@ def test_stored_vocabulary_names_are_the_labels_of_their_nodes():
     bad = [(w, n, nm, label.get(n)) for w, n, nm in stored
            if n and (n, nm) not in pending and label.get(n) != nm]
     assert not bad, bad
-    # the endpoint lists name entity types by the same stored names
-    types = {r["type"] for r in reg["entity_type_bindings"]}
+    # the endpoint lists name entity types by their rows' handles, and classes by
+    # class name ([one consistency batch] D1, Jess Haley, 2026-12-27)
+    handles = {r["handle"] for r in reg["entity_type_bindings"]}
     classes = {r[1]["document_class"]["class_name"] for r in RECORDS.values()}
     for r in reg["relation_bindings"]:
-        for t in r.get("child_types", []) + r.get("parent_types", []) + \
-                r.get("relatum_types", []):
-            assert t in types or t in classes, (r["relation"]["name"], t)
+        for side in ("child", "parent", "relatum"):
+            for t in r.get(f"{side}_entity_types", []):
+                assert t in handles, (r["relation"]["name"], t)
+            for t in r.get(f"{side}_classes", []):
+                assert t in classes, (r["relation"]["name"], t)
 
 
 # ------------------------------------------------- value-cell convention conformance
@@ -2866,39 +2890,47 @@ def test_retiring_epoch_clock_fields_untouched_by_67():
         assert cls not in RECORDS, f"{cls} came back; the #65 collapse deleted it"
 
 
-def test_no_list_valued_field_is_typed_char():
-    """A `char` field that is not scalar CANNOT validate, so it must not exist.
+def test_a_list_of_text_is_char_and_no_field_is_typed_string():
+    """INVERTED 2026-12-28. This asserted no `char` field is a list; now every list
+    of text IS one, and no field is typed `string`.
 
-    +did2/+schema/cache.m:965-970 accepts only a char array or a SCALAR string
-    for `char`; the `string` branch (cache.m:971-1001) is the one written to
-    accept the cell-of-chars MATLAB's jsondecode produces from a JSON array. So
-    `type: char` + `mustBeScalar: false` is a contradiction the schema can state
-    and the validator can only reject -- every real multi-valued document
-    quarantines on `did2:validation:typeMismatch`.
+    Decided by Jess Haley, 2026-12-27 [one consistency batch]
+    (did_v2_go_forward_class_audit.md; the 2026-12-27 v2 schema review's D7): a
+    list of text is `char` with `mustBeScalar: false`, as every other list is its
+    primitive with `mustBeScalar: false`. The old premise -- cache.m accepts only
+    one row of text for `char`, so a `char` list cannot validate -- was true of
+    DID-matlab until VH-Lab/DID-matlab#760 (squash 563d91e3), whose builder
+    (private/fillField `fillLeaf`) and validator (`validateTypeShape`, passed
+    `isList`) read a `char` field with `mustBeScalar` false as a list of text,
+    as they read `string`. The three `string` fields (entity.global_identifiers,
+    ingestion_manifest.file_paths, a covariate's `text`) were retyped here after it.
 
-    THREE FIELDS HELD THIS SHAPE until 2026-08-10 -- `epoch_file_pattern`'s two
-    pattern lists and `strain.synonym` -- and none had been exercised, because no
-    migrator emitted any of them yet. It was found by an agent writing the
-    filenavigator fold, which would have been the first thing to hit it.
-
-    A ZERO, not a ratchet: there is no legitimate instance of this combination.
+    A ZERO for `string`: the type is no longer used. A `char` list's blank is
+    a list (`[]`), as the `string` fields' was.
     """
-    bad = []
+    strings, char_lists, bad_blank = [], [], []
 
     def walk(cls, fields, prefix=""):
         for f in fields:
+            name = prefix + f["name"]
+            if f.get("type") == "string":
+                strings.append((cls, name))
             if f.get("type") == "char" and f.get("mustBeScalar") is False:
-                bad.append((cls, prefix + f["name"]))
+                char_lists.append((cls, name))
+                if not isinstance(f.get("blank_value"), list):
+                    bad_blank.append((cls, name, f.get("blank_value")))
             for sub in f.get("fields") or []:
-                walk(cls, [sub], prefix + f["name"] + ".")
+                walk(cls, [sub], name + ".")
 
     seen = 0
     for cls, (_tier, body) in RECORDS.items():
         seen += 1
         walk(cls, body.get("fields", []))
     assert seen > 0, "no classes read -- this sweep would pass vacuously"
-    assert not bad, (
-        f"list-valued fields typed `char` cannot validate; use `string`: {bad!r}")
+    assert not strings, f"fields still typed `string` (a list of text is `char`): {strings!r}"
+    assert {("data", "covariates.text"), ("entity", "global_identifiers"),
+            ("ingestion_manifest", "file_paths")} <= set(char_lists), char_lists
+    assert not bad_blank, f"`char` lists whose blank is not a list: {bad_blank!r}"
 
 
 def test_sampled_body_axes_now_has_the_coordinate_slot_ngrid_needs():
@@ -3420,19 +3452,20 @@ def test_member_of_registry_row_is_timed_and_ordered_as_the_signoff_requires():
     assert row["ordered"] is True, "column order makes this edge ordered"
     # Jess Haley 2026-10-22 [member_of endpoints]: a member of a group entity;
     # software joins the members (a software pipeline, T20)
-    # entity types by their label ([vocabulary nodes] L2)
-    phys = ["organism", "cell culture", "tissue", "cell", "Group", "device", "material entity",
+    # entity types by handle, classes apart ([one consistency batch] D1, Jess
+    # Haley, 2026-12-27)
+    phys = ["organism", "culture", "tissue", "cell", "group", "device", "material",
             "software",
-            # a step of a method pipeline (Jess Haley 2026-12-01 [multi-step
-            # methods are pipelines])
-            "method",
             # a recording epoch in a standing group of epochs (Jess Haley
             # 2026-12-11 [an epoch can be a group member])
-            "recording epoch"]
+            "epoch"]
     # parent: a group, or a software pipeline (Jess Haley 2026-11-12 [pipeline
     # steps use member of], amending [member_of endpoints])
-    assert row["child_types"] == phys and row["parent_types"] == ["Group", "software"], (
-        "a neuron is a member of an ensemble group")
+    assert row["child_entity_types"] == phys and row["parent_entity_types"] == [
+        "group", "software"], "a neuron is a member of an ensemble group"
+    # a step of a method pipeline (Jess Haley 2026-12-01 [multi-step methods are
+    # pipelines])
+    assert row["child_classes"] == ["method"] and row["parent_classes"] == []
 
 
 # ===================== `logical` -- the valid_interval go-forward home ============
@@ -3913,7 +3946,8 @@ def test_chemical_formulation_dose_are_documents_with_one_how_much_each():
     assert edges("chemical")["product_id"]["must_refer_to_document_class"] == "entity"
     f = subs("formulation")
     # `type` since 2026-10-03 (did_v2_study_plan.md): what kind of mixture it is.
-    assert set(f) == {"type", "ingredients", "ph", "osmolarity"}
+    # `type` became `formulation_type` ([three renames finished], Jess Haley, 2026-12-28)
+    assert set(f) == {"formulation_type", "ingredients", "ph", "osmolarity"}
     assert {s["name"] for s in f["ingredients"]["fields"]} == {
         "mass", "volume", "substance_amount", "count", "concentration"}
     ing = edges("formulation")["ingredient_id"]
@@ -3951,7 +3985,8 @@ def test_chemical_formulation_dose_are_documents_with_one_how_much_each():
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     # sold_by by node (OBI:0000647 has_supplier, [vocabulary nodes] K4, L1)
     sold = next(r for r in reg["relation_bindings"] if r["relation"]["node"] == "OBI:0000647")
-    assert sold["child_types"] == ["Product"] and sold["parent_types"] == ["organization"]
+    assert sold["child_entity_types"] == ["product"]
+    assert sold["parent_entity_types"] == ["organization"]
 
 
 def test_value_descriptors_live_with_the_value():

@@ -21,7 +21,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "'little' | 'big' -- the order of bytes WITHIN one datum. REQUIRED in practice whenever `data_type` is multi-byte; meaningless, and left empty, for single-byte data.",
+            "documentation": "'little' | 'big' -- the order of bytes WITHIN one datum. Required when the owner's `data_type` is multi-byte, unless the run's migration report lists `byte_order` as a gap of this body (the source never states it; no byte order is assumed); left empty on one-byte data (rule `byte_order_multibyte`; Decided by Jess Haley, 2026-12-27 [one consistency batch] and 2026-12-28 [an unstated byte order is a gap], did_v2_go_forward_class_audit.md).",
             "constraints": {
                 "enum": [
                     "little",
@@ -54,6 +54,13 @@
                 "dimensions"
             ],
             "statement": "A sampled body with more than one dimension states `datum_order` ('C' or 'F'); with one dimension or none it is left empty (Jess Haley 2026-10-22 [covariate rules named] 6.3a; named by [audit mechanical fixes 2])."
+        },
+        {
+            "name": "byte_order_multibyte",
+            "fields": [
+                "byte_order"
+            ],
+            "statement": "A sampled body whose owner's `data_type` is multi-byte states `byte_order` ('little' or 'big'), unless the run's migration report lists `byte_order` as a gap of the body; a body of one-byte data (uint8, int8, bool, utf8) leaves it empty. The type is the owner's, so the pair is checked by the caller holding both (DID-matlab did2.build.checkByteOrderMultibyte) (Decided by Jess Haley, 2026-12-27 [one consistency batch], D10; 2026-12-28 [an unstated byte order is a gap], did_v2_go_forward_class_audit.md)."
         }
     ]
 }

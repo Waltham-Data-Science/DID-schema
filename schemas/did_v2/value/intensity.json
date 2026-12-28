@@ -112,7 +112,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The number as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 2). One number, as the canonical field is, except in a statement's own `value`: there a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` (section 8 answer 4; [series readings share a source record]). A nested reference to this class (a time reference's `start`, a dose's `mass`) holds one number. The field is declared scalar because the two uses share this declaration; `series: true` marks it, with the canonical field(s), as an array in a statement's own value only ([one shape for measured numbers] section 8 answer 4, declared in the class file; DID-matlab did2.schema.numericShapeFields reads the mark and infers it for a class that does not declare it).",
+                    "documentation": "The number as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 2). One number, as the canonical field is, except in a statement's own kind cell (the field named for its kind): there a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` (section 8 answer 4; [series readings share a source record]). A nested reference to this class (a time reference's `start`, a dose's `mass`) holds one number. The field is declared scalar because the two uses share this declaration; `series: true` marks it, with the canonical field(s), as an array in a statement's own kind cell only ([one shape for measured numbers] section 8 answer 4, declared in the class file; DID-matlab did2.schema.numericShapeFields reads the mark and infers it for a class that does not declare it).",
                     "constraints": {}
                 },
                 {
@@ -138,7 +138,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The bound on this value: the true value lies between `value - minus` and `value + plus`, in the canonical unit (intensity). Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
+                    "documentation": "The bound on this value: the true value lies between the stated value less `minus` and the stated value plus `plus`, in the canonical unit (intensity). Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
                     "constraints": {},
                     "fields": [
                         {

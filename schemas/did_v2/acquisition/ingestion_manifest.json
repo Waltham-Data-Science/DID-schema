@@ -26,7 +26,7 @@
     "fields": [
         {
             "name": "file_paths",
-            "type": "string",
+            "type": "char",
             "blank_value": [],
             "default_value": [],
             "mustBeNonEmpty": false,
