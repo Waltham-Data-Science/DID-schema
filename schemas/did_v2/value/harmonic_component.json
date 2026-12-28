@@ -21,7 +21,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "One harmonic of a response to a periodic stimulus, complex, with its control counterpart.",
+            "documentation": "One harmonic of a response to a periodic stimulus, complex, with its control counterpart. Use `harmonic_component` when a harmonic is kept complex (`real` and `imaginary`), not a `tuning_curve`; a curve of one harmonic's response per stimulus condition is a `tuning_curve` whose `response_type` is Fourier Analysis, with its `harmonic` ([one consistency batch] D11, Jess Haley 2026-12-27, did_v2_go_forward_class_audit.md).",
             "constraints": {},
             "fields": [
                 {

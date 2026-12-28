@@ -264,9 +264,14 @@ BASELINE_UNREGISTERED_PREFIXES = 0
 # VH-Lab/ndi-ontology-matlab (commit 2c19bf24c) -- a repository this session
 # could not attach -- so the membership half of #32 is untouched and these three
 # would still resolve nothing against a value set.
-BASELINE_UNENFORCEABLE = 1
+BASELINE_UNENFORCEABLE = 11
 # 4 -> 1 (2026-11-01, Jess Haley [binding catalogue gap reports only]): today's
 # count; the one left is `term.value` (keyed_by subject_statement_bindings).
+# 1 -> 11 (2026-12-28), DELIBERATELY: Jess Haley 2026-12-27 [one consistency
+# batch] D3 binds the `term` slot of the ten entry declarations (conditions,
+# parameters, covariates) `keyed_by: variable`, as `term.value` is. Each
+# resolves through subject_statement_bindings, like `term.value`, so each is
+# counted here until the keyed lookup has rows to resolve against.
 
 
 def load(path):
