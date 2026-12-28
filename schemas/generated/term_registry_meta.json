@@ -18773,6 +18773,62 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "standard deviation",
+            "node": "STATO:0000237",
+            "definition": "The standard deviation of a random variable, statistical population, data set, or probability distribution is a measure of variation which correspond to the average distance from the mean of the data set to any given point of that dataset. It also corresponds to the square root of its variance.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md: the decision's \"standard deviation\", a `variable` of a quantity value's `statistics` entry; T19: not in the registry, an existing STATO term before a new EMPTY term (the choice of node is proposed, not decided). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-28: label \"standard deviation\", not obsolete; definition as STATO gives it). did-schema #663.",
+            "first_used_in": "no dataset yet: the `statistics` entries of a quantity value (did-schema #663; written by DID-matlab#745 and NDI-matlab#1500, build pending)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "standard error of the mean",
+            "node": "STATO:0000037",
+            "definition": "The standard error of the mean (SEM) is data item denoting the standard deviation of the sample-mean's estimate of a population mean. It is calculated by dividing the sample standard deviation (i.e., the sample-based estimate of the standard deviation of the population) by the square root of n , the size (number of observations) of the sample. A measure of dispersion applied to means across hypothetical repeated random samples.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md: the decision's \"standard error\", a `variable` of a quantity value's `statistics` entry; T19: not in the registry, an existing STATO term before a new EMPTY term (the choice of node is proposed, not decided). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-28: label \"standard error of the mean\", not obsolete; definition as STATO gives it). did-schema #663.",
+            "first_used_in": "no dataset yet: the `statistics` entries of a quantity value (did-schema #663; written by DID-matlab#745 and NDI-matlab#1500, build pending)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "range",
+            "node": "STATO:0000035",
+            "definition": "the range is a measure of variation which describes the difference between the lowest score and the highest score in a set of numbers (a data set)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md: the decision's \"range\" (the difference between the highest and lowest values; the two bounds themselves are entries with minimum and maximum observed value), a `variable` of a quantity value's `statistics` entry; T19: not in the registry, an existing STATO term before a new EMPTY term (the choice of node is proposed, not decided). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-28: label \"range\", not obsolete; definition as STATO gives it). did-schema #663.",
+            "first_used_in": "no dataset yet: the `statistics` entries of a quantity value (did-schema #663; written by DID-matlab#745 and NDI-matlab#1500, build pending)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
+            "name": "study group population size",
+            "node": "STATO:0000088",
+            "definition": "statistical sample size is a count evaluating the number of individual experimental units",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md: the decision's \"sample size\" (STATO's label; NCIT:C53190 Sample Size carries no definition), a `variable` of a quantity value's `statistics` entry; T19: not in the registry, an existing STATO term before a new EMPTY term (the choice of node is proposed, not decided). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-28: label \"study group population size\", not obsolete; definition as STATO gives it). did-schema #663.",
+            "first_used_in": "no dataset yet: the `statistics` entries of a quantity value (did-schema #663; written by DID-matlab#745 and NDI-matlab#1500, build pending)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }
