@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1592,
+          "accepted_lines": 1593,
           "accepted_lines_by_kind": {
-            "Decided by": 1472,
+            "Decided by": 1473,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11372,6 +11372,14 @@
               "tag": "Haley's means are aggregates",
               "date": "2026-12-27",
               "anchor": "Decided by Jess Haley, 2026-12-27 [Haley's means are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3615,
+              "kind": "Decided by",
+              "tag": "tuning fits carry their uncertainty",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [tuning fits carry their"
             },
             {
               "document": "did_v2_image_model_plan.md",
