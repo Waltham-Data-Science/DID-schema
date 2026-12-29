@@ -37,7 +37,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "ARRAY of fitted models, one per Naka-Rushton variant (RB / RBN / RBNS) and spatial frequency. Each entry is the fit entry (model_fit.value's shape) with the spatial frequency it was made at as its `conditions` entry ([contrast fits name their frequency], Jess Haley, 2026-12-11) and the values read off it beside it: `sensitivity`, `relative_max_gain`, `half_maximum_below` and `saturation_index`, each for that one fit at that one spatial frequency.",
+                    "documentation": "ARRAY of fitted models, one per Naka-Rushton variant (RB / RBN / RBNS) and spatial frequency. Each entry is the fit entry (model_fit.value's shape) with the spatial frequency it was made at as its `conditions` entry ([contrast fits name their frequency], Jess Haley, 2026-12-11) and the values read off it under its `metrics`: `sensitivity`, `relative_max_gain`, `half_maximum_below` and `saturation_index`, each for that one fit at that one spatial frequency. Each entry is the shared fit entry: `model_fit`'s fields (coefficients with `power`), plus optional `response_transform` and `conditions`, declared identically on the six tuning calculators and checked by validate_v_eta; only `metrics` is this calculator's own (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md; coefficients carry their uncertainty as `model_fit`'s do, Decided by Jess Haley, 2026-12-28 [tuning fits carry their uncertainty]).",
                     "constraints": {},
                     "fields": [
                         {
@@ -379,7 +379,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a registered term ([fit symbols need term nodes]); the coefficient's symbol in the model's equation is `symbol`. (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`. Each entry also carries `approximate`, `tolerance` and `statistics`, declared exactly as `model_fit`'s coefficients declare them ([fit coefficients carry their uncertainty]), so a coefficient has one shape whichever class writes it (Decided by Jess Haley, 2026-12-28 [tuning fits carry their uncertainty], did_v2_go_forward_class_audit.md).",
+                            "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a registered term ([fit symbols need term nodes]); the coefficient's symbol in the model's equation is `symbol`. (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`.",
                             "constraints": {},
                             "fields": [
                                 {
@@ -634,6 +634,19 @@
                                             }
                                         }
                                     ]
+                                },
+                                {
+                                    "name": "power",
+                                    "type": "integer",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Optional: the power of the independent variable this coefficient multiplies (1 for a slope, 0 for an intercept). Written by a polynomial (a clock alignment writes slope, STATO:0000656, with power 1 and intercept, STATO:0000657, with power 0); left empty by model fits (Jess Haley, 2026-12-11 [a coefficient entry names its power], did_v2_go_forward_class_audit.md, building [one type per value slot path] V3).",
+                                    "constraints": {}
                                 },
                                 {
                                     "name": "statistics",
@@ -1211,6 +1224,66 @@
                             ]
                         },
                         {
+                            "name": "response_transform",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "OPTIONAL: a transform applied to the responses before this fit, when it is not the curve as stated (absolute value, STATO:0000668: the fit is to |response|). Blank: the fit is to the responses as stated. Any fit on transformed responses names its transform here (T10's amendment). <- v1 `abs` block of `spatial_frequency_tuning` / `temporal_frequency_tuning` (Jess Haley 2026-10-28 [absolute-value fits are fit entries]: one calculator output is one calculation, T10). A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28 (Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md). Part of the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md): declared identically on the six tuning calculators, checked by validate_v_eta.",
+                            "constraints": {
+                                "binding": {
+                                    "root": "did_response_transform",
+                                    "expansion": "value_set",
+                                    "values": [
+                                        {
+                                            "node": "STATO:0000668",
+                                            "name": "absolute value"
+                                        }
+                                    ],
+                                    "strength": "required",
+                                    "source": "value_set"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
                             "name": "conditions",
                             "type": "structure",
                             "blank_value": [],
@@ -1220,7 +1293,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The spatial frequency THIS fit was made at, one condition entry: `variable` Spatial Frequency (NCIT:C75389), `numeric` the frequency in `unit` cycles per degree. Each fit names its frequency instead of being paired with one by its position in the list (Decided by Jess Haley, 2026-12-11 [contrast fits name their frequency], did_v2_go_forward_class_audit.md). The entry has the shape of a statement's `conditions` (T6: keys, conditions and parameters share one entry shape).",
+                            "documentation": "OPTIONAL: the conditions THIS fit was made at, one condition entry each, ABSENT when the fit has none. Contrast sensitivity names the spatial frequency of each fit here: `variable` Spatial Frequency (NCIT:C75389), `numeric` the frequency in `unit` cycles per degree, instead of pairing a fit with one by its position in the list (Decided by Jess Haley, 2026-12-11 [contrast fits name their frequency], did_v2_go_forward_class_audit.md). The entry has the shape of a statement's `conditions` (T6: keys, conditions and parameters share one entry shape). Part of the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md): declared identically on the six tuning calculators, checked by validate_v_eta.",
                             "constraints": {},
                             "fields": [
                                 {
@@ -1557,56 +1630,71 @@
                             ]
                         },
                         {
-                            "name": "sensitivity",
-                            "type": "matrix",
-                            "blank_value": [],
-                            "default_value": [],
+                            "name": "metrics",
+                            "type": "structure",
+                            "blank_value": {},
+                            "default_value": {},
                             "mustBeNonEmpty": false,
-                            "mustBeScalar": false,
+                            "mustBeScalar": true,
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Contrast sensitivity from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): 1 / a contrast, contrast being a fraction.",
-                            "constraints": {}
-                        },
-                        {
-                            "name": "relative_max_gain",
-                            "type": "matrix",
-                            "blank_value": [],
-                            "default_value": [],
-                            "mustBeNonEmpty": false,
-                            "mustBeScalar": false,
-                            "mustNotHaveNaN": false,
-                            "queryable": true,
-                            "ontology": null,
-                            "documentation": "Relative maximum gain, from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a ratio of responses.",
-                            "constraints": {}
-                        },
-                        {
-                            "name": "half_maximum_below",
-                            "type": "matrix",
-                            "blank_value": [],
-                            "default_value": [],
-                            "mustBeNonEmpty": false,
-                            "mustBeScalar": false,
-                            "mustNotHaveNaN": false,
-                            "queryable": true,
-                            "ontology": null,
-                            "documentation": "C50, from THIS fit (`empirical_c50` until 2026-10-22, Jess Haley [significance with results]). The contrast at half the maximum response (C50), named as on every other tuning class (`c50` until 2026-11-10, T11; Jess Haley 2026-11-10 [one spelling for the half-maximum point], did_v2_go_forward_class_audit.md). Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
-                            "constraints": {}
-                        },
-                        {
-                            "name": "saturation_index",
-                            "type": "matrix",
-                            "blank_value": [],
-                            "default_value": [],
-                            "mustBeNonEmpty": false,
-                            "mustBeScalar": false,
-                            "mustNotHaveNaN": false,
-                            "queryable": true,
-                            "ontology": null,
-                            "documentation": "Saturation index, from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a ratio of responses.",
-                            "constraints": {}
+                            "documentation": "The values this calculator reads off THIS fit, each of this one fit at its spatial frequency (its `conditions`), typed `matrix` as before; flat on the fit entry until 2026-12-29 (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md).",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "sensitivity",
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": false,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Contrast sensitivity from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): 1 / a contrast, contrast being a fraction.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "relative_max_gain",
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": false,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Relative maximum gain, from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a ratio of responses.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "half_maximum_below",
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": false,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "C50, from THIS fit (`empirical_c50` until 2026-10-22, Jess Haley [significance with results]). The contrast at half the maximum response (C50), named as on every other tuning class (`c50` until 2026-11-10, T11; Jess Haley 2026-11-10 [one spelling for the half-maximum point], did_v2_go_forward_class_audit.md). Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "saturation_index",
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": false,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Saturation index, from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a ratio of responses.",
+                                    "constraints": {}
+                                }
+                            ]
                         }
                     ]
                 },

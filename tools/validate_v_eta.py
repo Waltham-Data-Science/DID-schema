@@ -12,7 +12,7 @@ schemas/registry/did_v2_class_dispositions.json if the class is new, then run
 
 TWO KINDS OF THING
 ------------------
-RULES (R1-R21) are checks only. A failure names the file and what is wrong;
+RULES (R1-R22) are checks only. A failure names the file and what is wrong;
 the fix is an edit to the JSON.
 
 DERIVED pieces (D1-D6) are copies of a fact held elsewhere, so they are
@@ -947,6 +947,14 @@ BLANK_PENDING = {
     'directed_relation.order': -1,
     'document.version': 1,
     'model_fit.model_fit.coefficients.power': [],
+    #   The six tuning calculators' copies of model_fit's `power` (R22, [the
+    #   shared fit entry]) carry model_fit's blank, and leave with it.
+    'contrast_sensitivity_calculation.contrast_sensitivity.model_fit.coefficients.power': [],
+    'contrast_tuning_calculation.contrast_tuning.model_fit.coefficients.power': [],
+    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.coefficients.power': [],
+    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.coefficients.power': [],
+    'speed_tuning_calculation.speed_tuning.model_fit.coefficients.power': [],
+    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.coefficients.power': [],
     'polynomial.polynomial.coefficients.power': [],
     'tuning_curve.tuning_curve.harmonic': [],
     # integer_array_zero: a statistic entry's `count`, an array with blank 0.
@@ -1065,6 +1073,83 @@ def _strip_docs(x):
     return x
 
 
+# ---------------------------------------------------------------------------
+# R22 the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit
+# entry], did_v2_go_forward_class_audit.md; [one consistency batch] D4). The six
+# tuning calculators each declare their fits as a `model_fit` list whose entry
+# is ONE shape: `model_fit`'s own fields (value/model_fit.json, coefficients
+# with `power`), then the optional `response_transform` and `conditions`, then
+# the calculator's own `metrics`. Each calculator keeps its own copy (DID-matlab
+# reads the class file it builds), so the copies are checked here: the
+# model_fit fields equal model_fit.json's, documentation included; the shared
+# additions and the list field itself are equal in all six (the list field's
+# documentation and its `metrics` are each calculator's own). A class outside
+# the list that declares a `model_fit` field fails too, so a seventh copy
+# cannot drift unseen.
+# ---------------------------------------------------------------------------
+
+SHARED_FIT_CALCULATORS = (
+    "contrast_sensitivity_calculation", "contrast_tuning_calculation",
+    "orientation_direction_tuning_calculation", "spatial_frequency_tuning_calculation",
+    "speed_tuning_calculation", "temporal_frequency_tuning_calculation",
+)
+SHARED_FIT_ADDED = ("response_transform", "conditions")
+
+
+def _cell_fields(d):
+    """The fields of a class's own cell (its one top-level structure field)."""
+    top = d.get("fields") or []
+    return top[0].get("fields") or [] if len(top) == 1 else []
+
+
+def r22_shared_fit_entry(t):
+    bad, n = [], 0
+    if "model_fit" not in t.classes:
+        return 0, ["model_fit is not in the tree: the shared fit entry has no source"]
+    base = _cell_fields(t.doc("model_fit"))
+    base_names = [f.get("name") for f in base]
+    want = base_names + list(SHARED_FIT_ADDED) + ["metrics"]
+    first = {}   # name -> (class, declaration) of the first copy read
+    for cn, (_, _, d) in sorted(t.classes.items()):
+        if cn == "model_fit":
+            continue
+        mf = [f for f in _cell_fields(d) if f.get("name") == "model_fit"]
+        if mf and cn not in SHARED_FIT_CALCULATORS:
+            bad.append(f"{cn} declares a model_fit field but is not in "
+                       f"SHARED_FIT_CALCULATORS: add it, or name the field otherwise")
+    for cn in SHARED_FIT_CALCULATORS:
+        if cn not in t.classes:
+            bad.append(f"{cn} (SHARED_FIT_CALCULATORS) is not in the tree")
+            continue
+        mf = [f for f in _cell_fields(t.doc(cn)) if f.get("name") == "model_fit"]
+        if len(mf) != 1:
+            bad.append(f"{cn}: {len(mf)} model_fit field(s), want 1")
+            continue
+        n += 1
+        mf = mf[0]
+        fields = mf.get("fields") or []
+        names = [f.get("name") for f in fields]
+        if names != want:
+            bad.append(f"{cn}.model_fit fields {names}: the shared fit entry is {want}")
+            continue
+        by = dict(zip(names, fields))
+        for b in base:
+            if by[b["name"]] != b:
+                bad.append(f"{cn}.model_fit.{b['name']} differs from model_fit's "
+                           f"(value/model_fit.json): copy it exactly")
+        m = by["metrics"]
+        if m.get("type") != "structure" or not m.get("fields"):
+            bad.append(f"{cn}.model_fit.metrics is not a structure with fields")
+        shell = {k: v for k, v in mf.items() if k not in ("documentation", "fields")}
+        for key, decl in [("(the list field)", shell)] + [(a, by[a]) for a in SHARED_FIT_ADDED]:
+            if key not in first:
+                first[key] = (cn, decl)
+            elif decl != first[key][1]:
+                bad.append(f"{cn}.model_fit {key} differs from {first[key][0]}'s: the "
+                           f"shared fit entry is declared identically on every calculator")
+    return n, bad
+
+
 RULES = [
     ("R1 canonical JSON layout", lambda c: r1_format(c["tree"])),
     ("R2 one class per name, named as its file", lambda c: r2_identity(c["tree"])),
@@ -1087,6 +1172,7 @@ RULES = [
     ("R19 a choice of value leaves can be told apart", lambda c: r19_leaf_choices(c["tree"])),
     ("R20 the layout key is gone", lambda c: r20_layout_key(c["meta"])),
     ("R21 one blank per type", lambda c: r21_one_blank_per_type(c["tree"])),
+    ("R22 the shared fit entry", lambda c: r22_shared_fit_entry(c["tree"])),
 ]
 
 def r20_layout_key(meta):

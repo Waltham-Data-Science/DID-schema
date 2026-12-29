@@ -691,3 +691,94 @@ def test_a_single_edge_keeps_its_own_must_be_non_empty(tree):
 def test_no_cardinality_pending_list_is_left():
     # the derivation needs no exceptions: the pending list is gone
     assert not hasattr(V, "CARDINALITY_PENDING")
+
+
+# R22 the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit
+# entry], did_v2_go_forward_class_audit.md).
+
+def _model_fit(d):
+    return next(f for f in d["fields"][0]["fields"] if f["name"] == "model_fit")
+
+
+def _sub(f, name):
+    return next(s for s in f["fields"] if s["name"] == name)
+
+
+def test_the_six_calculators_declare_the_shared_fit_entry():
+    t = V.Tree(VETA)
+    n, bad = V.r22_shared_fit_entry(t)
+    assert n == len(V.SHARED_FIT_CALCULATORS) == 6, n
+    assert bad == [], bad
+    base = [f["name"] for f in t.doc("model_fit")["fields"][0]["fields"]]
+    for cn in V.SHARED_FIT_CALCULATORS:
+        mf = _model_fit(t.doc(cn))
+        assert [f["name"] for f in mf["fields"]] == base + ["response_transform", "conditions", "metrics"], cn
+        coef = _sub(mf, "coefficients")
+        assert "power" in [f["name"] for f in coef["fields"]], cn
+
+
+def test_contrast_sensitivity_metrics_are_under_metrics_as_matrices():
+    mf = _model_fit(V.Tree(VETA).doc("contrast_sensitivity_calculation"))
+    names = [f["name"] for f in mf["fields"]]
+    metrics = _sub(mf, "metrics")
+    want = ["sensitivity", "relative_max_gain", "half_maximum_below", "saturation_index"]
+    assert [f["name"] for f in metrics["fields"]] == want
+    assert all(f["type"] == "matrix" for f in metrics["fields"])
+    assert not set(want) & set(names), names
+
+
+def test_a_fit_entry_copy_edited_alone_is_refused(tree):
+    _edit(_f(tree, "speed_tuning_calculation.json"),
+          lambda d: _sub(_model_fit(d), "equation").__setitem__("documentation", "edited alone"))
+    rc, out = _run(tree)
+    assert rc == 1 and "speed_tuning_calculation.model_fit.equation differs from model_fit's" in out, out
+
+
+def test_a_calculator_without_power_is_refused(tree):
+    def drop(d):
+        coef = _sub(_model_fit(d), "coefficients")
+        coef["fields"] = [f for f in coef["fields"] if f["name"] != "power"]
+    _edit(_f(tree, "contrast_tuning_calculation.json"), drop)
+    rc, out = _run(tree)
+    assert rc == 1 and "contrast_tuning_calculation.model_fit.coefficients differs from model_fit's" in out, out
+
+
+def test_a_shared_addition_that_differs_is_refused(tree):
+    _edit(_f(tree, "temporal_frequency_tuning_calculation.json"),
+          lambda d: _sub(_model_fit(d), "conditions").__setitem__("mustBeNonEmpty", True))
+    rc, out = _run(tree)
+    assert rc == 1 and ("temporal_frequency_tuning_calculation.model_fit conditions differs from "
+                        "contrast_sensitivity_calculation's") in out, out
+
+
+def test_contrast_sensitivity_metrics_flat_again_are_refused(tree):
+    def flatten(d):
+        mf = _model_fit(d)
+        metrics = _sub(mf, "metrics")
+        mf["fields"] = [f for f in mf["fields"] if f["name"] != "metrics"] + metrics["fields"]
+    _edit(_f(tree, "contrast_sensitivity_calculation.json"), flatten)
+    rc, out = _run(tree)
+    assert rc == 1 and "contrast_sensitivity_calculation.model_fit fields" in out, out
+
+
+def test_each_calculator_keeps_its_own_metrics(tree):
+    def retype(d):
+        _sub(_model_fit(d), "metrics")["fields"][0]["type"] = "matrix"
+        _sub(_model_fit(d), "metrics")["fields"][0]["blank_value"] = []
+        _sub(_model_fit(d), "metrics")["fields"][0]["default_value"] = []
+        _sub(_model_fit(d), "metrics")["fields"][0]["mustBeScalar"] = False
+    _edit(_f(tree, "speed_tuning_calculation.json"), retype)
+    n, bad = V.r22_shared_fit_entry(V.Tree(str(tree)))
+    assert n == 6 and bad == [], bad
+
+
+def test_a_seventh_model_fit_copy_is_refused(tree):
+    def add(d):
+        d["fields"][0]["fields"].append({**_model_fit_decl(), "name": "model_fit"})
+    _edit(_f(tree, "mass.json"), add)
+    _, bad = V.r22_shared_fit_entry(V.Tree(str(tree)))
+    assert any(b.startswith("mass declares a model_fit field") for b in bad), bad
+
+
+def _model_fit_decl():
+    return _model_fit(V.Tree(VETA).doc("speed_tuning_calculation"))
