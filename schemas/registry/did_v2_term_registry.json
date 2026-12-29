@@ -18868,6 +18868,34 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "upper confidence limit",
+      "node": "STATO:0000314",
+      "definition": "upper confidence limit is a data item which is a largest value bounding a confidence interval",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md: the decision's upper confidence limit (STATO:0000314) and lower confidence limit (STATO:0000315), a `variable` of a quantity value's `statistics` entry, one entry per limit ([a value carries its statistics]). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-29: labels as given, not obsolete; definitions as STATO gives them). did-schema #663.",
+      "first_used_in": "no dataset yet: the `statistics` entries of a quantity value (did-schema #663; written by DID-matlab#745 and NDI-matlab#1500)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "lower confidence limit",
+      "node": "STATO:0000315",
+      "definition": "lower confidence limit is a data item which is a lowest value bounding a confidence interval",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md: the decision's upper confidence limit (STATO:0000314) and lower confidence limit (STATO:0000315), a `variable` of a quantity value's `statistics` entry, one entry per limit ([a value carries its statistics]). Evidence: https://www.ebi.ac.uk/ols4 (checked 2026-12-29: labels as given, not obsolete; definitions as STATO gives them). did-schema #663.",
+      "first_used_in": "no dataset yet: the `statistics` entries of a quantity value (did-schema #663; written by DID-matlab#745 and NDI-matlab#1500)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }

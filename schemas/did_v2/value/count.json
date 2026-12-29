@@ -101,6 +101,346 @@
                             }
                         }
                     ]
+                },
+                {
+                    "name": "aggregate",
+                    "type": "ontology_term",
+                    "blank_value": {
+                        "node": "",
+                        "name": ""
+                    },
+                    "default_value": {
+                        "node": "",
+                        "name": ""
+                    },
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": true,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "What the value is when it summarises several measurements: a statistic term, Arithmetic Mean (NCIT:C53319), Median (NCIT:C28007), maximum observed value (STATO:0000151), minimum observed value (STATO:0000150) or another registered statistic. ABSENT means the value is a single measurement. One for the whole value, a series included. Part of the statement's key: the mean and the median of one thing are two statements. The terms are the ones a pyramid level's statistic condition uses (Decided by Jess Haley, 2026-12-27 [one term for maximum], did_v2_go_forward_class_audit.md). (Decided by Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                    "constraints": {
+                        "binding": {
+                            "root": "did_value_aggregate",
+                            "expansion": "value_set",
+                            "values": [
+                                {
+                                    "node": "NCIT:C53319",
+                                    "name": "Arithmetic Mean"
+                                },
+                                {
+                                    "node": "NCIT:C28007",
+                                    "name": "Median"
+                                },
+                                {
+                                    "node": "STATO:0000151",
+                                    "name": "maximum observed value"
+                                },
+                                {
+                                    "node": "STATO:0000150",
+                                    "name": "minimum observed value"
+                                }
+                            ],
+                            "strength": "preferred",
+                            "source": "value_set"
+                        }
+                    },
+                    "fields": [
+                        {
+                            "name": "node",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "name",
+                            "type": "char",
+                            "blank_value": "",
+                            "default_value": "",
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The human-readable label.",
+                            "constraints": {}
+                        }
+                    ]
+                },
+                {
+                    "name": "statistics",
+                    "type": "structure",
+                    "blank_value": [],
+                    "default_value": [],
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": false,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "What the source reports alongside the value: its spread, its uncertainty or how many measurements it summarises (standard deviation, standard error of the mean, range, a confidence interval, sample size, ...). An open list, ABSENT when none is reported. A confidence interval is two entries, one per limit: lower confidence limit (STATO:0000315) and upper confidence limit (STATO:0000314), each holding one number per position like every other entry, each converted on its own unit as the value is; there is no pair entry. The interval's level (95%, ...) is decided to be a condition on each limit; an entry has no `conditions` slot yet (did-schema#663) (Decided by Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md). Each entry is the shared entry shape: `variable` (the statistic's term), `numeric` (with `unit`, `source_numeric`, `source_unit`, `approximate` and `tolerance`) or `count`; its unit is its own, checked as a condition's is. A series value's entry holds one number per position. A test's result (a p-value) is not a statistic of one value: it is its own `calculation`, whose inputs are the statements compared and whose `statistics` hold the test statistic and the degrees of freedom. A tuning curve's `standard_deviation` and `standard_error` mean what entries here mean. (Decided by Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                    "constraints": {},
+                    "fields": [
+                        {
+                            "name": "variable",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": true,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The statistic's term: standard deviation (STATO:0000237), standard error of the mean (STATO:0000037), range (STATO:0000035), sample size (STATO:0000088), lower confidence limit (STATO:0000315), upper confidence limit (STATO:0000314), ... A registered term (T19).",
+                            "constraints": {
+                                "binding": {
+                                    "strength": "required",
+                                    "node_form": "curie"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "unit",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "Canonical unit of `numeric`; for a spread, the value's own canonical unit. Absent beside `count` and for a unitless statistic. Checked as a condition's `unit` is.",
+                            "constraints": {
+                                "binding": {
+                                    "strength": "preferred",
+                                    "node_form": "curie"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "source_unit",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The unit the source gave the statistic in, as a term: the unit's registered term, its label as the name (did_v2_source_unit_plan.md). Only with `numeric`; blank when the source gives no unit.",
+                            "constraints": {
+                                "binding": {
+                                    "strength": "preferred",
+                                    "node_form": "curie"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "approximate",
+                            "type": "boolean",
+                            "blank_value": false,
+                            "default_value": false,
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "True when the statistic is approximate; for the whole entry.",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "numeric",
+                            "type": "matrix",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": false,
+                            "mustNotHaveNaN": false,
+                            "queryable": false,
+                            "ontology": null,
+                            "documentation": "The statistic's canonical number(s), in `unit`: one for a single value, one per position for a series value. One value form.",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "source_numeric",
+                            "type": "matrix",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": false,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "The number(s) as the source wrote them, in `source_unit`: one per number in `numeric`. Only with `numeric`.",
+                            "constraints": {}
+                        },
+                        {
+                            "name": "tolerance",
+                            "type": "structure",
+                            "blank_value": {},
+                            "default_value": {},
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": true,
+                            "mustNotHaveNaN": false,
+                            "queryable": false,
+                            "ontology": null,
+                            "documentation": "The bound on the statistic's number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry; ABSENT means no tolerance is stated. Only with `numeric`.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "minus",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "How far BELOW the stated number the true value may lie, in `unit`. Non-negative.",
+                                    "constraints": {
+                                        "minimum": 0
+                                    }
+                                },
+                                {
+                                    "name": "plus",
+                                    "type": "double",
+                                    "blank_value": 0.0,
+                                    "default_value": 0.0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "How far ABOVE the stated number the true value may lie, in `unit`. Non-negative.",
+                                    "constraints": {
+                                        "minimum": 0
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "count",
+                            "type": "integer",
+                            "blank_value": 0,
+                            "default_value": 0,
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": false,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "A whole-number statistic (a sample size): one for a single value, one per position for a series value. Carries no unit. One value form.",
+                            "constraints": {}
+                        }
+                    ]
                 }
             ]
         }
