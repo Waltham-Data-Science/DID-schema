@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1605,
+          "accepted_lines": 1606,
           "accepted_lines_by_kind": {
-            "Decided by": 1485,
+            "Decided by": 1486,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11476,6 +11476,14 @@
               "tag": "ingested epochs keep their source files",
               "date": "2026-12-29",
               "anchor": "Decided by Jess Haley, 2026-12-29 [ingested epochs keep"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3641,
+              "kind": "Decided by",
+              "tag": "Haley's summaries are aggregates",
+              "date": "2026-12-29",
+              "anchor": "Decided by Jess Haley, 2026-12-29 [Haley's summaries are"
             },
             {
               "document": "did_v2_image_model_plan.md",
