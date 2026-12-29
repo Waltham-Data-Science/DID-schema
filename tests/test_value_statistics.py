@@ -156,9 +156,10 @@ def test_tuning_fit_coefficients_match_model_fits():
     keeps its own copy of the fit's coefficients, and every copy declares
     `approximate`, `tolerance` and `statistics` IDENTICALLY to `model_fit`'s and
     `polynomial`'s, documentation included, so a copy edited alone fails here.
-    The calculators' other coefficient slots match `model_fit`'s too (`power`
-    is a model_fit/polynomial slot, [a coefficient entry names its power], and
-    is not part of this decision)."""
+    The calculators' other coefficient slots match `model_fit`'s too, `power`
+    included since the calculators declare the shared fit entry (Decided by
+    Jess Haley, 2026-12-29 [the shared fit entry]; validate_v_eta R22 checks
+    the whole entry)."""
     calcs = _calculator_coefficients()
     assert sorted(calcs) == sorted(TUNING_FITS), f"read {len(calcs)}: {sorted(calcs)}"
     ref = {}
@@ -172,7 +173,7 @@ def test_tuning_fit_coefficients_match_model_fits():
         for n in ("approximate", "tolerance", "statistics"):
             assert n in coef, f"{cls}.model_fit.coefficients.{n}"
             assert coef[n] == mf[n] == ref["polynomial"][n], f"{cls}.{n} differs from model_fit's"
-        assert set(coef) == set(mf) - {"power"}, (cls, sorted(coef))
+        assert set(coef) == set(mf), (cls, sorted(coef))
         for n, f in coef.items():
             assert f == mf[n], f"{cls}.model_fit.coefficients.{n} differs from model_fit's"
 
