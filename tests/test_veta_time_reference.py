@@ -254,13 +254,16 @@ def test_a_time_names_its_frame_unless_it_is_a_date():
     DENOMINATOR: 2 classes declaring the rule, 1 interaction statement."""
     carriers = {"time_reference": ["value.start", "value.end"],
                 "directed_relation": ["time_reference"]}
+    n = 0
     for cls, fields in carriers.items():
+        n += 1
         rules = {r["name"]: r for r in BUILT[cls][1].get("rules", [])}
         assert "time_names_frame_unless_date" in rules, cls
         rule = rules["time_names_frame_unless_date"]
         assert rule["fields"] == fields, cls
         assert "[every time names its frame]" in rule["statement"], cls
         assert "`datetime`" in rule["statement"], cls
+    assert n == 2
     assert "[a relation's time names its frame]" in \
         {r["name"]: r for r in BUILT["directed_relation"][1]["rules"]}[
             "time_names_frame_unless_date"]["statement"]
