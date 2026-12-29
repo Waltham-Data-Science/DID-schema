@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1602,
+          "accepted_lines": 1603,
           "accepted_lines_by_kind": {
-            "Decided by": 1482,
+            "Decided by": 1483,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11452,6 +11452,14 @@
               "tag": "both ends of a clock alignment pinned",
               "date": "2026-12-28",
               "anchor": "Decided by Jess Haley, 2026-12-28 [both ends of a clock"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3635,
+              "kind": "Decided by",
+              "tag": "a relation's time names its frame",
+              "date": "2026-12-29",
+              "anchor": "Decided by Jess Haley, 2026-12-29 [a relation's time names"
             },
             {
               "document": "did_v2_image_model_plan.md",
