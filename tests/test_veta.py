@@ -406,32 +406,38 @@ def _local_id(cls):
     return fs.get("local_identifier")
 
 
-def test_local_identifier_required_on_subject_and_session_optional_elsewhere():
+def test_local_identifier_required_on_every_type_name_where_it_was():
     """`local_identifier` lives on the one `entity` class, optional there; which
     types REQUIRE it is the type registry's job (2026-10-08, signed,
-    did_v2_entity_composition_plan.md sec. 4): the physical kinds, session and
-    epoch, as subject/session/epoch required it before the merge (session since
-    the signed 2026-08-13 rename)."""
+    did_v2_entity_composition_plan.md sec. 4). Since Jess Haley 2026-12-29
+    [every entity type requires a local identifier] every type requires it
+    (matching [every entity row has a local identifier]); `name` stays required
+    on the 15 types that required it, and is not added to organism, Session or
+    recording epoch."""
     f = _local_id("entity")
     assert f is not None and f["mustBeNonEmpty"] is False
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     req = {r["type"]: r["requires"] for r in reg["entity_type_bindings"]}
+    assert len(req) == 19, sorted(req)
     # rows keyed by the stored type, the ontology label since 2026-10-22 (Jess
-    # Haley [vocabulary nodes] L2): group, material, session, epoch / dataset,
-    # person, funding, strain
+    # Haley [vocabulary nodes] L2)
+    for t, r in req.items():
+        assert "local_identifier" in r, t
+    # organism, Session and recording epoch: a handle, and no `name` rule (many
+    # have only an ID)
     for t in ("organism", "Session", "recording epoch"):
-        assert "local_identifier" in req[t], t
-    # Jess Haley 2026-11-19 [local identifier required only where looked up]:
-    # the other dataset-local kinds require `name`; `local_identifier` is optional
-    for t in ("cell culture", "tissue", "cell", "Group", "device", "material entity"):
-        assert req[t] == ["name"], t
-    for t in ("Data Set", "Person", "publication", "Grant",
-              "software", "Organism Strain"):
-        assert req[t] == ["name"], t
+        assert req[t] == ["local_identifier"], t
+    # the 15 that required `name` ([local identifier required only where looked
+    # up], 2026-11-19) still do
+    for t in ("cell culture", "tissue", "cell", "Group", "device", "material entity",
+              "Data Set", "Person", "publication", "Grant", "software",
+              "Organism Strain", "Product", "Study", "protocol"):
+        assert req[t] == ["local_identifier", "name"], t
     # Jess Haley 2026-10-27 [organization needs a name or an identifier]: an
-    # organization needs `name` OR `global_identifier`, not `name` alone
+    # organization needs `name` OR `global_identifier`, not `name` alone; and,
+    # since 2026-12-29, its `local_identifier`
     org = next(r for r in reg["entity_type_bindings"] if r["type"] == "organization")
-    assert org["requires"] == [], org
+    assert org["requires"] == ["local_identifier"], org
     assert org["requires_one_of"] == [["name", "global_identifiers"]], org
     # each configuration class with a name declares `name`; V2 `base.name` is
     # deleted (Jess Haley, [v1 name goes to the class's own name field] and
