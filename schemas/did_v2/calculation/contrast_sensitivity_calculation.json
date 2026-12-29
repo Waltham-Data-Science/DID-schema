@@ -658,7 +658,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "What the fit reports alongside the coefficient: its standard error, a confidence interval, ... An open list, ABSENT when none is reported; each entry is the shape of a quantity value's `statistics` entry, `variable` the statistic's term and `unit` its own. (Decided by Jess Haley, 2026-12-27 [fit coefficients carry their uncertainty], with [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                                    "documentation": "What the fit reports alongside the coefficient: its standard error, a confidence interval (two entries, lower and upper confidence limit: Decided by Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md), ... An open list, ABSENT when none is reported; each entry is the shape of a quantity value's `statistics` entry, `variable` the statistic's term and `unit` its own. (Decided by Jess Haley, 2026-12-27 [fit coefficients carry their uncertainty], with [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
                                     "constraints": {},
                                     "fields": [
                                         {
@@ -677,7 +677,7 @@
                                             "mustNotHaveNaN": false,
                                             "queryable": true,
                                             "ontology": null,
-                                            "documentation": "The statistic's term: standard deviation (STATO:0000237), standard error of the mean (STATO:0000037), range (STATO:0000035), sample size (STATO:0000088), a confidence interval, ... A registered term (T19).",
+                                            "documentation": "The statistic's term: standard deviation (STATO:0000237), standard error of the mean (STATO:0000037), range (STATO:0000035), sample size (STATO:0000088), lower confidence limit (STATO:0000315), upper confidence limit (STATO:0000314), ... A registered term (T19).",
                                             "constraints": {
                                                 "binding": {
                                                     "strength": "required",

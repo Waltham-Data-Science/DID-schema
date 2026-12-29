@@ -15,9 +15,16 @@ Each quantity kind's class file declares its own copy of the cell (there is no
 shared template), so these tests pin the two new fields IDENTICAL, documentation
 included, on every quantity cell: a copy edited alone fails here.
 
-HELD: `time`. DID-matlab's `testBuildTimeCells` (tests/+did2/+unittest/)
-compares the time cell's slots, read from did-schema `main`, with an exact list,
-so adding them there waits for that test (CLAUDE.md section 3, siblings first).
+`time` and `count` were held until DID-matlab accepted the fields there
+(CLAUDE.md section 3, siblings first): VH-Lab/DID-matlab#766 (merged into V2 at
+8d2615b1) made `testBuildTimeCells` accept a time cell with or without them and
+`numericShapeFields`' `isCountCell` recognise a count cell that declares them.
+Both now declare them (did-schema#663). `count` has no `source_unit`, so it is
+added to the quantity cells by name.
+
+Decided by Jess Haley, 2026-12-29 [a confidence interval is two entries]: a
+confidence interval is two `statistics` entries, lower confidence limit
+(STATO:0000315) and upper confidence limit (STATO:0000314).
 """
 import glob
 import json
@@ -26,9 +33,9 @@ import os
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = os.path.join(REPO, "schemas", "did_v2")
 REGISTRY = os.path.join(REPO, "schemas", "registry", "did_v2_term_registry.json")
-HELD = {"time"}
 AGGREGATE = {"NCIT:C53319", "NCIT:C28007", "STATO:0000151", "STATO:0000150"}
-STATISTIC_TERMS = {"STATO:0000237", "STATO:0000037", "STATO:0000035", "STATO:0000088"}
+STATISTIC_TERMS = {"STATO:0000237", "STATO:0000037", "STATO:0000035", "STATO:0000088",
+                   "STATO:0000314", "STATO:0000315"}
 ENTRY = ["variable", "unit", "source_unit", "approximate", "numeric", "source_numeric",
          "tolerance", "count"]
 
@@ -40,7 +47,8 @@ def _load(p):
 
 def _quantity_cells():
     """{kind: its cell's fields}, for every value kind whose cell declares a
-    `source_unit` and a `source_numeric` (a measured number with a unit)."""
+    `source_unit` and a `source_numeric` (a measured number with a unit), and
+    `count` (a whole number, no unit)."""
     out = {}
     files = sorted(glob.glob(os.path.join(V, "value", "*.json")))
     assert files, "no value class files read"
@@ -51,7 +59,7 @@ def _quantity_cells():
         if not cell or not cell.get("fields"):
             continue
         names = [x["name"] for x in cell["fields"]]
-        if "source_unit" in names and "source_numeric" in names:
+        if ("source_unit" in names and "source_numeric" in names) or cn == "count":
             out[cn] = {x["name"]: x for x in cell["fields"]}
     return out
 
@@ -60,15 +68,12 @@ def _strip(f):
     return {k: v for k, v in f.items() if k != "documentation"}
 
 
-def test_every_quantity_cell_but_the_held_declares_both_identically():
+def test_every_quantity_cell_declares_both_identically():
     cells = _quantity_cells()
-    assert len(cells) == 30, f"read {len(cells)} quantity cells: {sorted(cells)}"
-    carry = {k: c for k, c in cells.items() if k not in HELD}
-    assert set(cells) - set(carry) == HELD
-    for k in HELD:
-        assert "aggregate" not in cells[k] and "statistics" not in cells[k], k
+    assert len(cells) == 31, f"read {len(cells)} quantity cells: {sorted(cells)}"
+    assert {"time", "count"} <= set(cells)
     first = None
-    for k, c in sorted(carry.items()):
+    for k, c in sorted(cells.items()):
         assert "aggregate" in c and "statistics" in c, k
         pair = (c["aggregate"], c["statistics"])
         first = first or (k, pair)
@@ -93,6 +98,9 @@ def test_both_are_optional_and_shaped_as_decided():
     for n in ("numeric", "source_numeric", "count"):
         assert sub[n]["mustBeScalar"] is False, n
     assert "[a value carries its statistics]" in st["documentation"]
+    assert "[a confidence interval is two entries]" in st["documentation"]
+    for node in ("STATO:0000314", "STATO:0000315"):
+        assert node in sub["variable"]["documentation"], node
     # never a canonical: the quantity list leaves them out
     meta = _load(os.path.join(REPO, "schemas", "generated", "quantity_list_meta.json"))
     rows = meta["quantities"]
