@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1607,
+          "accepted_lines": 1605,
           "accepted_lines_by_kind": {
-            "Decided by": 1487,
+            "Decided by": 1485,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11478,22 +11478,6 @@
               "anchor": "Decided by Jess Haley, 2026-12-29 [ingested epochs keep"
             },
             {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3641,
-              "kind": "Decided by",
-              "tag": "Haley's summaries are aggregates",
-              "date": "2026-12-29",
-              "anchor": "Decided by Jess Haley, 2026-12-29 [Haley's summaries are"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3643,
-              "kind": "Decided by",
-              "tag": "a confidence interval is two entries",
-              "date": "2026-12-29",
-              "anchor": "Decided by Jess Haley, 2026-12-29 [a confidence interval is"
-            },
-            {
               "document": "did_v2_image_model_plan.md",
               "line": 226,
               "kind": "Decided by",
@@ -12759,7 +12743,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 896,
+              "line": 919,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": null,
@@ -12767,7 +12751,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1251,
+              "line": 1281,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-20",
               "date": "2026-10-21",
@@ -12775,7 +12759,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1253,
+              "line": 1283,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet amendments 2026-10-21",
               "date": "2026-10-21",
@@ -12783,7 +12767,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1254,
+              "line": 1284,
               "kind": "TEAM-SIGN-OFF",
               "tag": "tenet T20, group entities",
               "date": "2026-10-21",
@@ -12791,7 +12775,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1256,
+              "line": 1286,
               "kind": "Decided by",
               "tag": "tenet signature text",
               "date": "2026-10-22",
@@ -12799,7 +12783,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1258,
+              "line": 1288,
               "kind": "Decided by",
               "tag": "T1 and T5 signed",
               "date": "2026-10-22",
@@ -12807,7 +12791,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1260,
+              "line": 1290,
               "kind": "Decided by",
               "tag": "T2 time-varying property",
               "date": "2026-10-22",
@@ -12815,7 +12799,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1262,
+              "line": 1292,
               "kind": "Decided by",
               "tag": "ordered inputs",
               "date": "2026-10-22",
@@ -12823,7 +12807,7 @@
             },
             {
               "document": "did_v2_tenets.md",
-              "line": 1264,
+              "line": 1294,
               "kind": "Decided by",
               "tag": "tenet stale names",
               "date": "2026-10-22",
@@ -12911,7 +12895,7 @@
             },
             {
               "document": "did_v2_time_reference_model_plan.md",
-              "line": 735,
+              "line": 740,
               "kind": "TEAM-SIGN-OFF",
               "tag": "time_reference uniqueness rule",
               "date": "2026-09-30",
@@ -12919,7 +12903,7 @@
             },
             {
               "document": "did_v2_time_reference_model_plan.md",
-              "line": 762,
+              "line": 767,
               "kind": "TEAM-SIGN-OFF",
               "tag": "epoch and session wall-clock time",
               "date": "2026-10-01",
@@ -12927,7 +12911,7 @@
             },
             {
               "document": "did_v2_time_reference_model_plan.md",
-              "line": 797,
+              "line": 802,
               "kind": "TEAM-SIGN-OFF",
               "tag": "time_reference end",
               "date": "2026-10-02",
@@ -12935,7 +12919,7 @@
             },
             {
               "document": "did_v2_time_reference_model_plan.md",
-              "line": 840,
+              "line": 845,
               "kind": "TEAM-SIGN-OFF",
               "tag": "time_reference tolerance",
               "date": "2026-10-02",
@@ -12943,7 +12927,7 @@
             },
             {
               "document": "did_v2_time_reference_model_plan.md",
-              "line": 861,
+              "line": 866,
               "kind": "TEAM-SIGN-OFF",
               "tag": "time_reference tolerance amendment 1",
               "date": "2026-10-02",
