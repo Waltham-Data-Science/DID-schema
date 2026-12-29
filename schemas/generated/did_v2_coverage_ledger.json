@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1606,
+          "accepted_lines": 1607,
           "accepted_lines_by_kind": {
-            "Decided by": 1486,
+            "Decided by": 1487,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11484,6 +11484,14 @@
               "tag": "Haley's summaries are aggregates",
               "date": "2026-12-29",
               "anchor": "Decided by Jess Haley, 2026-12-29 [Haley's summaries are"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3643,
+              "kind": "Decided by",
+              "tag": "a confidence interval is two entries",
+              "date": "2026-12-29",
+              "anchor": "Decided by Jess Haley, 2026-12-29 [a confidence interval is"
             },
             {
               "document": "did_v2_image_model_plan.md",
