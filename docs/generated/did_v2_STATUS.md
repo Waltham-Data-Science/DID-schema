@@ -365,7 +365,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1602 decision line(s) accepted, 2 rejected; 77 cited by a class, 1525 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1603 decision line(s) accepted, 2 rejected; 77 cited by a class, 1526 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1700,6 +1700,7 @@ field). If one decides a class's disposition, that class should cite it.
 - enum values are terms. "Decided by Jess Haley, 2026-12-28 [enum values are terms]" (did_v2_go_forward_class_audit.md:3629).
 - contrast is a fraction. "Decided by Jess Haley, 2026-12-28 [contrast is a fraction]" (did_v2_go_forward_class_audit.md:3631).
 - both ends of a clock alignment pinned. "Decided by Jess Haley, 2026-12-28 [both ends of a clock" (did_v2_go_forward_class_audit.md:3633).
+- a relation's time names its frame. "Decided by Jess Haley, 2026-12-29 [a relation's time names" (did_v2_go_forward_class_audit.md:3635).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
