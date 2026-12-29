@@ -56,9 +56,14 @@ sentences above no longer describe it:*
 - **Kind.** An entity's **coarse kind** is `entity.type`, a bound, required field (the 19
   types of `entity_type_bindings`: organism, culture, tissue, cell, group, device,
   material, session, dataset, …). Its **finer kind** (a species, a cell type, a plate kind,
-  a bacterial patch) is one `term` assertion (Sample Type for samples and materials,
-  species for organisms, and the like): never a new class, never a free-text field.
-- **Edges.** An entity's own edges are the optional `time_reference_id` (when it existed).
+  a bacterial patch) is one `term` assertion (`material type` for materials, the
+  `subject_statement_bindings` variable, species for organisms, and the like; corrected by
+  [stale text batch of 2026-12-27]): never a new class, never a free-text field.
+- **Edges.** An entity has no edges of its own (`depends_on: []`): its optional
+  `time_reference_id` went with [times are linked from the time, not the epoch] (an epoch's
+  times are found by their `frame_id`, Jess Haley 2026-12-02) and [a preparation day is a
+  preparation manipulation] (a thing's preparation day is a manipulation with its own time,
+  Jess Haley 2026-12-03), `did_v2_go_forward_class_audit.md`; corrected by [stale text batch of 2026-12-27].
   It stores no session: which sessions it belongs to is stated, never stored as a field
   (T21). (From 2026-10-20 until the flat layout, every document carried a required
   `session_id` inherited from the root class, then named `base`; [session membership is
@@ -80,7 +85,9 @@ assertion has no act/series (rule `assertion_no_time_dimension`: no time dimensi
 inline or by `method_id` to a standalone `method` document -- decided 2026-10-21 and
 signed, `did_v2_method_plan.md` TEAM-SIGN-OFF [method]; `method` was a bare term beside a separate
 `method_parameters` list until then; since 2026-10-22 an inline block beside `method_id`
-may add settings only this run had, Jess Haley [method shared plus own]), an optional `instrument_id` and
+may add settings only this run had, Jess Haley [method shared plus own]), an optional `instrument_id` (declared on
+observation and manipulation, not on calculation: [no rig edges on calculations], Jess Haley
+2026-12-11; corrected by [stale text batch of 2026-12-27]) and
 `software_id`, and requires a `time_reference`. Its per-reading positions are the value's
 `dimensions` and the `covariates` along them, declared on `data` (#73 item 65; the
 `sample_time` block retired under the signed data_body model, 2026-08-14, built #73 item 21;
@@ -207,35 +214,37 @@ Endpoints are typed `depends_on`, so referential integrity and reverse lookup ar
 automatic. Containment and provenance live on this ancestry spine. (SPEC §2)
 
 ### T5 — Path S: a structure earns subjecthood only when it is a thing-in-itself.
-A structure a value is **attributed to** becomes its own subject + `part_of` (the
+A structure a value is **attributed to** becomes its own subject + `part of` (`part_of`; the
 interaction's subject is the part); a structure merely **located** stays a
 `term_observation` value (a spatial-relation `variable` + an atlas term). A brain region
 is normally an *address* (a value), not a subject. (SPEC §4)
 
 *Amended 2026-10-20 (from the Haley tenet audit, T-2; Jess Haley agreed; signed
-by her 2026-10-21). `part_of` was the only relation this tenet named, and that is how the Haley import
-first made a bacterial patch `part_of` its plate (#52) before finding it must be
-`contained_in` it (#107).* **Pick the relation by what the child is:**
+by her 2026-10-21). `part of` was the only relation this tenet named, and that is how the Haley import
+first made a bacterial patch `part of` its plate (#52) before finding it must be
+`located in` it (#107).* *(Relations here and in T9, T17 and T18 are named by their stored
+label, the binding registry's `handle` in parentheses at first use; corrected by
+[stale text batch of 2026-12-27].)* **Pick the relation by what the child is:**
 - a **portion of the parent's own material** (a slice of a brain, a punch of a culture)
-  → `part_of`;
+  → `part of` (`part_of`);
 - a **separate thing located in or on it** for a while (a patch on a plate, a worm on a
-  patch, a plate in an incubator) → `contained_in`, timed;
+  patch, a plate in an incubator) → `located in` (`contained_in`), timed;
 - **one of a group** (a worm of a cohort, a neuron of an ensemble) → `member_of`;
 - a **record filed under a record** (a session under a study, a study under a dataset)
-  → `included_in`.
+  → `isPartOf` (`included_in`).
 
 **Then read the relation's `passes`** (T17): every assertion that would reach the child
 must be true of it, or the relation is wrong.
 
 ### T6 — Storage is orthogonal to meaning; there are exactly two data bodies.
 A value is inline (in `value`), shared (the statement's `value_id` points at a standalone
-data-type document), or in bodies (the boolean `data_body` is true and data_body documents
-point up at it; `storage_mode` was deleted by #73 item 9). The same holds for a relation
+data-type document), or in bodies (the boolean `external` is true, `data_body` until [data_body flag is external],
+Jess Haley 2026-12-01, and data_body documents point up at it; `storage_mode` was deleted by #73 item 9). The same holds for a relation
 leaf (T3): `value_id` present ⇒ its inline value and descriptors are empty. The value's descriptors —
 `dimensions`, `covariates`, `data_type` — live on `value`, WITH THE VALUE, so a shared value
 states its own encoding once. `data_body` has **exactly two** members:
-`sampled_body` (raw bytes whose layout V_eta declares — `byte_order`, `datum_order`,
-`chunk`, `fill_value` — with `data_type` on the value it belongs to; `summary` dropped, #68;
+`sampled_body` (raw bytes whose layout V_eta declares — `byte_order`, `datum_order`
+(declared on `data`; corrected by [stale text batch of 2026-12-27]), `chunk`, `fill_value` — with `data_type` on the value it belongs to; `summary` dropped, #68;
 partial-read, value-searchable) and `opaque_body` (bytes laid out by their own `format`:
 TIFF, OME-Zarr, an archive; an opaque body must state its `format`, #73 audit 2 D6). One
 exemption, recorded (#73 audit 2 D13): `demo` keeps a file record outside the two bodies,
@@ -372,7 +381,7 @@ Entities of type `dataset`, `person`, `organization`, `funding`, `publication`, 
 and the physical entities (`subject` and `web_resource` until the 2026-10-08 entity merge;
 a URL is now an entity's `global_identifier`) carry a `global_identifier`, with full openMINDS field parity and a
 machine-readable crosswalk. Aggregation/authorship/funding are `directed_relation`s.
-A bought item is a **`product`** entity (vendor → `organization`, catalog number, lot):
+A bought item is a **`product`** entity (its vendor an `organization`, reached by `has_supplier` (`sold_by`); catalog number, lot):
 chemicals and ready-made formulations point at it now, and instruments, plasmids and
 strains are its expected later users (#73 item 59).
 
@@ -402,9 +411,10 @@ not come from a named v1 calculator are not bound by this amendment.
   read a `<value>_<direction>` name as that pair; the grammar governs the names written
   in prose and the eight named calculators, each the name of a calculator's one typed
   output (T3, AMENDED 2026-12-11, [one real class per calculator]).* **Composite** = the bare
-  `<value>`. **time_reference** = `absolute_time_reference` / `relative_time_reference`
-  (the `<origin>_<mode>_reference` family collapsed to these two, #65; the leaves say
-  "time", #73).
+  `<value>`. **time_reference** = one `time_reference` class
+  (the `<origin>_<mode>_reference` family collapsed to `absolute_time_reference` /
+  `relative_time_reference`, #65, and those two to one, [one time reference class], Jess Haley
+  2026-11-30; the leaves say "time", #73; corrected by [stale text batch of 2026-12-27]).
 - The name encodes **only the data type and the stance**. It must **never** encode:
   cardinality (`scalar_`, `_series`), storage/format (`_data`, `_file`, `_zarr`), a
   device/method subtype (`_ndr`, `_mfdaq`, `_image`), or an instrument. Those are a
@@ -426,7 +436,8 @@ is any of:
 2. **A controlled term** → `term_*` + a **binding** to a value_set. Never a class per
    vocabulary entry. **A term is anything with a namespace and an id** (`CL:0000617`,
    `ENSEMBL:ENSMODG00000020019`); when none exists, mint one. **A value meaningful only
-   LOCALLY is a `label`** — a term without a node (`label.value = {name}`): a source
+   LOCALLY is a `label`** — a term without a node (the cell `label.label`, its text alone; `label.value = {name}` in this text until
+   [stale text batch of 2026-12-27], and `label.name` until [three renames finished], Jess Haley 2026-12-28): a source
    cell identifier, a cluster number, a run's condition name (team, 2026-09-24). The
    test: shared or compared across datasets → a term; confined to one source or run →
    a label. So a cluster can never pass as a cell type: one is a label, the other a term.
@@ -543,11 +554,14 @@ declared in the schema.** This is T8's *"hard-validated, not advisory"* applied 
 down: T8 governs the vocabulary a value may take, T14 governs the value's own shape.
 
 - **One payload slot.** Every `value` composite exposes its payload at exactly one
-  field: **`value`**. This is what makes T3's `direction × value` factoring mechanical
-  — `voltage.value` means the same thing in a `voltage` observation and a `voltage` calculation,
+  field: **the kind cell**, named for its value kind (`mass`, `ph`, `voltage`; the role field
+  `value` until [a quantity cell is named for its kind], Jess Haley 2026-12-02; corrected by
+  [stale text batch of 2026-12-27]). This is what makes T3's `direction × value` factoring mechanical
+  — `voltage.volts` means the same thing in a `voltage` observation and a `voltage` calculation,
   so one query spans both. Descriptors needed to *interpret* the payload (unit, dimensions) ride
   **inside** the cell, beside the value — never hoisted alongside it. *(A `voltage` cell
-  carries `source_unit` next to `source_value`; by the same rule an inline raster carries
+  carries `source_unit` next to `source_numeric` (`source_value` until [one shape for
+  measured numbers], Jess Haley 2026-11-17, `did_v2_numeric_shape_plan.md`); by the same rule an inline raster carries
   its `dimensions` and `covariates` next to its pixels. Exception, #73 item 15: the value's storage type is
   `data_type`, stated ONCE on the value (#73 item 60), and colour/channels are read off the channel
   dimension. There is no `image` class: a raster is a value of what its pixels measure, #73
@@ -565,7 +579,7 @@ down: T8 governs the vocabulary a value may take, T14 governs the value's own sh
 - **Canonical units are PRACTICAL SI**: the unit the field's practitioners actually use, not
   the strict SI base unit — `grams` (not kilograms), `liters`, `celsius`, `mmhg`, `degrees`
   (not radians), `percent_relative_humidity`. A source in any other unit is converted into the
-  canonical slot, and `source_value`/`source_unit` keep what was written. One quantity has one
+  canonical slot, and `source_numeric`/`source_unit` keep what was written. One quantity has one
   canonical slot, except where it has incommensurable forms (`concentration`: `molar`,
   `grams_per_liter`, …). *(Until 2026-10-03 this rule lived only in builder text and plan
   amendments: mass became grams on 2026-09-23 (#73), angles degrees in #73 review item 44,
@@ -575,10 +589,11 @@ slot's registered unit term, checked by `tools/check_term_registry.py` R11, and 
 entry's `unit` is a bound registered term (Jess Haley [units bound]).)*
 - **One value-cell pattern** (#73 audit 2 D10, jess 2026-09-29; `tolerance` added by CHANGE 7,
   signed 2026-10-02). Every value cell is
-  `{<canonical slot>, source_value, source_unit, approximate, tolerance}`, all but the
-  canonical slot optional. A cell drops `source_value`/`source_unit` only when no conversion to
-  the canonical slot exists (a count). A cell whose value can be stated at a coarser
-  granularity than it is stored adds a declared `precision` (a date) — precision is
+  `{<canonical slot>, source_numeric, source_unit, approximate, tolerance}`, all but the
+  canonical slot optional (a date's raw text is `source_text`, [three renames finished]). A cell drops `source_numeric`/`source_unit` only when no conversion to
+  the canonical slot exists (a count). A date is written at the precision the source had,
+  so its text carries its granularity (a declared `precision` field until [the date leaf
+  becomes datetime], Jess Haley 2026-12-03, dropped it) — precision is
   granularity, `approximate` is certainty, and a date carries both. *`precision` belongs to
   calendar dates only (2026-10-20, the Haley tenet audit's T-7; Jess Haley agreed;
   signed by her 2026-10-21): an instant or a quantity written at a coarser granularity (a time to the
@@ -587,7 +602,8 @@ entry's `unit` is a bound registered term (Jess Haley [units bound]).)*
   [value − minus, value + plus]; asymmetric where the uncertainty is one-sided; a bound, not
   a statistic; absent means none stated, `{0, 0}` means exact as given. Every dimensioned cell
   carries it, as do count, score and date cells (CHANGE 7 amendment 1); covariates and
-  conditions do not. A measured spread (a standard deviation) is another statistic, so it is
+  conditions carry it too, on a numeric entry ("do not" until [one shape for measured
+  numbers], `did_v2_numeric_shape_plan.md` section 6; corrected by [stale text batch of 2026-12-27]). A measured spread (a standard deviation) is another statistic, so it is
   its own field (next bullet), never a tolerance.
 - **Another reading is a position; another statistic is a field** (#73 audit 2 D3, refining
   item 15). A further reading of the same quantity (another trial, another stimulus level) is
@@ -606,8 +622,9 @@ entry's `unit` is a bound registered term (Jess Haley [units bound]).)*
   encounter is one [encounter x encounter period] statement; its median speed before the
   first encounter has no encounter dimension, so it stays its own.)*
 - **A covariate lists its positions, or takes them from ONE document** (2026-10-05). A
-  covariate states its positions itself (`origin` + `spacing`, `quantity`, `count`, `term`,
-  `text`, `logical` or `matrix`), or takes them from another `value` document through the
+  covariate states its positions itself (`origin` + `spacing`, `numeric`, `count`, `term`,
+  `text` or `logical`; `numeric` replaced `quantity` and `matrix`, [one shape for measured
+  numbers]), or takes them from another `value` document through the
   **`key_id`** edge, chosen by the covariate's `key` (`document` until 2026-11-01,
   [covariate key]): position *k* is entry *k* of that
   document's value, which names it.
@@ -674,7 +691,7 @@ outside the code (the Haley import's spec `corrections`): what, where, the value
 (`was`), the value used and why. It is **applied only while the source still reads `was`**
 (a source fixed upstream is not corrected twice) and **reported** by the run, and the
 document carries it in `notes` in one form: "Corrected from <was>: <reason> (correction
-<key>)". **`source_value` is not the place**: it is the source's own representation of the
+<key>)". **`source_numeric` is not the place**: it is the source's own representation of the
 value USED (its unit, its spelling), so putting the rejected value there would make one slot
 mean both "the same quantity, as written" and "a different value, refused". **When the
 evidence allows two readings, store the one that claims less** (fewer entities, wider
@@ -746,7 +763,7 @@ you tell what it points at from the name plus its class alone?
 **A clock alignment is a relation with four named edges** (Jess Haley, 2026-10-22 [rules and
 clock_alignment tenet]). `clock_alignment` is a relation leaf (T3: `relation` + `polynomial`)
 whose ends are not `child_id` / `parent_id` or `entity_id`: `input_id` (the timeline it maps
-from) and `output_id` (the timeline it maps to), both `relative_time_reference`s, named apart
+from) and `output_id` (the timeline it maps to), both `time_reference`s since [clock alignment maps two times] (Jess Haley 2026-12-02), named apart
 because the mapping is directed; `clock_alignment_configuration_id` (the rule that produced
 it); and `clock_alignment_policy_id` (the policy it belongs to). Its `relation` is bound to
 the `clock_alignment` rows of the binding registry and passes nothing (T17).
@@ -757,7 +774,11 @@ and settings, become statements about the rig `device` entities, and `clock_alig
 `clock_alignment` keeps `input_id` and `output_id` and loses the two edges that named the
 rule and the policy. `clock_alignment` stays the fact of an alignment. The exact mapping is
 brought to the team before it is built; until then the classes and both edges are still in
-the schema. The four-edge text above is kept as the 2026-10-22 record.)*
+the schema. The four-edge text above is kept as the 2026-10-22 record. Built since: neither class is in
+the schema, and `clock_alignment` has three edges, `input_id`, `output_id` and
+`device_alignment_id` (the "temporally aligned with" relation between the two devices, which
+replaces the rule and policy edges: [clock alignment edge names], Jess Haley 2026-12-11);
+noted by [stale text batch of 2026-12-27].)*
 
 **The vocabulary** (every V_eta edge on a persist or V_eta-designed class; v1 tombstones
 excluded). 14 names were unchanged by T15: `subject_id`, `software_id`, `epoch_id`,
@@ -914,22 +935,24 @@ until then the paths were named here and hard-coded in the reader, and one of th
 | `passes` | what reaches | how it reads | rows today |
 |---|---|---|---|
 | `distributive` | a statement marked `distributive` (and a `distributive` relation) on a group | **true of each member**: the cohort's strain is each worm's strain | `member_of` |
-| `assertions` | an **assertion** about the parent | **true of the child**: an animal's assertions hold of its slices. Interactions do not pass: a reading of the whole is not a reading of each part | `part_of`, `sample_of` (aliquots and passages included since 2026-10-22, [vocabulary nodes] K5), `instance_of` |
-| `context` | an **interaction** (observation, manipulation, calculation) on the container whose time overlaps the stay | **context, never fact**: the plate's 22 °C, its videos, its incubator period are what the worm was *in*, not properties *of* the worm | `contained_in` |
-| `nothing` | nothing | the relation is a fact about the two, not a channel | every other row, among them `included_in` |
+| `assertions` | an **assertion** about the parent | **true of the child**: an animal's assertions hold of its slices. Interactions do not pass: a reading of the whole is not a reading of each part | `part of` (`part_of`), `derives from part of` (`sample_of`) (aliquots and passages included since 2026-10-22, [vocabulary nodes] K5), `instance_of` |
+| `context` | an **interaction** (observation, manipulation, calculation) on the container whose time overlaps the stay | **context, never fact**: the plate's 22 °C, its videos, its incubator period are what the worm was *in*, not properties *of* the worm | `located in` (`contained_in`) |
+| `nothing` | nothing | the relation is a fact about the two, not a channel | every other row, among them `isPartOf` (`included_in`) |
 
-**`part_of` is physical; records use `included_in`.** `part_of` relates a portion of a
-physical thing to the thing (organism, culture, tissue, cell, group, device, material).
-A session or a study is filed under a study or a dataset by `included_in`
+**`part of` is physical, or a program's component; records use `isPartOf`.** `part of`
+relates a portion of a physical thing to the thing (organism, culture, tissue, cell, group,
+device, material), or a software component to its program ([software components are named
+as their repo calls them], Jess Haley 2026-12-11; corrected by [stale text batch of 2026-12-27]).
+A session or a study is filed under a study or a dataset by `isPartOf`
 (`schema:isPartOf`), which passes nothing: a study does not take its dataset's short name,
-version or licence. (The study plan of 2026-09-30 had widened `part_of` to records, so
+version or licence. (The study plan of 2026-09-30 had widened `part of` to records, so
 every study and session read the dataset's assertions as its own.)
 **Choosing a relation is choosing what passes along it**: check that every assertion that
 would reach the child is true of it, or pick another relation.
 
 **An assertion about a container stays on the container** (2026-10-20, the
 Haley tenet audit's T-3; Jess Haley agreed; signed by her 2026-10-21). A plate excluded from analysis
-(`inclusion in analysis` = false) does not make its worms excluded: `contained_in` passes
+(`inclusion in analysis` = false) does not make its worms excluded: `located in` passes
 interactions as context, never assertions, and stating the exclusion again on each worm,
 track or encounter would state one fact many times. An analysis that drops whatever was on
 an excluded plate asks the containers, and a reader offers that as one call rather than a
@@ -937,7 +960,7 @@ hand-written walk.
 
 Containment carries context, so a reader keeps it apart:
 - **Only while contained.** A container's interaction reaches its contents only when its time
-  overlaps the `contained_in` relation's time. An assertion has no time and never passes.
+  overlaps the `located in` relation's time. An assertion has no time and never passes.
 - **Undecidable means excluded.** A stay or a statement whose overlap cannot be decided (no
   time, an anchor that does not resolve, a stay with no end) does not pass, and is counted;
   it is never assumed open-ended.
@@ -962,17 +985,17 @@ genotype is each N2 worm's genotype. Its row passes `assertions`: interactions d
 own entity for something the dataset already records, its own N2 strain, its own record of a
 person, its own record of the microscope.)*
 
-Two entity documents are `same_as` (an `undirected_relation`, member types `entity`) only when
+Two entity documents are `sameAs` (`same_as`; an `undirected_relation`, member types `entity`) only when
 they describe the very same thing: the same strain, the same person, the same physical
 instrument, the same animal. Two different things that are alike are not the same thing, and
-are never `same_as`:
+are never `sameAs`:
 
 - **a second instance of a kind is its own entity, `instance_of` the kind** (T17's fourth
   path): a second microscope of one model is `instance_of` the same `product`; a second N2
   worm is `instance_of` the same strain. They share the kind through that relation and need
   nothing between them;
 - **two records of the KIND itself are the duplicate**: two N2 strain entities are one strain,
-  so they are `same_as`.
+  so they are `sameAs`.
 
 **It is written only on evidence that names the thing itself**, and the identifier must sit
 on the entity it identifies:
@@ -986,19 +1009,19 @@ on the entity it identifies:
 Never on a shared kind (two devices of one model are two instruments until something names
 each one) and never on a shared name alone (two entities called "N2" with no identifier may be
 two stocks: they are listed for a person to confirm, and the confirmation writes the
-`same_as`). A model number recorded on a device would make every device of that model look
+`sameAs`). A model number recorded on a device would make every device of that model look
 like one, which is why it belongs on the `product`. **A device's serial number is an
 assertion** about the device, variable IAO:0000131 serial number, with a text value; its
-manufacturer is reached through `instance_of` the product and the product's `sold_by`
+manufacturer is reached through `instance_of` the product and the product's `has_supplier` (`sold_by`)
 (Jess Haley, 2026-10-22 [serial number]).
 
 **Stored in the dataset, and no id is deleted or rewritten to join them.** That two sessions'
 records are one thing is a fact about the dataset that holds both, so the relation lives in the
-dataset's database, beside the `included_in` relations that make a session a member; a linked
+dataset's database, beside the `isPartOf` relations that make a session a member; a linked
 session's folder is not written to. Both documents stay, with their ids, so every reference to
 either still resolves, and the join is undone by deleting the relation.
 
-**A reader treats a `same_as` group as one entity:** a search finding either record finds the
+**A reader treats a `sameAs` group as one entity:** a search finding either record finds the
 group's instances; what is asserted of either record holds of the group (and, through
 `instance_of`, of each instance). Where the records disagree on a value, the reader reports the
 disagreement and does not pick one. A physical merge (keep one record, repoint every edge at
@@ -1179,7 +1202,9 @@ fact places it there, and that fact is a document or a link the database already
   time overlaps it; with no time, to every session of its ends ([a relation's sessions]).
 - **Dataset-level things belong to no session** ([dataset-level documents have no session
   membership]). Only a closed list of kinds may be session-less (the dataset entity,
-  people, organizations, funding, publications, software and method documents;
+  people, organizations, funding, publications, software, protocols ([relations place by
+  link and by containment]), method documents and `migration` records ([migration record
+  restored]), both Jess Haley 2026-12-11; the last two added to this list by [stale text batch of 2026-12-27];
   `session_less_kinds` in the binding registry); any other v2 document with no session
   membership is an orphan, reported by the integrity check. A document used by several
   sessions is one document, in every session that uses it, and is never copied or moved.
@@ -1205,8 +1230,10 @@ the only answer is a field on the document itself, the membership is stored, not
 *(Decided by Jess Haley 2026-12-11, [tenets T21 and T22], `did_v2_go_forward_class_audit.md`.)*
 
 The database states facts; software chooses its own classes from them. A file's format is a
-format term, the program that reads it is a software entity (a real program with a version,
-shared across the dataset), and what a thing is is an entity type and a term. Which reader,
+format term, the program that reads it is chosen in code from that format (a rig has no
+relation to the software that reads its files: [PRED rigs settled] (2), Jess Haley
+2026-12-11; this text named a reading software entity until [stale text batch of 2026-12-27]), and what a
+thing is is an entity type and a term. Which reader,
 sync rule or object class to build from those facts is the software's choice, made in code,
 and is never written into a document for the software to `feval` back.
 
@@ -1217,9 +1244,9 @@ and is never written into a document for the software to `feval` back.
   repository names it at the version that ran, "part of" its program at that version.
 - **It generalises two redesigns.** [DAQ setup is statements about the rig] (2026-12-10)
   states a rig's acquisition setup (recording file pattern and format, stimulus-parameter
-  file pattern and format, probe-map pattern, the reading software) as facts about the
-  rig's `device` entity, and NDI chooses the reader class from the format and the reading
-  software; `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern`,
+  file pattern and format, probe-map pattern) as facts about the
+  rig's `device` entity, and NDI chooses the reader class from the format (the reading
+  software was in this list until [PRED rigs settled] (2)); `acquisition_configuration`, `acquisition_reader`, `epoch_file_pattern`,
   `epoch_parameter_reader` and their class-string software entities retire. [clock alignment
   setup is statements about the rigs] (2026-12-10) does the same for clock alignment:
   `clock_alignment_configuration` and `clock_alignment_policy` retire, and NDI chooses its

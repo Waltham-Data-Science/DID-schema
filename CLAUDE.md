@@ -427,14 +427,17 @@ the tenets, not from the class list. In one paragraph each:
 - **Method.** An interaction's method is one block, `{term, parameters}`,
   inline or by `method_id` to a standalone `method` document. (T2, T16;
   `did_v2_method_plan.md`.)
-- **Value.** A value is inline, or in data bodies (`data_body: true`, with
+- **Value.** A value is inline, or in data bodies (`external: true`, `data_body` until
+  [data_body flag is external], with
   `sampled_body` / `opaque_body` documents pointing up at it). There are
   exactly two body classes. Keys, conditions and method parameters share one
   entry shape. (T6, T14; `did_v2_data_body_model_plan.md`, including its
   amendments.)
 - **Relations.** Relations are documents. Each `relation_bindings` row declares
   what passes along it: `assertions`, `distributive`, `context` or `nothing`.
-  Records use `included_in`. Every document has a required `session_id` edge.
+  Records are filed by `isPartOf` (handle `included_in`). No document stores its
+  session: membership is stated, never a field (T21; [session membership is stated, not
+  stored], `did_v2_go_forward_class_audit.md`).
   (T4, T5, T17; `did_v2_relation_inheritance_plan.md`.)
 - **Groups.** A set referred to as a unit is one entity of type group, linked
   by `member_of`. Groups are standing, never minted per statement. Order lives
