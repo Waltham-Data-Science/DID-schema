@@ -683,7 +683,7 @@ def test_a_single_edge_keeps_its_own_must_be_non_empty(tree):
         e = next(x for x in d["depends_on"] if not x.get("multiple"))
         e["mustBeNonEmpty"] = not e.get("mustBeNonEmpty", False)
     _edit(_f(tree, "statement.json"), plant)
-    rc, out = _run(tree)
+    _rc, out = _run(tree)
     assert "R6 edge names (T15) and cardinality" in out, out
     assert "states mustBeNonEmpty" not in out, out
 
