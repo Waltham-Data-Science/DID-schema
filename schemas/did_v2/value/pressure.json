@@ -17,7 +17,7 @@
             "blank_value": [],
             "default_value": [
                 {
-                    "mmhg": 0.0,
+                    "millimeters_of_mercury": 0.0,
                     "source_unit": {
                         "node": "",
                         "name": ""
@@ -36,7 +36,7 @@
             "constraints": {},
             "fields": [
                 {
-                    "name": "mmhg",
+                    "name": "millimeters_of_mercury",
                     "type": "double",
                     "blank_value": 0.0,
                     "default_value": 0.0,
@@ -46,7 +46,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical pressure value -- the normalised, cross-document comparable number. Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical pressure value, in millimetres of mercury -- the normalised, cross-document comparable number. Named `mmhg` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -138,7 +138,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The bound on this value: the true value lies between the stated value less `minus` and the stated value plus `plus`, in the canonical unit (mmhg). Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
+                    "documentation": "The bound on this value: the true value lies between the stated value less `minus` and the stated value plus `plus`, in the canonical unit (millimetre of mercury). Asymmetric when the uncertainty is one-sided (a clock time written to the minute is minus 0 / plus 59 s). ABSENT means no tolerance is stated. A bound, not a standard deviation (CHANGE 7).",
                     "constraints": {},
                     "fields": [
                         {
@@ -151,7 +151,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "How far BELOW the stated value the true value may lie, in the canonical unit (mmhg) (for a time: how much EARLIER). Non-negative.",
+                            "documentation": "How far BELOW the stated value the true value may lie, in the canonical unit (millimetre of mercury) (for a time: how much EARLIER). Non-negative.",
                             "constraints": {
                                 "minimum": 0
                             }
@@ -166,7 +166,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "How far ABOVE the stated value the true value may lie, in the canonical unit (mmhg) (for a time: how much LATER). Non-negative.",
+                            "documentation": "How far ABOVE the stated value the true value may lie, in the canonical unit (millimetre of mercury) (for a time: how much LATER). Non-negative.",
                             "constraints": {
                                 "minimum": 0
                             }
@@ -255,7 +255,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "What the source reports alongside the value: its spread, its uncertainty or how many measurements it summarises (standard deviation, standard error of the mean, range, a confidence interval, sample size, ...). An open list, ABSENT when none is reported. Each entry is the shared entry shape: `variable` (the statistic's term), `numeric` (with `unit`, `source_numeric`, `source_unit`, `approximate` and `tolerance`) or `count`; its unit is its own, checked as a condition's is. A series value's entry holds one number per position. A test's result (a p-value) is not a statistic of one value: it is its own `calculation`, whose inputs are the statements compared and whose `statistics` hold the test statistic and the degrees of freedom. A tuning curve's `stddev` and `stderr` mean what entries here mean. (Decided by Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                    "documentation": "What the source reports alongside the value: its spread, its uncertainty or how many measurements it summarises (standard deviation, standard error of the mean, range, a confidence interval, sample size, ...). An open list, ABSENT when none is reported. Each entry is the shared entry shape: `variable` (the statistic's term), `numeric` (with `unit`, `source_numeric`, `source_unit`, `approximate` and `tolerance`) or `count`; its unit is its own, checked as a condition's is. A series value's entry holds one number per position. A test's result (a p-value) is not a statistic of one value: it is its own `calculation`, whose inputs are the statements compared and whose `statistics` hold the test statistic and the degrees of freedom. A tuning curve's `standard_deviation` and `standard_error` mean what entries here mean. (Decided by Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
                     "constraints": {},
                     "fields": [
                         {
@@ -518,7 +518,7 @@
     ],
     "canonical": [
         {
-            "field": "mmhg",
+            "field": "millimeters_of_mercury",
             "unit": {
                 "node": "om:millimetreOfMercury",
                 "name": "millimetre of mercury"

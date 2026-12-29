@@ -1476,7 +1476,7 @@
         },
         "pressure": {
             "type": "pressure",
-            "meaning": "The document's `pressure` value: the number in its canonical slot `mmhg`, with the source number and unit as written.",
+            "meaning": "The document's `pressure` value: the number in its canonical slot `millimeters_of_mercury`, with the source number and unit as written.",
             "status": "Decided: name ([a quantity cell is named for its kind]), meaning ([kind-cell meanings by template]), type ([kind-cell meanings by template])",
             "decided": {
                 "name": {
