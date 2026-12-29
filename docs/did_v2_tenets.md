@@ -277,6 +277,27 @@ Bodies point at their owner (`owner_id`) and
 the owner does not list them — adding a body never rewrites the statement — so that rule is
 checked in batch.
 
+**Entry shapes.** *(Added 2026-12-29, building D3 of Jess Haley's 2026-12-27
+[one consistency batch], did_v2_go_forward_class_audit.md: "the four entry shapes named in
+T6 and the field-name registry"; Waltham-Data-Science/did-schema#670.)* Conditions, method
+parameters, a value's statistics, covariates, fit quantities and kind cells are entries in
+four named shapes. `schemas/registry/did_v2_field_names.json` `entry_shapes` lists each
+shape's slots and the declarations it covers, and `tools/field_name_census.py` checks them
+(E6):
+- the **condition entry**: a `variable` and one value form (`numeric` with its units and
+  tolerance, `count`, `term`, `text` or `logical`); the shape of conditions, method
+  parameters and a value's `statistics`;
+- the **covariate entry**: a condition entry laid along dimensions (`along`, the
+  regular-grid slots, `key` / `index`, `cyclic`); the shape of `covariates`;
+- the **fit entry**: `variable`, `symbol`, the number and units, `power`, `statistics`; the
+  shape of a fit's coefficients, constraints and variables;
+- the **kind cell**: a value kind's canonical slot(s) with the source number and unit as
+  written, `approximate`, `tolerance`, and for a quantity `aggregate` and `statistics`.
+
+An entry's `term` is bound `keyed_by: variable`. That the entries are named shapes is
+decided; the shape names, their slot lists and the declarations each covers are Proposed
+(not decided), as the registry records.
+
 *Amended 2026-10-22 (data_body plan AMENDMENT 6; Jess Haley, [tenets follow covariates]):*
 `keys` became `dimensions` + `covariates` (the NetCDF/CF model), `complete` was deleted
 (sparse data is one `row` dimension with covariates), and `item.value.offset` /
