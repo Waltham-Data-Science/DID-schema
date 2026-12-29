@@ -18826,6 +18826,48 @@
       "factor": false,
       "equivalent": [],
       "synonyms": []
+    },
+    {
+      "name": "absolute value",
+      "node": "STATO:0000668",
+      "definition": "A statistic that represents the distance of a value from zero.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md ([one consistency batch] D9): the term of `response_transform` \"absolute value\". Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/stato/terms?obo_id=STATO:0000668 (checked 2026-12-28: label \"absolute value\", definition as STATO gives it). did-schema #670.",
+      "first_used_in": "no dataset yet: the `response_transform` of the tuning calculators (the field becomes a term once DID-matlab and NDI-matlab write and read it, VH-Lab/DID-matlab#750; build pending)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "compass angle convention",
+      "node": "EMPTY:0000606",
+      "definition": "A convention for stating a direction in a plane as an angle, in which the zero angle points up and angles increase clockwise.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md ([one consistency batch] D9): `tuning_curve.angle_convention` \"compass\". Drafted in empty-ontology PR #78 (claude/angle-conventions, not merged at registration); the parent is not named by the decision (none given). did-schema #670.",
+      "first_used_in": "no dataset yet: `tuning_curve.angle_convention` (the field becomes a term once DID-matlab and NDI-matlab write and read it, VH-Lab/DID-matlab#750; build pending)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "cartesian angle convention",
+      "node": "EMPTY:0000607",
+      "definition": "A convention for stating a direction in a plane as an angle, in which the zero angle points right and angles increase counterclockwise.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md ([one consistency batch] D9): `tuning_curve.angle_convention` \"cartesian\". Drafted in empty-ontology PR #78 (claude/angle-conventions, not merged at registration); the parent is not named by the decision (none given). did-schema #670.",
+      "first_used_in": "no dataset yet: `tuning_curve.angle_convention` (the field becomes a term once DID-matlab and NDI-matlab write and read it, VH-Lab/DID-matlab#750; build pending)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": false,
+      "factor": false,
+      "equivalent": [],
+      "synonyms": []
     }
   ]
 }

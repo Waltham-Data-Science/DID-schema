@@ -315,7 +315,10 @@
             },
             "meaning": "What comes out: the timeline (or rig) a clock alignment or its rule maps onto.",
             "status": "Proposed (not decided)",
-            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02); see `input_id`. Built in did-schema #306 step 2 (with [old time classes retire as the new value lands])."
+            "note": "Recorded elsewhere, not this row's status: [clock alignment maps two times] (2026-12-02); see `input_id`. Built in did-schema #306 step 2 (with [old time classes retire as the new value lands]).",
+            "version_link": {
+                "clock_alignment": "pinned"
+            }
         },
         "owner_id": {
             "classes": [

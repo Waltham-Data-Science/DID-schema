@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1598,
+          "accepted_lines": 1602,
           "accepted_lines_by_kind": {
-            "Decided by": 1478,
+            "Decided by": 1482,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11420,6 +11420,38 @@
               "tag": "an unstated byte order is a gap",
               "date": "2026-12-28",
               "anchor": "Decided by Jess Haley, 2026-12-28 [an unstated byte order"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3627,
+              "kind": "Decided by",
+              "tag": "abbreviations spelled out",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [abbreviations spelled"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3629,
+              "kind": "Decided by",
+              "tag": "enum values are terms",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [enum values are terms]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3631,
+              "kind": "Decided by",
+              "tag": "contrast is a fraction",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [contrast is a fraction]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3633,
+              "kind": "Decided by",
+              "tag": "both ends of a clock alignment pinned",
+              "date": "2026-12-28",
+              "anchor": "Decided by Jess Haley, 2026-12-28 [both ends of a clock"
             },
             {
               "document": "did_v2_image_model_plan.md",
