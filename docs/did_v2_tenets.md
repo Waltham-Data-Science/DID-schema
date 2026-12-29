@@ -606,12 +606,21 @@ entry's `unit` is a bound registered term (Jess Haley [units bound]).)*
   carries it, as do count, score and date cells (CHANGE 7 amendment 1); covariates and
   conditions carry it too, on a numeric entry ("do not" until [one shape for measured
   numbers], `did_v2_numeric_shape_plan.md` section 6; corrected by [stale text batch of 2026-12-27]). A measured spread (a standard deviation) is another statistic, so it is
-  its own field (next bullet), never a tolerance.
-- **Another reading is a position; another statistic is a field** (#73 audit 2 D3, refining
-  item 15). A further reading of the same quantity (another trial, another stimulus level) is
-  a position along a dimension; a different statistic of it (`mean`, `stddev`, `stderr`, the
-  per-trial `individual` values, a control's) is its own named field, sized by the same
-  dimensions, never a covariate.
+  an entry of the value's `statistics` (next bullet), never a tolerance.
+- **Another reading is a position; another statistic is an entry of the value's `statistics`**
+  (#73 audit 2 D3, refining item 15; amended by [a value carries its statistics], Jess Haley
+  2026-12-27, `did_v2_go_forward_class_audit.md`: "another statistic is a field" until then).
+  A further reading of the same quantity (another trial, another stimulus level) is a position
+  along a dimension, never a covariate. What a value is when it summarises several measurements
+  (a mean, a median, a maximum) is its `aggregate` term, part of the statement's key; absent, it
+  is a single measurement. A statistic reported alongside it (a standard deviation, a standard
+  error, a range, a sample size) is an entry of the value's `statistics`, in the shared entry
+  shape with its own unit, one number per position of the value. A confidence interval is two
+  entries, lower and upper confidence limit, with no pair entry ([a confidence interval is two
+  entries], Jess Haley 2026-12-29). A test's result (a p-value) is not a statistic of one value
+  but its own `calculation`. *Tuning curves aside:* a `tuning_curve` keeps its named `mean`,
+  `standard_deviation`, `standard_error`, per-trial `individual` and control fields, sized by
+  the same dimensions; they mean what `aggregate` and `statistics` entries mean.
 - **Readings that differ only by a label are one statement** (Jess, 2026-10-19). Values
   with the same subject, variable, method, method parameters, inputs, conditions, dimensions
   and covariates, differing only in one categorical fact (which body part, channel, sensor,
