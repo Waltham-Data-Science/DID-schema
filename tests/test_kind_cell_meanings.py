@@ -30,6 +30,11 @@ PLACEHOLDER = "The value cell of a document whose value kind is"
 COUNT_TAG = "count cell meaning"
 COUNT_MEANING = ("The document's `count` value: a whole number of things, in "
                  "`count`, with whether it is approximate and its tolerance.")
+# A slot renamed by a later decision: the table's text stays as decided, and the
+# registry row follows the later decision. Decided by Jess Haley, 2026-12-28
+# [abbreviations spelled out] (did_v2_go_forward_class_audit.md): `mmhg` becomes
+# `millimeters_of_mercury`.
+LATER_RENAMES = {"pressure": [("`mmhg`", "`millimeters_of_mercury`")]}
 ROW = re.compile(r"^\| (\d+) \| `([a-z_]+)` \| `([a-z_]+)` \| ([AB]) \| (.+) \|$")
 
 
@@ -99,7 +104,11 @@ def test_registry_rows_match_the_table():
         assert row["type"] == r["type"], k
         dec = row.get("decided") or {}
         if (dec.get("meaning") or {}).get("tag") == TAG:
-            assert row["meaning"] == r["meaning"], k
+            want = r["meaning"]
+            for old, new in LATER_RENAMES.get(k, []):
+                assert old in want, (k, old)
+                want = want.replace(old, new)
+            assert row["meaning"] == want, k
             assert (dec.get("type") or {}).get("tag") == TAG, k
             assert any(f"[{TAG}]" in line for line in row["decision"]), k
             built.append(k)

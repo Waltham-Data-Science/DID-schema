@@ -36,7 +36,7 @@ CANONICAL_UNITS = {
     "current": [("amperes", "ampere", "om:ampere")],
     "frequency": [("hertz", "hertz", "om:hertz")],
     "temperature": [("celsius", "degree Celsius", "om:degreeCelsius")],
-    "pressure": [("mmhg", "millimetre of mercury", "om:millimetreOfMercury")],
+    "pressure": [("millimeters_of_mercury", "millimetre of mercury", "om:millimetreOfMercury")],
     # concentration has no single canonical: each slot is filled when the source
     # unit is computable into it. Ratio slots are named by unit (Jess Haley
     # 2026-10-22 [ratio slots named by unit]).
