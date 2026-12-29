@@ -761,7 +761,7 @@
             "fields": [
                 "time_reference"
             ],
-            "statement": "An interaction has a time: a `time_reference_id` or an inline `time_reference`; without one it belongs to no session (Jess Haley 2026-12-02 [an interaction has a time]). The time names its frame (`frame_id`), except a bare calendar date, which belongs to its entity's sessions (Jess Haley 2026-12-10 [an interaction's time is shared or inline, and names its frame])."
+            "statement": "An interaction has a time: a `time_reference_id` or an inline `time_reference`; without one it belongs to no session (Jess Haley 2026-12-02 [an interaction has a time]). The time names its frame (`frame_id`), except a bare calendar date, which belongs to its entity's sessions (Jess Haley 2026-12-10 [an interaction's time is shared or inline, and names its frame]): an inline time with no `frame_id` is refused unless its reading is a date, every end it gives a `datetime` (Jess Haley 2026-12-27 [every time names its frame]); a shared time names its frame on its own `time_reference` document."
         },
         {
             "name": "absolute_reading_no_origin",

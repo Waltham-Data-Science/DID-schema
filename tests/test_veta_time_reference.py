@@ -241,7 +241,34 @@ def test_the_time_edges_and_rules():
     assert edges["clock_owner_id"]["must_refer_to_document_class"] == "entity"
     assert [r["name"] for r in root["rules"]] == [
         "absolute_reading_no_origin", "relative_reading_owner", "reading_one_epoch_frame",
-        "reading_end_not_before_start", "origin_acyclic", "origin_relation_with_frame_or_origin"]
+        "reading_end_not_before_start", "origin_acyclic", "origin_relation_with_frame_or_origin",
+        "time_names_frame_unless_date"]
+
+
+def test_a_time_names_its_frame_unless_it_is_a_date():
+    """[every time names its frame] (Jess Haley, 2026-12-27) and [a relation's
+    time names its frame] (Jess Haley, 2026-12-29): the shared time and a
+    directed relation's inline time declare `time_names_frame_unless_date`
+    (DID-matlab checkRules checks it first); an interaction's inline time is
+    checked under `interaction_has_time`, whose statement says so.
+    DENOMINATOR: 2 classes declaring the rule, 1 interaction statement."""
+    carriers = {"time_reference": ["value.start", "value.end"],
+                "directed_relation": ["time_reference"]}
+    n = 0
+    for cls, fields in carriers.items():
+        n += 1
+        rules = {r["name"]: r for r in BUILT[cls][1].get("rules", [])}
+        assert "time_names_frame_unless_date" in rules, cls
+        rule = rules["time_names_frame_unless_date"]
+        assert rule["fields"] == fields, cls
+        assert "[every time names its frame]" in rule["statement"], cls
+        assert "`datetime`" in rule["statement"], cls
+    assert n == 2
+    assert "[a relation's time names its frame]" in \
+        {r["name"]: r for r in BUILT["directed_relation"][1]["rules"]}[
+            "time_names_frame_unless_date"]["statement"]
+    has_time = {r["name"]: r for r in BUILT["interaction"][1]["rules"]}["interaction_has_time"]
+    assert "[every time names its frame]" in has_time["statement"]
 
 
 def test_every_time_states_its_relation_to_its_origin():
@@ -354,8 +381,10 @@ def test_a_directed_relation_declares_the_interaction_inline_time():
     drift. Optional. The interaction's time rules are declared on the
     relation (did-schema#652 step 4, after DID-matlab confirmed them on a
     relation), all but interaction_has_time (a relation may be timeless)
-    and method_shared_and_own (not a time rule).
-    DENOMINATOR: 1 field and 3 edges on each of 2 classes; 8 rules."""
+    and method_shared_and_own (not a time rule); plus
+    time_names_frame_unless_date ([a relation's time names its frame]), which
+    passes a relation with no time. assertion_no_time is not declared.
+    DENOMINATOR: 1 field and 3 edges on each of 2 classes; 9 rules."""
     _t, it = BUILT["interaction"]
     _t, dr = BUILT["directed_relation"]
     a, b = dict(_field(it, "time_reference")), dict(_field(dr, "time_reference"))
@@ -375,9 +404,13 @@ def test_a_directed_relation_declares_the_interaction_inline_time():
     want = ["time_shared_or_inline", "absolute_reading_no_origin", "relative_reading_owner",
             "reading_one_epoch_frame", "reading_end_not_before_start", "origin_acyclic",
             "origin_relation_with_frame_or_origin", "clock_owner_with_inline_time"]
-    assert [r["name"] for r in dr["rules"]] == want
+    names = [r["name"] for r in dr["rules"]]
+    assert names == want + ["time_names_frame_unless_date"], names
+    assert "interaction_has_time" not in names and "assertion_no_time" not in names, names
     it_rules = {r["name"]: r for r in it["rules"]}
     for r in dr["rules"]:
+        if r["name"] == "time_names_frame_unless_date":
+            continue
         assert r["name"] in it_rules, r["name"]
         assert r["fields"] == it_rules[r["name"]]["fields"], r["name"]
     assert set(it_rules) - set(want) == {"method_shared_and_own", "interaction_has_time"}

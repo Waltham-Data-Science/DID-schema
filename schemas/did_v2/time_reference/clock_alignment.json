@@ -23,9 +23,10 @@
         {
             "name": "output_id",
             "mustBeNonEmpty": true,
-            "documentation": "The timeline this alignment maps TO. WIDENED 2026-12-02 (Jess Haley, [clock alignment maps two times]): the timeline is a `time_reference`, whose origin and owner say which clock it is; no new edges.",
+            "documentation": "The timeline this alignment maps TO. WIDENED 2026-12-02 (Jess Haley, [clock alignment maps two times]): the timeline is a `time_reference`, whose origin and owner say which clock it is; no new edges. Pinned like `input_id`, so an alignment names the exact versions on both sides ([both ends of a clock alignment pinned], Jess Haley, 2026-12-28, did_v2_go_forward_class_audit.md).",
             "must_refer_to_document_class": "time_reference",
-            "multiple": false
+            "multiple": false,
+            "version_link": "pinned"
         },
         {
             "name": "device_alignment_id",

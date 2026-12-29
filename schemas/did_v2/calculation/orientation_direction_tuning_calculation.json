@@ -225,20 +225,63 @@
                         },
                         {
                             "name": "response_transform",
-                            "type": "char",
-                            "blank_value": "",
-                            "default_value": "",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "OPTIONAL: a transform applied to the responses before these values were read off the curve, when it is not the curve as stated ('absolute value': read from |response|, v1 `abs.fitless`). Empty: read from the responses as stated (Jess Haley 2026-10-30 [interpolated values are a list]).",
+                            "documentation": "OPTIONAL: a transform applied to the responses before these values were read off the curve, when it is not the curve as stated (absolute value, STATO:0000668: read from |response|, v1 `abs.fitless`). Blank: read from the responses as stated (Jess Haley 2026-10-30 [interpolated values are a list]). A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28 (Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md).",
                             "constraints": {
-                                "enum": [
-                                    "absolute value"
-                                ]
-                            }
+                                "binding": {
+                                    "root": "did_response_transform",
+                                    "expansion": "value_set",
+                                    "values": [
+                                        {
+                                            "node": "STATO:0000668",
+                                            "name": "absolute value"
+                                        }
+                                    ],
+                                    "strength": "required",
+                                    "source": "value_set"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
                         }
                     ]
                 },
@@ -1344,7 +1387,7 @@
                             "constraints": {},
                             "fields": [
                                 {
-                                    "name": "r2",
+                                    "name": "r_squared",
                                     "type": "double",
                                     "blank_value": 0.0,
                                     "default_value": 0.0,
@@ -1353,11 +1396,11 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Coefficient of determination between the responses and the fit (v1 `r2` / `r_squared`).",
+                                    "documentation": "Coefficient of determination between the responses and the fit (v1 `r2` / `r_squared`). Named `r2` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 },
                                 {
-                                    "name": "sse",
+                                    "name": "sum_squared_error",
                                     "type": "double",
                                     "blank_value": 0.0,
                                     "default_value": 0.0,
@@ -1366,7 +1409,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Sum of squared errors of the fit.",
+                                    "documentation": "Sum of squared errors of the fit. Named `sse` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 },
                                 {
