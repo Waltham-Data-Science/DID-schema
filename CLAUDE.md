@@ -430,8 +430,8 @@ the tenets, not from the class list. In one paragraph each:
 - **Value.** A value is inline, or in data bodies (`external: true`, `data_body` until
   [data_body flag is external], with
   `sampled_body` / `opaque_body` documents pointing up at it). There are
-  exactly two body classes. Keys, conditions and method parameters share one
-  entry shape. (T6, T14; `did_v2_data_body_model_plan.md`, including its
+  exactly two body classes. Covariates (`keys` until [covariates], Jess Haley
+  2026-10-22), conditions and method parameters share one entry shape. (T6, T14; `did_v2_data_body_model_plan.md`, including its
   amendments.)
 - **Relations.** Relations are documents. Each `relation_bindings` row declares
   what passes along it: `assertions`, `distributive`, `context` or `nothing`.

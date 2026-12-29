@@ -207,9 +207,11 @@ composite); otherwise the self-describing body is the value. *(This is why `arra
 and `ngrid` phases into `sampled_body`.)*
 
 ### T4 — Relationships are first-class documents; the graph carries structure.
-`directed_relation` (ordered child→parent: `part_of`, `member_of`,
-`derived_from`, …) + `undirected_relation` (`paired_with`, `same_as`). Relations are
-**binary** — a many-way group is a reified subject + `member_of` edges, never a list.
+`directed_relation` (ordered child→parent: `part of` (`part_of`), `member of` (`member_of`),
+`wasDerivedFrom` (`derived_from`), …) + `undirected_relation` (`paired with` (`paired_with`),
+`sameAs` (`same_as`)); a relation is a term, named by its stored label, [vocabulary nodes] (Jess Haley 2026-10-22, `did_v2_relation_inheritance_plan.md`), the
+handle in parentheses. Relations are
+**binary** — a many-way group is a reified subject + `member of` edges, never a list.
 Endpoints are typed `depends_on`, so referential integrity and reverse lookup are
 automatic. Containment and provenance live on this ancestry spine. (SPEC §2)
 
@@ -229,7 +231,7 @@ label, the binding registry's `handle` in parentheses at first use; corrected by
   → `part of` (`part_of`);
 - a **separate thing located in or on it** for a while (a patch on a plate, a worm on a
   patch, a plate in an incubator) → `located in` (`contained_in`), timed;
-- **one of a group** (a worm of a cohort, a neuron of an ensemble) → `member_of`;
+- **one of a group** (a worm of a cohort, a neuron of an ensemble) → `member of` (`member_of`);
 - a **record filed under a record** (a session under a study, a study under a dataset)
   → `isPartOf` (`included_in`).
 
@@ -418,12 +420,12 @@ not come from a named v1 calculator are not bound by this amendment.
 - The name encodes **only the data type and the stance**. It must **never** encode:
   cardinality (`scalar_`, `_series`), storage/format (`_data`, `_file`, `_zarr`), a
   device/method subtype (`_ndr`, `_mfdaq`, `_image`), or an instrument. Those are a
-  `value` length, a `data_body` flag, a field, a `method`, or an edge — never a class name.
+  `value` length, the `external` flag (`data_body` until [data_body flag is external]), a field, a `method`, or an edge — never a class name.
 - **One canonical spelling per concept.** Every `{node, name}` value is the single `term`
   type (+ a binding), never a bespoke class per vocabulary entry (no `species`,
   `categorical_observation`, …). One direction-suffix set, used consistently.
 - A name that reads like a sentence fragment about *how it was made or stored* is a smell:
-  the how is `method`/`app`/the `data_body` flag, the where is an edge.
+  the how is `method`/`app`/the `external` flag, the where is an edge.
 
 ### T12 — When a new `value` is warranted (the parsimony test).
 A new composite is the **last resort**, warranted only when the value has a **new
@@ -896,7 +898,7 @@ Every statement must read as one sentence:
 | a plate never filmed | assertion + `logical` | — | video recording | `false` |
 
 The transfer's value is the KIND of plate; the plate itself is the parent of the
-`contained_in` relation stated at the same time (T4). A `term` manipulation therefore needs
+`located in` (`contained_in`) relation stated at the same time (T4; [vocabulary nodes] (Jess Haley 2026-10-22, `did_v2_relation_inheritance_plan.md`)). A `term` manipulation therefore needs
 its `variable` (the key its value is bound by, T8) and its `value` (`mustBeNonEmpty`); its
 `method` only when the rule above admits one.
 
@@ -917,7 +919,7 @@ value through `value_id` is for a value that really does describe each subject o
 TEAM-SIGN-OFF [tenet amendments 2026-10-21], below): one event given to several subjects is ONE statement on their group, marked
 `distributive`, never N copies.** A stimulus shown to two animals recorded together, a drug
 bath given to a set of slices, a treatment given to a cage: the statement's subject is the
-group (`member_of`, which passes `distributive`), and the statement carries
+group (`member of` (`member_of`), which passes `distributive`; [vocabulary nodes] (Jess Haley 2026-10-22, `did_v2_relation_inheritance_plan.md`)), and the statement carries
 `distributive: true`, so it is true of each member through the graph. N statements, one per
 member, state one event N times and can come to disagree. The group is a **standing** group
 (the animals recorded together in a session, the worms of a cohort), reused by every
@@ -934,8 +936,8 @@ until then the paths were named here and hard-coded in the reader, and one of th
 
 | `passes` | what reaches | how it reads | rows today |
 |---|---|---|---|
-| `distributive` | a statement marked `distributive` (and a `distributive` relation) on a group | **true of each member**: the cohort's strain is each worm's strain | `member_of` |
-| `assertions` | an **assertion** about the parent | **true of the child**: an animal's assertions hold of its slices. Interactions do not pass: a reading of the whole is not a reading of each part | `part of` (`part_of`), `derives from part of` (`sample_of`) (aliquots and passages included since 2026-10-22, [vocabulary nodes] K5), `instance_of` |
+| `distributive` | a statement marked `distributive` (and a `distributive` relation) on a group | **true of each member**: the cohort's strain is each worm's strain | `member of` (`member_of`) |
+| `assertions` | an **assertion** about the parent | **true of the child**: an animal's assertions hold of its slices. Interactions do not pass: a reading of the whole is not a reading of each part | `part of` (`part_of`), `derives from part of` (`sample_of`) (aliquots and passages included since 2026-10-22, [vocabulary nodes] K5), `instance of` (`instance_of`) |
 | `context` | an **interaction** (observation, manipulation, calculation) on the container whose time overlaps the stay | **context, never fact**: the plate's 22 °C, its videos, its incubator period are what the worm was *in*, not properties *of* the worm | `located in` (`contained_in`) |
 | `nothing` | nothing | the relation is a fact about the two, not a channel | every other row, among them `isPartOf` (`included_in`) |
 
@@ -974,7 +976,7 @@ The reverse question, what was stated of anything inside a container, is a walk 
 asks for explicitly (the container's descendants, then their statements), never inheritance.
 
 **A fourth path, from a type to its instances** (2026-10-08, signed the same day,
-`did_v2_entity_composition_plan.md` sec. 5): `instance_of` (a worm of a strain, a unit of a
+`did_v2_entity_composition_plan.md` sec. 5): `instance of` (`instance_of`; a worm of a strain, a unit of a
 product). What is **asserted** of the strain or the product is **true of each instance**: N2's
 genotype is each N2 worm's genotype. Its row passes `assertions`: interactions do not pass
 (a reading of one bottle of a product is not a reading of every bottle), and never upward.
@@ -1209,8 +1211,9 @@ fact places it there, and that fact is a document or a link the database already
   membership is an orphan, reported by the integrity check. A document used by several
   sessions is one document, in every session that uses it, and is never copied or moved.
   *Amended 2026-12-22* ([the four experimental units]): a study is dataset-level too. Its
-  `session_less_kinds` row ([a study is on the dataset-level list]) lands after the
-  membership cache that reads studies and NDI's dataset-first reads
+  `session_less_kinds` row ([a study is on the dataset-level list]) is in the registry
+  (did-schema 7995830f, 2026-12-23; corrected by [stale text batch of 2026-12-27]);
+  it was planned to land after the membership cache that reads studies and NDI's dataset-first reads
   (VH-Lab/DID-matlab#726, VH-Lab/NDI-matlab#1470), which read a study as a filter over
   the dataset.
 - **The session index is a cache, not a field.** The database keeps an index of every
@@ -1267,7 +1270,7 @@ would this document still be true? If not, it stores the software, not the scien
 *shrink and stay principled*: a new measurement is a new composite (T12) or a new
 `variable` (T2); a new grouping is an edge (T4); a new vocabulary is a binding (T8). If a
 proposed class encodes a how, a where, a cardinality, a storage format, or a vocabulary
-entry, it is not a class — it is a field, an edge, the `data_body` flag, or a binding.
+entry, it is not a class — it is a field, an edge, the `external` flag (`data_body` until [data_body flag is external]), or a binding.
 
 **Litmus for any proposed class:** *Which of the four axes is genuinely new — the subject,
 the statement direction, the data-type structure, or the relation?* If the answer is
