@@ -996,5 +996,14 @@
                 }
             ]
         }
+    ],
+    "rules": [
+        {
+            "name": "time_names_frame_unless_date",
+            "fields": [
+                "time_reference"
+            ],
+            "statement": "A directed relation's own inline `time_reference`, when it has one, names its frame (`frame_id`) unless its reading is a date: every end it gives is a `datetime` (a calendar date or a date-time). A relation with no time, or with a shared time (`time_reference_id`, whose frame is on its own document), is not refused (Jess Haley 2026-12-29 [a relation's time names its frame], as [every time names its frame] for an interaction's time). Checked by DID-matlab did2.build (checkRules). The rule name is the builder's."
+        }
     ]
 }
