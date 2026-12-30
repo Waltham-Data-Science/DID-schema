@@ -55,7 +55,10 @@ ROOTED_FAMILIES = ("value", "calculation", "data_body", "time_reference", "relat
 # classes (acquisition_configuration, acquisition_reader, epoch_file_pattern,
 # epoch_parameter_reader, ingestion_manifest; acquisition_channels until
 # [probe wiring is a relation] retired it, 2026-11-01); it is a family folder
-# with no root class.
+# with no root class. The four configuration classes retired 2026-12-10 and
+# left V2 2026-12-15, and ingestion_manifest retired 2026-12-27 ([files belong
+# to the data they hold]; it is in retiring/), so the folder holds no class
+# file now; the family stays declared.
 GROUPING_FAMILIES = ("acquisition",)
 FAMILIES = ROOTED_FAMILIES + GROUPING_FAMILIES
 RETIRING = "retiring"

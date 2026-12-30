@@ -172,8 +172,11 @@ def test_the_acquisition_classes_are_in_acquisition():
     # acquisition_configuration, acquisition_reader, epoch_file_pattern and
     # epoch_parameter_reader retired ([DAQ setup is statements about the rig],
     # Jess Haley, 2026-12-10) and left V2 ([configuration shape removed],
-    # 2026-12-15): no class file holds them
-    assert V.SP.family(V.SP.class_path("ingestion_manifest")) == "acquisition"
+    # 2026-12-15): no class file holds them. ingestion_manifest retired
+    # ([files belong to the data they hold], Jess Haley, 2026-12-27;
+    # did-schema#655 step 3): it is in retiring/, and acquisition/ holds no
+    # class file now
+    assert V.SP.family(V.SP.class_path("ingestion_manifest")) == V.SP.RETIRING
     for name in ("acquisition_configuration", "acquisition_reader",
                  "epoch_file_pattern", "epoch_parameter_reader"):
         assert V.SP.class_path(name) is None, name
