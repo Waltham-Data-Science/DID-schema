@@ -46,13 +46,13 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: V_eta migrator packages read | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass`, `DID-matlab:convert` |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass` |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | `DID-matlab:convert` |
-| build: migrator files inspected | 617 |
+| build: migrator files inspected | 618 |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 266 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 351 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 352 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 123818 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 58219 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 65599 |
+| build: migrator lines inspected | 124012 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 58321 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 65691 |
 | build: classes queried | 2 |
 | build: open classes MINTED as a document class | 1 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
@@ -192,15 +192,15 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:154` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/image.m:61` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/imageStack.m:125` | `CLASS` |
-| `DID-matlab:convert/+roundtrip/private/calcParts.m:168` | `v1Class` |
+| `DID-matlab:convert/+roundtrip/private/calcParts.m:178` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/demoInverse.m:47` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/methodDocParts.m:136` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/statedRigInverse.m:100` | `className` |
 | `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1813` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:3066` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1816` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:3072` | `entry.class` |
 | `DID-matlab:convert/resolveOpenmindsCitations.m:1157` | `assertion + yearKind` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
 | `DID-matlab:migrators_j/treatment.m:201` | `manipulation + kind` |
@@ -243,12 +243,12 @@ post-pass -- so no cell in this table is an undifferentiated count.
 | class | decision | state | build evidence | minted (M+B) | field writes (M+B) | named (M+B) | comments (M+B) | survivors |
 |---|---|---|---|---|---|---|---|---|
 | `demo` | decided | (b) | 1 consuming reference(s) (1 batch post-pass) | - | - | 1 (0+1) | 32 (17+15) | n/a -- not measured |
-| `ingestion_manifest` | decided | (b) | 3 consuming reference(s) (3 batch post-pass); minted as a document class at 1 site(s) (1 batch post-pass) | 1 (0+1) | - | 3 (0+3) | 47 (20+27) | n/a -- not measured |
+| `ingestion_manifest` | decided | (b) | 3 consuming reference(s) (3 batch post-pass); minted as a document class at 1 site(s) (1 batch post-pass) | 1 (0+1) | - | 3 (0+3) | 48 (20+28) | n/a -- not measured |
 
 #### (b) built, awaiting corpus proof -- 2
 
 - `demo` (decided) -- consumed at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)`; NAMED as a string value at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)`; mentioned in 17 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/demo_ndi.m:10 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:103 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:19 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:21 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:23 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:30 (comment_mention)` ...; mentioned in 15 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:12 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)` ...
-- `ingestion_manifest` (decided) -- consumed at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:552 (guard)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:68 (guard)`, `DID-matlab:convert/+roundtrip/syncrule_mapping.m:309 (guard)`; MINTED as a document class at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/retiredManifest.m:87 (emitted_class)`; NAMED as a string value at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:111 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:70 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:74 (named)`; mentioned in 20 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/epochfiles_ingested.m:132 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:14 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:16 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:168 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:169 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:191 (comment_mention)` ...; mentioned in 27 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:131 (comment_mention)`, `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:529 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:40 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:2 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:6 (comment_mention)` ...
+- `ingestion_manifest` (decided) -- consumed at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:552 (guard)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:68 (guard)`, `DID-matlab:convert/+roundtrip/syncrule_mapping.m:314 (guard)`; MINTED as a document class at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/retiredManifest.m:87 (emitted_class)`; NAMED as a string value at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:111 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:70 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:74 (named)`; mentioned in 20 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/epochfiles_ingested.m:132 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:14 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:16 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:168 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:169 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:191 (comment_mention)` ...; mentioned in 28 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:131 (comment_mention)`, `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:529 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:40 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:2 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:6 (comment_mention)` ...
 
 ## Proposed (not decided) -- awaiting review
 
