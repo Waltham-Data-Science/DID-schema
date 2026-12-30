@@ -170,6 +170,9 @@ CITATIONS = {
     "element_epoch": [("did_v2_epoch_plan.md", "epoch")],
     "epochid": [("did_v2_epoch_plan.md", "epoch")],
     "epochfiles_ingested": [("did_v2_epoch_plan.md", "epoch"), _REC_2026_10_21],
+    # its retire (did-schema#655 step 3): "Decided by Jess Haley, 2026-12-27
+    # [files belong to the data they hold]: ... `ingestion_manifest` retires."
+    "ingestion_manifest": [(_GFA, "files belong to the data they hold")],
     "daqsystem": [("did_v2_daq_family_decisions.md", "daq configuration")],
     "daqreader": [("did_v2_daq_family_decisions.md", "daq configuration")],
     "daqmetadatareader": [("did_v2_daq_family_decisions.md", "daq configuration")],
