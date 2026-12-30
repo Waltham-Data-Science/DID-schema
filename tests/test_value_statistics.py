@@ -36,8 +36,10 @@ REGISTRY = os.path.join(REPO, "schemas", "registry", "did_v2_term_registry.json"
 AGGREGATE = {"NCIT:C53319", "NCIT:C28007", "STATO:0000151", "STATO:0000150"}
 STATISTIC_TERMS = {"STATO:0000237", "STATO:0000037", "STATO:0000035", "STATO:0000088",
                    "STATO:0000314", "STATO:0000315"}
+# `conditions` last: a confidence limit's level ([a confidence interval is two
+# entries]; the statement's own `conditions` declaration, copied).
 ENTRY = ["variable", "unit", "source_unit", "approximate", "numeric", "source_numeric",
-         "tolerance", "count"]
+         "tolerance", "count", "conditions"]
 
 
 def _load(p):
@@ -121,6 +123,12 @@ def test_statistic_entry_is_the_condition_entry_in_part():
         assert _strip(st[n]) == _strip(cond[n]), n
     assert st["numeric"]["type"] == cond["numeric"]["type"] == "matrix"
     assert st["count"]["type"] == cond["count"]["type"] == "integer"
+    # a limit's level: the statement's `conditions` declaration, verbatim
+    # ([a confidence interval is two entries]; DID-matlab's
+    # statisticsConditionsSchema test helper writes the same copy)
+    decl = next(f for f in _load(os.path.join(V, "statement.json"))["fields"]
+                if f["name"] == "conditions")
+    assert st["conditions"] == decl
 
 
 def test_fit_coefficients_carry_approximate_tolerance_and_statistics():

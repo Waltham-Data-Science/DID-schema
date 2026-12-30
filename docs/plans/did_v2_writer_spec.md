@@ -376,7 +376,11 @@ canonical JSON (keys sorted, numbers as written by the JSON encoder). Left out
 of the comparison: `id`, `document_creation_timestamp`, `version`,
 `version_reason`, `version_by`, `retracted`. An optional field the row leaves
 blank is **absent** in the new version; it does not keep the stored value. So a
-row is the whole document, not a patch.
+row is the whole document, not a patch. The one exception is a directed
+relation's `order`: left blank, it is written as -1, its blank ("unordered";
+`schemas/did_v2/relation/directed_relation.json`), as
+`did2.build.directedRelation` writes it and VH-Lab/NDI-matlab#1542 made the
+writer do.
 
 ### 6.2 Optimistic concurrency
 

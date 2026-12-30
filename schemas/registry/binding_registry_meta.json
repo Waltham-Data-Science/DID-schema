@@ -2363,6 +2363,16 @@
             "value_kind": "count",
             "subject_defining": false,
             "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "OBI:0000175",
+                "name": "p-value"
+            },
+            "class": "calculation",
+            "value_kind": "fraction",
+            "subject_defining": false,
+            "term_valued": false
         }
     ],
     "relation_bindings": [
