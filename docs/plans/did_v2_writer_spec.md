@@ -376,7 +376,11 @@ canonical JSON (keys sorted, numbers as written by the JSON encoder). Left out
 of the comparison: `id`, `document_creation_timestamp`, `version`,
 `version_reason`, `version_by`, `retracted`. An optional field the row leaves
 blank is **absent** in the new version; it does not keep the stored value. So a
-row is the whole document, not a patch.
+row is the whole document, not a patch. The one exception is a directed
+relation's `order`: left blank, it is written as -1, its blank ("unordered";
+`schemas/did_v2/relation/directed_relation.json`), as
+`did2.build.directedRelation` writes it and VH-Lab/NDI-matlab#1542 made the
+writer do.
 
 ### 6.2 Optimistic concurrency
 
@@ -508,6 +512,34 @@ summary), so a published dataset carries its provenance".
   marked `copy` is checked against its SHA-256 and kept in the database's
   input store under that SHA-256, in the same commit; a copy already stored
   is shared, and a mismatch refuses the commit.
+- **What the commit records, as built** (VH-Lab/NDI-matlab#1513, squash
+  e0cfcb91, `ndi.v2.writer.run` and `ndi.v2.writer.inputList`; the database
+  side VH-Lab/DID-matlab#754, squash 0a466d48, `did2.database.sqlitedb`):
+  - The list goes to `commitBatch`'s `Provenance.inputs`, one entry per input
+    (`name`, `sha256`, `path`, `copy`), and the database writes one
+    `commit_inputs (commit_id, position, name, sha256, path, kept)` row per
+    input, in the order given, in the commit's transaction. The commit log's
+    one-file columns `input_name` and `input_sha256` still hold the first
+    input's name and SHA-256, for readers of the one-file form.
+  - A kept copy is the file `<database folder>/inputs/<sha256>` (the input
+    store), never a v2 document; `inputPath(sha256)` reads it back, and is an
+    error, never an empty path, when no commit kept that file. A call that
+    writes nothing keeps no copy and writes no input rows.
+  - A database with no input list or input store records one input file only.
+    A call to one that would write something with more than one input, or
+    with any input marked `copy`, is refused (`no input store`) and commits
+    nothing: the provenance [files belong to the data they hold] and
+    [mapping tables travel with the dataset] ask for is never silently cut to
+    one file.
+  - Nothing about the inputs is written into the log's `notes`, which is prose
+    for people. `ndi.v2.writer.commitInputs` reads a commit's inputs back from
+    the list, or from the one-file columns of an older commit (its path then
+    reads as empty).
+  - This is how a migration's probe-map file or an import's file list is
+    recorded when the import goes through the writer: in the commit's inputs,
+    not as bodies ([files belong to the data they hold]; in migration the
+    wiring files stay the epoch's own file bodies, [wiring files stay the
+    epoch's files in migration]).
 - **Builder's choice:** the report of a committed call carries the log row's
   id (`commit_id`).
 - The log and the version link are a DID-matlab change (section 16).
@@ -663,8 +695,14 @@ an import needs NDI to read raw binary files directly."
   gets, with the same id, but the body records the file's full path (a
   relative path is taken from the current folder) and nothing is copied into
   the database. For a file recorded by location its path is content: the same
-  bytes at a new path write a new version of the same body. For an `@file`
-  file the path is not content.
+  bytes at a new path write a new version of the same body (a file that moves
+  is a new version of the same file record, not a new record). For an `@file`
+  file the path is not content. The body's id is minted from its owner and its
+  role, not from the column, so a row that changes from `@file` to
+  `@location` (or back) also writes a new version of the same body. As built
+  (VH-Lab/NDI-matlab#1513, squash e0cfcb91, `ndi.v2.writer.plan`): only a
+  statement row attaches a file, and the file must exist when the call runs;
+  a retraction names the statement only and needs no file.
 - **`@format`** (**Builder's choice**): the attached file's format, a
   registered term (its node or name). `opaque_body` requires `format`
   (`require_inherited`), so a row with `@file` or `@location` and no `@format`
@@ -677,7 +715,8 @@ an import needs NDI to read raw binary files directly."
   body's data type. Like `@file`, it leaves the value columns blank. It is a
   structured cell, not text: it is given in the struct form of the rows
   (section 9.4).
-- A row gives at most one of `@file`, `@location` and `@data`.
+- A row gives at most one of `@file`, `@location` and `@data` (a row giving
+  both `@file` and `@location` is refused, `file and location`).
 
 ### 9.7 Pyramid levels
 

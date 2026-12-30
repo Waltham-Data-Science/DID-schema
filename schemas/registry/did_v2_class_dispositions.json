@@ -102,7 +102,8 @@
             "disposition": "persist"
         },
         "ingestion_manifest": {
-            "disposition": "persist"
+            "disposition": "retire",
+            "disposition_note": "Retires: [files belong to the data they hold], Jess Haley 2026-12-27 (did_v2_go_forward_class_audit.md; did-schema#655 step 3): files are attached only to the documents whose data they hold, and the input file list goes to the write's provenance. Since [ingested epochs keep their source files] (Jess Haley, 2026-12-29) an ingested epoch keeps every original file as one of its own by-location `opaque_body` documents, so the original paths no longer live only in `file_paths`. Siblings first: DID-matlab's migration writes no `ingestion_manifest` (VH-Lab/DID-matlab#765) and NDI-matlab reads an epoch with none (VH-Lab/NDI-matlab#1530). It stays loadable in retiring/ for documents migrated before, and is deleted once the siblings' readers no longer name it ([retired classes leave V2])."
         },
         "intensity": {
             "disposition": "persist"

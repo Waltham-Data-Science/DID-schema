@@ -158,20 +158,63 @@
                         },
                         {
                             "name": "response_transform",
-                            "type": "char",
-                            "blank_value": "",
-                            "default_value": "",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "OPTIONAL: a transform applied to the responses before these values were read off the curve, when it is not the curve as stated ('absolute value': read from |response|, v1 `abs.fitless`). Empty: read from the responses as stated (Jess Haley 2026-10-30 [interpolated values are a list]).",
+                            "documentation": "OPTIONAL: a transform applied to the responses before these values were read off the curve, when it is not the curve as stated (absolute value, STATO:0000668: read from |response|, v1 `abs.fitless`). Blank: read from the responses as stated (Jess Haley 2026-10-30 [interpolated values are a list]). A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28 (Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md).",
                             "constraints": {
-                                "enum": [
-                                    "absolute value"
-                                ]
-                            }
+                                "binding": {
+                                    "root": "did_response_transform",
+                                    "expansion": "value_set",
+                                    "values": [
+                                        {
+                                            "node": "STATO:0000668",
+                                            "name": "absolute value"
+                                        }
+                                    ],
+                                    "strength": "required",
+                                    "source": "value_set"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
                         }
                     ]
                 },
@@ -185,7 +228,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "ARRAY of the temporal frequency calculator's fits: each the fit entry (model_fit.value's shape) with the values read off it (`metrics`) beside it (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md).",
+                    "documentation": "ARRAY of the temporal frequency calculator's fits: each the fit entry (model_fit.value's shape) with the values read off it (`metrics`) beside it (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md). Each entry is the shared fit entry: `model_fit`'s fields (coefficients with `power`), plus optional `response_transform` and `conditions`, declared identically on the six tuning calculators and checked by validate_v_eta; only `metrics` is this calculator's own (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md; coefficients carry their uncertainty as `model_fit`'s do, Decided by Jess Haley, 2026-12-28 [tuning fits carry their uncertainty]).",
                     "constraints": {},
                     "fields": [
                         {
@@ -527,7 +570,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a registered term ([fit symbols need term nodes]); the coefficient's symbol in the model's equation is `symbol`. (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`. Each entry also carries `approximate`, `tolerance` and `statistics`, declared exactly as `model_fit`'s coefficients declare them ([fit coefficients carry their uncertainty]), so a coefficient has one shape whichever class writes it (Decided by Jess Haley, 2026-12-28 [tuning fits carry their uncertainty], did_v2_go_forward_class_audit.md).",
+                            "documentation": "The fitted coefficients, one entry each, NAMED: `variable` is a registered term ([fit symbols need term nodes]); the coefficient's symbol in the model's equation is `symbol`. (#73 audit 2 D2: one fit entry for every fit.) <- v1 `fit_parameters` zipped with `fit_parameter_names`.",
                             "constraints": {},
                             "fields": [
                                 {
@@ -784,6 +827,19 @@
                                     ]
                                 },
                                 {
+                                    "name": "power",
+                                    "type": "integer",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Optional: the power of the independent variable this coefficient multiplies (1 for a slope, 0 for an intercept). Written by a polynomial (a clock alignment writes slope, STATO:0000656, with power 1 and intercept, STATO:0000657, with power 0); left empty by model fits (Jess Haley, 2026-12-11 [a coefficient entry names its power], did_v2_go_forward_class_audit.md, building [one type per value slot path] V3).",
+                                    "constraints": {}
+                                },
+                                {
                                     "name": "statistics",
                                     "type": "structure",
                                     "blank_value": [],
@@ -793,7 +849,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "What the fit reports alongside the coefficient: its standard error, a confidence interval, ... An open list, ABSENT when none is reported; each entry is the shape of a quantity value's `statistics` entry, `variable` the statistic's term and `unit` its own. (Decided by Jess Haley, 2026-12-27 [fit coefficients carry their uncertainty], with [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                                    "documentation": "What the fit reports alongside the coefficient: its standard error, a confidence interval (two entries, lower and upper confidence limit: Decided by Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md), ... An open list, ABSENT when none is reported; each entry is the shape of a quantity value's `statistics` entry, `variable` the statistic's term and `unit` its own; a confidence limit's level is a condition in the entry's `conditions` (confidence level, STATO:0000561). (Decided by Jess Haley, 2026-12-27 [fit coefficients carry their uncertainty], with [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
                                     "constraints": {},
                                     "fields": [
                                         {
@@ -812,7 +868,7 @@
                                             "mustNotHaveNaN": false,
                                             "queryable": true,
                                             "ontology": null,
-                                            "documentation": "The statistic's term: standard deviation (STATO:0000237), standard error of the mean (STATO:0000037), range (STATO:0000035), sample size (STATO:0000088), a confidence interval, ... A registered term (T19).",
+                                            "documentation": "The statistic's term: standard deviation (STATO:0000237), standard error of the mean (STATO:0000037), range (STATO:0000035), sample size (STATO:0000088), lower confidence limit (STATO:0000315), upper confidence limit (STATO:0000314), ... A registered term (T19).",
                                             "constraints": {
                                                 "binding": {
                                                     "strength": "required",
@@ -1048,6 +1104,352 @@
                                             "ontology": null,
                                             "documentation": "A whole-number statistic (a sample size): one for a single value, one per position for a series value. Carries no unit. One value form.",
                                             "constraints": {}
+                                        },
+                                        {
+                                            "name": "conditions",
+                                            "type": "structure",
+                                            "blank_value": [],
+                                            "default_value": [],
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": false,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "D10 qualifiers: one-value facts true of EVERY value of the statement that are not dimensions of the stored array (the value's `dimensions` are exactly those, and what varies along them is a `covariate`; conditions stay on the statement, data_body plan AMENDMENT 6) -- the experimental conditions it was taken under, and any other whole-value fact. Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` -- the same entry as a covariate's, holding one value where a covariate holds one per position along its dimensions (2026-10-19; data_body plan AMENDMENT 6). A fact true of only ONE body goes in that body's `conditions`; a variable appears at most once across a statement's conditions, its value's covariates and any one of its bodies' covariates and conditions (a batch check). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+                                            "constraints": {},
+                                            "fields": [
+                                                {
+                                                    "name": "variable",
+                                                    "type": "ontology_term",
+                                                    "blank_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "default_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "mustBeNonEmpty": true,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "The condition's name (arm direction, OD600, trial type); registry-keyed for its value_set (D9).",
+                                                    "constraints": {
+                                                        "binding": {
+                                                            "strength": "required",
+                                                            "node_form": "curie"
+                                                        }
+                                                    },
+                                                    "fields": [
+                                                        {
+                                                            "name": "node",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                                            "constraints": {}
+                                                        },
+                                                        {
+                                                            "name": "name",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The human-readable label.",
+                                                            "constraints": {}
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "name": "unit",
+                                                    "type": "ontology_term",
+                                                    "blank_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "default_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                                                    "constraints": {
+                                                        "binding": {
+                                                            "strength": "preferred",
+                                                            "node_form": "curie"
+                                                        }
+                                                    },
+                                                    "fields": [
+                                                        {
+                                                            "name": "node",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                                            "constraints": {}
+                                                        },
+                                                        {
+                                                            "name": "name",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The human-readable label.",
+                                                            "constraints": {}
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "name": "source_unit",
+                                                    "type": "ontology_term",
+                                                    "blank_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "default_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "The unit the source gave the value in, as a term: the unit's registered term (schemas/registry/did_v2_term_registry.json), its label as the name (did_v2_source_unit_plan.md). Blank when the source gives no unit. In the new numeric shape: only with `numeric` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                                                    "constraints": {
+                                                        "binding": {
+                                                            "strength": "preferred",
+                                                            "node_form": "curie"
+                                                        }
+                                                    },
+                                                    "fields": [
+                                                        {
+                                                            "name": "node",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                                            "constraints": {}
+                                                        },
+                                                        {
+                                                            "name": "name",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The human-readable label.",
+                                                            "constraints": {}
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "name": "approximate",
+                                                    "type": "boolean",
+                                                    "blank_value": false,
+                                                    "default_value": false,
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "Applies to the whole condition.",
+                                                    "constraints": {}
+                                                },
+                                                {
+                                                    "name": "term",
+                                                    "type": "ontology_term",
+                                                    "blank_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "default_value": {
+                                                        "node": "",
+                                                        "name": ""
+                                                    },
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                                                    "constraints": {
+                                                        "binding": {
+                                                            "keyed_by": "variable",
+                                                            "strength": "preferred"
+                                                        }
+                                                    },
+                                                    "fields": [
+                                                        {
+                                                            "name": "node",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                                            "constraints": {}
+                                                        },
+                                                        {
+                                                            "name": "name",
+                                                            "type": "char",
+                                                            "blank_value": "",
+                                                            "default_value": "",
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": true,
+                                                            "ontology": null,
+                                                            "documentation": "The human-readable label.",
+                                                            "constraints": {}
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "name": "numeric",
+                                                    "type": "matrix",
+                                                    "blank_value": [],
+                                                    "default_value": [],
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": false,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": false,
+                                                    "ontology": null,
+                                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                                                    "constraints": {}
+                                                },
+                                                {
+                                                    "name": "source_numeric",
+                                                    "type": "number_or_text",
+                                                    "blank_value": "",
+                                                    "default_value": "",
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "What the source wrote for the number, in the source's own type: a number where v1 stored a number, text where v1 stored text, kept verbatim (v1 writes a threshold as the string \"0.030\", and the trailing zero is the stated precision). Filled only for a number written by v1. In `source_unit`.",
+                                                    "constraints": {}
+                                                },
+                                                {
+                                                    "name": "tolerance",
+                                                    "type": "structure",
+                                                    "blank_value": {},
+                                                    "default_value": {},
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": false,
+                                                    "ontology": null,
+                                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                                                    "constraints": {},
+                                                    "fields": [
+                                                        {
+                                                            "name": "minus",
+                                                            "type": "double",
+                                                            "blank_value": 0.0,
+                                                            "default_value": 0.0,
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": false,
+                                                            "ontology": null,
+                                                            "documentation": "How far BELOW the stated number the true value may lie, in `unit`. Non-negative.",
+                                                            "constraints": {
+                                                                "minimum": 0
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "plus",
+                                                            "type": "double",
+                                                            "blank_value": 0.0,
+                                                            "default_value": 0.0,
+                                                            "mustBeNonEmpty": false,
+                                                            "mustBeScalar": true,
+                                                            "mustNotHaveNaN": false,
+                                                            "queryable": false,
+                                                            "ontology": null,
+                                                            "documentation": "How far ABOVE the stated number the true value may lie, in `unit`. Non-negative.",
+                                                            "constraints": {
+                                                                "minimum": 0
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "name": "count",
+                                                    "type": "integer",
+                                                    "blank_value": 0,
+                                                    "default_value": 0,
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "An integer value.",
+                                                    "constraints": {}
+                                                },
+                                                {
+                                                    "name": "text",
+                                                    "type": "char",
+                                                    "blank_value": "",
+                                                    "default_value": "",
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "A free-text value.",
+                                                    "constraints": {}
+                                                },
+                                                {
+                                                    "name": "logical",
+                                                    "type": "boolean",
+                                                    "blank_value": false,
+                                                    "default_value": false,
+                                                    "mustBeNonEmpty": false,
+                                                    "mustBeScalar": true,
+                                                    "mustNotHaveNaN": false,
+                                                    "queryable": true,
+                                                    "ontology": null,
+                                                    "documentation": "A true/false value (Jess Haley 2026-10-22 [logical entries]): whether a setting was on, whether a condition held. One value form.",
+                                                    "constraints": {}
+                                                }
+                                            ]
                                         }
                                     ]
                                 }
@@ -1277,7 +1679,7 @@
                             "constraints": {},
                             "fields": [
                                 {
-                                    "name": "r2",
+                                    "name": "r_squared",
                                     "type": "double",
                                     "blank_value": 0.0,
                                     "default_value": 0.0,
@@ -1286,11 +1688,11 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Coefficient of determination between the responses and the fit (v1 `r2` / `r_squared`).",
+                                    "documentation": "Coefficient of determination between the responses and the fit (v1 `r2` / `r_squared`). Named `r2` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 },
                                 {
-                                    "name": "sse",
+                                    "name": "sum_squared_error",
                                     "type": "double",
                                     "blank_value": 0.0,
                                     "default_value": 0.0,
@@ -1299,7 +1701,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Sum of squared errors of the fit.",
+                                    "documentation": "Sum of squared errors of the fit. Named `sse` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 },
                                 {
@@ -1360,20 +1762,409 @@
                         },
                         {
                             "name": "response_transform",
-                            "type": "char",
-                            "blank_value": "",
-                            "default_value": "",
+                            "type": "ontology_term",
+                            "blank_value": {
+                                "node": "",
+                                "name": ""
+                            },
+                            "default_value": {
+                                "node": "",
+                                "name": ""
+                            },
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "OPTIONAL: a transform applied to the responses before this fit, when it is not the curve as stated ('absolute value': the fit is to |response|). Empty: the fit is to the responses as stated. <- v1 `abs` block of `spatial_frequency_tuning` / `temporal_frequency_tuning` (Jess Haley 2026-10-28 [absolute-value fits are fit entries]: one calculator output is one calculation, T10).",
+                            "documentation": "OPTIONAL: a transform applied to the responses before this fit, when it is not the curve as stated (absolute value, STATO:0000668: the fit is to |response|). Blank: the fit is to the responses as stated. Any fit on transformed responses names its transform here (T10's amendment). <- v1 `abs` block of `spatial_frequency_tuning` / `temporal_frequency_tuning` (Jess Haley 2026-10-28 [absolute-value fits are fit entries]: one calculator output is one calculation, T10). A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28 (Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md). Part of the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md): declared identically on the six tuning calculators, checked by validate_v_eta.",
                             "constraints": {
-                                "enum": [
-                                    "absolute value"
-                                ]
-                            }
+                                "binding": {
+                                    "root": "did_response_transform",
+                                    "expansion": "value_set",
+                                    "values": [
+                                        {
+                                            "node": "STATO:0000668",
+                                            "name": "absolute value"
+                                        }
+                                    ],
+                                    "strength": "required",
+                                    "source": "value_set"
+                                }
+                            },
+                            "fields": [
+                                {
+                                    "name": "node",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The human-readable label.",
+                                    "constraints": {}
+                                }
+                            ]
+                        },
+                        {
+                            "name": "conditions",
+                            "type": "structure",
+                            "blank_value": [],
+                            "default_value": [],
+                            "mustBeNonEmpty": false,
+                            "mustBeScalar": false,
+                            "mustNotHaveNaN": false,
+                            "queryable": true,
+                            "ontology": null,
+                            "documentation": "OPTIONAL: the conditions THIS fit was made at, one condition entry each, ABSENT when the fit has none. Contrast sensitivity names the spatial frequency of each fit here: `variable` Spatial Frequency (NCIT:C75389), `numeric` the frequency in `unit` cycles per degree, instead of pairing a fit with one by its position in the list (Decided by Jess Haley, 2026-12-11 [contrast fits name their frequency], did_v2_go_forward_class_audit.md). The entry has the shape of a statement's `conditions` (T6: keys, conditions and parameters share one entry shape). Part of the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md): declared identically on the six tuning calculators, checked by validate_v_eta.",
+                            "constraints": {},
+                            "fields": [
+                                {
+                                    "name": "variable",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": true,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The condition's name (arm direction, OD600, trial type); registry-keyed for its value_set (D9).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "required",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "source_unit",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "The unit the source gave the value in, as a term: the unit's registered term (schemas/registry/did_v2_term_registry.json), its label as the name (did_v2_source_unit_plan.md). Blank when the source gives no unit. In the new numeric shape: only with `numeric` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                                    "constraints": {
+                                        "binding": {
+                                            "strength": "preferred",
+                                            "node_form": "curie"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "approximate",
+                                    "type": "boolean",
+                                    "blank_value": false,
+                                    "default_value": false,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "Applies to the whole condition.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "term",
+                                    "type": "ontology_term",
+                                    "blank_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "default_value": {
+                                        "node": "",
+                                        "name": ""
+                                    },
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                                    "constraints": {
+                                        "binding": {
+                                            "keyed_by": "variable",
+                                            "strength": "preferred"
+                                        }
+                                    },
+                                    "fields": [
+                                        {
+                                            "name": "node",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The CURIE (prefix resolved via CURIE_lookups_meta.json).",
+                                            "constraints": {}
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "char",
+                                            "blank_value": "",
+                                            "default_value": "",
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": true,
+                                            "ontology": null,
+                                            "documentation": "The human-readable label.",
+                                            "constraints": {}
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "numeric",
+                                    "type": "matrix",
+                                    "blank_value": [],
+                                    "default_value": [],
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": false,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "source_numeric",
+                                    "type": "number_or_text",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "What the source wrote for the number, in the source's own type: a number where v1 stored a number, text where v1 stored text, kept verbatim (v1 writes a threshold as the string \"0.030\", and the trailing zero is the stated precision). Filled only for a number written by v1. In `source_unit`.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "tolerance",
+                                    "type": "structure",
+                                    "blank_value": {},
+                                    "default_value": {},
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": false,
+                                    "ontology": null,
+                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                                    "constraints": {},
+                                    "fields": [
+                                        {
+                                            "name": "minus",
+                                            "type": "double",
+                                            "blank_value": 0.0,
+                                            "default_value": 0.0,
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "How far BELOW the stated number the true value may lie, in `unit`. Non-negative.",
+                                            "constraints": {
+                                                "minimum": 0
+                                            }
+                                        },
+                                        {
+                                            "name": "plus",
+                                            "type": "double",
+                                            "blank_value": 0.0,
+                                            "default_value": 0.0,
+                                            "mustBeNonEmpty": false,
+                                            "mustBeScalar": true,
+                                            "mustNotHaveNaN": false,
+                                            "queryable": false,
+                                            "ontology": null,
+                                            "documentation": "How far ABOVE the stated number the true value may lie, in `unit`. Non-negative.",
+                                            "constraints": {
+                                                "minimum": 0
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "count",
+                                    "type": "integer",
+                                    "blank_value": 0,
+                                    "default_value": 0,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "An integer value.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "text",
+                                    "type": "char",
+                                    "blank_value": "",
+                                    "default_value": "",
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "A free-text value.",
+                                    "constraints": {}
+                                },
+                                {
+                                    "name": "logical",
+                                    "type": "boolean",
+                                    "blank_value": false,
+                                    "default_value": false,
+                                    "mustBeNonEmpty": false,
+                                    "mustBeScalar": true,
+                                    "mustNotHaveNaN": false,
+                                    "queryable": true,
+                                    "ontology": null,
+                                    "documentation": "A true/false value (Jess Haley 2026-10-22 [logical entries]): whether a setting was on, whether a condition held. One value form.",
+                                    "constraints": {}
+                                }
+                            ]
                         },
                         {
                             "name": "metrics",

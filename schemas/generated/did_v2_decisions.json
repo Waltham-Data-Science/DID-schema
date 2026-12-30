@@ -2,18 +2,18 @@
   "title": "V_eta decisions, per class (GENERATED -- do not hand-edit)",
   "description": "Regenerate with `python3 tools/status_board.py`. The human-readable twin is docs/generated/did_v2_STATUS.md. A class is decided ONLY when it cites a decision line that exists -- a `TEAM-SIGN-OFF [tag]` line or a `Decided by <team member>, <date> [<tag>]:` line in the cited document (tools/decision_citations.py). Everything else is proposed (not decided).",
   "summary": {
-    "classes": 94,
-    "classes_citing": 93,
-    "citations": 134,
+    "classes": 95,
+    "classes_citing": 95,
+    "citations": 138,
     "citations_unresolved": 0,
-    "open_classes": 1,
+    "open_classes": 2,
     "by_state": {
-      "decided": 93,
-      "proposed (not decided)": 1
+      "decided": 95,
+      "proposed (not decided)": 0
     },
     "open_by_state": {
-      "decided": 0,
-      "proposed (not decided)": 1
+      "decided": 2,
+      "proposed (not decided)": 0
     },
     "state_labels": {
       "decided": "decided: cites a decision line that exists",
@@ -449,11 +449,25 @@
       "class_name": "demo",
       "disposition": "retire",
       "open": true,
-      "state": "proposed (not decided)",
-      "state_label": "Proposed (not decided): awaiting review",
-      "decided_in": null,
-      "decision": null,
-      "citations": []
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "demo class retires; v1 demo deferred",
+        "line": 3176,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (to Claude's recommendation; no corpus holds a `demo` document: 0 of 1,220 / 12,917 / 27,561 / 78,688 / 14 / 101,427; the v2 `demo` class keeps a bare `value` double against [a quantity cell is named for its kind]) the v2 `demo` class retires; a v1 `demoNDI` or `demoNDIMock` document has no v2 home yet under [corpora first], stays readable as v1 and is reported by id as deferred; NDI's example calculator keeps writing and reading v1 `demoNDI`. Build pending: did-schema (the class moves to `retiring/`, its disposition), DID-matlab (`demo_ndi.m`, `demo_ndi_mock.m` stop writing v2), NDI-matlab (tests that use `demo` as a stand-in class use another). Tracked in: Waltham-Data-Science/did-schema#535.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "demo class retires; v1 demo deferred",
+          "resolved": true,
+          "line": 3176,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
     },
     "distance_metadata": {
       "class_name": "distance_metadata",
@@ -634,6 +648,22 @@
           "tag": "epoch files as data bodies",
           "resolved": true,
           "line": 115,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "files belong to the data they hold",
+          "resolved": true,
+          "line": 3551,
+          "kind": "Decided by",
+          "why": null
+        },
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "ingested epochs keep their source files",
+          "resolved": true,
+          "line": 3639,
           "kind": "Decided by",
           "why": null
         }
@@ -1019,6 +1049,30 @@
           "resolved": true,
           "line": 154,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        }
+      ]
+    },
+    "ingestion_manifest": {
+      "class_name": "ingestion_manifest",
+      "disposition": "retire",
+      "open": true,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "files belong to the data they hold",
+        "line": 3551,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (to Claude's \"Is this what you had in mind for questions 2 and 3\", the acquisition-model proposal's questions on an epoch's files) files are attached only to the documents whose data they hold; the probe-map file and the input file list go to the write's provenance (each input file's name, SHA-256 and original path; the writer's `run.m` records one input file today); `ingestion_manifest` retires. Tracked in: VH-Lab/DID-matlab#741, VH-Lab/NDI-matlab#1499, Waltham-Data-Science/did-schema#655.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "files belong to the data they hold",
+          "resolved": true,
+          "line": 3551,
+          "kind": "Decided by",
           "why": null
         }
       ]
@@ -2602,26 +2656,26 @@
           "DID-matlab:convert"
         ],
         "packages_missing": [],
-        "files_read": 601,
-        "lines_read": 120109,
-        "classes_queried": 1,
-        "classes_emitted_as_document_class": 0,
+        "files_read": 618,
+        "lines_read": 124012,
+        "classes_queried": 2,
+        "classes_emitted_as_document_class": 1,
         "unresolved_mint_sites": [
           "DID-matlab:convert/+entities/entityDoc.m:135 (assertion + kind)",
-          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208 (CLASS;)",
-          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241 (CLASS)",
-          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:115 (CLASS)",
+          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:210 (CLASS;)",
+          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:243 (CLASS)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:154 (CLASS)",
           "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
           "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
-          "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
+          "DID-matlab:convert/+roundtrip/private/calcParts.m:178 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/demoInverse.m:47 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
           "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
-          "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:79 (className)",
+          "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:100 (className)",
           "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215 (CLASS)",
           "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
-          "DID-matlab:convert/resolveEpochProbemap.m:1627 (kind.className)",
-          "DID-matlab:convert/resolveEpochProbemap.m:2740 (entry.class)",
+          "DID-matlab:convert/resolveEpochProbemap.m:1816 (kind.className)",
+          "DID-matlab:convert/resolveEpochProbemap.m:3072 (entry.class)",
           "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)",
           "DID-matlab:migrators_j/gene_list_mapping.m:184 (valueClass)",
           "DID-matlab:migrators_j/treatment.m:201 (manipulation + kind)",
@@ -2629,7 +2683,7 @@
         ],
         "n_unresolved_mint_sites": 19,
         "mint_sites_by_idiom": {
-          "1": 36,
+          "1": 37,
           "3": 2,
           "4": 96,
           "5": 46
@@ -2652,16 +2706,16 @@
           ]
         },
         "files_read_by_group": {
-          "per_document_migrator": 260,
-          "batch_post_pass": 341
+          "per_document_migrator": 266,
+          "batch_post_pass": 352
         },
         "lines_read_by_group": {
-          "per_document_migrator": 57633,
-          "batch_post_pass": 62476
+          "per_document_migrator": 58321,
+          "batch_post_pass": 65691
         },
         "classes_emitted_as_document_class_by_group": {
           "per_document_migrator": 0,
-          "batch_post_pass": 0
+          "batch_post_pass": 1
         },
         "mint_sites_by_idiom_by_group": {
           "per_document_migrator": {
@@ -2670,7 +2724,7 @@
             "5": 46
           },
           "batch_post_pass": {
-            "1": 35,
+            "1": 36,
             "3": 2,
             "4": 37
           }
@@ -2687,20 +2741,20 @@
           ],
           "batch_post_pass": [
             "DID-matlab:convert/+entities/entityDoc.m:135 (assertion + kind)",
-            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208 (CLASS;)",
-            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241 (CLASS)",
-            "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:115 (CLASS)",
+            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:210 (CLASS;)",
+            "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:243 (CLASS)",
+            "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:154 (CLASS)",
             "DID-matlab:convert/+roundtrip/image.m:61 (CLASS)",
             "DID-matlab:convert/+roundtrip/imageStack.m:125 (CLASS)",
-            "DID-matlab:convert/+roundtrip/private/calcParts.m:168 (v1Class)",
+            "DID-matlab:convert/+roundtrip/private/calcParts.m:178 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/demoInverse.m:47 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/methodDocParts.m:136 (v1Class)",
             "DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96 (v1Class)",
-            "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:79 (className)",
+            "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:100 (className)",
             "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215 (CLASS)",
             "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
-            "DID-matlab:convert/resolveEpochProbemap.m:1627 (kind.className)",
-            "DID-matlab:convert/resolveEpochProbemap.m:2740 (entry.class)",
+            "DID-matlab:convert/resolveEpochProbemap.m:1816 (kind.className)",
+            "DID-matlab:convert/resolveEpochProbemap.m:3072 (entry.class)",
             "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)"
           ]
         },
@@ -2710,7 +2764,7 @@
           "+migrators_e"
         ],
         "n_files_excluded_by_package": {
-          "+migrators_j": 186
+          "+migrators_j": 192
         },
         "n_files_excluded_v_zeta": 0,
         "files_excluded_v_zeta": [],
@@ -2744,7 +2798,7 @@
         "reports_with_survivor_data": 0,
         "corpora": [],
         "source_documents": 0,
-        "classes_queried": 1
+        "classes_queried": 2
       }
     },
     "state_labels": {
@@ -2755,15 +2809,15 @@
     },
     "counts": {
       "a_nothing_built": 0,
-      "b_built_awaiting_corpus_proof": 1,
+      "b_built_awaiting_corpus_proof": 2,
       "c_corpus_zero_survivors": 0,
       "u_unmeasured": 0
     },
     "classes": [
       {
         "class_name": "demo",
-        "decision": "proposed (not decided)",
-        "decided_in": null,
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:3176 [demo class retires; v1 demo deferred]",
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
@@ -2835,6 +2889,105 @@
               "DID-matlab:convert/+roundtrip/private/demoInverse.m:12 (comment_mention)",
               "DID-matlab:convert/+roundtrip/private/demoInverse.m:15 (comment_mention)",
               "DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)"
+            ]
+          }
+        },
+        "decided_targets": [],
+        "decided_targets_built": [],
+        "decided_targets_missing": [],
+        "survivors": null,
+        "survivors_by_corpus": {},
+        "build_evidence_measured": true,
+        "corpus_evidence_measured": false
+      },
+      {
+        "class_name": "ingestion_manifest",
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:3551 [files belong to the data they hold]",
+        "state": "b_built_awaiting_corpus_proof",
+        "state_label": "(b) built, awaiting corpus proof",
+        "build_evidence": [
+          "3 consuming reference(s) (3 batch post-pass)",
+          "minted as a document class at 1 site(s) (1 batch post-pass)"
+        ],
+        "migrator_file": null,
+        "n_consuming_refs": 3,
+        "consuming_refs": [
+          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:552 (guard)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:68 (guard)",
+          "DID-matlab:convert/+roundtrip/syncrule_mapping.m:314 (guard)"
+        ],
+        "n_emitted_class_refs": 1,
+        "emitted_class_refs": [
+          "DID-matlab:convert/+roundtrip/private/retiredManifest.m:87 (emitted_class)"
+        ],
+        "emission_counts_as_build": true,
+        "retired_by_decision_in_favour_of": null,
+        "emission_discounted": null,
+        "n_field_write_refs": 0,
+        "field_write_refs": [],
+        "n_named_refs": 3,
+        "named_refs": [
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:111 (named)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:70 (named)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:74 (named)"
+        ],
+        "n_comment_mentions": 48,
+        "comment_mentions": [
+          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:131 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:529 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:15 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:40 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/manifestProbemap.m:2 (comment_mention)",
+          "DID-matlab:convert/+roundtrip/private/manifestProbemap.m:6 (comment_mention)"
+        ],
+        "by_group": {
+          "per_document_migrator": {
+            "n_consuming_refs": 0,
+            "consuming_refs": [],
+            "n_emitted_class_refs": 0,
+            "emitted_class_refs": [],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 0,
+            "named_refs": [],
+            "n_comment_mentions": 20,
+            "comment_mentions": [
+              "DID-matlab:migrators_j/epochfiles_ingested.m:132 (comment_mention)",
+              "DID-matlab:migrators_j/epochfiles_ingested.m:14 (comment_mention)",
+              "DID-matlab:migrators_j/epochfiles_ingested.m:16 (comment_mention)",
+              "DID-matlab:migrators_j/epochfiles_ingested.m:168 (comment_mention)",
+              "DID-matlab:migrators_j/epochfiles_ingested.m:169 (comment_mention)",
+              "DID-matlab:migrators_j/epochfiles_ingested.m:191 (comment_mention)"
+            ]
+          },
+          "batch_post_pass": {
+            "n_consuming_refs": 3,
+            "consuming_refs": [
+              "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:552 (guard)",
+              "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:68 (guard)",
+              "DID-matlab:convert/+roundtrip/syncrule_mapping.m:314 (guard)"
+            ],
+            "n_emitted_class_refs": 1,
+            "emitted_class_refs": [
+              "DID-matlab:convert/+roundtrip/private/retiredManifest.m:87 (emitted_class)"
+            ],
+            "n_field_write_refs": 0,
+            "field_write_refs": [],
+            "n_named_refs": 3,
+            "named_refs": [
+              "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:111 (named)",
+              "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:70 (named)",
+              "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:74 (named)"
+            ],
+            "n_comment_mentions": 28,
+            "comment_mentions": [
+              "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:131 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:529 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:15 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/epochfiles_ingested.m:40 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/manifestProbemap.m:2 (comment_mention)",
+              "DID-matlab:convert/+roundtrip/private/manifestProbemap.m:6 (comment_mention)"
             ]
           }
         },

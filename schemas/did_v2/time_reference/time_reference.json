@@ -310,6 +310,14 @@
                 "origin_relation"
             ],
             "statement": "A time with a `frame_id` or an `origin_id` states its `origin_relation`; a time with neither states none: a date-time reading with no stated origin is written with no frame and no origin relation (Jess Haley 2026-12-02 [a bare date-time has no frame and no origin relation], amending [a time states its relation to its origin])."
+        },
+        {
+            "name": "time_names_frame_unless_date",
+            "fields": [
+                "value.start",
+                "value.end"
+            ],
+            "statement": "A time names its frame (`frame_id`) unless its reading is a date: every end it gives is a `datetime` (a calendar date or a date-time). A time with no reading, or a `seconds` reading, and no frame is refused; an `origin_id` is not a frame (Jess Haley 2026-12-27 [every time names its frame]). Checked by DID-matlab did2.build (checkRules). The rule name is the builder's."
         }
     ]
 }

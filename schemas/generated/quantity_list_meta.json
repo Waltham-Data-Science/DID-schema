@@ -347,7 +347,7 @@
         {
             "class_name": "pressure",
             "canonicals": [
-                "mmhg"
+                "millimeters_of_mercury"
             ],
             "has_source_unit": true,
             "source_unit_values": null,
@@ -439,8 +439,8 @@
             "class_name": "tuning_curve",
             "canonicals": [
                 "mean",
-                "stddev",
-                "stderr",
+                "standard_deviation",
+                "standard_error",
                 "individual",
                 "raw_individual",
                 "control",

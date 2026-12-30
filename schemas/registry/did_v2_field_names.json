@@ -14,7 +14,7 @@
         ],
         "shapes": {
             "condition entry": {
-                "meaning": "One named setting or circumstance: a `variable` term and one value form (`numeric` with its units and tolerance, `count`, `term`, `text` or `logical`). The shape of a statement's or relation's `conditions`, a method's `parameters`, and a value's `statistics`.",
+                "meaning": "One named setting or circumstance: a `variable` term and one value form (`numeric` with its units and tolerance, `count`, `term`, `text` or `logical`). The shape of a statement's or relation's `conditions`, a method's `parameters`, and a value's `statistics`. A statistics entry also holds `conditions`, a list of condition entries (a confidence limit's level: Decided by Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md); no other condition entry does.",
                 "slots": [
                     "variable",
                     "unit",
@@ -26,7 +26,8 @@
                     "tolerance",
                     "count",
                     "text",
-                    "logical"
+                    "logical",
+                    "conditions"
                 ],
                 "declared_at": [
                     "*.conditions",
@@ -1476,7 +1477,7 @@
         },
         "pressure": {
             "type": "pressure",
-            "meaning": "The document's `pressure` value: the number in its canonical slot `mmhg`, with the source number and unit as written.",
+            "meaning": "The document's `pressure` value: the number in its canonical slot `millimeters_of_mercury`, with the source number and unit as written.",
             "status": "Decided: name ([a quantity cell is named for its kind]), meaning ([kind-cell meanings by template]), type ([kind-cell meanings by template])",
             "decided": {
                 "name": {

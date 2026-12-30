@@ -118,12 +118,16 @@ def test_in_progress_is_a_declaration_not_a_measurement():
     # files were deleted on 2026-12-15 once DID-matlab and NDI-matlab stopped
     # writing and reading the configuration shape ([configuration shape
     # removed], [retired classes leave V2]).
+    # 2026-12-30: `ingestion_manifest` retires the same way ([files belong to
+    # the data they hold], Jess Haley, 2026-12-27; did-schema#655 step 3),
+    # once DID-matlab stopped writing it (VH-Lab/DID-matlab#765).
     open_classes = _open_classes()
     with open(INDEX) as fh:
         idx = {s["class_name"]: s for s in json.load(fh)["schemas"]}
     assert len(idx) > 0, "the index lists no class -- this sweep read nothing"
     # each open class's note names the decision that retired it
-    retired_by = {"demo": "[demo class retires; v1 demo deferred]"}
+    retired_by = {"demo": "[demo class retires; v1 demo deferred]",
+                  "ingestion_manifest": "[files belong to the data they hold]"}
     assert open_classes == sorted(retired_by), (
         f"{len(open_classes)} open class(es) {open_classes}: a reopened class "
         "needs a disposition_note, and this test its rewrite")
