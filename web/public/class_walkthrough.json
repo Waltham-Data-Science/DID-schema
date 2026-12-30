@@ -518,22 +518,22 @@
       "site_count": 4,
       "sites": [
        {
-        "line": 5870,
+        "line": 5888,
         "spelling": "base",
         "text": "if isfield(body, 'base') && isstruct(body.base) && isfield(body.base, 'name') ..."
        },
        {
-        "line": 5963,
+        "line": 5981,
         "spelling": "base",
         "text": "elseif isstruct(b) && isfield(b, 'base') && isstruct(b.base) && isfield(b.base, name)"
        },
        {
-        "line": 5974,
+        "line": 5992,
         "spelling": "base",
         "text": "tf = isstruct(b) && isscalar(b) && ~isfield(b, 'base') && isfield(b, 'id');"
        },
        {
-        "line": 6262,
+        "line": 6280,
         "spelling": "base",
         "text": "sprintf('epoch time %s on %s', clk, owner), struct('base', struct('id', frame))));"
        }
@@ -1458,7 +1458,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 884,
+        "line": 887,
         "spelling": "daqmetadatareader_epochdata_ingested",
         "text": "if strcmp(classOf{k}, 'daqmetadatareader_epochdata_ingested')"
        }
@@ -1658,7 +1658,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 3296,
+        "line": 3302,
         "spelling": "daqreader_epochdata_ingested",
         "text": "if isfield(b, 'daqreader_epochdata_ingested') && isstruct(b.daqreader_epochdata_ingested) ..."
        }
@@ -2949,32 +2949,32 @@
       "site_count": 6,
       "sites": [
        {
-        "line": 4365,
+        "line": 4383,
         "spelling": "element",
         "text": "if isempty(b) || isempty(docIds{k}) || ~strcmp(classOf{k}, 'element') ..."
        },
        {
-        "line": 4366,
+        "line": 4384,
         "spelling": "element",
         "text": "|| ~isfield(b, 'element') || ~isstruct(b.element) || ~isfield(b.element, 'name')"
        },
        {
-        "line": 4392,
+        "line": 4410,
         "spelling": "element",
         "text": "'element', depValueOf(b, 'stimulus_element_id')); %#ok<AGROW>"
        },
        {
-        "line": 4455,
+        "line": 4473,
         "spelling": "element",
         "text": "held{end+1} = struct('id', docIds{k}, 'element', el); %#ok<AGROW>"
        },
        {
-        "line": 6126,
+        "line": 6144,
         "spelling": "element",
         "text": "if isempty(b) || isempty(docIds{k}) || ~strcmp(classOf{k}, 'element') ..."
        },
        {
-        "line": 6128,
+        "line": 6146,
         "spelling": "element",
         "text": "|| ~isfield(b, 'element') || ~isstruct(b.element) || ~isfield(b.element, 'name')"
        }
@@ -3153,7 +3153,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 6166,
+        "line": 6184,
         "spelling": "element_epoch",
         "text": "tf = strcmp(className, 'acquisition_epoch') || (strcmp(className, 'element_epoch') ..."
        }
@@ -3268,7 +3268,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 1720,
+        "line": 1723,
         "spelling": "ensemble",
         "text": "if strcmp(elType, 'ensemble')"
        }
@@ -3542,47 +3542,47 @@
       "site_count": 9,
       "sites": [
        {
-        "line": 1129,
+        "line": 1132,
         "spelling": "epochfiles_ingested",
         "text": "if ~strcmp(classOf{k}, 'epochfiles_ingested'); continue; end"
        },
        {
-        "line": 3027,
+        "line": 3033,
         "spelling": "epochfiles_ingested",
         "text": "if strcmp(classOf{k}, 'epochfiles_ingested') && isKey(epochFileWhy, id) ..."
        },
        {
-        "line": 3036,
+        "line": 3042,
         "spelling": "epochfiles_ingested",
         "text": "elseif strcmp(classOf{k}, 'epochfiles_ingested') && isKey(epochFileWhy, id)"
        },
        {
-        "line": 3764,
+        "line": 3782,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 4013,
+        "line": 4031,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 4032,
+        "line": 4050,
         "spelling": "epochfiles_ingested",
         "text": "if ~isstruct(body) || ~isfield(body, 'epochfiles_ingested') ..."
        },
        {
-        "line": 4157,
+        "line": 4175,
         "spelling": "epochfiles_ingested",
         "text": "kindNotes(end+1) = struct('class', 'epochfiles_ingested', ..."
        },
        {
-        "line": 4394,
+        "line": 4412,
         "spelling": "epochfiles_ingested",
         "text": "case 'epochfiles_ingested'"
        },
        {
-        "line": 5086,
+        "line": 5104,
         "spelling": "epochfiles_ingested",
         "text": "kindNotes(end+1) = struct('class', 'epochfiles_ingested', ..."
        }
@@ -3791,17 +3791,17 @@
       "site_count": 3,
       "sites": [
        {
-        "line": 4036,
+        "line": 4054,
         "spelling": "epochid",
         "text": "es = charField(body.epochfiles_ingested, {'epoch_id', 'epochId', 'epochid'});"
        },
        {
-        "line": 5822,
+        "line": 5840,
         "spelling": "epochid",
         "text": "if isfield(b, 'epochid') && isstruct(b.epochid)"
        },
        {
-        "line": 5823,
+        "line": 5841,
         "spelling": "epochid",
         "text": "es = charField(b.epochid, {'epochid', 'epoch_id'});"
        }
@@ -7715,12 +7715,12 @@
       "site_count": 2,
       "sites": [
        {
-        "line": 952,
+        "line": 955,
         "spelling": "session",
         "text": "&& ~any(strcmp(classOf{k}, {'session', 'dataset', 'software', ..."
        },
        {
-        "line": 5933,
+        "line": 5951,
         "spelling": "session",
         "text": "% \"Session\"; [vocabulary nodes] L1, L2), the handle is 'epoch', 'session'"
        }
@@ -9666,7 +9666,7 @@
       "site_count": 1,
       "sites": [
        {
-        "line": 4385,
+        "line": 4403,
         "spelling": "stimulus_presentation",
         "text": "case 'stimulus_presentation'"
        }
