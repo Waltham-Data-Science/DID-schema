@@ -1529,15 +1529,25 @@ DECIDED_TARGETS_BY_SIGNOFF = {
         "`frequency_filter` document plus `filter_id` until [filters are "
         "methods], 2026-10-22.")),
 
-    # "epochfiles_ingested becomes `ingestion_manifest` with filenavigator_id
-    #  RESTORED" -- a named class, in the signed line itself.
+    # SUPERSEDED target: the [epoch] sign-off (did_v2_epoch_plan.md, 2026-08-08)
+    # said "epochfiles_ingested becomes `ingestion_manifest`"; that line stays
+    # in its plan as history. Two later decisions replace it (did-schema#705):
+    # "Decided by Jess Haley, 2026-12-27 [files belong to the data they hold]:
+    # ... files are attached only to the documents whose data they hold; ...
+    # `ingestion_manifest` retires", and "Decided by Jess Haley, 2026-12-29
+    # [ingested epochs keep their source files]: ... an ingested epoch keeps
+    # every original file it was ingested from as one of its own by-location
+    # `opaque_body` documents". The fragment is on the second line; the
+    # mapping sentence is the first line's.
     "epochfiles_ingested": (
-        ["ingestion_manifest"], "did_v2_epoch_plan.md",
-        "epochfiles_ingested becomes `ingestion_manifest`",
-        "epochfiles_ingested becomes `ingestion_manifest`",
-        ("Becomes `ingestion_manifest`, with the navigator edge restored "
-        "(as `epoch_file_pattern_id` since 2026-09-25) and the invented "
-        "required `epochid` edge replaced by `epoch_id`.")),
+        ["opaque_body"], "did_v2_go_forward_class_audit.md",
+        ("an ingested epoch keeps every original file it was ingested from as "
+         "one of its own by-location `opaque_body` documents"),
+        "files are attached only to the documents whose data they hold",
+        ("Its files become by-location `opaque_body` documents of the epoch "
+         "whose data they hold ([files belong to the data they hold], "
+         "[ingested epochs keep their source files]); `ingestion_manifest`, "
+         "its target under the [epoch] sign-off of 2026-08-08, retires.")),
 
     # The sign-off names both classes and says the presentation is DECOMPOSED
     # around its preserved id rather than dissolved. Which of the two carries
