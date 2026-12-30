@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1610,
+          "accepted_lines": 1611,
           "accepted_lines_by_kind": {
-            "Decided by": 1490,
+            "Decided by": 1491,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11516,6 +11516,14 @@
               "tag": "every entity type requires a local identifier",
               "date": "2026-12-29",
               "anchor": "Decided by Jess Haley, 2026-12-29 [every entity type"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3651,
+              "kind": "Decided by",
+              "tag": "a p-value is a fraction",
+              "date": "2026-12-30",
+              "anchor": "Decided by Jess Haley, 2026-12-30 [a p-value is a fraction]"
             },
             {
               "document": "did_v2_image_model_plan.md",
