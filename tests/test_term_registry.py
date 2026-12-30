@@ -429,12 +429,12 @@ def test_condition_bindings_name_registered_terms():
     # did-schema#643 (Jess Haley, 2026-12-26, [the statistics a pyramid level
     # names]): the statistic's closed list, on reduced levels only; [a
     # decimated level names its filter]: the three filter rows are required.
-    # did-schema#668 step 2 (Jess Haley, 2026-12-27, [one term for maximum]):
-    # STATO:0000151 joins the list beside NCIT:C25564, which stays until the
-    # writers switch and the corpus is re-run (the issue's last step)
+    # did-schema#668 (Jess Haley, 2026-12-27, [one term for maximum]): step 2
+    # added STATO:0000151 beside NCIT:C25564; step 4, after the readers read
+    # both and the writers write STATO, drops NCIT:C25564 from the list
     stat = by_var["statistic"]
     assert [v["node"] for v in stat["values"]] == [
-        "NCIT:C53319", "NCIT:C25564", "STATO:0000151", "STATO:0000150", "NCIT:C25697",
+        "NCIT:C53319", "STATO:0000151", "STATO:0000150", "NCIT:C25697",
         "NCIT:C53320", "wikidata:Q4202129", "EMPTY:0000595", "NCIT:C28007"]
     assert stat["values_when"] == {"field": "redundant", "equals": True}
     assert "required" not in stat
