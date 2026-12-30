@@ -17,8 +17,8 @@
         "NDIcalc-vis-matlab": {
             "url": "https://github.com/VH-Lab/NDIcalc-vis-matlab.git",
             "head_ref": "main",
-            "head": "55b3a3c9a51a0a5e0bead0a06dcf0d092861ae03",
-            "main": "55b3a3c9a51a0a5e0bead0a06dcf0d092861ae03"
+            "head": "ca03e33cf3e42869bcb363c3084de5333e94eb0c",
+            "main": "ca03e33cf3e42869bcb363c3084de5333e94eb0c"
         }
     }
 }

@@ -137,8 +137,8 @@ PINNED_DECIDED_TARGETS = {
     "epochfiles_ingested": (
         ["opaque_body"],
         "did_v2_go_forward_class_audit.md",
-        "an ingested epoch keeps every original file it was ingested from as "
-        "one of its own by-location `opaque_body` documents"),
+        ("an ingested epoch keeps every original file it was ingested from as "
+         "one of its own by-location `opaque_body` documents")),
     "stimulus_presentation": (
         ["item", "item_manipulation"],
         "did_v2_stimulus_model_plan.md",
