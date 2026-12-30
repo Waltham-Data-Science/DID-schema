@@ -15,22 +15,22 @@ else is **Proposed (not decided)**, whatever any prose says.
 | | count |
 |---|---|
 | target classes | 83 |
-| settled (persist) | 82 |
-| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 1 |
+| settled (persist) | 81 |
+| `retire`, file still in the tree (open: delete it once nothing passes through it, [one folder, final classes only]) | 2 |
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |
-| **open classes in all** | **1** |
+| **open classes in all** | **2** |
 | &nbsp;&nbsp;decided (cites a decision line), awaiting build | 0 |
-| &nbsp;&nbsp;**proposed (not decided), awaiting review** | **1** |
+| &nbsp;&nbsp;**proposed (not decided), awaiting review** | **2** |
 
 | open-class BUILD/PROOF state (derived, see below) | count |
 |---|---|
 | (a) nothing built (the decision state is a separate column) | 0 |
-| (b) built, awaiting corpus proof | 1 |
+| (b) built, awaiting corpus proof | 2 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
 
-## What is actually left on the 1 open classes
+## What is actually left on the 2 open classes
 
 `in_progress` is a HAND-WRITTEN DECLARATION: every one of these classes is
 open because its hand-written `disposition` in `schemas/registry/did_v2_class_dispositions.json` is
@@ -53,10 +53,10 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: migrator lines inspected | 120109 |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 57633 |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | 62476 |
-| build: classes queried | 1 |
-| build: open classes MINTED as a document class | 0 |
+| build: classes queried | 2 |
+| build: open classes MINTED as a document class | 1 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
-| build: &nbsp;&nbsp;-- open classes minted in a batch post-pass (rows overlap) | 0 |
+| build: &nbsp;&nbsp;-- open classes minted in a batch post-pass (rows overlap) | 1 |
 | build: of those, discounted (decision retires the class) | 0 |
 | build: `document_class` writes whose class name is a VARIABLE | 19 |
 | build: &nbsp;&nbsp;-- of those, in a per-document migrator | 3 |
@@ -72,12 +72,12 @@ an `unconverted_count`, so **state (c) cannot be reached by any class in**
 key measured nothing; its silence is not a zero. Point `--census` at a
 directory of corpus reports, or run the DID-matlab corpus gate.
 
-### Where the 1 open classes sit
+### Where the 2 open classes sit
 
 | state | classes |
 |---|---|
 | (a) nothing built (the decision state is a separate column) | 0 |
-| (b) built, awaiting corpus proof | 1 |
+| (b) built, awaiting corpus proof | 2 |
 | (c) corpus: 0 survivors in the corpora read | 0 |
 | (?) UNMEASURED -- no build evidence was ever taken | 0 |
 
@@ -243,22 +243,25 @@ post-pass -- so no cell in this table is an undifferentiated count.
 | class | decision | state | build evidence | minted (M+B) | field writes (M+B) | named (M+B) | comments (M+B) | survivors |
 |---|---|---|---|---|---|---|---|---|
 | `demo` | proposed (not decided) | (b) | 1 consuming reference(s) (1 batch post-pass) | - | - | 1 (0+1) | 32 (17+15) | n/a -- not measured |
+| `ingestion_manifest` | proposed (not decided) | (b) | 3 consuming reference(s) (3 batch post-pass); minted as a document class at 1 site(s) (1 batch post-pass) | 1 (0+1) | - | 3 (0+3) | 42 (17+25) | n/a -- not measured |
 
-#### (b) built, awaiting corpus proof -- 1
+#### (b) built, awaiting corpus proof -- 2
 
 - `demo` (proposed (not decided)) -- consumed at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)`; NAMED as a string value at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)`; mentioned in 17 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/demo_ndi.m:10 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:103 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:19 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:21 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:23 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:30 (comment_mention)` ...; mentioned in 15 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:12 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)` ...
+- `ingestion_manifest` (proposed (not decided)) -- consumed at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:550 (guard)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:57 (guard)`, `DID-matlab:convert/+roundtrip/syncrule_mapping.m:309 (guard)`; MINTED as a document class at 1 site(s), batch post-pass: `DID-matlab:convert/resolveEpochProbemap.m:3312 (emitted_class)`; NAMED as a string value at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:71 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:72 (named)`, `DID-matlab:convert/resolveEpochProbemap.m:3307 (named)`; mentioned in 17 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/epochfiles_ingested.m:123 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:159 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:16 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:160 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:182 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:192 (comment_mention)` ...; mentioned in 25 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:131 (comment_mention)`, `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:527 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:2 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:6 (comment_mention)`, `DID-matlab:convert/+roundtrip/syncrule_mapping.m:242 (comment_mention)` ...
 
 ## Proposed (not decided) -- awaiting review
 
-DENOMINATOR: 1 open class(es); 1 cite no decision line that resolves.
+DENOMINATOR: 2 open class(es); 2 cite no decision line that resolves.
 
 | class | citations that did not resolve |
 |---|---|
 | `demo` | none recorded |
+| `ingestion_manifest` | none recorded |
 
 ## Decided, awaiting build -- the open classes
 
-DENOMINATOR: 1 open class(es); 0 cite a decision line that exists. The decision column is the line's own text, not a summary.
+DENOMINATOR: 2 open class(es); 0 cite a decision line that exists. The decision column is the line's own text, not a summary.
 
 ## Every decision citation
 
