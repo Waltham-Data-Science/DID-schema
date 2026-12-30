@@ -908,6 +908,18 @@
             "spelling": "NBO",
             "spelling_source": "OBO PURL: the ID space as written in uri_base",
             "synonyms": []
+        },
+        "obcs": {
+            "label": "Ontology of Biological and Clinical Statistics",
+            "uri_base": "http://purl.obolibrary.org/obo/OBCS_",
+            "uri_style": "obo_underscore",
+            "approximate": false,
+            "documentation": "Bioregistry prefix `obcs`. Statistics terms STATO does not hold, e.g. OBCS:0000013 test statistic (a `statistics` entry of a p-value calculation; Jess Haley, 2026-12-30 [a p-value is a fraction], did_v2_go_forward_class_audit.md).",
+            "pattern": "^\\d{7}$",
+            "pattern_source": "https://bioregistry.io/api/registry/obcs (2026-12-30)",
+            "spelling": "OBCS",
+            "spelling_source": "OBO PURL: the ID space as written in uri_base",
+            "synonyms": []
         }
     },
     "uri_styles": {
