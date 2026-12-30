@@ -20,8 +20,8 @@ else is **Proposed (not decided)**, whatever any prose says.
 | **still open (`in_progress`)** | **0** |
 | **`retire` with no migrator YET** | **0** |
 | **open classes in all** | **2** |
-| &nbsp;&nbsp;decided (cites a decision line), awaiting build | 1 |
-| &nbsp;&nbsp;**proposed (not decided), awaiting review** | **1** |
+| &nbsp;&nbsp;decided (cites a decision line), awaiting build | 2 |
+| &nbsp;&nbsp;**proposed (not decided), awaiting review** | **0** |
 
 | open-class BUILD/PROOF state (derived, see below) | count |
 |---|---|
@@ -46,13 +46,13 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: V_eta migrator packages read | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass`, `DID-matlab:convert` |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass` |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | `DID-matlab:convert` |
-| build: migrator files inspected | 601 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 260 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 341 |
+| build: migrator files inspected | 617 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 266 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 351 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 120109 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 57633 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 62476 |
+| build: migrator lines inspected | 123818 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 58219 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 65599 |
 | build: classes queried | 2 |
 | build: open classes MINTED as a document class | 1 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
@@ -139,7 +139,7 @@ is a batch post-pass, `DID-matlab:migrators_j/fitcurve.m:139` is not.
 
 | idiom | shape | sites | per-document migrator | batch post-pass |
 |---|---|---|---|---|
-| 1 | `b.document_class = struct('class_name', '<class>', ...)` | 36 | 1 | 35 |
+| 1 | `b.document_class = struct('class_name', '<class>', ...)` | 37 | 1 | 36 |
 | 2 | `b.document_class = classBlock('<class>', {supers})` | 0 | 0 | 0 |
 | 3 | `b.document_class.class_name = '<class>';` | 2 | 0 | 2 |
 | 4 | `did2.build.statement('<direction>', ..., 'ValueKind', '<kind>')`, `did2.build.document('<class>', ...)` or a fixed-class builder | 96 | 59 | 37 |
@@ -187,20 +187,20 @@ artifact are therefore a FLOOR.
 | unresolved `document_class` write | class name expression |
 |---|---|
 | `DID-matlab:convert/+entities/entityDoc.m:135` | `assertion + kind` |
-| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:208` | `CLASS;` |
-| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:241` | `CLASS` |
-| `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:115` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:210` | `CLASS;` |
+| `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:243` | `CLASS` |
+| `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:154` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/image.m:61` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/imageStack.m:125` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/private/calcParts.m:168` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/demoInverse.m:47` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/methodDocParts.m:136` | `v1Class` |
 | `DID-matlab:convert/+roundtrip/private/openmindsInverse.m:96` | `v1Class` |
-| `DID-matlab:convert/+roundtrip/private/statedRigInverse.m:79` | `className` |
+| `DID-matlab:convert/+roundtrip/private/statedRigInverse.m:100` | `className` |
 | `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1627` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:2740` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1813` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:3066` | `entry.class` |
 | `DID-matlab:convert/resolveOpenmindsCitations.m:1157` | `assertion + yearKind` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
 | `DID-matlab:migrators_j/treatment.m:201` | `manipulation + kind` |
@@ -242,33 +242,32 @@ post-pass -- so no cell in this table is an undifferentiated count.
 
 | class | decision | state | build evidence | minted (M+B) | field writes (M+B) | named (M+B) | comments (M+B) | survivors |
 |---|---|---|---|---|---|---|---|---|
-| `demo` | proposed (not decided) | (b) | 1 consuming reference(s) (1 batch post-pass) | - | - | 1 (0+1) | 32 (17+15) | n/a -- not measured |
-| `ingestion_manifest` | decided | (b) | 3 consuming reference(s) (3 batch post-pass); minted as a document class at 1 site(s) (1 batch post-pass) | 1 (0+1) | - | 3 (0+3) | 42 (17+25) | n/a -- not measured |
+| `demo` | decided | (b) | 1 consuming reference(s) (1 batch post-pass) | - | - | 1 (0+1) | 32 (17+15) | n/a -- not measured |
+| `ingestion_manifest` | decided | (b) | 3 consuming reference(s) (3 batch post-pass); minted as a document class at 1 site(s) (1 batch post-pass) | 1 (0+1) | - | 3 (0+3) | 47 (20+27) | n/a -- not measured |
 
 #### (b) built, awaiting corpus proof -- 2
 
-- `demo` (proposed (not decided)) -- consumed at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)`; NAMED as a string value at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)`; mentioned in 17 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/demo_ndi.m:10 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:103 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:19 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:21 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:23 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:30 (comment_mention)` ...; mentioned in 15 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:12 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)` ...
-- `ingestion_manifest` (decided) -- consumed at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:550 (guard)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:57 (guard)`, `DID-matlab:convert/+roundtrip/syncrule_mapping.m:309 (guard)`; MINTED as a document class at 1 site(s), batch post-pass: `DID-matlab:convert/resolveEpochProbemap.m:3312 (emitted_class)`; NAMED as a string value at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:71 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:72 (named)`, `DID-matlab:convert/resolveEpochProbemap.m:3307 (named)`; mentioned in 17 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/epochfiles_ingested.m:123 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:159 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:16 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:160 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:182 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:192 (comment_mention)` ...; mentioned in 25 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:131 (comment_mention)`, `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:527 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:2 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:6 (comment_mention)`, `DID-matlab:convert/+roundtrip/syncrule_mapping.m:242 (comment_mention)` ...
+- `demo` (decided) -- consumed at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:21 (guard)`; NAMED as a string value at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/demoInverse.m:33 (named)`; mentioned in 17 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/demo_ndi.m:10 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:103 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:19 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:21 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:23 (comment_mention)`, `DID-matlab:migrators_j/demo_ndi.m:30 (comment_mention)` ...; mentioned in 15 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/demoNDI.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/demoNDIMock.m:4 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:10 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:12 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/demoInverse.m:2 (comment_mention)` ...
+- `ingestion_manifest` (decided) -- consumed at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:552 (guard)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:68 (guard)`, `DID-matlab:convert/+roundtrip/syncrule_mapping.m:309 (guard)`; MINTED as a document class at 1 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/private/retiredManifest.m:87 (emitted_class)`; NAMED as a string value at 3 site(s), batch post-pass: `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:111 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:70 (named)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:74 (named)`; mentioned in 20 COMMENT(s) -- prose, counts toward nothing, per-document migrator: `DID-matlab:migrators_j/epochfiles_ingested.m:132 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:14 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:16 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:168 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:169 (comment_mention)`, `DID-matlab:migrators_j/epochfiles_ingested.m:191 (comment_mention)` ...; mentioned in 27 COMMENT(s) -- prose, counts toward nothing, batch post-pass: `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:131 (comment_mention)`, `DID-matlab:convert/+roundtrip/daqreader_mfdaq_epochdata_ingested.m:529 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:15 (comment_mention)`, `DID-matlab:convert/+roundtrip/epochfiles_ingested.m:40 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:2 (comment_mention)`, `DID-matlab:convert/+roundtrip/private/manifestProbemap.m:6 (comment_mention)` ...
 
 ## Proposed (not decided) -- awaiting review
 
-DENOMINATOR: 2 open class(es); 1 cite no decision line that resolves.
+DENOMINATOR: 2 open class(es); 0 cite no decision line that resolves.
 
-| class | citations that did not resolve |
-|---|---|
-| `demo` | none recorded |
+None -- every open class cites a decision line that exists.
 
 ## Decided, awaiting build -- the open classes
 
-DENOMINATOR: 2 open class(es); 1 cite a decision line that exists. The decision column is the line's own text, not a summary.
+DENOMINATOR: 2 open class(es); 2 cite a decision line that exists. The decision column is the line's own text, not a summary.
 
 | class | targets built | decided in | decision |
 |---|---|---|---|
+| `demo` | no target recorded | [demo class retires; v1 demo deferred]. "Decided by Jess Haley, 2026-12-11 [demo class retires; v1" (did_v2_go_forward_class_audit.md:3176). | "yes" (to Claude's recommendation; no corpus holds a `demo` document: 0 of 1,220 / 12,917 / 27,561 / 78,688 / 14 / 101,427; the v2 `demo` class keeps a bare `value` double against [a quantity cell is named for its kin... |
 | `ingestion_manifest` | no target recorded | [files belong to the data they hold]. "Decided by Jess Haley, 2026-12-27 [files belong to the data" (did_v2_go_forward_class_audit.md:3551). | "yes" (to Claude's "Is this what you had in mind for questions 2 and 3", the acquisition-model proposal's questions on an epoch's files) files are attached only to the documents whose data they hold; the probe-map fil... |
 
 ## Every decision citation
 
-DENOMINATOR: 94 class(es) cite 135 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 95 class(es) cite 138 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -288,12 +287,13 @@ DENOMINATOR: 94 class(es) cite 135 decision line(s); 0 citation(s) do not resolv
 | `daqreader_ndr` | consumed by migrator (no tombstone) | 1 of 1 | [daq configuration]. "TEAM-SIGN-OFF [daq configuration]" (did_v2_daq_family_decisions.md:489). |
 | `daqsystem` | consumed by migrator (no tombstone) | 3 of 3 | [daq configuration]. "TEAM-SIGN-OFF [daq configuration]" (did_v2_daq_family_decisions.md:489). |
 | `dataset_session_info` | consumed by migrator (no tombstone) | no target recorded | [fit classes kept; session list rebuilt]. "Decided by Jess Haley, 2026-10-27 [fit classes kept" (did_v2_go_forward_class_audit.md:1510). |
+| `demo` | retire | no target recorded | [demo class retires; v1 demo deferred]. "Decided by Jess Haley, 2026-12-11 [demo class retires; v1" (did_v2_go_forward_class_audit.md:3176). |
 | `distance_metadata` | consumed by migrator (no tombstone) | no target recorded | [distance and its metadata are one statement]. "Decided by Jess Haley, 2026-11-10 [distance and its" (did_v2_go_forward_class_audit.md:2133).; [reshaped retire classes carried]. "Decided by Jess Haley, 2026-10-29 [reshaped retire classes" (did_v2_go_forward_class_audit.md:1650).; [settled-by-map covers distance and labels]. "Decided by Jess Haley, 2026-12-16 [settled-by-map covers" (did_v2_go_forward_class_audit.md:3292). |
 | `element` | consumed by migrator (no tombstone) | 10 of 10 | [raw recording observation]. "TEAM-SIGN-OFF [raw recording observation]" (did_v2_recording_observation_plan.md:99).; [epoch files as data bodies]. "Decided by Jess Haley, 2026-10-21 [epoch files as data" (did_v2_recording_observation_plan.md:115). |
 | `element_epoch` | consumed by migrator (no tombstone) | 3 of 3 | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884). |
 | `ensemble` | UNMAPPED (needs a V_eta home) | 3 of 3 | [ensemble]. "TEAM-SIGN-OFF [ensemble]: jess, 2026-08-06 -- per-neuron" (did_v2_ensemble_plan.md:10). |
 | `epochclocktimes` | no V_eta home, no migrator -- UNVERIFIED | 1 of 1 | [epochclocktimes]. "TEAM-SIGN-OFF [epochclocktimes]" (did_v2_time_reference_family_plan.md:181).; [epoch extent -- row #113]. "TEAM-SIGN-OFF [epoch extent -- row #113]" (did_v2_OPEN_WORK.md:878). |
-| `epochfiles_ingested` | consumed by migrator (no tombstone) | 1 of 1 | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884).; [epoch files as data bodies]. "Decided by Jess Haley, 2026-10-21 [epoch files as data" (did_v2_recording_observation_plan.md:115). |
+| `epochfiles_ingested` | consumed by migrator (no tombstone) | 1 of 1 | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884).; [epoch files as data bodies]. "Decided by Jess Haley, 2026-10-21 [epoch files as data" (did_v2_recording_observation_plan.md:115).; [files belong to the data they hold]. "Decided by Jess Haley, 2026-12-27 [files belong to the data" (did_v2_go_forward_class_audit.md:3551).; [ingested epochs keep their source files]. "Decided by Jess Haley, 2026-12-29 [ingested epochs keep" (did_v2_go_forward_class_audit.md:3639). |
 | `epochid` | no V_eta home, no migrator -- UNVERIFIED | no target recorded | [epoch]. "TEAM-SIGN-OFF [epoch]: jess@walthamdatascience.com /" (did_v2_epoch_plan.md:884). |
 | `fileReference` | consumed by migrator (no tombstone) | 1 of 1 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `filenavigator` | consumed by migrator (no tombstone) | 1 of 1 | [file navigation]. "TEAM-SIGN-OFF [file navigation]: jess, 2026-08-06" (did_v2_daq_family_decisions.md:343). |
@@ -372,7 +372,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1611 decision line(s) accepted, 2 rejected; 78 cited by a class, 1533 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1611 decision line(s) accepted, 2 rejected; 80 cited by a class, 1531 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1508,7 +1508,6 @@ field). If one decides a class's disposition, that class should cite it.
 - a calendar-dated unframed time belongs to its entity's sessions. "Decided by Jess Haley, 2026-12-11 [a calendar-dated" (did_v2_go_forward_class_audit.md:3170).
 - a response reaches its stimulator through its presentation. "Decided by Jess Haley, 2026-12-11 [a response reaches its" (did_v2_go_forward_class_audit.md:3172).
 - element class not rebuilt is carried. "Decided by Jess Haley, 2026-12-11 [element class not" (did_v2_go_forward_class_audit.md:3174).
-- demo class retires; v1 demo deferred. "Decided by Jess Haley, 2026-12-11 [demo class retires; v1" (did_v2_go_forward_class_audit.md:3176).
 - a coefficient entry names its power. "Decided by Jess Haley, 2026-12-11 [a coefficient entry" (did_v2_go_forward_class_audit.md:3178).
 - field meanings batch 1. "Decided by Jess Haley, 2026-12-11 [field meanings batch 1]" (did_v2_go_forward_class_audit.md:3180).
 - field meanings batch 2. "Decided by Jess Haley, 2026-12-11 [field meanings batch 2]" (did_v2_go_forward_class_audit.md:3182).
@@ -1708,7 +1707,6 @@ field). If one decides a class's disposition, that class should cite it.
 - both ends of a clock alignment pinned. "Decided by Jess Haley, 2026-12-28 [both ends of a clock" (did_v2_go_forward_class_audit.md:3633).
 - a relation's time names its frame. "Decided by Jess Haley, 2026-12-29 [a relation's time names" (did_v2_go_forward_class_audit.md:3635).
 - an origin is not a frame. "Decided by Jess Haley, 2026-12-29 [an origin is not a" (did_v2_go_forward_class_audit.md:3637).
-- ingested epochs keep their source files. "Decided by Jess Haley, 2026-12-29 [ingested epochs keep" (did_v2_go_forward_class_audit.md:3639).
 - Haley's summaries are aggregates. "Decided by Jess Haley, 2026-12-29 [Haley's summaries are" (did_v2_go_forward_class_audit.md:3641).
 - a confidence interval is two entries. "Decided by Jess Haley, 2026-12-29 [a confidence interval is" (did_v2_go_forward_class_audit.md:3643).
 - the shared fit entry. "Decided by Jess Haley, 2026-12-29 [the shared fit entry]" (did_v2_go_forward_class_audit.md:3645).
