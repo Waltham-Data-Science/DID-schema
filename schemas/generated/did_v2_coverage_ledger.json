@@ -779,7 +779,7 @@
             ]
           },
           "target_only_reached_via": {},
-          "cited_classes_matching_no_ledger_row": 0,
+          "cited_classes_matching_no_ledger_row": 1,
           "spelling_near_misses": []
         },
         "census": {
@@ -816,10 +816,10 @@
               "cited_by_classes": []
             }
           ],
-          "classes_citing": 93,
-          "citations_total": 134,
+          "classes_citing": 94,
+          "citations_total": 135,
           "citations_unresolved": [],
-          "lines_cited": 77,
+          "lines_cited": 78,
           "uncited_lines": [
             {
               "document": "OPEN_ITEMS.md",
@@ -11116,14 +11116,6 @@
               "tag": "acquisition changes before the Haley import",
               "date": "2026-12-27",
               "anchor": "Decided by Jess Haley, 2026-12-27 [acquisition changes"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3551,
-              "kind": "Decided by",
-              "tag": "files belong to the data they hold",
-              "date": "2026-12-27",
-              "anchor": "Decided by Jess Haley, 2026-12-27 [files belong to the data"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",

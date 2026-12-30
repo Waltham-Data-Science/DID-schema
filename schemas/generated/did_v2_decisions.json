@@ -3,17 +3,17 @@
   "description": "Regenerate with `python3 tools/status_board.py`. The human-readable twin is docs/generated/did_v2_STATUS.md. A class is decided ONLY when it cites a decision line that exists -- a `TEAM-SIGN-OFF [tag]` line or a `Decided by <team member>, <date> [<tag>]:` line in the cited document (tools/decision_citations.py). Everything else is proposed (not decided).",
   "summary": {
     "classes": 95,
-    "classes_citing": 93,
-    "citations": 134,
+    "classes_citing": 94,
+    "citations": 135,
     "citations_unresolved": 0,
     "open_classes": 2,
     "by_state": {
-      "decided": 93,
-      "proposed (not decided)": 2
+      "decided": 94,
+      "proposed (not decided)": 1
     },
     "open_by_state": {
-      "decided": 0,
-      "proposed (not decided)": 2
+      "decided": 1,
+      "proposed (not decided)": 1
     },
     "state_labels": {
       "decided": "decided: cites a decision line that exists",
@@ -1027,11 +1027,25 @@
       "class_name": "ingestion_manifest",
       "disposition": "retire",
       "open": true,
-      "state": "proposed (not decided)",
-      "state_label": "Proposed (not decided): awaiting review",
-      "decided_in": null,
-      "decision": null,
-      "citations": []
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "files belong to the data they hold",
+        "line": 3551,
+        "kind": "Decided by"
+      },
+      "decision": "\"yes\" (to Claude's \"Is this what you had in mind for questions 2 and 3\", the acquisition-model proposal's questions on an epoch's files) files are attached only to the documents whose data they hold; the probe-map file and the input file list go to the write's provenance (each input file's name, SHA-256 and original path; the writer's `run.m` records one input file today); `ingestion_manifest` retires. Tracked in: VH-Lab/DID-matlab#741, VH-Lab/NDI-matlab#1499, Waltham-Data-Science/did-schema#655.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "files belong to the data they hold",
+          "resolved": true,
+          "line": 3551,
+          "kind": "Decided by",
+          "why": null
+        }
+      ]
     },
     "jrclust_clusters": {
       "class_name": "jrclust_clusters",
@@ -2858,8 +2872,8 @@
       },
       {
         "class_name": "ingestion_manifest",
-        "decision": "proposed (not decided)",
-        "decided_in": null,
+        "decision": "decided",
+        "decided_in": "did_v2_go_forward_class_audit.md:3551 [files belong to the data they hold]",
         "state": "b_built_awaiting_corpus_proof",
         "state_label": "(b) built, awaiting corpus proof",
         "build_evidence": [
