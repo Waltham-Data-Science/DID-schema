@@ -129,10 +129,16 @@ PINNED_DECIDED_TARGETS = {
         ["method"],
         "did_v2_frequency_filter_model_plan.md",
         "jFrequencyFilter writes a `method` document"),
+    # MOVED 2026-12-30, deliberately (did-schema#705): [files belong to the
+    # data they hold] (2026-12-27) retires `ingestion_manifest`, and [ingested
+    # epochs keep their source files] (2026-12-29) makes every original file a
+    # by-location `opaque_body` of its epoch. The [epoch] line that named
+    # `ingestion_manifest` stays in did_v2_epoch_plan.md as history.
     "epochfiles_ingested": (
-        ["ingestion_manifest"],
-        "did_v2_epoch_plan.md",
-        "epochfiles_ingested becomes `ingestion_manifest`"),
+        ["opaque_body"],
+        "did_v2_go_forward_class_audit.md",
+        ("an ingested epoch keeps every original file it was ingested from as "
+         "one of its own by-location `opaque_body` documents")),
     "stimulus_presentation": (
         ["item", "item_manipulation"],
         "did_v2_stimulus_model_plan.md",
