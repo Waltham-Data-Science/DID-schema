@@ -655,22 +655,42 @@ def test_a_multiple_edge_without_min_count_is_refused(tree):
     assert rc == 1 and "item.item_id is `multiple` and does not state both" in out, out
 
 
-def test_a_min_count_that_contradicts_must_be_non_empty_is_refused(tree):
-    def plant(d):
-        e = next(x for x in d["depends_on"] if x["name"] == "item_id")
-        e["min_count"] = 1
-    _edit(_f(tree, "item.json"), plant)
-    rc, out = _run(tree)
-    assert rc == 1 and "item.item_id min_count 1 says mustBeNonEmpty true" in out, out
-
-
-def test_a_pending_cardinality_that_now_agrees_must_leave_the_list(tree):
+def test_a_list_edge_claiming_must_be_non_empty_is_refused(tree):
+    # D6 (#670): a `multiple` edge's requirement is its min_count (#63), so
+    # data_body.owner_id (min_count 1) claiming mustBeNonEmpty true fails
     def plant(d):
         e = next(x for x in d["depends_on"] if x["name"] == "owner_id")
         e["mustBeNonEmpty"] = True
     _edit(_f(tree, "data_body.json"), plant)
     rc, out = _run(tree)
-    assert rc == 1 and "data_body.owner_id now agrees with its min_count" in out, out
+    assert rc == 1 and "data_body.owner_id is `multiple` and states mustBeNonEmpty True" \
+        in out, out
+
+
+def test_a_list_edge_leaving_must_be_non_empty_unstated_is_refused(tree):
+    def plant(d):
+        e = next(x for x in d["depends_on"] if x["name"] == "relatum_id")
+        e.pop("mustBeNonEmpty")
+    _edit(_f(tree, "undirected_relation.json"), plant)
+    rc, out = _run(tree)
+    assert rc == 1 and "undirected_relation.relatum_id is `multiple` and states " \
+        "mustBeNonEmpty None" in out, out
+
+
+def test_a_single_edge_keeps_its_own_must_be_non_empty(tree):
+    # a single edge's mustBeNonEmpty is its own: flipping one is not an R6 failure
+    def plant(d):
+        e = next(x for x in d["depends_on"] if not x.get("multiple"))
+        e["mustBeNonEmpty"] = not e.get("mustBeNonEmpty", False)
+    _edit(_f(tree, "statement.json"), plant)
+    _rc, out = _run(tree)
+    assert "R6 edge names (T15) and cardinality" in out, out
+    assert "states mustBeNonEmpty" not in out, out
+
+
+def test_no_cardinality_pending_list_is_left():
+    # the derivation needs no exceptions: the pending list is gone
+    assert not hasattr(V, "CARDINALITY_PENDING")
 
 
 # R22 the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit
