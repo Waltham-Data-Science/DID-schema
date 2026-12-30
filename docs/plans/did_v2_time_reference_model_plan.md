@@ -467,6 +467,11 @@ complete design.*
 
 TEAM-SIGN-OFF [time_reference]: jess@walthamdatascience.com / 2026-08-08 -- 8 classes collapse to absolute_reference + relative_reference; anchor and extent are separated (start + duration, NOT start + end); every value-level `approximate` is deleted; `clock` becomes a bound ontology_term over FOUR terms and the approx_ prefix de-encodes to an explicit clock_tolerance on the root.
 
+*(Note, not part of the sign-off, which is unchanged: its "start + duration, NOT start + end"
+is replaced. [time_reference end] (2026-10-02, below) added `end`, and [interval ends are
+inclusive] (Jess Haley, 2026-11-30, `did_v2_go_forward_class_audit.md`) stores a time's
+inclusive `end` and never a duration. Noted by [stale text batch of 2026-12-27].)*
+
 Everything above stands except where this section overrides it. Reached by working the family
 field by field; the team's questions drove four changes and caught two of Claude's errors.
 

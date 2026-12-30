@@ -264,7 +264,7 @@ BASELINE_UNREGISTERED_PREFIXES = 0
 # VH-Lab/ndi-ontology-matlab (commit 2c19bf24c) -- a repository this session
 # could not attach -- so the membership half of #32 is untouched and these three
 # would still resolve nothing against a value set.
-BASELINE_UNENFORCEABLE = 11
+BASELINE_UNENFORCEABLE = 55
 # 4 -> 1 (2026-11-01, Jess Haley [binding catalogue gap reports only]): today's
 # count; the one left is `term.value` (keyed_by subject_statement_bindings).
 # 1 -> 11 (2026-12-28), DELIBERATELY: Jess Haley 2026-12-27 [one consistency
@@ -272,6 +272,17 @@ BASELINE_UNENFORCEABLE = 11
 # parameters, covariates) `keyed_by: variable`, as `term.value` is. Each
 # resolves through subject_statement_bindings, like `term.value`, so each is
 # counted here until the keyed lookup has rows to resolve against.
+# 11 -> 16 (2026-12-29), DELIBERATELY: Jess Haley 2026-12-29 [the shared fit
+# entry] gives every tuning calculator's fit entry the optional `conditions`
+# entry, so five calculators gain one more `conditions.term` slot bound
+# `keyed_by: variable` (contrast sensitivity already had it); the same
+# declaration, counted once per copy.
+# 16 -> 55 (2026-12-30), DELIBERATELY: Jess Haley 2026-12-29 [a confidence
+# interval is two entries] puts a limit's level in its statistics entry's
+# `conditions`, so each of the 39 copies of the shared statistics entry gains
+# the statement's `conditions` declaration, and with it one more
+# `conditions.term` slot bound `keyed_by: variable`; the same declaration,
+# counted once per copy.
 
 
 def load(path):

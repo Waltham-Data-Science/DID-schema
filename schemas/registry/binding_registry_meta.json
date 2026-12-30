@@ -2363,6 +2363,16 @@
             "value_kind": "count",
             "subject_defining": false,
             "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "OBI:0000175",
+                "name": "p-value"
+            },
+            "class": "calculation",
+            "value_kind": "fraction",
+            "subject_defining": false,
+            "term_valued": false
         }
     ],
     "relation_bindings": [
@@ -3308,6 +3318,7 @@
             "node": "OBI:0001876",
             "description": "a mass grown as one, whose members are never entities: a bacterial lawn, a cell culture",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3317,6 +3328,7 @@
             "node": "UBERON:0000479",
             "description": "part of an organism: a slice, a biopsy, a region",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3326,6 +3338,7 @@
             "node": "CL:0000000",
             "description": "one cell",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3335,6 +3348,7 @@
             "node": "NCIT:C43359",
             "description": "an entity whose members are entities, by `member_of`: a cohort, an ensemble; or a method pipeline, whose ordered members are `method` documents ([multi-step methods are pipelines] (Jess Haley, 2026-12-01, did_v2_go_forward_class_audit.md))",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3344,6 +3358,7 @@
             "node": "COB:0001300",
             "description": "an instrument or a piece of apparatus",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3353,6 +3368,7 @@
             "node": "BFO:0000040",
             "description": "a non-living object or substance: an agar plate",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3362,6 +3378,7 @@
             "node": "NCIT:C14419",
             "description": "a genetically defined line; its members are `instance_of` it",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3371,6 +3388,7 @@
             "node": "schema:Product",
             "description": "something bought: a reagent, a device model; units are `instance_of` it",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3380,6 +3398,7 @@
             "node": "IAO:0000010",
             "description": "a program, at a version",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3389,6 +3408,7 @@
             "node": "NCIT:C25190",
             "description": "a person",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3397,7 +3417,9 @@
             "handle": "organization",
             "node": "OBI:0000245",
             "description": "an institution, a lab, a company, a funder",
-            "requires": [],
+            "requires": [
+                "local_identifier"
+            ],
             "requires_one_of": [
                 [
                     "name",
@@ -3411,6 +3433,7 @@
             "node": "NCIT:C16644",
             "description": "a grant or award",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3420,6 +3443,7 @@
             "node": "NCIT:C47824",
             "description": "a published body of data, at a version",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3429,6 +3453,7 @@
             "node": "NCIT:C63536",
             "description": "a unit of research with its own question and design",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3438,6 +3463,7 @@
             "node": "IAO:0000311",
             "description": "an article or preprint",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },
@@ -3447,6 +3473,7 @@
             "node": "OBI:0000272",
             "description": "a written procedure",
             "requires": [
+                "local_identifier",
                 "name"
             ]
         },

@@ -347,7 +347,13 @@ class TestTheCommittedLedger(unittest.TestCase):
         # did_v2_go_forward_class_audit.md). It declares BATCH-PASS consumes
         # and emits NONE, so it credits no rung; the row pins below are
         # unchanged.
-        self.assertEqual(self.bp["chain_size"], 12)
+        # 13 since the sibling lock moved to DID-matlab 4b1dc8ea (2026-12-30):
+        # resolveCalculationTimes joined the chain (DID-matlab 0ab21310, PR
+        # #767, building [a calculation's time is its data's extent], Jess
+        # Haley, 2026-12-27, did_v2_go_forward_class_audit.md; tracked in
+        # VH-Lab/DID-matlab#741). It re-frames calculations already migrated
+        # and credits no rung; the row pins below are unchanged.
+        self.assertEqual(self.bp["chain_size"], 13)
 
     def test_the_rows_this_channel_moved_are_pinned(self):
         # PINNED BY NAME. rung 1: two rows a batch pass CONSUMES (epochid via

@@ -169,7 +169,21 @@ CITATIONS = {
     # classes leave V2] step 3): it is neither a v1 class nor a V2 class now.
     "element_epoch": [("did_v2_epoch_plan.md", "epoch")],
     "epochid": [("did_v2_epoch_plan.md", "epoch")],
-    "epochfiles_ingested": [("did_v2_epoch_plan.md", "epoch"), _REC_2026_10_21],
+    # The last two are the decisions that replaced its `ingestion_manifest`
+    # target (the [epoch] line stays in its plan as history): "Decided by Jess
+    # Haley, 2026-12-29 [ingested epochs keep their source files]: ... an
+    # ingested epoch keeps every original file it was ingested from as one of
+    # its own by-location `opaque_body` documents", and [files belong to the
+    # data they hold] (2026-12-27), which retires `ingestion_manifest`.
+    "epochfiles_ingested": [("did_v2_epoch_plan.md", "epoch"), _REC_2026_10_21,
+                            (_GFA, "files belong to the data they hold"),
+                            (_GFA, "ingested epochs keep their source files")],
+    # its retire (did-schema#655 step 3): "Decided by Jess Haley, 2026-12-27
+    # [files belong to the data they hold]: ... `ingestion_manifest` retires."
+    "ingestion_manifest": [(_GFA, "files belong to the data they hold")],
+    # its retire (did-schema#705): "Decided by Jess Haley, 2026-12-11 [demo
+    # class retires; v1 demo deferred]: ... the v2 `demo` class retires".
+    "demo": [(_GFA, "demo class retires; v1 demo deferred")],
     "daqsystem": [("did_v2_daq_family_decisions.md", "daq configuration")],
     "daqreader": [("did_v2_daq_family_decisions.md", "daq configuration")],
     "daqmetadatareader": [("did_v2_daq_family_decisions.md", "daq configuration")],
