@@ -52,13 +52,6 @@
             "documentation": "For an inline `time_reference` only: Optional: whose clock counted the seconds, a device entity ([time readings have no clock term]); required when the origin is an epoch or a device (rule relative_reading_owner, checked by did2.build.checkTimeOrigins, which holds the origin).",
             "must_refer_to_document_class": "entity",
             "multiple": false
-        },
-        {
-            "name": "epoch_id",
-            "mustBeNonEmpty": false,
-            "documentation": "OPTIONAL scope: the recording this relation was observed in, for relations whose truth is per-epoch. The ensemble's `member_of` edges are the signed case -- the recorded neuron set changes epoch to epoch, so the roster is preserved as one edge per (member, epoch) rather than lost to the cache. NOT a restatement of `time_reference_id`: that says WHEN the relation happened, this says WHICH RECORDING it holds in. Empty for every timeless or session-wide relation (part_of, has_author, derived_from), which is why it is optional.",
-            "must_refer_to_document_class": "entity",
-            "multiple": false
         }
     ],
     "file": [],
@@ -278,7 +271,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional: the relation's own time, inline, declared as an interaction's inline `time_reference` is. A relation has one time: this, or a shared `time_reference_id`, never both ([a directed relation has one time]). The time is part of the relation's key: the same child, relation and parent at two times are two relations ([a relation carries its own time]). Its edges are the relation's own `frame_id`, `origin_id` and `clock_owner_id`. An epoch scope is a time framed by the epoch, and `epoch_id` retires for it (did-schema#652) ([the epoch of a relation is its time's frame]).",
+            "documentation": "Optional: the relation's own time, inline, declared as an interaction's inline `time_reference` is. A relation has one time: this, or a shared `time_reference_id`, never both ([a directed relation has one time]). The time is part of the relation's key: the same child, relation and parent at two times are two relations ([a relation carries its own time]). Its edges are the relation's own `frame_id`, `origin_id` and `clock_owner_id`. Which recording the relation holds in is said by this time: an epoch scope is a time framed by the epoch (`frame_id`), with no reading when the relation holds through the epoch ([the epoch of a relation is its time's frame]).",
             "constraints": {},
             "fields": [
                 {
@@ -998,6 +991,64 @@
         }
     ],
     "rules": [
+        {
+            "name": "time_shared_or_inline",
+            "fields": [
+                "time_reference"
+            ],
+            "statement": "A directed relation's time is shared (`time_reference_id`) or inline (`time_reference`), never both (Jess Haley 2026-12-02 [a directed relation has one time]; 2026-12-27 [a relation carries its own time])."
+        },
+        {
+            "name": "absolute_reading_no_origin",
+            "fields": [
+                "time_reference.value.start.datetime",
+                "time_reference.value.end.datetime"
+            ],
+            "statement": "A date reading counts from nothing: no `origin_id` beside a `datetime` (Jess Haley 2026-11-30 [time combinations refused by rule], [one time reference class]; on a relation's time by [a relation carries its own time])."
+        },
+        {
+            "name": "relative_reading_owner",
+            "fields": [
+                "time_reference.value.start.seconds",
+                "time_reference.value.end.seconds"
+            ],
+            "statement": "A relative reading whose origin (the `origin_id`, else the one `frame_id`) is an epoch or a device names its clock's owner by `clock_owner_id` ([time combinations refused by rule], [time readings have no clock term]; on a relation's time by [a relation carries its own time]). The origin is another document, so the check is did2.build.checkTimeOrigins."
+        },
+        {
+            "name": "reading_one_epoch_frame",
+            "fields": [
+                "time_reference.value.start",
+                "time_reference.value.end"
+            ],
+            "statement": "No reading on a time whose frame lists several epochs, by several `frame_id` edges or a group entity ([time combinations refused by rule], [group of epochs frames a statement]; on a relation's time by [a relation carries its own time]). A relation that holds across several epochs (a wiring) is framed by them with no reading."
+        },
+        {
+            "name": "reading_end_not_before_start",
+            "fields": [
+                "time_reference.value.start",
+                "time_reference.value.end"
+            ],
+            "statement": "`value.end` is not before `value.start`; ends are inclusive, so end equal to start is allowed ([time combinations refused by rule], [interval ends are inclusive]; on a relation's time by [a relation carries its own time]). Two dates are compared only when both are instants or both are local time."
+        },
+        {
+            "name": "origin_acyclic",
+            "fields": [],
+            "statement": "Following `origin_id` never comes back to a document already passed ([time combinations refused by rule], [what a time is measured from]; on a relation's time by [a relation carries its own time])."
+        },
+        {
+            "name": "origin_relation_with_frame_or_origin",
+            "fields": [
+                "time_reference.origin_relation"
+            ],
+            "statement": "A time with a `frame_id` or an `origin_id` states its `origin_relation`; a time with neither states none (Jess Haley 2026-12-02 [a bare date-time has no frame and no origin relation]; on a relation's time by [a relation carries its own time]). An epoch scope with no reading is \"happens during\" its epoch."
+        },
+        {
+            "name": "clock_owner_with_inline_time",
+            "fields": [
+                "time_reference"
+            ],
+            "statement": "A directed relation's `clock_owner_id` is for an inline `time_reference` only: a relation naming a `clock_owner_id` has an inline time; a shared time names its owner on its own `time_reference` document ([frame lives on the time]; the name kept by Jess Haley 2026-12-11 [rule and keyword names kept]). Checked by DID-matlab did2.build (checkRules)."
+        },
         {
             "name": "time_names_frame_unless_date",
             "fields": [

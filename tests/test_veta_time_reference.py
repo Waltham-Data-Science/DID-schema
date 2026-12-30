@@ -378,11 +378,13 @@ def test_a_directed_relation_declares_the_interaction_inline_time():
     interaction does. The schema has no include mechanism, so this pins the
     two declarations equal (the field leaf for leaf, documentation included
     below the top level; the three inline-time edges whole) so they cannot
-    drift. Optional: a relation may be timeless, so neither interaction_has_time
-    nor assertion_no_time is declared on it; its only rule so far is
+    drift. Optional. The interaction's time rules are declared on the
+    relation (did-schema#652 step 4, after DID-matlab confirmed them on a
+    relation), all but interaction_has_time (a relation may be timeless)
+    and method_shared_and_own (not a time rule); plus
     time_names_frame_unless_date ([a relation's time names its frame]), which
-    passes a relation with no time.
-    DENOMINATOR: 1 field and 3 edges on each of 2 classes."""
+    passes a relation with no time. assertion_no_time is not declared.
+    DENOMINATOR: 1 field and 3 edges on each of 2 classes; 9 rules."""
     _t, it = BUILT["interaction"]
     _t, dr = BUILT["directed_relation"]
     a, b = dict(_field(it, "time_reference")), dict(_field(dr, "time_reference"))
@@ -398,9 +400,20 @@ def test_a_directed_relation_declares_the_interaction_inline_time():
         assert dr_edges[n] == it_edges[n], n
         assert dr_edges[n]["mustBeNonEmpty"] is False, n
     assert dr_edges["time_reference_id"]["mustBeNonEmpty"] is False
-    rules = [r["name"] for r in dr.get("rules", [])]
-    assert "interaction_has_time" not in rules and "assertion_no_time" not in rules, rules
-    assert rules == ["time_names_frame_unless_date"], rules
+    assert "epoch_id" not in dr_edges   # [the epoch of a relation is its time's frame]
+    want = ["time_shared_or_inline", "absolute_reading_no_origin", "relative_reading_owner",
+            "reading_one_epoch_frame", "reading_end_not_before_start", "origin_acyclic",
+            "origin_relation_with_frame_or_origin", "clock_owner_with_inline_time"]
+    names = [r["name"] for r in dr["rules"]]
+    assert names == want + ["time_names_frame_unless_date"], names
+    assert "interaction_has_time" not in names and "assertion_no_time" not in names, names
+    it_rules = {r["name"]: r for r in it["rules"]}
+    for r in dr["rules"]:
+        if r["name"] == "time_names_frame_unless_date":
+            continue
+        assert r["name"] in it_rules, r["name"]
+        assert r["fields"] == it_rules[r["name"]]["fields"], r["name"]
+    assert set(it_rules) - set(want) == {"method_shared_and_own", "interaction_has_time"}
 
 
 def test_an_entity_carries_no_time_edge():

@@ -3331,42 +3331,37 @@ def test_acquisition_epoch_declares_the_vhsb_payload():
 # the retire classes nothing passes through ([one folder, final classes only]), so
 # acquisition_epoch has no second half to disagree with.
 
-def test_directed_relation_has_an_optional_epoch_id_slot():
-    """The DID-schema half of a recorded, signed blocker.
+def test_a_relation_names_its_epoch_by_its_time_frame_not_an_epoch_id():
+    """INVERTED 2026-12-28 from test_directed_relation_has_an_optional_epoch_id_slot.
 
-    `did_v2_OPEN_WORK.md` lists, under "Blockers found in DID-schema, each of
-    which stops a signed model being finished":
+    That test held the schema half of TEAM-SIGN-OFF [ensemble] (jess,
+    2026-08-06: "EPOCH-SCOPED member_of edges carrying their epoch and column
+    order") as a `directed_relation.epoch_id` slot. Decided by Jess Haley,
+    2026-12-27 [the epoch of a relation is its time's frame]
+    (did_v2_go_forward_class_audit.md): "an epoch scope is a time framed by
+    the epoch; `directed_relation.epoch_id` retires", applying [frame lives on
+    the time] to relations (did-schema#652 step 4, after NDI-matlab#1514 and
+    DID-matlab#755 write the frame and read both shapes).
 
-        `directed_relation` has no `epoch_id` slot, and no migrator mints an
-        `epoch`  ->  the ensemble's `member_of` edges CANNOT be epoch-scoped,
-        so the per-epoch MAP document cannot be consumed and stays a
-        passthrough.
-
-    Both halves were required. `did2.convert.epochMint` closed the minting
-    half; this is the schema half.
-
-    Signed twice: TEAM-SIGN-OFF [ensemble] (jess, 2026-08-06) requires
-    "EPOCH-SCOPED member_of edges carrying their epoch and column order", and
-    TEAM-SIGN-OFF [epoch] (jess, 2026-08-08) drops `epochid` "in favour of a
-    uniform epoch_id edge".
-
-    OPTIONAL is load-bearing, not incidental: #37's
-    strictMode('RequiredDependencies') is ARMED, and most relations (part_of,
-    has_author, derived_from) have no epoch at all. A required edge here would
-    rebuild the invented-empty-edge pattern under the repair's own name.
+    The ensemble's epoch-scoped `member_of` edges are still expressible: the
+    relation's inline `time_reference` with its `frame_id` naming the epoch.
+    Both stay OPTIONAL: most relations (part_of, has_author, derived_from)
+    have no time, and #37's RequiredDependencies gate is armed.
     """
-    deps = {d["name"]: d for d in RECORDS["directed_relation"][1]["depends_on"]}
-    assert "epoch_id" in deps, (
-        "directed_relation needs an epoch_id slot or the signed ensemble model "
-        "cannot express an epoch-scoped member_of edge")
-    # an epoch is an `entity` of type epoch since 2026-10-08 (signed)
-    assert deps["epoch_id"]["must_refer_to_document_class"] == "entity"
-    assert deps["epoch_id"]["mustBeNonEmpty"] is False, (
-        "epoch_id must stay OPTIONAL -- most relations have no epoch, and "
+    rec = RECORDS["directed_relation"][1]
+    deps = {d["name"]: d for d in rec["depends_on"]}
+    assert "epoch_id" not in deps, (
+        "directed_relation.epoch_id retired by [the epoch of a relation is its "
+        "time's frame]; the epoch is the frame of the relation's time")
+    fields = {f["name"]: f for f in rec["fields"]}
+    assert "time_reference" in fields, "the epoch scope is the relation's own time"
+    assert fields["time_reference"]["mustBeNonEmpty"] is False
+    assert deps["frame_id"]["must_refer_to_document_class"] == "entity"
+    assert deps["frame_id"]["mustBeNonEmpty"] is False, (
+        "frame_id must stay OPTIONAL -- most relations have no time, and "
         "#37's RequiredDependencies gate is armed")
-    # column order was already there; the epoch was the missing half.
-    assert any(f["name"] == "order"
-               for f in RECORDS["directed_relation"][1]["fields"])
+    # column order was already there; the epoch is the other half.
+    assert "order" in fields
 
 
 def test_the_epoch_id_edge_is_spelled_the_same_way_everywhere():
@@ -3388,9 +3383,12 @@ def test_the_epoch_id_edge_is_spelled_the_same_way_everywhere():
     }
     # 4 -> 3 (#73 item 61, 2026-09-25): acquisition_metadata_file retired; its
     # bytes are an opaque_body of the stimulator's term_manipulation.
-    assert len(holders) >= 3, (
-        "expected at least the three known holders (ingestion_manifest, "
-        f"method_parameters, directed_relation); got {sorted(holders)!r}")
+    # 3 -> 2 (2026-12-28, did-schema#652 step 4): directed_relation.epoch_id
+    # retired ([the epoch of a relation is its time's frame]).
+    assert len(holders) >= 2 and {"ingestion_manifest", "method"} <= set(holders), (
+        "expected at least the two known holders (ingestion_manifest, "
+        f"method); got {sorted(holders)!r}")
+    assert "directed_relation" not in holders, sorted(holders)
     for name, d in sorted(holders.items()):
         # the epoch is an `entity` of type epoch since 2026-10-08 (signed)
         assert d["must_refer_to_document_class"] == "entity", (
