@@ -18941,6 +18941,20 @@
             "factor": false,
             "equivalent": [],
             "synonyms": []
+        },
+        {
+            "name": "confidence level",
+            "node": "STATO:0000561",
+            "definition": "the frequency (i.e., the proportion) of possible confidence intervals that contain the true value of their corresponding parameter. In other words, if confidence intervals are constructed using a given confidence level in an infinite number of independent experiments, the proportion of those intervals that contain the true value of the parameter will match the confidence level.\nA probability measure of the reliability of an inferential statistical test that has been applied to sample data and which is provided along with the confidence interval for the output statistic.",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md: the interval's level, a condition on each limit (the `variable` of a `conditions` entry of a quantity value's `statistics` entry), e.g. 0.95, unitless; T19: not in the registry and not in an NDI dataset; an existing STATO term before a new EMPTY term (the choice of node is a builder's choice, not decided; DID-matlab did2.build.statistic and testStatisticConditions name it, VH-Lab/DID-matlab#772). Evidence: https://www.ebi.ac.uk/ols4/api/ontologies/stato/terms?obo_id=STATO:0000561 (checked 2026-12-30: label \"confidence level\", not obsolete; definition as STATO gives it; IRI http://purl.obolibrary.org/obo/STATO_0000561). did-schema #663.",
+            "first_used_in": "no dataset yet: the `conditions` of a confidence limit's `statistics` entry (did-schema #663; DID-matlab#772)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
         }
     ]
 }
