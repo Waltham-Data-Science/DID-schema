@@ -3166,14 +3166,14 @@
         "epochfiles_ingested.epoch_id",
         "depends_on filenavigator_id"
       ],
-      "when": "an epochfiles_ingested that the epoch probe-map pass does not rename to `ingestion_manifest`, so it is kept whole: its epoch string names no epoch of its session (refused_no_epoch, rename_skipped_no_epoch), it has no filenavigator_id (rename_skipped_no_filenavigator), a probe-map row has no home (no subject string, a subject string naming no subject, an imaging or unresolved modality, an unwirable row, a probe whose rows disagree, interleaved channel types: rename_skipped_rows_without_home), or the manifest fails validation (rename_quarantined). The manifest holds no serialized probe map, so the rows are kept in the v1 document (DID-matlab did2.convert.resolveEpochProbemap; VH-Lab/NDI-matlab#1352). An epochfiles_ingested kept only because its rows' element was carried as malformed cites carry-170 instead ([an epoch file kept for a malformed element is malformed], Jess Haley, 2026-12-11)",
+      "when": "an epochfiles_ingested that the epoch probe-map pass does not retire (since [ingested epochs keep their source files], Jess Haley, 2026-12-29, VH-Lab/DID-matlab#765, it retires when every row has a home and every original file it lists is on a surviving by-location body of its epoch; until then it was renamed to `ingestion_manifest`, which retires: [files belong to the data they hold]), so it is kept whole: an original file it lists is on no by-location body of its epoch, its epoch string names no epoch of its session (refused_no_epoch, rename_skipped_no_epoch), it has no filenavigator_id (rename_skipped_no_filenavigator), a probe-map row has no home (no subject string, a subject string naming no subject, an imaging or unresolved modality, an unwirable row, a probe whose rows disagree, interleaved channel types: rename_skipped_rows_without_home), or the manifest fails validation (rename_quarantined). The manifest holds no serialized probe map, so the rows are kept in the v1 document (DID-matlab did2.convert.resolveEpochProbemap; VH-Lab/NDI-matlab#1352). An epochfiles_ingested kept only because its rows' element was carried as malformed cites carry-170 instead ([an epoch file kept for a malformed element is malformed], Jess Haley, 2026-12-11)",
       "kind": "needs_mapping",
       "decision": {
         "document": "did_v2_go_forward_class_audit.md",
         "tag": "kept epoch-file documents cite carry rows"
       },
       "homes": [
-        "an `ingestion_manifest` with its `epoch_id` and file-pattern edges, each probe-map row a recording observation, wiring relation or manipulation of its subject"
+        "each original file a by-location `opaque_body` of its epoch ([ingested epochs keep their source files]; no `ingestion_manifest`, which retires: [files belong to the data they hold]), each probe-map row a recording observation, wiring relation or manipulation of its subject"
       ],
       "decides": "which epoch the epoch string names, which file navigator holds the epoch's files, and what each row without a home records, and of which subject",
       "resolved_by": "the dataset's import map",
