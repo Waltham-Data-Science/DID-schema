@@ -406,7 +406,7 @@ def _with_offset(row, offset):
 
 
 def r19(*terms):
-    return [f for f in run(registry(*terms))[2] if f.startswith("R19") or f.startswith("R10")]
+    return [f for f in run(registry(*terms))[2] if f.startswith(("R19", "R10"))]
 
 
 def test_an_offset_converts_a_temperature_unit():
