@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1611,
+          "accepted_lines": 1612,
           "accepted_lines_by_kind": {
-            "Decided by": 1491,
+            "Decided by": 1492,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11500,6 +11500,14 @@
               "tag": "a p-value is a fraction",
               "date": "2026-12-30",
               "anchor": "Decided by Jess Haley, 2026-12-30 [a p-value is a fraction]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3653,
+              "kind": "Decided by",
+              "tag": "notes has no length limit",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [notes has no length"
             },
             {
               "document": "did_v2_image_model_plan.md",
