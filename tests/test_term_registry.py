@@ -515,3 +515,52 @@ def test_condition_bindings_values_when_and_required():
     assert "required is not true or false" in text
     assert "required is true but there is no requires_condition" in text
     assert len(failures) == 5, failures
+
+
+# did-schema#697: an open (preferred) value list in a class file names
+# registered terms (R18); a required list governs its own field.
+
+def _cls(name, strength, values, nested=False):
+    field = {"name": "roles", "type": "ontology_term",
+             "constraints": {"binding": {"strength": strength, "values": values}}}
+    if nested:
+        field = {"name": "block", "type": "structure", "fields": [field]}
+    return {"document_class": {"class_name": name}, "fields": [field]}
+
+
+def test_an_open_value_list_must_hold_registered_terms():
+    terms = [term("Median", "NCIT:C28007"), term("software", "IAO:0000010")]
+    ok = [_cls("a", "preferred", [{"node": "NCIT:C28007", "name": "Median"}], nested=True)]
+    failures, report, n = ctr.check_open_value_lists(terms, ok)
+    assert failures == [] and n["fields_open"] == 1 and n["values_open"] == 1
+    assert report[0].startswith("R18: 1 open value list(s), 1 value(s)")
+    bad = [_cls("a", "preferred", [{"node": "NCIT:C99999", "name": "made up"},
+                                   {"node": "NCIT:C28007", "name": "median"}]),
+           _cls("b", "extensible", [{"node": "", "name": "no node"}])]
+    failures, _, n = ctr.check_open_value_lists(terms, bad)
+    assert len(failures) == 3 and all(f.startswith("R18") for f in failures), failures
+    assert n["fields_open"] == 2 and n["values_open"] == 3
+
+
+def test_a_required_value_list_is_counted_not_checked_by_r18():
+    failures, report, n = ctr.check_open_value_lists(
+        [], [_cls("a", "required", [{"node": "NCIT:C99999", "name": "made up"}])])
+    assert failures == [] and n["fields_required"] == 1 and n["values_required"] == 1
+    assert n["fields_open"] == 0
+
+
+def test_an_open_value_whose_name_another_node_holds_is_listed():
+    terms = [term("software", "IAO:0000010")]
+    failures, report, _ = ctr.check_open_value_lists(
+        terms, [_cls("a", "preferred", [{"node": "credit:software", "name": "software"}])])
+    assert failures == []
+    assert any("R18 listed (not failed)" in r and "credit:software" in r and "IAO:0000010" in r
+               for r in report)
+
+
+def test_the_live_open_value_lists_are_registered():
+    import schema_paths as SP
+    docs = [d for d in (ctr._load(f) for f in SP.class_files(ctr.ROOT)) if "document_class" in d]
+    failures, report, n = ctr.check_open_value_lists(ctr._load(ctr.SOURCE)["terms"], docs)
+    assert n["fields_open"] > 0 and n["values_open"] > 0, report
+    assert failures == [], failures
