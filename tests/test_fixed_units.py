@@ -61,8 +61,13 @@ def test_the_fixed_units_are_the_documented_ones():
         "cycles per degree"
     assert _field(sf, "spatial_frequency_tuning.significance.visual_response_anova_p")["fixed_unit"] == \
         {"node": "om:one", "name": "one"}
-    # an octave has no registered unit term: not declared (did-schema #660 PR)
-    assert "fixed_unit" not in _field(sf, "spatial_frequency_tuning.model_fit.metrics.bandwidth")
+    # [octave is an EMPTY unit] (Jess Haley, 2026-12-31): the four bandwidth
+    # fields are in octaves, EMPTY:0000608
+    octave = {"node": "EMPTY:0000608", "name": "octave"}
+    for cn, top in (("spatial_frequency_tuning_calculation", "spatial_frequency_tuning"),
+                    ("temporal_frequency_tuning_calculation", "temporal_frequency_tuning")):
+        for path in ("interpolated_values.bandwidth", "model_fit.metrics.bandwidth"):
+            assert _field(classes[cn], f"{top}.{path}")["fixed_unit"] == octave, (cn, path)
 
 
 def test_the_check_passes_on_the_tree_and_counts_the_fields():

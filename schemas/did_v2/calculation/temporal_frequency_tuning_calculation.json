@@ -147,8 +147,12 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "log2(half_maximum_above / half_maximum_below) (v1 `fitless.bandwidth`); Inf if either bound is infinite. Unit: octave (log2 of a ratio of frequencies; no registered unit term).",
-                            "constraints": {}
+                            "documentation": "log2(half_maximum_above / half_maximum_below) (v1 `fitless.bandwidth`); Inf if either bound is infinite. Unit: octave (EMPTY:0000608; log2 of a ratio of frequencies).",
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "EMPTY:0000608",
+                                "name": "octave"
+                            }
                         },
                         {
                             "name": "low_pass_index",
@@ -2268,8 +2272,12 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "log2(half_maximum_above / half_maximum_below) (v1 `bandwidth`); Inf if either bound is infinite. Unit: octave (log2 of a ratio of frequencies; no registered unit term).",
-                                    "constraints": {}
+                                    "documentation": "log2(half_maximum_above / half_maximum_below) (v1 `bandwidth`); Inf if either bound is infinite. Unit: octave (EMPTY:0000608; log2 of a ratio of frequencies).",
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "EMPTY:0000608",
+                                        "name": "octave"
+                                    }
                                 }
                             ]
                         }
@@ -2307,11 +2315,13 @@
                 "temporal_frequency_tuning.interpolated_values.preferred_value",
                 "temporal_frequency_tuning.interpolated_values.half_maximum_below",
                 "temporal_frequency_tuning.interpolated_values.half_maximum_above",
+                "temporal_frequency_tuning.interpolated_values.bandwidth",
                 "temporal_frequency_tuning.interpolated_values.low_pass_index",
                 "temporal_frequency_tuning.interpolated_values.high_pass_index",
                 "temporal_frequency_tuning.model_fit.metrics.preferred_value",
                 "temporal_frequency_tuning.model_fit.metrics.half_maximum_below",
-                "temporal_frequency_tuning.model_fit.metrics.half_maximum_above"
+                "temporal_frequency_tuning.model_fit.metrics.half_maximum_above",
+                "temporal_frequency_tuning.model_fit.metrics.bandwidth"
             ],
             "statement": "Each listed field's number is always in the unit its declaration's `fixed_unit` names (the \"Unit: ...\" of its documentation, made machine-readable). The number carries no unit of its own, so a document is checked against the axis it is read along: a filled field inside a fit entry against that fit's `independent_variables`, any other against the curve's `covariates`; a stated unit of the same kind (the same canonical unit) must be the fixed unit. A dimensionless fixed unit (om:one) and one the term registry cannot convert are compared with nothing (Jess Haley 2026-12-27 [fixed units are machine-readable], did_v2_go_forward_class_audit.md; checked by DID-matlab +did2/+build/private/checkRules.m rule fixed_unit, VH-Lab/DID-matlab#744)."
         }
