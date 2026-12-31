@@ -808,16 +808,17 @@
         },
         "fill_value": {
             "type": "char",
-            "meaning": "What every position of a missing chunk of a sampled body holds.",
-            "status": "Decided: meaning ([field meanings batch 2]); Proposed (not decided): name, type",
+            "meaning": "The value that marks a position of a sampled body as missing (attempted, not obtained), with the reason in `notes`; every position of a missing chunk holds it too.",
+            "status": "Decided: meaning ([a fill value marks a missing position]); Proposed (not decided): name, type",
             "decided": {
                 "meaning": {
-                    "tag": "field meanings batch 2",
-                    "what": "the meaning is confirmed as written"
+                    "tag": "a fill value marks a missing position",
+                    "what": "an integer array keeps its integers with a declared fill value (255, or 65535 for the larger type) at each attempted-not-obtained position, the reason in notes, as T14 says"
                 }
             },
             "decision": [
-                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)"
+                "Decided by Jess Haley, 2026-12-11 [field meanings batch 2] (did_v2_go_forward_class_audit.md)",
+                "Decided by Jess Haley, 2026-12-31 [a fill value marks a missing position] (did_v2_go_forward_class_audit.md)"
             ]
         },
         "force": {

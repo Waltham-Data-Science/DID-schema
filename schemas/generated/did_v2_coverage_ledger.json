@@ -799,9 +799,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1620,
+          "accepted_lines": 1624,
           "accepted_lines_by_kind": {
-            "Decided by": 1500,
+            "Decided by": 1504,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11572,6 +11572,38 @@
               "tag": "the library spells out passes nothing",
               "date": "2026-12-31",
               "anchor": "Decided by Jess Haley, 2026-12-31 [the library spells out"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3671,
+              "kind": "Decided by",
+              "tag": "a fill value marks a missing position",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [a fill value marks a"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3673,
+              "kind": "Decided by",
+              "tag": "a scale-derived length is approximate",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [a scale-derived length"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3675,
+              "kind": "Decided by",
+              "tag": "one name per term, per value list",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [one name per term, per"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3677,
+              "kind": "Decided by",
+              "tag": "octave is an EMPTY unit",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [octave is an EMPTY unit]"
             },
             {
               "document": "did_v2_image_model_plan.md",

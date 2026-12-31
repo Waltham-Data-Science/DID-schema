@@ -10,7 +10,18 @@ per meaning, so this checks, and fails on any of:
       ignoring case, as did2.schema.curieKey reads it)
   R2  two entries with the same name, ignoring case, spaces, underscores and
       hyphens (DID-matlab did2.schema.termNameKey finds a term that way:
-      [term names match ignoring spacing], Jess Haley, 2026-10-29)
+      [term names match ignoring spacing], Jess Haley, 2026-10-29), when one
+      value list holds both, or when either is in no value list at all
+      ([one name per term, per value list], Jess Haley, 2026-12-31,
+      did_v2_go_forward_class_audit.md: R2 is scoped to each value list, so
+      two terms can share a name when no one value list holds both). A value
+      list is a class field binding's `values` (any strength), a
+      subject_statement_bindings row's `values`, a condition_bindings row's
+      `values`, a unit_bindings row's `source_units`, the entity types
+      (entity_type_bindings) and the relation terms (relation_bindings), each
+      read by node. A staged term (no node) is in no list. Without the lists
+      (check() called with lists None, as propose_terms.py does) every term
+      is in no list, so the name is one per registry, as before.
   R3  a status other than `decided` (a node) or `staged` (no node yet)
   R4  a node whose prefix the CURIE registry does not know, or that is not
       written in the registry's `spelling` (did_v2_prefix_spelling_plan.md)
@@ -150,11 +161,111 @@ def name_key(name):
     return re.sub(r"[\s_\-]", "", name).lower()
 
 
-def check(source, built, curies):
+def node_key(node, names):
+    """The R1 key of NODE (`<registry prefix key>:<local>`), or '' when its
+    prefix is unknown or it has no local part."""
+    pre, _, local = (node or "").strip().partition(":")
+    key = names.get(pre.lower())
+    return f"{key}:{local}" if key and local else ""
+
+
+def value_lists(bindings, class_docs):
+    """R2's value lists: [(where, {node key spelled as written, lowercased})].
+    Each is one list a writer picks a term from: a class field binding's
+    `values` (any strength), a subject_statement_bindings or
+    condition_bindings row's `values`, a unit_bindings row's `source_units`,
+    every entity type (entity_type_bindings) and every relation term
+    (relation_bindings). The nodes are read as written; check() keys them as
+    R1 does."""
+    out = []
+
+    def nodes(vals):
+        return [v.get("node") for v in vals or [] if isinstance(v, dict) and v.get("node")]
+
+    for d in class_docs or []:
+        cn = (d.get("document_class") or {}).get("class_name", "?")
+        for path, f in _walk_fields(d.get("fields")):
+            b = (f.get("constraints") or {}).get("binding") or {}
+            if isinstance(b, dict) and b.get("values"):
+                out.append((f"{cn}.{path}", nodes(b["values"])))
+    b = bindings or {}
+    for row in b.get("subject_statement_bindings", []):
+        if row.get("values"):
+            out.append((f"binding {(row.get('variable') or {}).get('name')!r}", nodes(row["values"])))
+    for row in b.get("condition_bindings", []):
+        if row.get("values"):
+            out.append((f"condition binding {(row.get('variable') or {}).get('name')!r}",
+                        nodes(row["values"])))
+    for row in b.get("unit_bindings", []):
+        out.append((f"unit binding {(row.get('variable') or {}).get('name')!r}",
+                    nodes(row.get("source_units"))))
+    out.append(("entity_type_bindings", [r.get("node") for r in b.get("entity_type_bindings", [])
+                                         if r.get("node")]))
+    out.append(("relation_bindings", nodes([r.get("relation") for r in b.get("relation_bindings", [])])))
+    return [(w, ns) for w, ns in out if ns]
+
+
+def _shared_names(groups, lists, names):
+    """R2 over the name groups {name key: [(where, node, name)]} with 2+ rows.
+    LISTS None: every shared name fails (one name per registry). Otherwise a
+    shared name fails when a row is in no value list, or one list holds two of
+    its rows. Returns (failures, the shared names that pass)."""
+    failures, passed = [], []
+    keyed = None
+    if lists is not None:
+        keyed = [(w, {node_key(n, names) for n in ns} - {""}) for w, ns in lists]
+    for rows in groups.values():
+        if len(rows) < 2:
+            continue
+        first = rows[0]
+        if keyed is None:
+            for where, node, _ in rows[1:]:
+                failures.append(f'R2 {where}: the name is already used for {first[1] or "a staged term"}')
+            continue
+        bad = []
+        homes = {}
+        for where, node, name in rows:
+            k = node_key(node, names) if node else ""
+            homes[where] = [w for w, ks in keyed if k and k in ks]
+            if not homes[where]:
+                bad.append(f'R2 {where}: the name is also {", ".join(r[1] or "a staged term" for r in rows if r[0] != where)}'
+                           f', and {node or "this staged term"} is in no value list')
+        for w, ks in keyed:
+            both = [r for r in rows if r[1] and node_key(r[1], names) in ks]
+            if len(both) > 1:
+                bad.append(f'R2 {w}: one value list holds {len(both)} terms named '
+                           f'{rows[0][2]!r} ({", ".join(r[1] for r in both)})')
+        if bad:
+            failures += bad
+        else:
+            passed.append(f'{first[2]!r}: ' + "; ".join(
+                f'{node} in {", ".join(homes[where])}' for where, node, _ in rows))
+    return failures, passed
+
+
+def shared_names(source, curies, lists):
+    """The shared names R2 lets pass, for the report."""
+    names, _ = prefix_index(curies)
+    return _shared_names(_name_groups(source.get("terms", [])), lists, names)[1]
+
+
+def _name_groups(terms):
+    groups = {}
+    for i, t in enumerate(terms):
+        name = (t.get("name") or "").strip()
+        if name:
+            groups.setdefault(name_key(name), []).append(
+                (f'term {i + 1} ("{name}")', (t.get("node") or "").strip(), name))
+    return groups
+
+
+def check(source, built, curies, lists=None):
+    """R1-R6, R10, R12-R14, R16 over the registry. LISTS (value_lists()) scopes
+    R2; None keeps R2 registry-wide."""
     terms = source.get("terms", [])
     names, spelling = prefix_index(curies)
     failures = []
-    by_key, by_name = {}, {}
+    by_key = {}
     staged = 0
     for i, t in enumerate(terms):
         if sorted(t) != sorted(ROW_KEYS):
@@ -189,11 +300,7 @@ def check(source, built, curies):
                 failures.append(f"R5 {where}: an EMPTY term with no definition")
         elif not (t.get("definition") or "").strip():
             failures.append(f"R5 {where}: a staged term with no definition")
-        if name:
-            nk = name_key(name)
-            if nk in by_name:
-                failures.append(f'R2 {where}: the name is already used for {by_name[nk] or "a staged term"}')
-            by_name.setdefault(nk, node)
+    failures += _shared_names(_name_groups(terms), lists, names)[0]
     failures += _obsolete(terms, names)
     failures += _number_unit(terms, names)
     failures += _equivalent(terms, names, spelling)
@@ -418,7 +525,10 @@ def check_empty(terms, owl):
 
 def check_bindings(terms, bindings):
     """R8. Returns (failures, report lines)."""
-    by_name = {t["name"].lower(): t for t in terms if t.get("node")}
+    by_name = {}
+    for t in terms:
+        if t.get("node"):
+            by_name.setdefault(t["name"].lower(), []).append(t["node"])
     by_node = {(t.get("node") or "").lower(): t for t in terms if t.get("node")}
     failures, report = [], []
     for row in bindings.get("subject_statement_bindings", []):
@@ -430,7 +540,7 @@ def check_bindings(terms, bindings):
                 f"registered as {t['name']!r}" if t else "NOT in the term registry"))
         elif name.lower() in by_name:
             failures.append(f"R8 binding variable {name!r} has no node, but the "
-                            f"registry names it {by_name[name.lower()]['node']} "
+                            f"registry names it {' or '.join(by_name[name.lower()])} "
                             f"(write that node on the row in binding_registry_meta.json)")
         else:
             report.append(f"R8   {name!r}: no node, NOT in the term registry")
@@ -725,9 +835,24 @@ def main():
     source = _load(SOURCE)
     built = _load(BUILT) if os.path.exists(BUILT) else None
     curies = _load(CURIES)
-    terms, staged, failures = check(source, built, curies)
+    import schema_paths as SP
+    bindings_path = os.path.join(ROOT, "schemas", "registry", "binding_registry_meta.json")
+    all_docs = [d for d in (_load(f) for f in SP.class_files(ROOT)) if "document_class" in d]
+    # R2 is scoped to the value lists only when the bindings are there to read
+    lists = (value_lists(_load(bindings_path), all_docs)
+             if os.path.exists(bindings_path) else None)
+    terms, staged, failures = check(source, built, curies, lists)
     print(f"DENOMINATOR: {len(terms)} term(s) read from schemas/registry/did_v2_term_registry.json "
           f"({len(terms) - staged} decided, {staged} staged)")
+    if lists is None:
+        print("R2: no binding_registry_meta.json, so no value lists: one name per registry")
+    else:
+        shared = shared_names(source, curies, lists)
+        print(f"R2: {len(terms)} name(s) compared within {len(lists)} value list(s) "
+              f"({sum(len(ns) for _, ns in lists)} listed node(s)); "
+              f"{len(shared)} name(s) shared by terms no one value list holds together")
+        for line in shared:
+            print("  R2 shared: " + line)
     owl, owl_path = empty_ontology_terms()
     n_empty = sum(1 for t in terms if (t.get("node") or "").upper().startswith("EMPTY:"))
     if owl is None:
@@ -736,7 +861,6 @@ def main():
     else:
         print(f"R7: {n_empty} EMPTY term(s) compared with {owl_path}")
         failures = failures + check_empty(terms, owl)
-    bindings_path = os.path.join(ROOT, "schemas", "registry", "binding_registry_meta.json")
     if os.path.exists(bindings_path):
         bindings = _load(bindings_path)
         n_var = len(bindings.get("subject_statement_bindings", []))
@@ -797,7 +921,7 @@ def main():
     if failures:
         print(f"FAIL: {len(failures)} problem(s)")
         return 1
-    print("OK: one term per node and per name, every node's prefix known and spelled")
+    print("OK: one term per node, one per name within each value list, every node's prefix known and spelled")
     return 0
 
 

@@ -1,5 +1,5 @@
 {
-    "fetched_at": "2026-12-29T04:05:56Z",
+    "fetched_at": "2026-12-31T13:54:50Z",
     "issues": {
         "vh-lab/did-matlab#484": {
             "author": "jesshaley",
@@ -262,9 +262,9 @@
         },
         "vh-lab/ndi-matlab#1527": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-29T09:07:30Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Two import writers make a time with an origin and no frame"
         },
         "waltham-data-science/did-schema#212": {
@@ -521,9 +521,9 @@
         },
         "waltham-data-science/did-schema#604": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-31T10:00:50Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "Writer spec: table columns, parsing by type, natural keys and modes, as a language-neutral document"
         },
         "waltham-data-science/did-schema#605": {
@@ -542,9 +542,9 @@
         },
         "waltham-data-science/did-schema#656": {
             "author": "jesshaley",
-            "closed_at": null,
-            "state": "open",
-            "state_reason": null,
+            "closed_at": "2026-12-29T09:07:32Z",
+            "state": "closed",
+            "state_reason": "completed",
             "title": "every time names its frame: the rule text and a time_reference rule"
         },
         "waltham-data-science/did-schema#89": {
