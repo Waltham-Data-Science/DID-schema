@@ -10,6 +10,15 @@
     },
     "depends_on": [],
     "file": [],
+    "rules": [
+        {
+            "name": "one_canonical_slot",
+            "fields": [
+                "gain"
+            ],
+            "statement": "A gain cell fills exactly one canonical slot, the one its source unit picks: `decibels` for a source in decibels, `ratio` for a linear ratio (unit one); the two are not converted into each other, as the conversion is logarithmic. None is filled only when the run's migration report lists the gap (the canonical check). did_v2_go_forward_class_audit.md [gain takes a ratio] (Jess Haley, 2026-12-27): \"the source unit picks the slot, as for concentration\"."
+        }
+    ],
     "fields": [
         {
             "name": "gain",
@@ -18,6 +27,7 @@
             "default_value": [
                 {
                     "decibels": 0.0,
+                    "ratio": 0.0,
                     "source_unit": {
                         "node": "",
                         "name": ""
@@ -32,7 +42,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A value cell for a dB (logarithmic ratio -- gain, ripple, attenuation) quantity (canonical + lossless source). Per-sample timing is a time covariate along a time dimension (`dimensions` / `covariates`: the statement's when inline, each body's otherwise). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4): a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance`; the old shape (an array of cells of one number each, with `source_value`) is removed (section 9, step 4; did-schema#346). Use `gain` for a ratio stated in decibels, not `fraction` (a part of a whole, as a plain ratio) or `intensity` (dF/F and other dimensionless signal amplitudes) ([one consistency batch] D11, Jess Haley 2026-12-27, did_v2_go_forward_class_audit.md).",
+            "documentation": "A value cell for a gain, ripple or attenuation, in decibels (a logarithmic ratio) or as a linear ratio (canonical + lossless source): the source unit picks the slot, as for concentration ([gain takes a ratio], Jess Haley, 2026-12-27, did_v2_go_forward_class_audit.md). Per-sample timing is a time covariate along a time dimension (`dimensions` / `covariates`: the statement's when inline, each body's otherwise). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4): a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance`; the old shape (an array of cells of one number each, with `source_value`) is removed (section 9, step 4; did-schema#346). Use `gain` for a ratio stated in decibels, not `fraction` (a part of a whole, as a plain ratio) or `intensity` (dF/F and other dimensionless signal amplitudes) ([one consistency batch] D11, Jess Haley 2026-12-27, did_v2_go_forward_class_audit.md).",
             "constraints": {},
             "fields": [
                 {
@@ -46,7 +56,21 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical gain value -- the normalised, cross-document comparable number. Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical gain value in decibels -- the normalised, cross-document comparable number (exactly one of gain's two canonical slots is filled, the one its source unit picks: `decibels` for a source in decibels, `ratio` for a linear ratio (unit one); the two are not converted into each other, as the conversion is logarithmic (rule `one_canonical_slot`; Jess Haley, 2026-12-27 [gain takes a ratio], did_v2_go_forward_class_audit.md)). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "constraints": {}
+                },
+                {
+                    "name": "ratio",
+                    "type": "double",
+                    "blank_value": 0.0,
+                    "default_value": 0.0,
+                    "mustBeNonEmpty": false,
+                    "mustBeScalar": true,
+                    "series": true,
+                    "mustNotHaveNaN": false,
+                    "queryable": true,
+                    "ontology": null,
+                    "documentation": "Canonical gain value as a linear ratio, unit one (om:one): an output over an input of the same kind, as V/V or A/A (exactly one of gain's two canonical slots is filled, the one its source unit picks: `decibels` for a source in decibels, `ratio` for a linear ratio (unit one); the two are not converted into each other, as the conversion is logarithmic (rule `one_canonical_slot`; Jess Haley, 2026-12-27 [gain takes a ratio], did_v2_go_forward_class_audit.md)). Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -868,6 +892,13 @@
             "unit": {
                 "node": "om:decibel",
                 "name": "decibel"
+            }
+        },
+        {
+            "field": "ratio",
+            "unit": {
+                "node": "om:one",
+                "name": "one"
             }
         }
     ]
