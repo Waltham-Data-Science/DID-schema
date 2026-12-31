@@ -14,14 +14,14 @@
         {
             "name": "label",
             "type": "structure",
-            "blank_value": {},
+            "blank_value": [],
             "default_value": {},
             "mustBeNonEmpty": false,
             "mustBeScalar": false,
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A value meaningful only LOCALLY -- a source identifier, a cluster number, a condition name. A TERM has a namespace and an id; a label has neither, only its text (`label`). Boundary test: shared or compared across datasets -> a term (mint one if none exists); confined to one source or run -> a label (item 33). One entry, or a list of them along the value's `dimensions`, whose `covariates` say what each entry is (#73 review D1; `keys` until 2026-10-22). Use `label` for a statement's value that is a local identifier; for a condition, parameter or covariate entry whose categorical value has no term, use the entry's own `term` as a label ({name}, no node), not a `label` document ([one consistency batch] D11, Jess Haley 2026-12-27, did_v2_go_forward_class_audit.md).",
+            "documentation": "A value meaningful only LOCALLY -- a source identifier, a cluster number, a condition name. A TERM has a namespace and an id; a label has neither, only its text (`label`). Boundary test: shared or compared across datasets -> a term (mint one if none exists); confined to one source or run -> a label (item 33). One entry, or a list of them along the value's `dimensions`, whose `covariates` say what each entry is (#73 review D1; `keys` until 2026-10-22). Use `label` for a statement's value that is a local identifier; for a condition, parameter or covariate entry whose categorical value has no term, use the entry's own `term` as a label ({name}, no node), not a `label` document ([one consistency batch] D11, did_v2_go_forward_class_audit.md).",
             "constraints": {},
             "fields": [
                 {

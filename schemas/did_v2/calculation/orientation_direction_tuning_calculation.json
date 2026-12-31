@@ -40,7 +40,7 @@
                         {
                             "name": "visual_response_anova_p",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -53,7 +53,7 @@
                         {
                             "name": "across_stimuli_anova_p",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -81,7 +81,7 @@
                         {
                             "name": "circular_variance",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -94,7 +94,7 @@
                         {
                             "name": "direction_circular_variance",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -107,7 +107,7 @@
                         {
                             "name": "hotelling_t2_p",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -120,7 +120,7 @@
                         {
                             "name": "direction_hotelling_t2_p",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -133,7 +133,7 @@
                         {
                             "name": "direction_dot_product_p",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -146,7 +146,7 @@
                         {
                             "name": "orientation_preference",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -159,7 +159,7 @@
                         {
                             "name": "direction_preference",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -181,7 +181,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Fit-less values the orientation/direction calculator reads off the raw curve by interpolation, a LIST of entries ([interpolated values are a list]): one per reading of the curve, the one read from |response| marked by `response_transform` (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md).",
+                    "documentation": "Fit-less values the orientation/direction calculator reads off the raw curve by interpolation, a LIST of entries: one per reading of the curve, the one read from |response| marked by `response_transform` ([one real class per calculator], did_v2_go_forward_class_audit.md).",
                     "constraints": {},
                     "fields": [
                         {
@@ -200,7 +200,7 @@
                         {
                             "name": "half_maximum_above",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -239,7 +239,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "OPTIONAL: a transform applied to the responses before these values were read off the curve, when it is not the curve as stated (absolute value, STATO:0000668: read from |response|, v1 `abs.fitless`). Blank: read from the responses as stated (Jess Haley 2026-10-30 [interpolated values are a list]). A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28 (Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md).",
+                            "documentation": "OPTIONAL: a transform applied to the responses before these values were read off the curve, when it is not the curve as stated (absolute value, STATO:0000668: read from |response|, v1 `abs.fitless`). Blank: read from the responses as stated. A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28 ([enum values are terms], did_v2_go_forward_class_audit.md).",
                             "constraints": {
                                 "binding": {
                                     "root": "did_response_transform",
@@ -295,7 +295,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "ARRAY of the orientation/direction calculator's fits: each the fit entry (model_fit.value's shape) with the values read off it (`metrics`) beside it (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md). Each entry is the shared fit entry: `model_fit`'s fields (coefficients with `power`), plus optional `response_transform` and `conditions`, declared identically on the six tuning calculators and checked by validate_v_eta; only `metrics` is this calculator's own (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md; coefficients carry their uncertainty as `model_fit`'s do, Decided by Jess Haley, 2026-12-28 [tuning fits carry their uncertainty]).",
+                    "documentation": "ARRAY of the orientation/direction calculator's fits: each the fit entry (model_fit.value's shape) with the values read off it (`metrics`) beside it. Each entry is the shared fit entry: `model_fit`'s fields (coefficients with `power`), plus optional `response_transform` and `conditions`, declared identically on the six tuning calculators and checked by validate_v_eta; only `metrics` is this calculator's own ([the shared fit entry], did_v2_go_forward_class_audit.md; coefficients carry their uncertainty as `model_fit`'s do).",
                     "constraints": {},
                     "fields": [
                         {
@@ -392,7 +392,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Which independent variable: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "documentation": "Which independent variable: a registered term ({node, name}), REQUIRED ([fit symbols need term nodes]). The term names what it means for the response being fitted; the writer's own symbol is `symbol`.",
                                     "constraints": {
                                         "binding": {
                                             "strength": "required",
@@ -438,7 +438,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [a fit with an equation names every symbol] S2, [fit symbol terms batch 1] U5). <- v1 `fit_independent_variable_names`.",
+                                    "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. ([a fit with an equation names every symbol]) <- v1 `fit_independent_variable_names`.",
                                     "constraints": {}
                                 },
                                 {
@@ -524,7 +524,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Which dependent variable: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "documentation": "Which dependent variable: a registered term ({node, name}), REQUIRED ([fit symbols need term nodes]). The term names what it means for the response being fitted; the writer's own symbol is `symbol`.",
                                     "constraints": {
                                         "binding": {
                                             "strength": "required",
@@ -570,7 +570,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [a fit with an equation names every symbol] S2, [fit symbol terms batch 1] U5). <- v1 `fit_dependent_variable_names`.",
+                                    "documentation": "The variable's symbol, as `equation` names it (`R` for the response, matching the equation the migrator writes); empty when the fit has no equation (a cubic spline writes no symbol). `variable` holds the term for what the variable is. Optional. ([a fit with an equation names every symbol]) <- v1 `fit_dependent_variable_names`.",
                                     "constraints": {}
                                 },
                                 {
@@ -656,7 +656,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Which coefficient: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "documentation": "Which coefficient: a registered term ({node, name}), REQUIRED ([fit symbols need term nodes]). The term names what it means for the response being fitted; the writer's own symbol is `symbol`.",
                                     "constraints": {
                                         "binding": {
                                             "strength": "required",
@@ -702,13 +702,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`, [fit symbols unique across the fit]). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_parameter_names`.",
+                                    "documentation": "The coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means, and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`). Empty when the fit has no equation. Optional. ([fit symbols need term nodes]) <- v1 `fit_parameter_names`.",
                                     "constraints": {}
                                 },
                                 {
                                     "name": "numeric",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -773,7 +773,7 @@
                                 {
                                     "name": "source_numeric",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -864,7 +864,7 @@
                                         {
                                             "name": "minus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -879,7 +879,7 @@
                                         {
                                             "name": "plus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -903,7 +903,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Optional: the power of the independent variable this coefficient multiplies (1 for a slope, 0 for an intercept). Written by a polynomial (a clock alignment writes slope, STATO:0000656, with power 1 and intercept, STATO:0000657, with power 0); left empty by model fits (Jess Haley, 2026-12-11 [a coefficient entry names its power], did_v2_go_forward_class_audit.md, building [one type per value slot path] V3).",
+                                    "documentation": "Optional: the power of the independent variable this coefficient multiplies (1 for a slope, 0 for an intercept). Written by a polynomial (a clock alignment writes slope, STATO:0000656, with power 1 and intercept, STATO:0000657, with power 0); left empty by model fits (did_v2_go_forward_class_audit.md, building [one type per value slot path] V3).",
                                     "constraints": {}
                                 },
                                 {
@@ -916,7 +916,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "What the fit reports alongside the coefficient: its standard error, a confidence interval (two entries, lower and upper confidence limit: Decided by Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md), ... An open list, ABSENT when none is reported; each entry is the shape of a quantity value's `statistics` entry, `variable` the statistic's term and `unit` its own; a confidence limit's level is a condition in the entry's `conditions` (confidence level, STATO:0000561). (Decided by Jess Haley, 2026-12-27 [fit coefficients carry their uncertainty], with [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                                    "documentation": "What the fit reports alongside the coefficient: its standard error, a confidence interval (two entries, lower and upper confidence limit), ... An open list, ABSENT when none is reported; each entry is the shape of a quantity value's `statistics` entry, `variable` the statistic's term and `unit` its own; a confidence limit's level is a condition in the entry's `conditions` (confidence level, STATO:0000561). ([fit coefficients carry their uncertainty].)",
                                     "constraints": {},
                                     "fields": [
                                         {
@@ -1130,7 +1130,7 @@
                                                 {
                                                     "name": "minus",
                                                     "type": "double",
-                                                    "blank_value": 0.0,
+                                                    "blank_value": [],
                                                     "default_value": 0.0,
                                                     "mustBeNonEmpty": false,
                                                     "mustBeScalar": true,
@@ -1145,7 +1145,7 @@
                                                 {
                                                     "name": "plus",
                                                     "type": "double",
-                                                    "blank_value": 0.0,
+                                                    "blank_value": [],
                                                     "default_value": 0.0,
                                                     "mustBeNonEmpty": false,
                                                     "mustBeScalar": true,
@@ -1162,7 +1162,7 @@
                                         {
                                             "name": "count",
                                             "type": "integer",
-                                            "blank_value": 0,
+                                            "blank_value": [],
                                             "default_value": 0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": false,
@@ -1182,7 +1182,7 @@
                                             "mustNotHaveNaN": false,
                                             "queryable": true,
                                             "ontology": null,
-                                            "documentation": "D10 qualifiers: one-value facts true of EVERY value of the statement that are not dimensions of the stored array (the value's `dimensions` are exactly those, and what varies along them is a `covariate`; conditions stay on the statement, data_body plan AMENDMENT 6) -- the experimental conditions it was taken under, and any other whole-value fact. Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` -- the same entry as a covariate's, holding one value where a covariate holds one per position along its dimensions (2026-10-19; data_body plan AMENDMENT 6). A fact true of only ONE body goes in that body's `conditions`; a variable appears at most once across a statement's conditions, its value's covariates and any one of its bodies' covariates and conditions (a batch check). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+                                            "documentation": "D10 qualifiers: one-value facts true of EVERY value of the statement that are not dimensions of the stored array (the value's `dimensions` are exactly those, and what varies along them is a `covariate`; conditions stay on the statement, data_body plan AMENDMENT 6) -- the experimental conditions it was taken under, and any other whole-value fact. Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` -- the same entry as a covariate's, holding one value where a covariate holds one per position along its dimensions (2026-10-19; data_body plan AMENDMENT 6). A fact true of only ONE body goes in that body's `conditions`; a variable appears at most once across a statement's conditions, its value's covariates and any one of its bodies' covariates and conditions (a batch check). NEW NUMERIC SHAPE: the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text. It is declared here with type `number_or_text` ([source numeric is number or text]).",
                                             "constraints": {},
                                             "fields": [
                                                 {
@@ -1253,7 +1253,7 @@
                                                     "mustNotHaveNaN": false,
                                                     "queryable": true,
                                                     "ontology": null,
-                                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py. In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 6).",
                                                     "constraints": {
                                                         "binding": {
                                                             "strength": "preferred",
@@ -1370,7 +1370,7 @@
                                                     "mustNotHaveNaN": false,
                                                     "queryable": true,
                                                     "ontology": null,
-                                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` ([one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open. `preferred`, because the slot also holds a label when no term exists.",
                                                     "constraints": {
                                                         "binding": {
                                                             "keyed_by": "variable",
@@ -1416,7 +1416,7 @@
                                                     "mustNotHaveNaN": false,
                                                     "queryable": false,
                                                     "ontology": null,
-                                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions. Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 4.)",
                                                     "constraints": {}
                                                 },
                                                 {
@@ -1442,13 +1442,13 @@
                                                     "mustNotHaveNaN": false,
                                                     "queryable": false,
                                                     "ontology": null,
-                                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry. ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers].)",
                                                     "constraints": {},
                                                     "fields": [
                                                         {
                                                             "name": "minus",
                                                             "type": "double",
-                                                            "blank_value": 0.0,
+                                                            "blank_value": [],
                                                             "default_value": 0.0,
                                                             "mustBeNonEmpty": false,
                                                             "mustBeScalar": true,
@@ -1463,7 +1463,7 @@
                                                         {
                                                             "name": "plus",
                                                             "type": "double",
-                                                            "blank_value": 0.0,
+                                                            "blank_value": [],
                                                             "default_value": 0.0,
                                                             "mustBeNonEmpty": false,
                                                             "mustBeScalar": true,
@@ -1480,7 +1480,7 @@
                                                 {
                                                     "name": "count",
                                                     "type": "integer",
-                                                    "blank_value": 0,
+                                                    "blank_value": [],
                                                     "default_value": 0,
                                                     "mustBeNonEmpty": false,
                                                     "mustBeScalar": true,
@@ -1551,7 +1551,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Which constrained coefficient: a registered term ({node, name}), REQUIRED (Jess Haley 2026-12-03 [fit symbols need term nodes] G1/G3, did_v2_go_forward_class_audit.md; replaces the open label of [unbound term fields sorted] (2) and [tuning fit coefficients named by symbol]). The term names what it means for the response being fitted ([fit terms name their meaning]); the writer's own symbol is `symbol`.",
+                                    "documentation": "Which constrained coefficient: a registered term ({node, name}), REQUIRED ([fit symbols need term nodes]). The term names what it means for the response being fitted; the writer's own symbol is `symbol`.",
                                     "constraints": {
                                         "binding": {
                                             "strength": "required",
@@ -1597,13 +1597,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The constrained coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means ([fit terms name their meaning]), and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every constrained coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`, [fit symbols unique across the fit]). Empty when the fit has no equation. Optional. Decided by Jess Haley, 2026-12-03 (did_v2_go_forward_class_audit.md [fit symbols need term nodes] G2, [a fit with an equation names every symbol] S1). <- v1 `fit_constraints`.",
+                                    "documentation": "The constrained coefficient's symbol in `equation`, as the writer named it (\"c50\", \"Rm\", \"a1\"); `variable` holds the registered term for what it means, and two entries of one fit may share that term, so `symbol` with `equation` tells them apart. When `equation` is non-empty every constrained coefficient carries one, unique across the fit's coefficients and constraints together (rule `fit_symbols_named`). Empty when the fit has no equation. Optional. ([fit symbols need term nodes]) <- v1 `fit_constraints`.",
                                     "constraints": {}
                                 },
                                 {
                                     "name": "numeric",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -1668,7 +1668,7 @@
                                 {
                                     "name": "source_numeric",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -1748,33 +1748,33 @@
                                 {
                                     "name": "r_squared",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Coefficient of determination between the responses and the fit (v1 `r2` / `r_squared`). Named `r2` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                                    "documentation": "Coefficient of determination between the responses and the fit (v1 `r2` / `r_squared`). Named `r2` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 },
                                 {
                                     "name": "sum_squared_error",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Sum of squared errors of the fit. Named `sse` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                                    "documentation": "Sum of squared errors of the fit. Named `sse` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 },
                                 {
                                     "name": "sse_per_point",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -1843,7 +1843,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "OPTIONAL: a transform applied to the responses before this fit, when it is not the curve as stated (absolute value, STATO:0000668: the fit is to |response|). Blank: the fit is to the responses as stated. Any fit on transformed responses names its transform here (T10's amendment). <- v1 `abs` block of `spatial_frequency_tuning` / `temporal_frequency_tuning` (Jess Haley 2026-10-28 [absolute-value fits are fit entries]: one calculator output is one calculation, T10). A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28 (Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md). Part of the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md): declared identically on the six tuning calculators, checked by validate_v_eta.",
+                            "documentation": "OPTIONAL: a transform applied to the responses before this fit, when it is not the curve as stated (absolute value, STATO:0000668: the fit is to |response|). Blank: the fit is to the responses as stated. Any fit on transformed responses names its transform here (T10's amendment). <- v1 `abs` block of `spatial_frequency_tuning` / `temporal_frequency_tuning` ([absolute-value fits are fit entries]: one calculator output is one calculation, T10). A term from a closed list (absolute value, STATO:0000668); the text 'absolute value' until 2026-12-28. Part of the shared fit entry: declared identically on the six tuning calculators, checked by validate_v_eta.",
                             "constraints": {
                                 "binding": {
                                     "root": "did_response_transform",
@@ -1897,7 +1897,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "OPTIONAL: the conditions THIS fit was made at, one condition entry each, ABSENT when the fit has none. Contrast sensitivity names the spatial frequency of each fit here: `variable` Spatial Frequency (NCIT:C75389), `numeric` the frequency in `unit` cycles per degree, instead of pairing a fit with one by its position in the list (Decided by Jess Haley, 2026-12-11 [contrast fits name their frequency], did_v2_go_forward_class_audit.md). The entry has the shape of a statement's `conditions` (T6: keys, conditions and parameters share one entry shape). Part of the shared fit entry (Decided by Jess Haley, 2026-12-29 [the shared fit entry], did_v2_go_forward_class_audit.md): declared identically on the six tuning calculators, checked by validate_v_eta.",
+                            "documentation": "OPTIONAL: the conditions THIS fit was made at, one condition entry each, ABSENT when the fit has none. Contrast sensitivity names the spatial frequency of each fit here: `variable` Spatial Frequency (NCIT:C75389), `numeric` the frequency in `unit` cycles per degree, instead of pairing a fit with one by its position in the list ([contrast fits name their frequency], did_v2_go_forward_class_audit.md). The entry has the shape of a statement's `conditions` (T6: keys, conditions and parameters share one entry shape). Part of the shared fit entry: declared identically on the six tuning calculators, checked by validate_v_eta.",
                             "constraints": {},
                             "fields": [
                                 {
@@ -1968,7 +1968,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py. In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 6).",
                                     "constraints": {
                                         "binding": {
                                             "strength": "preferred",
@@ -2085,7 +2085,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` ([one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open. `preferred`, because the slot also holds a label when no term exists.",
                                     "constraints": {
                                         "binding": {
                                             "keyed_by": "variable",
@@ -2131,7 +2131,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": false,
                                     "ontology": null,
-                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions. Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 4.)",
                                     "constraints": {}
                                 },
                                 {
@@ -2157,13 +2157,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": false,
                                     "ontology": null,
-                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry. ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers].)",
                                     "constraints": {},
                                     "fields": [
                                         {
                                             "name": "minus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -2178,7 +2178,7 @@
                                         {
                                             "name": "plus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -2195,7 +2195,7 @@
                                 {
                                     "name": "count",
                                     "type": "integer",
-                                    "blank_value": 0,
+                                    "blank_value": [],
                                     "default_value": 0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,

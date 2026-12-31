@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://did-schema.example.org/meta/binding_registry_meta.json",
     "title": "Binding registry for DID/NDI V_eta",
-    "description": "Three coordinated registries, one per binding shape: subject_statement_bindings (keyed by variable, for statement leaves), relation_bindings (keyed by relation term, for edges), and entity_field_bindings (keyed by class+field, for a controlled-term field named directly on an entity -- e.g. an entity's `entity_type`). subject_statement_bindings map a statement's variable (and, on interactions, method) to the statement class that carries it (its direction: assertion, observation, manipulation or calculation, with the value kind it takes; T3 since 2026-10-08). A term-valued row additionally pins the admissible term set as an enumerated values list (each an ontology term) or an ontology subtree (ontology + root_node). Rows flagged subject_defining are the kind-defining variables (D9). relation_bindings map a relation term to its carrier class (directed_relation, with child -> parent endpoints, / undirected_relation, with a symmetric member set) and the admissible endpoint entity types. Every relation name and entity type has a node (Jess Haley 2026-10-22 [vocabulary nodes]); code matches a relation or an entity type by its node. Consumer tooling resolves a value or endpoint against the matching binding at validation time. unit_bindings (Jess Haley, 2026-10-29 [allowed units are source units], did_v2_go_forward_class_audit.md): one row per variable node, `{variable, source_units}`: the closed list of units a SOURCE may give that variable's value in (the value's `source_unit`), each converted to the value class's canonical unit. Seeded with time and spatial position ([allowed units are closed source_unit lists]); condition variables in use are added as they are decided. Checked by tools/check_term_registry.py R15; enforcement is DID-matlab's. Every entity_type_bindings and relation_bindings row carries `handle`, the snake_case name NDI's and DID's code use for it (`dataset`, `member_of`: DID-matlab did2.build.vocabulary, NDI-matlab ndi.v2.vocabNodes); code matches a row by its node, then by its handle, then by its stored name. A relation_bindings row gives each side's admissible endpoints in two lists, `<side>_entity_types` (entity types, by handle, matched against an entity's type by node) and `<side>_classes` (classes; `entity` is any entity), for side `child` and `parent` on a directed row and `relatum` on an undirected one; an endpoint is admitted when either list admits it, and a side whose lists are both empty is unconstrained (Decided by Jess Haley, 2026-12-27 [one consistency batch], did_v2_go_forward_class_audit.md; D1 of the 2026-12-27 v2 schema review; read by DID-matlab did2.validate.relationEndpointRules).",
+    "description": "Three coordinated registries, one per binding shape: subject_statement_bindings (keyed by variable, for statement leaves), relation_bindings (keyed by relation term, for edges), and entity_field_bindings (keyed by class+field, for a controlled-term field named directly on an entity -- e.g. an entity's `entity_type`). subject_statement_bindings map a statement's variable (and, on interactions, method) to the statement class that carries it (its direction: assertion, observation, manipulation or calculation, with the value kind it takes; T3 since 2026-10-08). A term-valued row additionally pins the admissible term set as an enumerated values list (each an ontology term) or an ontology subtree (ontology + root_node). Rows flagged kind_defining (`subject_defining` until Jess Haley, 2026-12-27 [kind-defining statements], did_v2_go_forward_class_audit.md) are the variables whose term assertion states an entity's kind (D9, T1); each names, in `kind_of`, the entity type whose kind it states, by its entity_type_bindings handle (organism: Species; device: Equipment Type; cell: cell type; culture: culture type; material: material type). Developmental Stage is not one: it is a changing state, not a kind. relation_bindings map a relation term to its carrier class (directed_relation, with child -> parent endpoints, / undirected_relation, with a symmetric member set) and the admissible endpoint entity types. Every relation name and entity type has a node (Jess Haley 2026-10-22 [vocabulary nodes]); code matches a relation or an entity type by its node. Consumer tooling resolves a value or endpoint against the matching binding at validation time. unit_bindings (Jess Haley, 2026-10-29 [allowed units are source units], did_v2_go_forward_class_audit.md): one row per variable node, `{variable, source_units}`: the closed list of units a SOURCE may give that variable's value in (the value's `source_unit`), each converted to the value class's canonical unit. Seeded with time and spatial position ([allowed units are closed source_unit lists]); condition variables in use are added as they are decided. Checked by tools/check_term_registry.py R15; enforcement is DID-matlab's. Every entity_type_bindings and relation_bindings row carries `handle`, the snake_case name NDI's and DID's code use for it (`dataset`, `member_of`: DID-matlab did2.build.vocabulary, NDI-matlab ndi.v2.vocabNodes); code matches a row by its node, then by its handle, then by its stored name. A relation_bindings row gives each side's admissible endpoints in two lists, `<side>_entity_types` (entity types, by handle, matched against an entity's type by node) and `<side>_classes` (classes; `entity` is any entity), for side `child` and `parent` on a directed row and `relatum` on an undirected one; an endpoint is admitted when either list admits it, and a side whose lists are both empty is unconstrained (Decided by Jess Haley, 2026-12-27 [one consistency batch], did_v2_go_forward_class_audit.md; D1 of the 2026-12-27 v2 schema review; read by DID-matlab did2.validate.relationEndpointRules).",
     "subject_statement_bindings": [
         {
             "variable": {
@@ -12,7 +12,8 @@
             "class": "assertion",
             "ontology": "NCBITaxon",
             "root_node": "NCBITaxon:1",
-            "subject_defining": true,
+            "kind_defining": true,
+            "kind_of": "organism",
             "value_kind": "term"
         },
         {
@@ -22,7 +23,8 @@
             },
             "class": "assertion",
             "node_form": "curie",
-            "subject_defining": true,
+            "kind_defining": true,
+            "kind_of": "device",
             "value_kind": "term",
             "values": [
                 {
@@ -107,7 +109,8 @@
             "class": "assertion",
             "ontology": "CL",
             "root_node": "CL:0000000",
-            "subject_defining": true,
+            "kind_defining": true,
+            "kind_of": "cell",
             "value_kind": "term"
         },
         {
@@ -117,7 +120,8 @@
             },
             "class": "assertion",
             "node_form": "curie",
-            "subject_defining": true,
+            "kind_defining": true,
+            "kind_of": "material",
             "value_kind": "term",
             "values": [
                 {
@@ -145,7 +149,8 @@
             },
             "class": "assertion",
             "node_form": "curie",
-            "subject_defining": true,
+            "kind_defining": true,
+            "kind_of": "culture",
             "value_kind": "term",
             "values": [
                 {
@@ -171,7 +176,7 @@
                     "root_node": "WBls:0000075"
                 }
             ],
-            "subject_defining": true,
+            "kind_defining": false,
             "value_kind": "term"
         },
         {
@@ -181,7 +186,7 @@
             },
             "class": "observation",
             "value_kind": "count",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -192,7 +197,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "Data Set",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie",
             "values": [
                 {
@@ -213,7 +218,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "Data Set",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie",
             "values": [
                 {
@@ -1050,7 +1055,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "Data Set",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie",
             "values": [
                 {
@@ -1223,7 +1228,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "Data Set",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie",
             "values": [
                 {
@@ -2144,7 +2149,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "Data Set",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie",
             "values": [
                 {
@@ -2173,7 +2178,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "Study",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie"
         },
         {
@@ -2184,7 +2189,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "device",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie",
             "values": [
                 {
@@ -2245,7 +2250,7 @@
             "class": "assertion",
             "value_kind": "term",
             "entity_type": "device",
-            "subject_defining": false,
+            "kind_defining": false,
             "node_form": "curie",
             "values": [
                 {
@@ -2261,7 +2266,7 @@
             },
             "class": "observation",
             "value_kind": "angle",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2271,7 +2276,7 @@
             },
             "class": "observation",
             "value_kind": "angle",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2284,7 +2289,7 @@
                 "calculation"
             ],
             "value_kind": "angular_velocity",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2294,7 +2299,7 @@
             },
             "class": "manipulation",
             "value_kind": "item",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2307,10 +2312,11 @@
                 "orientation_direction_tuning_calculation",
                 "contrast_tuning_calculation",
                 "spatial_frequency_tuning_calculation",
-                "temporal_frequency_tuning_calculation"
+                "temporal_frequency_tuning_calculation",
+                "speed_tuning_calculation"
             ],
             "value_kind": "tuning_curve",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2323,10 +2329,11 @@
                 "orientation_direction_tuning_calculation",
                 "contrast_tuning_calculation",
                 "spatial_frequency_tuning_calculation",
-                "temporal_frequency_tuning_calculation"
+                "temporal_frequency_tuning_calculation",
+                "speed_tuning_calculation"
             ],
             "value_kind": "tuning_curve",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2351,7 +2358,7 @@
                     "value_kind": "tuning_curve"
                 }
             ],
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2361,7 +2368,7 @@
             },
             "class": "calculation",
             "value_kind": "count",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         },
         {
@@ -2371,7 +2378,7 @@
             },
             "class": "calculation",
             "value_kind": "fraction",
-            "subject_defining": false,
+            "kind_defining": false,
             "term_valued": false
         }
     ],
@@ -3301,7 +3308,7 @@
             "strength": "required"
         }
     ],
-    "notes": "subject_statement_bindings are keyed on the variable (+ method on interactions) and name the statement class that carries it: its direction (assertion, observation, manipulation, calculation; a list where more than one is allowed) and `value_kind`. There is no separately-named value_set. A variable that different classes carry with different value kinds lists them in `shapes` instead (Jess Haley, 2026-12-26 [shared variables are split by measurement], did_v2_go_forward_class_audit.md): a list of {class, value_kind} pairs, each well formed as a row's own `class` and `value_kind` would be (`class` a concrete leaf or a list of them; a bare direction with a concrete value kind beside it), and no (class, value_kind) pair given twice. A row has `class` and `value_kind`, or `shapes`, never both; `values`, `subject_defining` and `term_valued` stay on the row. `neural response` (EMPTY:0000398) is such a row: a harmonic component on a calculation (stimulus_response_scalar) and a tuning curve on the tuning calculators. Only a term-valued row carries an admissible-set spec (values or ontology+root_node); a dimensional row needs none. Rows flagged subject_defining make the subject-kind ingestion invariant precise: a subject is expected to carry >=1 term assertion whose variable matches a subject_defining binding (checked at ingest). relation_bindings enumerate the admissible relation terms (D6): the value carried on directed_relation.relation / undirected_relation.relation is a member of this set. class pins the term to its carrier and thus its endpoint symmetry: a directed_relation carries child_types -> parent_types (matching the schema child/parent deps), an undirected_relation carries a symmetric relatum_types and relatum_role (matching its single relatum_id dep; `member_types`/`member_role` until Jess Haley 2026-11-01 [undirected registry columns are relata]). Endpoint types may be entity, statement or value classes (#73 items 22, 27). The abstract type `entity` means 'any entity'; [] = unconstrained. The undirected rows (paired_with, same_as, #73 audit 2 D5; the symmetric orthologous and alias gene mappings, [undirected relation widened]) carry relatum_types. directed_relation.relation and undirected_relation.relation declare a binding whose values are GENERATED from these rows at build time, so the field and the registry cannot disagree. A relation `node` is its ontology term (Jess Haley 2026-10-22 [vocabulary nodes]; \"\" only where no node is decided). ordered marks terms where the membership's `order` field is meaningful (T20); timed marks event edges that may carry a method/time anchor. A `clock_alignment` row binds clock_alignment.relation (Jess Haley 2026-10-22 [clock alignment relation bound]): the one kind did2.convert.resolveClockAlignment's bodies write, passing nothing. A subject_statement_bindings row may name more than one subtree: `ontology` + `root_node`, plus `additional_roots` [{ontology, root_node}].",
+    "notes": "subject_statement_bindings are keyed on the variable (+ method on interactions) and name the statement class that carries it: its direction (assertion, observation, manipulation, calculation; a list where more than one is allowed) and `value_kind`. There is no separately-named value_set. A variable that different classes carry with different value kinds lists them in `shapes` instead (Jess Haley, 2026-12-26 [shared variables are split by measurement], did_v2_go_forward_class_audit.md): a list of {class, value_kind} pairs, each well formed as a row's own `class` and `value_kind` would be (`class` a concrete leaf or a list of them; a bare direction with a concrete value kind beside it), and no (class, value_kind) pair given twice. A row has `class` and `value_kind`, or `shapes`, never both; `values`, `kind_defining`, `kind_of` and `term_valued` stay on the row. `neural response` (EMPTY:0000398) is such a row: a harmonic component on a calculation (stimulus_response_scalar) and a tuning curve on the tuning calculators. Only a term-valued row carries an admissible-set spec (values or ontology+root_node); a dimensional row needs none. Rows flagged kind_defining make the kind invariant precise: an entity whose type a kind_defining row's `kind_of` names is expected to carry >=1 term assertion whose variable is that row's; the writer and the corpus checks warn, never refuse, on one that has none (Jess Haley, 2026-12-27 [kind-defining statements]). relation_bindings enumerate the admissible relation terms (D6): the value carried on directed_relation.relation / undirected_relation.relation is a member of this set. class pins the term to its carrier and thus its endpoint symmetry: a directed_relation carries child_types -> parent_types (matching the schema child/parent deps), an undirected_relation carries a symmetric relatum_types and relatum_role (matching its single relatum_id dep; `member_types`/`member_role` until Jess Haley 2026-11-01 [undirected registry columns are relata]). Endpoint types may be entity, statement or value classes (#73 items 22, 27). The abstract type `entity` means 'any entity'; [] = unconstrained. The undirected rows (paired_with, same_as, #73 audit 2 D5; the symmetric orthologous and alias gene mappings, [undirected relation widened]) carry relatum_types. directed_relation.relation and undirected_relation.relation declare a binding whose values are GENERATED from these rows at build time, so the field and the registry cannot disagree. A relation `node` is its ontology term (Jess Haley 2026-10-22 [vocabulary nodes]; \"\" only where no node is decided). ordered marks terms where the membership's `order` field is meaningful (T20); timed marks event edges that may carry a method/time anchor. A `clock_alignment` row binds clock_alignment.relation (Jess Haley 2026-10-22 [clock alignment relation bound]): the one kind did2.convert.resolveClockAlignment's bodies write, passing nothing. A subject_statement_bindings row may name more than one subtree: `ontology` + `root_node`, plus `additional_roots` [{ontology, root_node}].",
     "entity_type_bindings": [
         {
             "type": "organism",

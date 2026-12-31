@@ -12,7 +12,7 @@ schemas/registry/did_v2_class_dispositions.json if the class is new, then run
 
 TWO KINDS OF THING
 ------------------
-RULES (R1-R22) are checks only. A failure names the file and what is wrong;
+RULES (R1-R23) are checks only. A failure names the file and what is wrong;
 the fix is an edit to the JSON.
 
 DERIVED pieces (D1-D6) are copies of a fact held elsewhere, so they are
@@ -643,6 +643,47 @@ def r15_value_sets(reg, root=ROOT):
     return n, bad
 
 
+def r23_kind_defining(reg):
+    """[kind-defining statements] (Jess Haley, 2026-12-27,
+    did_v2_go_forward_class_audit.md): the subject_statement_bindings flag
+    `subject_defining` became `kind_defining`, and each flagged row names, in
+    `kind_of`, the entity type whose kind it states, by its
+    entity_type_bindings handle (organism: Species; device: Equipment Type;
+    cell: cell type; culture: culture type; material: material type). A kind
+    is one term assertion (T1), so a kind_defining row is a term assertion.
+    Refused: a row still spelling `subject_defining`; a row with no boolean
+    `kind_defining`; a flagged row with no `kind_of`, or one naming a handle
+    entity_type_bindings does not hold, or whose class is not `assertion`; an
+    unflagged row with a `kind_of`; and two rows naming one entity type."""
+    handles = {r.get("handle") for r in reg.get("entity_type_bindings", [])}
+    bad, n, owner = [], 0, {}
+    for r in reg.get("subject_statement_bindings", []):
+        n += 1
+        var = (r.get("variable") or {}).get("name", "?")
+        if "subject_defining" in r:
+            bad.append(f"binding `{var}` spells `subject_defining`; the flag is `kind_defining`")
+        flag = r.get("kind_defining")
+        if not isinstance(flag, bool):
+            bad.append(f"binding `{var}` has no boolean `kind_defining`")
+            continue
+        if not flag:
+            if "kind_of" in r:
+                bad.append(f"binding `{var}` names `kind_of` but is not kind_defining")
+            continue
+        k = r.get("kind_of")
+        if k not in handles:
+            bad.append(f"binding `{var}` is kind_defining but its `kind_of` {k!r} "
+                       "is not an entity_type_bindings handle")
+        elif k in owner:
+            bad.append(f"entity type `{k}` has two kind_defining bindings: "
+                       f"`{owner[k]}` and `{var}`")
+        else:
+            owner[k] = var
+        if r.get("class") != "assertion" or r.get("value_kind") != "term":
+            bad.append(f"binding `{var}` is kind_defining but is not a term assertion")
+    return n, bad
+
+
 VALUE_RULE = "value_inline_or_body"
 
 
@@ -863,19 +904,24 @@ def r19_leaf_choices(t):
 # ---------------------------------------------------------------------------
 # R21 one blank per type (Jess Haley, 2026-12-27 [one consistency batch] D5,
 # did_v2_go_forward_class_audit.md: "one blank per type checked by
-# `validate_v_eta`"). Which blank each type takes is Proposed (not decided):
-# the type's own empty value, `[]` for every list, the empty term for an
-# ontology term, `{}` for a block (a structure, a value cell, a choice of
-# leaves). A field whose blank differs today is listed in BLANK_PENDING with
-# the blank it has: changing it changes what DID-matlab writes into a blank
-# document (cache.m buildBlockFromEntries) and what its NonVacuousFields check
-# reads as blank (holdsOnlyBlanks compares a value with `blank_value`), so each
-# waits for the team (and DID-matlab where it reads it). The list may only
-# shrink: an entry that conforms, has another blank, or names no field fails.
+# `validate_v_eta`"). Which blank each type takes: Jess Haley, 2026-12-31
+# [a numeric blank is absent], did_v2_go_forward_class_audit.md: "a numeric
+# field's blank is `[]` (absent), never `0.0`, so a stored zero always means
+# zero; the canonical blank table is the one did-schema#686 built, with
+# numbers blank as `[]`, and each group is confirmed against DID-matlab
+# `holdsOnlyBlanks` before its entries move". So: `[]` for a number (double,
+# integer) and for every list, the type's own empty value for text and
+# false for a flag, the empty term for an ontology term, `{}` for a block (a
+# structure, a value cell, a choice of leaves). A field whose blank differs
+# is listed in BLANK_PENDING with the blank it has and why its group is not
+# confirmed: changing it changes what DID-matlab writes into a blank document
+# (cache.m buildBlockFromEntries) and what it reads as blank (holdsOnlyBlanks
+# compares a value with `blank_value`). The list may only shrink: an entry
+# that conforms, has another blank, or names no field fails.
 # ---------------------------------------------------------------------------
 
 SCALAR_BLANKS = {"char": "", "did_uid": "", "timestamp": "", "number_or_text": "",
-                 "boolean": False, "double": 0.0, "integer": 0}
+                 "boolean": False, "double": [], "integer": []}
 TERM_BLANK = {"node": "", "name": ""}
 
 
@@ -897,142 +943,26 @@ def _same_blank(a, b):
 
 
 BLANK_PENDING = {
-    # double_left_empty: a double metric whose blank is [] (39):
-    #   NonVacuousFields (DID-matlab cache.m holdsOnlyBlanks) treats a value
-    #   equal to blank_value as blank, so 0.0 here would make a stored 0.0 read
-    #   as not stated. Which blank a metric has is the team's.
-    'contrast_tuning_calculation.contrast_tuning.interpolated_values.half_maximum_below': [],
-    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.half_maximum_below': [],
-    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.preferred_value': [],
-    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.relative_max_gain': [],
-    'contrast_tuning_calculation.contrast_tuning.model_fit.metrics.saturation_index': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.interpolated_values.full_width_half_height': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.interpolated_values.half_maximum_below': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.direction_preference': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.direction_preferred_null_ratio': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.direction_preferred_null_ratio_rectified': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.half_width_at_half_maximum': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.orientation_preference': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.orientation_preferred_orthogonal_ratio': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.metrics.orientation_preferred_orthogonal_ratio_rectified': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.bandwidth': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.half_maximum_above': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.half_maximum_below': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.high_pass_index': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.low_pass_index': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.interpolated_values.preferred_value': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.bandwidth': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.half_maximum_above': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.half_maximum_below': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.metrics.preferred_value': [],
-    'speed_tuning_calculation.speed_tuning.model_fit.metrics.nested_f_test_p': [],
-    'speed_tuning_calculation.speed_tuning.model_fit.metrics.partial_r2': [],
-    'speed_tuning_calculation.speed_tuning.model_fit.metrics.spatial_frequency_preference': [],
-    'speed_tuning_calculation.speed_tuning.model_fit.metrics.speed_tuning_index': [],
-    'speed_tuning_calculation.speed_tuning.model_fit.metrics.temporal_frequency_preference': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.bandwidth': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.half_maximum_above': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.half_maximum_below': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.high_pass_index': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.low_pass_index': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.interpolated_values.preferred_value': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.bandwidth': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.half_maximum_above': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.half_maximum_below': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.metrics.preferred_value': [],
-    # integer_sentinel: an integer whose blank says something: -1 (no key, no
-    #   order), 1 (a document's first version), [] (no harmonic, no power).
-    'contrast_sensitivity_calculation.contrast_sensitivity.harmonic': [],
+    # integer_sentinel: an integer whose blank says something, so moving it to
+    #   [] is not only a blank: DID-matlab did2.build.directedRelation writes
+    #   `order` -1 when no order is given and NDI-matlab's writer writes the
+    #   same (TestWriterBlankForm asserts it); DID-matlab checkRules.m and
+    #   NDI-matlab ndi.v2.covariateValues read a covariate `key` of -1 as no
+    #   key, and ndi.openminds.exportDataset reads an absent `order` as -1;
+    #   stored documents hold -1. A document's blank version 1 is its first
+    #   version, not an absent one. Whether [a numeric blank is absent] covers
+    #   these sentinels is the team's.
     'data.covariates.key': -1,
     'directed_relation.order': -1,
     'document.version': 1,
-    'model_fit.model_fit.coefficients.power': [],
-    #   The six tuning calculators' copies of model_fit's `power` (R22, [the
-    #   shared fit entry]) carry model_fit's blank, and leave with it.
-    'contrast_sensitivity_calculation.contrast_sensitivity.model_fit.coefficients.power': [],
-    'contrast_tuning_calculation.contrast_tuning.model_fit.coefficients.power': [],
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.coefficients.power': [],
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.coefficients.power': [],
-    'speed_tuning_calculation.speed_tuning.model_fit.coefficients.power': [],
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.coefficients.power': [],
-    'polynomial.polynomial.coefficients.power': [],
-    'tuning_curve.tuning_curve.harmonic': [],
-    # integer_array_zero: a statistic entry's `count`, an array with blank 0.
-    'acceleration.acceleration.statistics.count': 0,
-    'angle.angle.statistics.count': 0,
-    'angular_velocity.angular_velocity.statistics.count': 0,
-    'area.area.statistics.count': 0,
-    'capacitance.capacitance.statistics.count': 0,
-    'charge.charge.statistics.count': 0,
-    'concentration.concentration.statistics.count': 0,
-    'conductance.conductance.statistics.count': 0,
-    'count.count.statistics.count': 0,
-    'contrast_sensitivity_calculation.contrast_sensitivity.model_fit.coefficients.statistics.count': 0,
-    'contrast_tuning_calculation.contrast_tuning.model_fit.coefficients.statistics.count': 0,
-    'current.current.statistics.count': 0,
-    'energy.energy.statistics.count': 0,
-    'force.force.statistics.count': 0,
-    'fraction.fraction.statistics.count': 0,
-    'frequency.frequency.statistics.count': 0,
-    'gain.gain.statistics.count': 0,
-    'humidity.humidity.statistics.count': 0,
-    'intensity.intensity.statistics.count': 0,
-    'irradiance.irradiance.statistics.count': 0,
-    'length.length.statistics.count': 0,
-    'mass.mass.statistics.count': 0,
-    'model_fit.model_fit.coefficients.statistics.count': 0,
-    'orientation_direction_tuning_calculation.orientation_direction_tuning.model_fit.coefficients.statistics.count': 0,
-    'ph.ph.statistics.count': 0,
-    'polynomial.polynomial.coefficients.statistics.count': 0,
-    'power.power.statistics.count': 0,
-    'pressure.pressure.statistics.count': 0,
-    'resistance.resistance.statistics.count': 0,
-    'score.score.statistics.count': 0,
-    'spatial_frequency_tuning_calculation.spatial_frequency_tuning.model_fit.coefficients.statistics.count': 0,
-    'speed_tuning_calculation.speed_tuning.model_fit.coefficients.statistics.count': 0,
-    'substance_amount.substance_amount.statistics.count': 0,
-    'temperature.temperature.statistics.count': 0,
-    'temporal_frequency_tuning_calculation.temporal_frequency_tuning.model_fit.coefficients.statistics.count': 0,
-    'time.time.statistics.count': 0,
-    'velocity.velocity.statistics.count': 0,
-    'voltage.voltage.statistics.count': 0,
-    'volume.volume.statistics.count': 0,
     # boolean_unknown: a flag whose blank is null (not stated), not false.
+    #   The table's false would make holdsOnlyBlanks read a stored false as
+    #   blank, and DID-matlab's writer (jContrastSensitivityValue.m, citing
+    #   [contrast sensitivity lossless], Jess Haley 2026-10-23) writes false
+    #   as a value "(the schema's blank is null, so missing never reads as
+    #   false)". Not a number, so [a numeric blank is absent] does not settle
+    #   it.
     'contrast_sensitivity_calculation.contrast_sensitivity.significance.modulated_response': None,
-    # cell_list_braces: a kind cell declared as a list (mustBeScalar false) with
-    #   the blank of one cell.
-    'datetime.datetime': {},
-    'label.label': {},
-    'polynomial.polynomial': {},
-    'position.position': {},
-    # nested_quantity_number: a nested quantity (a field typed by a value kind)
-    #   whose blank is the number 0.0, not a cell.
-    'chemical.chemical.concentration': 0.0,
-    'dose.dose.count': 0.0,
-    'dose.dose.ingredients.count': 0.0,
-    'dose.dose.ingredients.mass': 0.0,
-    'dose.dose.ingredients.substance_amount': 0.0,
-    'dose.dose.ingredients.volume': 0.0,
-    'dose.dose.mass': 0.0,
-    'dose.dose.substance_amount': 0.0,
-    'dose.dose.volume': 0.0,
-    'formulation.formulation.ingredients.concentration': 0.0,
-    'formulation.formulation.ingredients.count': 0.0,
-    'formulation.formulation.ingredients.mass': 0.0,
-    'formulation.formulation.ingredients.substance_amount': 0.0,
-    'formulation.formulation.ingredients.volume': 0.0,
-    'formulation.formulation.osmolarity': 0.0,
-    'formulation.formulation.ph': 0.0,
-    'time_reference.clock_tolerance': 0.0,
-    # nested_time_full_cell: a nested time whose blank is a whole cell of blanks.
-    'directed_relation.time_reference.clock_tolerance': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
-    'directed_relation.time_reference.repeat.gap': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
-    'directed_relation.time_reference.repeat.period': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
-    'interaction.time_reference.clock_tolerance': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
-    'interaction.time_reference.repeat.gap': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
-    'interaction.time_reference.repeat.period': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
-    'time_reference.repeat.gap': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
-    'time_reference.repeat.period': {"seconds": 0.0, "source_unit": {"node": "", "name": ""}, "source_numeric": 0.0, "approximate": False, "tolerance": {}},
 }
 
 
@@ -1173,6 +1103,7 @@ RULES = [
     ("R20 the layout key is gone", lambda c: r20_layout_key(c["meta"])),
     ("R21 one blank per type", lambda c: r21_one_blank_per_type(c["tree"])),
     ("R22 the shared fit entry", lambda c: r22_shared_fit_entry(c["tree"])),
+    ("R23 kind_defining bindings name their entity type", lambda c: r23_kind_defining(c["reg"])),
 ]
 
 def r20_layout_key(meta):

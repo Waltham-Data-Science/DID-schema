@@ -63,7 +63,9 @@ CANONICAL_UNITS = {
     # kept as its source_value with source_unit om:percent.
     "fraction": [("fraction", "one", "om:one")],
     "ph": [("ph", "pH", "UO:0000196")],
-    "gain": [("decibels", "decibel", "om:decibel")],
+    # gain: the source unit picks the slot; the two are not converted into each
+    # other (Jess Haley 2026-12-27 [gain takes a ratio])
+    "gain": [("decibels", "decibel", "om:decibel"), ("ratio", "one", "om:one")],
     "humidity": [("percent_relative_humidity", "percent", "om:percent")],
 }
 

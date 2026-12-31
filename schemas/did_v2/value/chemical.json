@@ -87,7 +87,7 @@
                 {
                     "name": "concentration",
                     "type": "concentration",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "molar": 0.0,
                         "grams_per_liter": 0.0,

@@ -721,6 +721,12 @@
         "orientation_direction_tuning_calculation"
       ]
     },
+    "orientation_direction_tuning_bootstrap": {
+      "carried": [],
+      "second_pass": [],
+      "how": "CARRIED WHOLE AS v1, carry-223, reported by id as deferred: handled like the speed tuning bootstrap, no v2 target until a dataset that holds one is imported ([the oridir bootstrap is carried as v1], Jess Haley, 2026-12-31, did_v2_go_forward_class_audit.md; [corpora first]). No corpus holds one (its template, NDIcalc-vis-matlab 33c0b86, is newer than every corpus).",
+      "flags": "Registry row added by did-schema #564's build, transcribed from carry-223; a migrator written for the class replaces the carry row and this text."
+    },
     "position_metadata": {
       "carried": [
         "entity (subject)"

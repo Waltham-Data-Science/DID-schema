@@ -253,11 +253,19 @@
         },
         "method_id": {
             "classes": [
-                "interaction"
+                "interaction",
+                "migration",
+                "relation"
             ],
             "must_refer_to": {
                 "interaction": [
                     "entity",
+                    "method"
+                ],
+                "migration": [
+                    "method"
+                ],
+                "relation": [
                     "method"
                 ]
             },
@@ -265,7 +273,9 @@
             "status": "Proposed (not decided)",
             "note": "[filter is on the statement, not the body] (Jess Haley, 2026-12-01) removed `sampled_body.method_id`: a frequency filter is the owning statement's `method_id` (DID-matlab 73095e57 first, then this schema change).",
             "version_link": {
-                "interaction": "pinned"
+                "interaction": "pinned",
+                "migration": "pinned",
+                "relation": "pinned"
             }
         },
         "operating_system_id": {
