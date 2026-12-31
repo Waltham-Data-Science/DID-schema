@@ -1,0 +1,154 @@
+# The accept step for a term or binding suggestion (#605).
+#
+# docs/plans/did_v2_go_forward_class_audit.md, Jess Haley, 2026-12-21,
+# [only Jess Haley accepts terms into the registry]: "an `accepted` label is
+# honoured only from her"; [term suggestions go through NDI Cloud]: "On
+# acceptance, workflows open the empty-ontology PR, then the did-schema PR".
+#
+# When `accepted` is added to an issue labelled `term-suggestion`, this reads
+# the issue's data block (and Jess Haley's `ndi-term-review` block, if any)
+# with tools/accept_term_suggestion.py, which checks every term row with
+# tools/propose_terms.py against empty-ontology's V2. If every kept row
+# passes, it appends the rows to the two registry files, runs the gate chain
+# (tools/gates.py) against the sibling lock, and opens a pull request.
+#
+# - `accepted` from anyone else is removed, with a comment.
+# - A new EMPTY term takes its id from empty-ontology V2, by label. Until the
+#   empty-ontology pull request has merged, the issue is HELD: nothing is
+#   written, and a comment says why. Add the label again, or run this
+#   workflow by hand with the issue number, once it has merged.
+# - This is not a second gate list: the chain is tools/gates.py, as in
+#   tests.yml. EMPTY_ONTOLOGY is empty for the chain, as in tests.yml (R7
+#   NOT CHECKED there); the new rows' R7 is checked by the accept step.
+# - The pull request is made with GITHUB_TOKEN, so GitHub does not run
+#   tests.yml on it; this job ran the chain first. Close and reopen the pull
+#   request to run tests.yml on it.
+
+name: Accept term suggestion
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Issue number of the term suggestion"
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: accept-term-suggestion
+  cancel-in-progress: false
+
+jobs:
+  accept:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'accepted' }}
+    runs-on: ubuntu-latest
+    env:
+      ISSUE: ${{ github.event_name == 'workflow_dispatch' && inputs.issue || github.event.issue.number }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+
+      - name: Check out empty-ontology V2 (where a new EMPTY term's id is read)
+        run: |
+          git clone --quiet --depth 1 --branch V2 \
+              https://github.com/Waltham-Data-Science/empty-ontology.git "$RUNNER_TEMP/empty-ontology"
+          git -C "$RUNNER_TEMP/empty-ontology" log -1 --format='empty-ontology V2 at %H'
+
+      - name: Read the suggestion and plan the rows
+        id: plan
+        env:
+          EMPTY_ONTOLOGY: ${{ runner.temp }}/empty-ontology
+        run: python3 tools/accept_term_suggestion.py --issue "$ISSUE" --summary-file "$RUNNER_TEMP/summary.md"
+
+      # The same checkout as tests.yml's chain job, at the locked commits
+      # (tools/sibling_lock.json); see the comment there for why each detail
+      # (a full clone, a detached locked head, the locked main present) matters.
+      - name: Check out the sibling repositories at the locked commits
+        if: ${{ steps.plan.outputs.status == 'ready' }}
+        run: |
+          set -euo pipefail
+          for spec in "NDI-matlab:VH-Lab/NDI-matlab" "DID-matlab:VH-Lab/DID-matlab" \
+                      "NDIcalc-vis-matlab:VH-Lab/NDIcalc-vis-matlab"; do
+            name="${spec%%:*}"; slug="${spec#*:}"
+            dest="${GITHUB_WORKSPACE}/${name}"
+            head=$(python3 tools/sibling_lock.py --get "$name" head)
+            main=$(python3 tools/sibling_lock.py --get "$name" main)
+            git clone --quiet --no-checkout "https://github.com/${slug}.git" "$dest"
+            git -C "$dest" checkout --quiet --detach "$head"
+            git -C "$dest" cat-file -e "${main}^{commit}"
+            case "$name" in
+              NDI-matlab) echo "NDI_MATLAB=${dest}" >> "$GITHUB_ENV" ;;
+              DID-matlab) echo "DID_MATLAB=${dest}" >> "$GITHUB_ENV" ;;
+              NDIcalc-vis-matlab) echo "NDICALC_VIS_MATLAB=${dest}" >> "$GITHUB_ENV" ;;
+            esac
+          done
+
+      - name: Run the gate chain (tools/gates.py), regenerating what it derives
+        if: ${{ steps.plan.outputs.status == 'ready' }}
+        env:
+          EMPTY_ONTOLOGY: ""
+        run: |
+          set -o pipefail
+          pip install ruff==0.16.2
+          python3 tools/sibling_lock.py --check
+          python3 tools/gates.py 2>&1 | tee "$RUNNER_TEMP/gates.txt"
+
+      - name: Push the branch and open (or update) the pull request
+        if: ${{ steps.plan.outputs.status == 'ready' }}
+        run: |
+          set -eu
+          branch="term-accept/issue-$ISSUE"
+          git checkout -B "$branch"
+          git add -A -- . ':!NDI-matlab' ':!DID-matlab' ':!NDIcalc-vis-matlab'
+          git status --short
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Registry rows accepted from #$ISSUE" \
+                     -m "Accept step (accept-term-suggestion.yml, run $GITHUB_RUN_ID)."
+          git push --force origin "HEAD:refs/heads/$branch"
+          python3 - "$RUNNER_TEMP/summary.md" "$RUNNER_TEMP/gates.txt" "$branch" <<'PY'
+          import json, os, sys, urllib.request
+          summary = open(sys.argv[1]).read()
+          tail = "\n".join(open(sys.argv[2]).read().splitlines()[-15:])
+          branch = sys.argv[3]
+          repo, issue, token = os.environ["GITHUB_REPOSITORY"], os.environ["ISSUE"], os.environ["GITHUB_TOKEN"]
+          api = f"https://api.github.com/repos/{repo}"
+          def call(method, url, body=None):
+              req = urllib.request.Request(url, method=method,
+                                           data=None if body is None else json.dumps(body).encode())
+              req.add_header("Authorization", f"Bearer {token}")
+              req.add_header("Accept", "application/vnd.github+json")
+              with urllib.request.urlopen(req) as r:
+                  return json.loads(r.read().decode() or "null")
+          owner = repo.split("/")[0]
+          body = "\n".join([
+              f"Registry rows accepted from #{issue} by Jess Haley "
+              "(`did_v2_go_forward_class_audit.md` [only Jess Haley accepts terms into the registry]).",
+              "", summary, "", "Gate chain (`tools/gates.py`, last lines):", "", "```", tail, "```", "",
+              "Made by `.github/workflows/accept-term-suggestion.yml` "
+              f"(run {os.environ['GITHUB_RUN_ID']}). GitHub does not run tests.yml on a pull request "
+              "this workflow makes: close and reopen it to run tests.yml here.",
+              "", "Once this merges, NDI-matlab's `resolveStagedTerms` maps the staged labels to these ids."])
+          open_prs = call("GET", f"{api}/pulls?state=open&head={owner}:{branch}")
+          if open_prs:
+              pr = call("PATCH", f"{api}/pulls/{open_prs[0]['number']}", {"body": body})
+          else:
+              pr = call("POST", f"{api}/pulls", {"title": f"Registry rows accepted from #{issue}",
+                                                 "head": branch, "base": "main", "body": body})
+          call("POST", f"{api}/issues/{issue}/comments",
+               {"body": f"{summary}\n\nPull request: {pr['html_url']}"})
+          print(pr["html_url"])
+          PY
