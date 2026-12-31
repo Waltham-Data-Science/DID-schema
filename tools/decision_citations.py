@@ -342,6 +342,10 @@ CITATIONS = {
                                (_GFA, "bootstrap speed tuning waits for a dataset"),
                                (_GFA, "section-only classes fold in"),
                                (_GFA, "section-only governs the five registry classes")],
+    # ADDED 2026-12-31 (Waltham-Data-Science/did-schema#564): the
+    # NDIcalc-vis-matlab class the next lock move added (33c0b86), carried
+    # whole as v1 like the speed tuning bootstrap (carry-223).
+    "orientation_direction_tuning_bootstrap": [(_GFA, "the oridir bootstrap is carried as v1")],
     # The other section-only classes [section-only governs the five registry
     # classes] names (did-schema #522).
     "mock": [(_GFA, "section-only classes fold in"),
