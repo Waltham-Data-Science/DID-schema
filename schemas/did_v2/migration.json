@@ -12,7 +12,7 @@
         {
             "name": "entity_id",
             "mustBeNonEmpty": true,
-            "documentation": "The entity the run migrated: the dataset entity, or the session entity when the run has no dataset (Jess Haley, 2026-11-01 [migration record points at the dataset]; restored 2026-12-11 [migration record restored], did_v2_go_forward_class_audit.md, after the flat switch removed the `session_id` edge that carried it). One `migration` document per dataset ([one migration document per dataset]). A `migration` document has no session membership: it is a session-less kind (binding_registry_meta.json `session_less_kinds`).",
+            "documentation": "The entity the run migrated: the dataset entity, or the session entity when the run has no dataset (restored 2026-12-11 [migration record restored], did_v2_go_forward_class_audit.md, after the flat switch removed the `session_id` edge that carried it). One `migration` document per dataset. A `migration` document has no session membership: it is a session-less kind (binding_registry_meta.json `session_less_kinds`).",
             "must_refer_to_document_class": "entity",
             "multiple": false
         },
@@ -37,7 +37,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "HOW the documents were produced: `term` the conversion, EDAM:operation_3434 \"Conversion\" (Jess Haley, 2026-11-01 [migration method is conversion]), and `parameters` the run's settings, if any. The tool that ran is not a parameter: it is the software entity `software_id` names ([migration record restored], Jess Haley, 2026-12-11), and the source and target formats are constants of this one migration ([migration record writes no format parameters], 2026-11-30). The same {term, parameters} block as an interaction's inline `method` and a standalone `method` document (did_v2_method_plan.md). Jess Haley, 2026-11-01 [migration record], did_v2_go_forward_class_audit.md.",
+            "documentation": "HOW the documents were produced: `term` the conversion, EDAM:operation_3434 \"Conversion\", and `parameters` the run's settings, if any. The tool that ran is not a parameter: it is the software entity `software_id` names, and the source and target formats are constants of this one migration. The same {term, parameters} block as an interaction's inline `method` and a standalone `method` document (did_v2_method_plan.md). [migration record], did_v2_go_forward_class_audit.md.",
             "constraints": {},
             "fields": [
                 {
@@ -102,7 +102,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The run's settings, one entry each, when it has any (none today: the tool is `software_id`, [migration record restored], Jess Haley, 2026-12-11; the formats are not written, [migration record writes no format parameters]). The same entry list as an interaction's inline `method.parameters`: {variable, unit, source_unit, approximate} plus exactly ONE value form. NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+                    "documentation": "The run's settings, one entry each, when it has any (none today: the tool is `software_id`; the formats are not written). The same entry list as an interaction's inline `method.parameters`: {variable, unit, source_unit, approximate} plus exactly ONE value form. NEW NUMERIC SHAPE: the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text. It is declared here with type `number_or_text` ([source numeric is number or text]).",
                     "constraints": {},
                     "fields": [
                         {
@@ -121,7 +121,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "WHAT knob this is. Bound {strength: required, node_form: curie}, and UNIQUE within the list. Identity lives in a bound variable, so domain-specific knobs are DATA rather than schema and no class or field is minted per program. Every knob names a registered term; a name-only label ({name}, no node) is refused (Jess Haley 2026-12-03 [binding check armed after a corpus count], under [every variable binding required]; it replaces item 33's label), so a knob with no term gets one registered (T19) and nothing needs an untyped bag. The entry has the same shape as a condition entry, and as a covariate's without `along`.",
+                            "documentation": "WHAT knob this is. Bound {strength: required, node_form: curie}, and UNIQUE within the list. Identity lives in a bound variable, so domain-specific knobs are DATA rather than schema and no class or field is minted per program. Every knob names a registered term; a name-only label ({name}, no node) is refused (under [every variable binding required]; it replaces item 33's label), so a knob with no term gets one registered (T19) and nothing needs an untyped bag. The entry has the same shape as a condition entry, and as a covariate's without `along`.",
                             "constraints": {
                                 "binding": {
                                     "strength": "required",
@@ -173,7 +173,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Canonical unit of `numeric`, for the whole setting. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                            "documentation": "Canonical unit of `numeric`, for the whole setting. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py. In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 6).",
                             "constraints": {
                                 "binding": {
                                     "strength": "preferred",
@@ -290,7 +290,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                            "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` ([one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open. `preferred`, because the slot also holds a label when no term exists.",
                             "constraints": {
                                 "binding": {
                                     "keyed_by": "variable",
@@ -336,7 +336,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": false,
                             "ontology": null,
-                            "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                            "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions. Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 4.)",
                             "constraints": {}
                         },
                         {
@@ -362,7 +362,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": false,
                             "ontology": null,
-                            "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                            "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry. ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers].)",
                             "constraints": {},
                             "fields": [
                                 {
