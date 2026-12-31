@@ -547,6 +547,10 @@
                         "hash"
                     ],
                     "description": "The closed marker of a text field with a known syntax (Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind], did_v2_go_forward_class_audit.md): file_path (file_paths), file_pattern (file_patterns, probe_map_patterns), curie (global_identifiers), hash (content_hash). The decision's fifth marker, code_class, marked probe_map_class only; no class field declares it since that field left with its retiring class ([field meanings batch 4a], 2026-12-15), and T22 (a document never stores a code class name; [tenets T21 and T22], 2026-12-11) leaves it nothing to mark, so it is not an allowed value."
+                },
+                "fixed_unit": {
+                    "$ref": "#/$defs/ontology_object",
+                    "description": "The registered unit term {node, name} a number field is always in, on a field with no fields of its own (Decided by Jess Haley, 2026-12-27 [fixed units are machine-readable], did_v2_go_forward_class_audit.md: each fixed-unit field of the named calculators gets a machine-readable unit the builder checks). Checked when the class declares rule `fixed_unit` (DID-matlab +did2/+build/private/checkRules.m, VH-Lab/DID-matlab#744); tools/canonical_units.py checks the term is registered."
                 }
             },
             "if": {

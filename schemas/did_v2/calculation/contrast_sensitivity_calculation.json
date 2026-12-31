@@ -1999,7 +1999,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Contrast sensitivity from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): 1 / a contrast, contrast being a fraction.",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "relative_max_gain",
@@ -2012,7 +2016,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Relative maximum gain, from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a ratio of responses.",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "half_maximum_below",
@@ -2025,7 +2033,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "C50, from THIS fit ([significance with results]). The contrast at half the maximum response (C50), named as on every other tuning class (T11). Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "saturation_index",
@@ -2038,7 +2050,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Saturation index, from THIS fit. Of this one fit, at its spatial frequency (its `conditions`). Unit: none (one, om:one): a ratio of responses.",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 }
                             ]
                         }
@@ -2068,7 +2084,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Fit-less interpolated C50 per spatial frequency (v1 `fitless_interpolated_c50`). The contrast at half the maximum response (C50), named as on every other tuning class (`c50` until 2026-11-10, T11; [one spelling for the half-maximum point], did_v2_go_forward_class_audit.md). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "response_transform",
@@ -2156,7 +2176,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Bonferroni-corrected visual-response p per spatial frequency. Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "response_varies_p_bonferroni",
@@ -2169,7 +2193,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Bonferroni-corrected response-varies p per spatial frequency. Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "modulated_response",
@@ -2331,6 +2359,19 @@
                 "contrast_sensitivity.model_fit.equation"
             ],
             "statement": "When a fit's `equation` is non-empty, every coefficient and constraint entry carries a `symbol`, unique across the fit's coefficients and constraints together (the equation uses one namespace for both) (Jess Haley 2026-12-03 [a fit with an equation names every symbol] S1; 2026-12-04 [fit symbols unique across the fit], which names the rule; checked by DID-matlab did2.build.checkFitSymbolsNamed, VH-Lab/DID-matlab#602)."
+        },
+        {
+            "name": "fixed_unit",
+            "fields": [
+                "contrast_sensitivity.model_fit.metrics.sensitivity",
+                "contrast_sensitivity.model_fit.metrics.relative_max_gain",
+                "contrast_sensitivity.model_fit.metrics.half_maximum_below",
+                "contrast_sensitivity.model_fit.metrics.saturation_index",
+                "contrast_sensitivity.interpolated_values.half_maximum_below",
+                "contrast_sensitivity.significance.visual_response_p_bonferroni",
+                "contrast_sensitivity.significance.response_varies_p_bonferroni"
+            ],
+            "statement": "Each listed field's number is always in the unit its declaration's `fixed_unit` names (the \"Unit: ...\" of its documentation, made machine-readable). The number carries no unit of its own, so a document is checked against the axis it is read along: a filled field inside a fit entry against that fit's `independent_variables`, any other against the curve's `covariates`; a stated unit of the same kind (the same canonical unit) must be the fixed unit. A dimensionless fixed unit (om:one) and one the term registry cannot convert are compared with nothing (Jess Haley 2026-12-27 [fixed units are machine-readable], did_v2_go_forward_class_audit.md; checked by DID-matlab +did2/+build/private/checkRules.m rule fixed_unit, VH-Lab/DID-matlab#744)."
         }
     ]
 }

@@ -48,7 +48,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of the ANOVA relating mean response values between the raw (stimulus) and control groups. Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "across_stimuli_anova_p",
@@ -61,7 +65,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of the ANOVA relating mean response values across different stimuli (tuning vs. flat). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         }
                     ]
                 },
@@ -89,7 +97,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "The temporal frequency at which the raw curve's peak response occurs (v1 `fitless.Pref`). Unit: hertz (om:hertz).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:hertz",
+                                "name": "hertz"
+                            }
                         },
                         {
                             "name": "half_maximum_below",
@@ -102,7 +114,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "The temporal frequency BELOW the peak where the response falls to half its maximum (v1 `fitless.L50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: hertz (om:hertz).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:hertz",
+                                "name": "hertz"
+                            }
                         },
                         {
                             "name": "half_maximum_above",
@@ -115,7 +131,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "The temporal frequency ABOVE the peak where the response falls to half its maximum (v1 `fitless.H50`). +Inf if no such point exists (Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: hertz (om:hertz).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:hertz",
+                                "name": "hertz"
+                            }
                         },
                         {
                             "name": "bandwidth",
@@ -141,7 +161,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Response at the lowest tested temporal frequency divided by the response at the peak (responses rectified to be non-negative; v1 `fitless.low_pass_index`). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "high_pass_index",
@@ -154,7 +178,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Response at the highest tested temporal frequency divided by the response at the peak (responses rectified to be non-negative; v1 `fitless.high_pass_index`). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "response_transform",
@@ -2190,7 +2218,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "The temporal frequency at which the fit's peak response occurs (v1 `Pref`). Unit: hertz (om:hertz).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:hertz",
+                                        "name": "hertz"
+                                    }
                                 },
                                 {
                                     "name": "half_maximum_below",
@@ -2203,7 +2235,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "The temporal frequency BELOW the peak where the fit falls to half its maximum (v1 `L50`); -Inf if no such point exists. Unit: hertz (om:hertz).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:hertz",
+                                        "name": "hertz"
+                                    }
                                 },
                                 {
                                     "name": "half_maximum_above",
@@ -2216,7 +2252,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "The temporal frequency ABOVE the peak where the fit falls to half its maximum (v1 `H50`); +Inf if no such point exists. Unit: hertz (om:hertz).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:hertz",
+                                        "name": "hertz"
+                                    }
                                 },
                                 {
                                     "name": "bandwidth",
@@ -2258,6 +2298,22 @@
                 "covariates.unit"
             ],
             "statement": "A fit metric read along the tuned dimension (`preferred_value`, `half_maximum_below`, `half_maximum_above`) is in the unit of the curve's covariate along that dimension, which for this calculator is hertz (om:hertz); the fit's independent variable states that same unit (Jess Haley 2026-10-22 [calculator units], amended 2026-12-11 by [one real class per calculator]: the unit is fixed by the class). `bandwidth` is in octaves."
+        },
+        {
+            "name": "fixed_unit",
+            "fields": [
+                "temporal_frequency_tuning.significance.visual_response_anova_p",
+                "temporal_frequency_tuning.significance.across_stimuli_anova_p",
+                "temporal_frequency_tuning.interpolated_values.preferred_value",
+                "temporal_frequency_tuning.interpolated_values.half_maximum_below",
+                "temporal_frequency_tuning.interpolated_values.half_maximum_above",
+                "temporal_frequency_tuning.interpolated_values.low_pass_index",
+                "temporal_frequency_tuning.interpolated_values.high_pass_index",
+                "temporal_frequency_tuning.model_fit.metrics.preferred_value",
+                "temporal_frequency_tuning.model_fit.metrics.half_maximum_below",
+                "temporal_frequency_tuning.model_fit.metrics.half_maximum_above"
+            ],
+            "statement": "Each listed field's number is always in the unit its declaration's `fixed_unit` names (the \"Unit: ...\" of its documentation, made machine-readable). The number carries no unit of its own, so a document is checked against the axis it is read along: a filled field inside a fit entry against that fit's `independent_variables`, any other against the curve's `covariates`; a stated unit of the same kind (the same canonical unit) must be the fixed unit. A dimensionless fixed unit (om:one) and one the term registry cannot convert are compared with nothing (Jess Haley 2026-12-27 [fixed units are machine-readable], did_v2_go_forward_class_audit.md; checked by DID-matlab +did2/+build/private/checkRules.m rule fixed_unit, VH-Lab/DID-matlab#744)."
         }
     ]
 }

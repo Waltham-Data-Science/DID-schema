@@ -206,7 +206,8 @@
                 "harmonic",
                 "real",
                 "imaginary",
-                "control"
+                "control",
+                "response_unit"
             ],
             "has_source_unit": false,
             "source_unit_values": null,
