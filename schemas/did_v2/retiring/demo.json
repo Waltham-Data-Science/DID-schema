@@ -32,7 +32,7 @@
         {
             "name": "value",
             "type": "double",
-            "blank_value": 0.0,
+            "blank_value": [],
             "default_value": 0.0,
             "mustBeNonEmpty": false,
             "mustBeScalar": true,

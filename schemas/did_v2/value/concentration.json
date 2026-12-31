@@ -53,7 +53,7 @@
                 {
                     "name": "molar",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -67,7 +67,7 @@
                 {
                     "name": "grams_per_liter",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -81,7 +81,7 @@
                 {
                     "name": "grams_per_gram",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -95,7 +95,7 @@
                 {
                     "name": "liters_per_liter",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -109,7 +109,7 @@
                 {
                     "name": "particles_per_liter",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -123,7 +123,7 @@
                 {
                     "name": "osmolar",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -137,7 +137,7 @@
                 {
                     "name": "optical_density",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -203,7 +203,7 @@
                 {
                     "name": "source_numeric",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -243,7 +243,7 @@
                         {
                             "name": "minus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -258,7 +258,7 @@
                         {
                             "name": "plus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -568,7 +568,7 @@
                                 {
                                     "name": "minus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -583,7 +583,7 @@
                                 {
                                     "name": "plus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -600,7 +600,7 @@
                         {
                             "name": "count",
                             "type": "integer",
-                            "blank_value": 0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": false,
@@ -886,7 +886,7 @@
                                         {
                                             "name": "minus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -901,7 +901,7 @@
                                         {
                                             "name": "plus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -918,7 +918,7 @@
                                 {
                                     "name": "count",
                                     "type": "integer",
-                                    "blank_value": 0,
+                                    "blank_value": [],
                                     "default_value": 0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,

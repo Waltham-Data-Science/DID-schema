@@ -22,7 +22,7 @@
         {
             "name": "position",
             "type": "structure",
-            "blank_value": {},
+            "blank_value": [],
             "default_value": {},
             "mustBeNonEmpty": false,
             "mustBeScalar": false,
@@ -74,7 +74,7 @@
                         {
                             "name": "minus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -89,7 +89,7 @@
                         {
                             "name": "plus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,

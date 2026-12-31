@@ -109,7 +109,7 @@
                         {
                             "name": "mass",
                             "type": "mass",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "grams": 0.0,
                                 "source_unit": {
@@ -131,7 +131,7 @@
                         {
                             "name": "volume",
                             "type": "volume",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "liters": 0.0,
                                 "source_unit": {
@@ -153,7 +153,7 @@
                         {
                             "name": "substance_amount",
                             "type": "substance_amount",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "moles": 0.0,
                                 "source_unit": {
@@ -175,7 +175,7 @@
                         {
                             "name": "count",
                             "type": "count",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "count": 0,
                                 "approximate": false,
@@ -192,7 +192,7 @@
                         {
                             "name": "concentration",
                             "type": "concentration",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "molar": 0.0,
                                 "grams_per_liter": 0.0,
@@ -222,7 +222,7 @@
                 {
                     "name": "ph",
                     "type": "ph",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "ph": 0.0,
                         "source_unit": {
@@ -244,7 +244,7 @@
                 {
                     "name": "osmolarity",
                     "type": "concentration",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "molar": 0.0,
                         "grams_per_liter": 0.0,

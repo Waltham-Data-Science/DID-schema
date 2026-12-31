@@ -14,7 +14,7 @@
         {
             "name": "label",
             "type": "structure",
-            "blank_value": {},
+            "blank_value": [],
             "default_value": {},
             "mustBeNonEmpty": false,
             "mustBeScalar": false,

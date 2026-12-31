@@ -44,7 +44,7 @@
                 {
                     "name": "mass",
                     "type": "mass",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "grams": 0.0,
                         "source_unit": {
@@ -66,7 +66,7 @@
                 {
                     "name": "volume",
                     "type": "volume",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "liters": 0.0,
                         "source_unit": {
@@ -88,7 +88,7 @@
                 {
                     "name": "substance_amount",
                     "type": "substance_amount",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "moles": 0.0,
                         "source_unit": {
@@ -110,7 +110,7 @@
                 {
                     "name": "count",
                     "type": "count",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "count": 0,
                         "approximate": false,
@@ -140,7 +140,7 @@
                         {
                             "name": "grams_per_gram",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -153,7 +153,7 @@
                         {
                             "name": "liters_per_gram",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -166,7 +166,7 @@
                         {
                             "name": "moles_per_gram",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -231,7 +231,7 @@
                         {
                             "name": "source_numeric",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -270,7 +270,7 @@
                                 {
                                     "name": "minus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -285,7 +285,7 @@
                                 {
                                     "name": "plus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -317,7 +317,7 @@
                         {
                             "name": "mass",
                             "type": "mass",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "grams": 0.0,
                                 "source_unit": {
@@ -339,7 +339,7 @@
                         {
                             "name": "volume",
                             "type": "volume",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "liters": 0.0,
                                 "source_unit": {
@@ -361,7 +361,7 @@
                         {
                             "name": "substance_amount",
                             "type": "substance_amount",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "moles": 0.0,
                                 "source_unit": {
@@ -383,7 +383,7 @@
                         {
                             "name": "count",
                             "type": "count",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "count": 0,
                                 "approximate": false,
@@ -413,7 +413,7 @@
                                 {
                                     "name": "grams_per_gram",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -426,7 +426,7 @@
                                 {
                                     "name": "liters_per_gram",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -439,7 +439,7 @@
                                 {
                                     "name": "moles_per_gram",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -504,7 +504,7 @@
                                 {
                                     "name": "source_numeric",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -543,7 +543,7 @@
                                         {
                                             "name": "minus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -558,7 +558,7 @@
                                         {
                                             "name": "plus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,

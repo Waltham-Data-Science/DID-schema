@@ -14,7 +14,7 @@
         {
             "name": "polynomial",
             "type": "structure",
-            "blank_value": {},
+            "blank_value": [],
             "default_value": {},
             "mustBeNonEmpty": false,
             "mustBeScalar": false,
@@ -105,7 +105,7 @@
                         {
                             "name": "numeric",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -170,7 +170,7 @@
                         {
                             "name": "source_numeric",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -261,7 +261,7 @@
                                 {
                                     "name": "minus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -276,7 +276,7 @@
                                 {
                                     "name": "plus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -527,7 +527,7 @@
                                         {
                                             "name": "minus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -542,7 +542,7 @@
                                         {
                                             "name": "plus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -559,7 +559,7 @@
                                 {
                                     "name": "count",
                                     "type": "integer",
-                                    "blank_value": 0,
+                                    "blank_value": [],
                                     "default_value": 0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": false,
@@ -845,7 +845,7 @@
                                                 {
                                                     "name": "minus",
                                                     "type": "double",
-                                                    "blank_value": 0.0,
+                                                    "blank_value": [],
                                                     "default_value": 0.0,
                                                     "mustBeNonEmpty": false,
                                                     "mustBeScalar": true,
@@ -860,7 +860,7 @@
                                                 {
                                                     "name": "plus",
                                                     "type": "double",
-                                                    "blank_value": 0.0,
+                                                    "blank_value": [],
                                                     "default_value": 0.0,
                                                     "mustBeNonEmpty": false,
                                                     "mustBeScalar": true,
@@ -877,7 +877,7 @@
                                         {
                                             "name": "count",
                                             "type": "integer",
-                                            "blank_value": 0,
+                                            "blank_value": [],
                                             "default_value": 0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -922,7 +922,7 @@
                 {
                     "name": "degree",
                     "type": "integer",
-                    "blank_value": 0,
+                    "blank_value": [],
                     "default_value": 0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,

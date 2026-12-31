@@ -186,20 +186,14 @@ def _structure_blank_is_rebuilt(ftype, blank):
 # Each entry is (class_name, dotted field path, declared type).
 # ---------------------------------------------------------------------------
 KNOWN_DIVERGENT = {
-    ("chemical", "chemical.concentration", "concentration"),   # #73 item 59: was value.amount
     ("concentration", "concentration", "concentration"),
     ("current", "current", "current"),
-    ("dose", "dose.mass", "mass"),   # #73 item 59: the inline formulation became an edge
-    ("dose", "dose.volume", "volume"),
-    # 2026-10-21 [dose per ingredient]: the per-ingredient entries reuse the same cells
-    ("dose", "dose.ingredients.mass", "mass"),
-    ("dose", "dose.ingredients.volume", "volume"),
+    # REMOVED 2026-12-31 ([a numeric blank is absent], Jess Haley; #670 D5):
+    # the ten nested cells blank as 0.0 (chemical.concentration; dose.mass,
+    # .volume and the ingredients' mass and volume; formulation's ingredients'
+    # concentration, mass and volume, and osmolarity; time_reference
+    # clock_tolerance) now blank as {}, the block's blank (R21), repairing them.
     ("time", "time", "time"),
-    # #73 item 59: chemicals[] -> ingredients[] (how much added / final concentration)
-    ("formulation", "formulation.ingredients.concentration", "concentration"),
-    ("formulation", "formulation.ingredients.mass", "mass"),
-    ("formulation", "formulation.ingredients.volume", "volume"),
-    ("formulation", "formulation.osmolarity", "concentration"),
     ("frequency", "frequency", "frequency"),
     # the four frequency_filter rows left with the class ([filters are
     # methods], Jess Haley, 2026-10-22: the filter is a `method`)
@@ -216,7 +210,6 @@ KNOWN_DIVERGENT = {
     # ("statement"/"data_body", "conditions.term.value") REMOVED 2026-10-19: data_body
     # AMENDMENT 3 flattened `term.value` to a scalar `term`, whose blank is the
     # ontology_term struct, repairing both rows.
-    ("time_reference", "clock_tolerance", "time"),
     ("voltage", "voltage", "voltage"),
     ("volume", "volume", "volume"),
 }

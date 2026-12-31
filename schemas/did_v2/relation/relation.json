@@ -361,7 +361,7 @@
                                 {
                                     "name": "minus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -376,7 +376,7 @@
                                 {
                                     "name": "plus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -393,7 +393,7 @@
                         {
                             "name": "count",
                             "type": "integer",
-                            "blank_value": 0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,

@@ -405,7 +405,7 @@
                         {
                             "name": "count",
                             "type": "integer",
-                            "blank_value": 0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -420,16 +420,7 @@
                         {
                             "name": "period",
                             "type": "time",
-                            "blank_value": {
-                                "seconds": 0.0,
-                                "source_unit": {
-                                    "node": "",
-                                    "name": ""
-                                },
-                                "source_numeric": 0.0,
-                                "approximate": false,
-                                "tolerance": {}
-                            },
+                            "blank_value": {},
                             "default_value": {
                                 "seconds": 0.0,
                                 "source_unit": {
@@ -451,16 +442,7 @@
                         {
                             "name": "gap",
                             "type": "time",
-                            "blank_value": {
-                                "seconds": 0.0,
-                                "source_unit": {
-                                    "node": "",
-                                    "name": ""
-                                },
-                                "source_numeric": 0.0,
-                                "approximate": false,
-                                "tolerance": {}
-                            },
+                            "blank_value": {},
                             "default_value": {
                                 "seconds": 0.0,
                                 "source_unit": {
@@ -484,16 +466,7 @@
                 {
                     "name": "clock_tolerance",
                     "type": "time",
-                    "blank_value": {
-                        "seconds": 0.0,
-                        "source_unit": {
-                            "node": "",
-                            "name": ""
-                        },
-                        "source_numeric": 0.0,
-                        "approximate": false,
-                        "tolerance": {}
-                    },
+                    "blank_value": {},
                     "default_value": {
                         "seconds": 0.0,
                         "source_unit": {
@@ -919,7 +892,7 @@
                         {
                             "name": "minus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -934,7 +907,7 @@
                         {
                             "name": "plus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -951,7 +924,7 @@
                 {
                     "name": "count",
                     "type": "integer",
-                    "blank_value": 0,
+                    "blank_value": [],
                     "default_value": 0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
