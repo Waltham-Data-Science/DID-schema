@@ -6956,6 +6956,17 @@
    },
    "writer_divergence": []
   },
+  "orientation_direction_tuning_bootstrap": {
+   "consumers": {
+    "convert_package_mentions": [],
+    "per_class_migrators": []
+   },
+   "migrator_reads": [],
+   "ndi": null,
+   "ndi_absent_reason": "vhlab app/calculator class -- NDI ships no template for it (ledger source=app), so there is no NDI declaration to show",
+   "v_alpha_divergence": null,
+   "writer_divergence": []
+  },
   "position_metadata": {
    "consumers": {
     "convert_package_mentions": [
@@ -12047,7 +12058,7 @@
   "convert_package_files_scanned": 126,
   "did_matlab_available": true,
   "ledger_disagreements": [],
-  "ledger_rows_read": 122,
+  "ledger_rows_read": 123,
   "migrator_packages_searched": [
    "migrators_j",
    "migrators",
@@ -12056,7 +12067,7 @@
   "ndi_ground_truth_classes": 107,
   "rows_with_a_per_class_migrator_file": 96,
   "rows_with_an_ndi_declaration": 107,
-  "rows_without_one": 15
+  "rows_without_one": 16
  },
  "description": "For each did_v1 source class: what NDI actually declares, what consumes it in DID-matlab, and the built V_eta schemas its targets resolve to (joined in the viewer against the schema index it already loads). A projection of generated artifacts plus a file:line search of the convert package -- no new facts.",
  "generated_by": "tools/gen_class_walkthrough.py",

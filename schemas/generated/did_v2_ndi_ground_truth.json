@@ -74,11 +74,11 @@
       "dependency_names_ndi_states_nothing_about": 9
     },
     "ndicalc_vis_template_scan": {
-      "candidates": 15,
+      "candidates": 16,
       "unreadable": 0,
       "unparseable": 0,
       "not_a_document_class": 0,
-      "classes": 15,
+      "classes": 16,
       "ref_used": "origin/main",
       "also_in_ndi": []
     },
@@ -5416,7 +5416,7 @@
       }
     }
   },
-  "ndicalc_vis_commit": "ca03e33cf3e42869bcb363c3084de5333e94eb0c",
+  "ndicalc_vis_commit": "cf3102d9a9f9918e3fa7a5f6e5d5fac8cde4e851",
   "ndicalc_vis_classes": {
     "contrast_tuning": {
       "fields": [
@@ -5589,6 +5589,36 @@
         "orientation_direction_tuning"
       ],
       "path": "ndi_common/database_documents/calc/oridirtuning_calc.json @origin/main"
+    },
+    "orientation_direction_tuning_bootstrap": {
+      "fields": [
+        "bootstrap",
+        "indexes",
+        "point_estimate",
+        "properties",
+        "significance"
+      ],
+      "raw_fields": [
+        "bootstrap",
+        "indexes",
+        "point_estimate",
+        "properties",
+        "significance"
+      ],
+      "depends_on": [
+        "element_id",
+        "stimulus_tuningcurve_id"
+      ],
+      "_template_mustbenotempty": 0,
+      "files": [
+        "oridir_tuning_bootstrap_fits.ngrid",
+        "oridir_tuning_bootstrap_responses.bin"
+      ],
+      "superclasses": [
+        "base",
+        "ngrid"
+      ],
+      "path": "ndi_common/database_documents/vision/orientation_direction_tuning_bootstrap.json @origin/main"
     },
     "reverse_correlation": {
       "fields": [

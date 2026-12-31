@@ -267,7 +267,7 @@ DENOMINATOR: 2 open class(es); 2 cite a decision line that exists. The decision 
 
 ## Every decision citation
 
-DENOMINATOR: 95 class(es) cite 138 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 96 class(es) cite 139 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -325,6 +325,7 @@ DENOMINATOR: 95 class(es) cite 138 decision line(s); 0 citation(s) do not resolv
 | `openminds` | consumed by migrator (no tombstone) | 10 of 10 | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
 | `openminds_stimulus` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [purpose written by the dataset map]. "Decided by Jess Haley, 2026-11-09 [purpose written by the" (did_v2_go_forward_class_audit.md:2069).; [five emitted sets confirmed]. "Decided by Jess Haley, 2026-12-10 [five emitted sets" (did_v2_go_forward_class_audit.md:2981).; [a class only a dataset map can settle is settled by the map]. "Decided by Jess Haley, 2026-12-15 [a class only a dataset" (did_v2_go_forward_class_audit.md:3220). |
 | `oridirtuning_calc` | consumed by migrator (no tombstone) | 3 of 3 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
+| `orientation_direction_tuning_bootstrap` | UNMAPPED (needs a V_eta home) | no target recorded | [the oridir bootstrap is carried as v1]. "Decided by Jess Haley, 2026-12-31 [the oridir bootstrap is" (did_v2_go_forward_class_audit.md:3655). |
 | `position_metadata` | consumed by migrator (no tombstone) | no target recorded | [position and its metadata are one statement]. "Decided by Jess Haley, 2026-10-27 [position and its" (did_v2_go_forward_class_audit.md:1532).; [dataset audit batch 1 and 2]. "Decided by Jess Haley, 2026-10-26 [dataset audit batch 1" (did_v2_go_forward_class_audit.md:1232).; [JH closest-identifier maps settled by the JH map]. "Decided by Jess Haley, 2026-12-18 [JH closest-identifier" (did_v2_go_forward_class_audit.md:3344). |
 | `probe_geometry` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
@@ -372,7 +373,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1614 decision line(s) accepted, 2 rejected; 80 cited by a class, 1534 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1614 decision line(s) accepted, 2 rejected; 81 cited by a class, 1533 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1714,7 +1715,6 @@ field). If one decides a class's disposition, that class should cite it.
 - every entity type requires a local identifier. "Decided by Jess Haley, 2026-12-29 [every entity type" (did_v2_go_forward_class_audit.md:3649).
 - a p-value is a fraction. "Decided by Jess Haley, 2026-12-30 [a p-value is a fraction]" (did_v2_go_forward_class_audit.md:3651).
 - a numeric blank is absent. "Decided by Jess Haley, 2026-12-31 [a numeric blank is" (did_v2_go_forward_class_audit.md:3653).
-- the oridir bootstrap is carried as v1. "Decided by Jess Haley, 2026-12-31 [the oridir bootstrap is" (did_v2_go_forward_class_audit.md:3655).
 - NDI Cloud keeps the session index. "Decided by Jess Haley, 2026-12-31 [NDI Cloud keeps the" (did_v2_go_forward_class_audit.md:3657).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
@@ -1919,7 +1919,7 @@ field). If one decides a class's disposition, that class should cite it.
 |---|---|
 | consumed by migrator (no tombstone) | 95 |
 | no V_eta home, no migrator -- UNVERIFIED | 17 |
-| UNMAPPED (needs a V_eta home) | 8 |
+| UNMAPPED (needs a V_eta home) | 9 |
 | test/demo fixture (non-production) | 2 |
 
 **UNVERIFIED** -- no V_eta home, no migrator, fate never established. These strand today:

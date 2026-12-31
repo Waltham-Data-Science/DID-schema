@@ -58,7 +58,10 @@ LEDGER_MD = os.path.join(DOCS, "generated", "did_v2_coverage_ledger.md")
 # 122: NDI-matlab main added the v1 templates imageFieldRegistration and
 # imageROI (16989342); the lock's NDI main moved to it on 2026-12-12
 # (did-schema #546).
-V1_UNIVERSE = 122
+# 123: the lock's NDIcalc-vis-matlab moved to cf3102d9 (2026-12-31,
+# did-schema #564), which adds the template
+# orientation_direction_tuning_bootstrap (33c0b86).
+V1_UNIVERSE = 123
 
 
 def _ledger():
