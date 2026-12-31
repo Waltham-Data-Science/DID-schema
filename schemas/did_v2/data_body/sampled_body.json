@@ -39,7 +39,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "What every position of a MISSING chunk holds, for a body whose file series omits members (`complete` is deleted, data_body plan AMENDMENT 6 [no complete]): ONE value, written as a literal read according to the owner's `data_type` (\"NaN\", \"-32768\", \"1+2j\") -- exact for every datum type, which a double is not for int64/uint64 or complex (#73 audit 2 D13).",
+            "documentation": "The value that marks a position as missing (attempted, not obtained: T14 \"Missing is not a value\", [a fill value marks a missing position]): a position of the data that holds it is missing, integer slots included, and the reason is in `notes`. Every position of a MISSING chunk, for a body whose file series omits members, holds it too. An integer `data_type`, which has no NaN, declares its fill value here (e.g. 255 for uint8, 65535 for uint16). ONE value, written as a literal read according to the owner's `data_type` (\"NaN\", \"255\", \"-32768\", \"1+2j\") -- exact for every datum type, which a double is not for int64/uint64 or complex (#73 audit 2 D13).",
             "constraints": {}
         }
     ],

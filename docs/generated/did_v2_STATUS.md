@@ -373,7 +373,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1620 decision line(s) accepted, 2 rejected; 81 cited by a class, 1539 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1624 decision line(s) accepted, 2 rejected; 81 cited by a class, 1543 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1722,6 +1722,10 @@ field). If one decides a class's disposition, that class should cite it.
 - matched clock alignments are previewed. "Decided by Jess Haley, 2026-12-31 [matched clock alignments" (did_v2_go_forward_class_audit.md:3665).
 - the makers are row builders. "Decided by Jess Haley, 2026-12-31 [the makers are row" (did_v2_go_forward_class_audit.md:3667).
 - the library spells out passes nothing. "Decided by Jess Haley, 2026-12-31 [the library spells out" (did_v2_go_forward_class_audit.md:3669).
+- a fill value marks a missing position. "Decided by Jess Haley, 2026-12-31 [a fill value marks a" (did_v2_go_forward_class_audit.md:3671).
+- a scale-derived length is approximate. "Decided by Jess Haley, 2026-12-31 [a scale-derived length" (did_v2_go_forward_class_audit.md:3673).
+- one name per term, per value list. "Decided by Jess Haley, 2026-12-31 [one name per term, per" (did_v2_go_forward_class_audit.md:3675).
+- octave is an EMPTY unit. "Decided by Jess Haley, 2026-12-31 [octave is an EMPTY unit]" (did_v2_go_forward_class_audit.md:3677).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

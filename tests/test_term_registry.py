@@ -58,6 +58,80 @@ def test_two_entries_for_one_name_fail_ignoring_spaces_underscores_and_hyphens()
     assert not any(f.startswith("R2") for f in run(src)[2])
 
 
+CURIES_SW = {"prefixes": dict(CURIES["prefixes"], iao={"spelling": "IAO", "synonyms": []},
+                               credit={"spelling": "credit", "synonyms": []})}
+
+
+def r2(src, lists):
+    return [f for f in ctr.check(src, copy.deepcopy(src), CURIES_SW, lists)[2] if f.startswith("R2")]
+
+
+def test_a_shared_name_passes_when_no_one_value_list_holds_both():
+    # [one name per term, per value list] (Jess Haley, 2026-12-31): the entity
+    # type `software` and the CRediT role `software` are in different lists
+    src = registry(term("software", "IAO:0000010"), term("software", "credit:software"))
+    lists = [("entity_type_bindings", ["IAO:0000010", "COB:0000022"]),
+             ("directed_relation.roles", ["credit:software", "credit:methodology"])]
+    assert r2(src, lists) == []
+    assert ctr.shared_names(src, CURIES_SW, lists) == [
+        ("'software': IAO:0000010 in entity_type_bindings; "
+         "credit:software in directed_relation.roles")]
+    # spelling is ignored as before (did2.schema.termNameKey)
+    src = registry(term("Software", "IAO:0000010"), term("soft-ware", "credit:software"))
+    assert r2(src, lists) == []
+
+
+def test_a_shared_name_fails_when_one_value_list_holds_both():
+    src = registry(term("software", "IAO:0000010"), term("software", "credit:software"))
+    lists = [("entity_type_bindings", ["IAO:0000010"]),
+             ("directed_relation.roles", ["credit:software", "iao:0000010"])]   # prefix by key
+    got = r2(src, lists)
+    assert len(got) == 1 and "directed_relation.roles" in got[0] and "holds 2 terms" in got[0], got
+
+
+def test_a_shared_name_fails_when_either_term_is_in_no_value_list():
+    # a term in no list can be written in any open slot, so its name stays one
+    # per registry (Builder's choice: at least as strict as before for it)
+    src = registry(term("software", "IAO:0000010"), term("software", "credit:software"))
+    got = r2(src, [("entity_type_bindings", ["IAO:0000010"])])
+    assert len(got) == 1 and "credit:software is in no value list" in got[0], got
+    assert len(r2(src, [])) == 2
+    # a staged term is in no list
+    src = registry(term("software", "IAO:0000010"), term("software", "", "staged"))
+    got = r2(src, [("entity_type_bindings", ["IAO:0000010"])])
+    assert len(got) == 1 and "this staged term is in no value list" in got[0], got
+
+
+def test_without_value_lists_a_name_is_one_per_registry():
+    # check() with no lists (propose_terms.py, the tests above) keeps R2 registry-wide
+    src = registry(term("software", "IAO:0000010"), term("software", "credit:software"))
+    assert len(r2(src, None)) == 1
+
+
+def test_value_lists_reads_every_list_a_writer_picks_from():
+    docs = [{"document_class": {"class_name": "directed_relation"}, "fields": [
+        {"name": "roles", "constraints": {"binding": {"strength": "preferred", "values": [
+            {"node": "credit:software", "name": "software"}]}}},
+        {"name": "relation", "fields": [{"name": "kind", "constraints": {"binding": {
+            "strength": "required", "values": [{"node": "NCIT:C1", "name": "a"}]}}}]},
+        {"name": "notes", "constraints": {}}]}]
+    bindings = {
+        "subject_statement_bindings": [{"variable": {"name": "v"}, "values": [{"node": "NCIT:C2", "name": "b"}]},
+                                       {"variable": {"name": "w"}, "root_node": "NCIT:C9"}],
+        "condition_bindings": [{"variable": {"name": "c"}, "values": [{"node": "NCIT:C3", "name": "c"}]}],
+        "unit_bindings": [{"variable": {"name": "u"}, "source_units": [{"node": "om:second-Time", "name": "second"}]}],
+        "entity_type_bindings": [{"type": "software", "node": "IAO:0000010"}],
+        "relation_bindings": [{"relation": {"node": "BFO:0000050", "name": "part of"}}]}
+    got = dict(ctr.value_lists(bindings, docs))
+    assert got == {"directed_relation.roles": ["credit:software"],
+                   "directed_relation.relation.kind": ["NCIT:C1"],
+                   "binding 'v'": ["NCIT:C2"],
+                   "condition binding 'c'": ["NCIT:C3"],
+                   "unit binding 'u'": ["om:second-Time"],
+                   "entity_type_bindings": ["IAO:0000010"],
+                   "relation_bindings": ["BFO:0000050"]}, got
+
+
 def test_status_and_node_must_agree():
     src = registry(term("a", "", "decided"), term("b", "NCIT:C1", "staged"), term("c", "NCIT:C2", "maybe"))
     failures = [f[:2] for f in run(src)[2]]
