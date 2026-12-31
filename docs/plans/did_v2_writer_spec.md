@@ -48,6 +48,7 @@ what this spec says. Each is cited by its tag where it applies.
 | files and arrays | [a row attaches a file with an @file column], [an @file column writes an opaque body], [a file row can leave the file in place] | 9.6 |
 | pyramids | [the makers suggest pyramid levels for big data], [the default pyramid reductions]; with [pyramids are a data-body option] (tracked in VH-Lab/NDI-matlab#1007) | 9.7 |
 | staged terms and bindings | [a listed staged term passes], [any field can take a suggested term], [staging an exact match is refused], [an unused staged term is not submitted], [a staged variable stages its binding], [bindings can be staged], [adding a value to a fixed list is a widening], [every staged variable stages its binding], [a refusal hints at its kind], [the writer checks every row against its binding], [term suggestions go through NDI Cloud], [an unsupported ontology files a lookup issue], [every term is checked] | 10 |
+| a session with no dataset | [a session may stand alone] (tracked in VH-Lab/NDI-matlab#1505) | 4, 7.2 |
 | placement (Q1, Q5) | [time places statements, participation places entities] (tracked in VH-Lab/NDI-matlab#1470) | 5.3 |
 | retractions | [a retraction lists its dependents], [retracting a statement retracts the bodies it owns], [retracting an entity retracts the relations that place it] | 11 |
 
@@ -195,6 +196,21 @@ change three of the four:
 
 `local_identifier` is a required column of every entity template, the key
 column; a row without one is refused.
+
+**A session may stand alone.** [a session may stand alone]: "a session may
+exist with no dataset (T21 reads "at most one dataset"; its entities are
+scoped by the session, as the writer spec's key table says); sessions that
+share subjects are written into a dataset from the first write, the normal
+path for an ongoing lab, and the writer never creates a dataset itself; ...
+the writer warns when a local identifier it writes already exists in another
+dataset-less session". So, when the call writes into a session with no
+dataset, the writer looks up each entity `local_identifier` it writes in the
+database's other dataset-less sessions and, for each one found, adds an entry
+to the report's `warnings` (section 7.2) naming the identifier and both
+sessions. A warning does not refuse the row: the two stay two entities, which
+`sameAs` (T18) joins if they turn out to be one; filing never changes an id.
+(**Builder's choice**: the exact-match lookup, the `warnings` entry and that a
+warning refuses nothing.)
 
 ### 4.1 How a key is compared
 
@@ -440,6 +456,7 @@ Denominator first (CLAUDE.md rule 5):
 | `refusals` | one entry per problem: row number, sheet, column, the cell as given, a code (`unresolved`, `ambiguous`, `wrong type`, `not in registry`, `exists`, `stale`, ...), a sentence, and for a binding refusal its hint and both fixes (section 10.3) |
 | `staged_terms` | the staged terms the plan uses, which rows use each, and the registered terms that may match each (section 10.1) |
 | `staged_bindings` | the staged bindings the plan uses or stages, and which rows use each (section 10.2) |
+| `warnings` | one entry per warning: row number, sheet, a code (`local identifier in another dataset-less session`), a sentence, and what it names (the identifier and both sessions, section 4); a warning refuses nothing and does not stop the commit |
 | `pyramid_suggestions` | one per array value too big to show at screen resolution in one read and given without levels: the levels suggested and why (section 9.7) |
 | `documents` | the documents the commit would write, counted by class (a row can write more than one: section 8) |
 | `committed` | false for `preview`; for `create`, true only when the transaction committed |
@@ -1230,6 +1247,9 @@ For review; each is described where it is marked above.
 24. The class chain is part of every statement and relation key (section 4.1).
 25. One commit per database across a dataset's linked folders, with
     `REPORT.parts` and `REPORT.partial` (section 7.3).
+26. The dataset-less-session warning is a `warnings` entry of the report, found
+    by exact `local_identifier` among the database's other dataset-less
+    sessions, and never a refusal (sections 4, 7.2).
 
 ## 16. What the implementations need that does not exist yet
 
