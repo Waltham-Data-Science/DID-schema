@@ -333,7 +333,11 @@ META_FILES = {"did_schema_meta.json", "CURIE_lookups_meta.json",
 # and part is sites that moved to did2.build from plain text, which this text scan
 # does not see (36 files listed as NOT SWEPT in the same run). The fall is not a
 # count of terms minted.
-BASELINE_MIGRATORS = 16
+# 16 -> 14 on 2026-12-31, measured at the locked DID-matlab V2 8df74c1c (192
+# migrator files inspected, 14 emissions). LOWERED to exactly the measured count.
+# The same caveat holds: 41 files are listed as NOT SWEPT in that run, so the fall
+# is not a count of terms minted.
+BASELINE_MIGRATORS = 14
 
 # Schema-side baseline, set 2026-08-10 when the sweep was added. It is 8 on the
 # day it landed: the four did_clocktype terms x two carriers
@@ -398,7 +402,11 @@ BASELINE_MIGRATORS = 16
 # decided integer harmonic is written on those values is decided. (The
 # did_entity_type and did_relation_clock_alignment rows were already gone:
 # the sweep printed 10 on main before this change.)
-BASELINE_SCHEMAS = 4
+#
+# LOWERED 4 -> 0 on 2026-12-31, measured on did-schema main 97e5f0b7 (76 V_eta
+# schema files inspected, 3072 field nodes walked, 0 admissible-set entries with
+# no node). Any new enumerated term with an empty node now fails the sweep.
+BASELINE_SCHEMAS = 0
 
 CALL = re.compile(r"(?:jOntologyTerm|did2\.build\.term)\(\s*''\s*,\s*([^)]*)\)")
 # THE BLIND SPOT, NAMED (lightsheet point 10, Jess 2026-10-14). A migrator that
