@@ -1534,7 +1534,7 @@
       "decided_in": {
         "document": "did_v2_go_forward_class_audit.md",
         "tag": "the oridir bootstrap is carried as v1",
-        "line": 3655,
+        "line": 3657,
         "kind": "Decided by"
       },
       "decision": "\"Ok\" (to Claude's question \"NDIcalc-vis now writes `orientation_direction_tuning_bootstrap`. Should it be handled like `speed_tuning_bootstrap`, carried whole as v1 until a dataset holds it?\") `orientation_direction_tuning_bootstrap` is handled like `speed_tuning_bootstrap`: carried whole as v1 until a dataset holds it. This unblocks moving the NDIcalc-vis lock ([move the NDIcalc-vis lock]), its carry-register row and its `noMigratorCarryRows` entry. Tracked in: Waltham-Data-Science/did-schema#564.",
@@ -1543,7 +1543,7 @@
           "document": "did_v2_go_forward_class_audit.md",
           "tag": "the oridir bootstrap is carried as v1",
           "resolved": true,
-          "line": 3655,
+          "line": 3657,
           "kind": "Decided by",
           "why": null
         }
