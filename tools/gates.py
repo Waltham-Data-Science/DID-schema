@@ -401,6 +401,14 @@ STEPS = [
     Step("check_file_patterns", _t("check_file_patterns.py"), "gate",
          r"^schema JSON files read: (\d+)", "schema JSON files read"),
 
+    # [descriptions hold the current meaning] (Jess Haley, 2026-12-27,
+    # did_v2_go_forward_class_audit.md; did-schema#671): each description
+    # states the current meaning plus one decision tag. Fails on a description
+    # with more than one date or tag that its PENDING list does not name; the
+    # list may only shrink.
+    Step("check_description_history", _t("check_description_history.py"), "gate",
+         r"^descriptions read: (\d+)", "descriptions read"),
+
     # [carry register] (Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md):
     # every reason the generic migration carries a v1 document whole as v1 is a
     # row of schemas/registry/did_v2_carry_register.json; each row's decision resolves, and
@@ -863,6 +871,12 @@ EDGES = [
          "for stored rig file patterns; read before the validator rewrites them "
          "and a pattern a class example gains is not looked at.",
          "tools/check_file_patterns.py", r'SCHEMAS\.rglob\("\*\.json"\)'),
+
+    Edge("validate_v_eta", "check_description_history", "schemas/did_v2",
+         "it reads every description in the class files, which the validator "
+         "rewrites (the `ndi_mustBeNonEmpty` stamp); read before it and the gate "
+         "grades the previous tree.",
+         "tools/check_description_history.py", r"schema_paths\.class_files\("),
 
     Edge("validate_v_eta", "check_carry_register", "schemas/generated/index.json",
          "C4 walks every class through index.json to find a field a not_modelled "

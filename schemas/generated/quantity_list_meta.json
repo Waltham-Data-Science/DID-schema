@@ -193,7 +193,8 @@
         {
             "class_name": "gain",
             "canonicals": [
-                "decibels"
+                "decibels",
+                "ratio"
             ],
             "has_source_unit": true,
             "source_unit_values": null,

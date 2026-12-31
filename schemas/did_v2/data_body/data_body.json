@@ -13,7 +13,7 @@
         {
             "name": "owner_id",
             "mustBeNonEmpty": false,
-            "documentation": "The document this body holds the value of: a statement, or a standalone value document (a shared image, waveform or term list; item 20). The edge repeats (T15) when one body holds part of the value of several statements: a raw recording file is shared by the observations of every electrode recorded in it, each observation's channels being the conditions of its probe's `connected to` relation to the rig (Jess Haley, 2026-10-21, did_v2_recording_observation_plan.md; 2026-11-01 [probe wiring is a relation], did_v2_go_forward_class_audit.md). A later body appends without rewriting the owner. Batch check `standalone_value` (report-only first; #73 audit 2 D13): when this names a value document, that document is a STANDALONE value -- not a statement, relation or clock_alignment leaf, all of which are also values. A `migration` document's report is its body too ([migration record], Jess Haley, 2026-11-01, did_v2_go_forward_class_audit.md: \"the report as its body\").",
+            "documentation": "The document this body holds the value of: a statement, or a standalone value document (a shared image, waveform or term list; item 20). The edge repeats (T15) when one body holds part of the value of several statements: a raw recording file is shared by the observations of every electrode recorded in it, each observation's channels being the conditions of its probe's `connected to` relation to the rig. A later body appends without rewriting the owner. Batch check `standalone_value` (report-only first; #73 audit 2 D13): when this names a value document, that document is a STANDALONE value -- not a statement, relation or clock_alignment leaf, all of which are also values. A `migration` document's report is its body too ([migration record], did_v2_go_forward_class_audit.md: \"the report as its body\").",
             "must_refer_to_document_class": "statement,value,migration",
             "multiple": true,
             "min_count": 1,
@@ -90,7 +90,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "How the stored bytes are compressed, within or around `format`: `term` the codec and `parameters` the settings it was written with, the {term, parameters} block `method` uses ([compression block and empty levels] (1), Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md; until then a `char` holding the codec name only). The codec is a registered term: GZIP format (EDAM:format_3989; v1 'gzip'), Lempel\u2013Ziv\u2013Welch (wikidata:Q2681; v1 'lzw'), Blosc (EMPTY:0000426) ([compression terms registered], [compression term definitions approved], Jess Haley, 2026-11-01). Each setting is one parameter entry, so no body loses its write-time settings: for Blosc (v1 'blosc-zstd', a lightsheetZarrLevel's `codec_params`) the variables are inner compressor (EMPTY:0000430; its value the codec term, e.g. Zstandard, wikidata:Q26737171), compression level (EMPTY:0000427), shuffle filter (EMPTY:0000429; its setting none, byte or bit is plain text, not a term) and compression block size (EMPTY:0000428). Empty when the bytes are stored uncompressed.",
+            "documentation": "How the stored bytes are compressed, within or around `format`: `term` the codec and `parameters` the settings it was written with, the {term, parameters} block `method` uses ([compression block and empty levels] (1), Jess Haley, 2026-10-26, did_v2_go_forward_class_audit.md; until then a `char` holding the codec name only). The codec is a registered term: GZIP format (EDAM:format_3989; v1 'gzip'), Lempel\u2013Ziv\u2013Welch (wikidata:Q2681; v1 'lzw'), Blosc (EMPTY:0000426). Each setting is one parameter entry, so no body loses its write-time settings: for Blosc (v1 'blosc-zstd', a lightsheetZarrLevel's `codec_params`) the variables are inner compressor (EMPTY:0000430; its value the codec term, e.g. Zstandard, wikidata:Q26737171), compression level (EMPTY:0000427), shuffle filter (EMPTY:0000429; its setting none, byte or bit is plain text, not a term) and compression block size (EMPTY:0000428). Empty when the bytes are stored uncompressed.",
             "constraints": {},
             "fields": [
                 {
@@ -155,7 +155,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The settings the codec wrote the bytes with, one entry per setting in the order the source gives them (Blosc: inner compressor, compression level, shuffle filter, compression block size). Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` (`quantity` and `matrix` before the numeric shape) -- the entry of a method's `parameters` and a covariate's (data_body plan AMENDMENT 6). Every setting names a registered variable: the binding is required, and a name-only label is refused ([every variable binding required], [binding check armed after a corpus count]). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+                    "documentation": "The settings the codec wrote the bytes with, one entry per setting in the order the source gives them (Blosc: inner compressor, compression level, shuffle filter, compression block size). Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` (`quantity` and `matrix` before the numeric shape) -- the entry of a method's `parameters` and a covariate's (data_body plan AMENDMENT 6). Every setting names a registered variable: the binding is required, and a name-only label is refused. NEW NUMERIC SHAPE: the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text. It is declared here with type `number_or_text` ([source numeric is number or text]).",
                     "constraints": {},
                     "fields": [
                         {
@@ -174,7 +174,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "WHAT knob this is. Bound {strength: required, node_form: curie}, and UNIQUE within the list. Identity lives in a bound variable, so domain-specific knobs are DATA rather than schema and no class or field is minted per program. Every knob names a registered term; a name-only label ({name}, no node) is refused (Jess Haley 2026-12-03 [binding check armed after a corpus count], under [every variable binding required]; it replaces item 33's label), so a knob with no term gets one registered (T19) and nothing needs an untyped bag. The entry has the same shape as a condition entry, and as a covariate's without `along`.",
+                            "documentation": "WHAT knob this is. Bound {strength: required, node_form: curie}, and UNIQUE within the list. Identity lives in a bound variable, so domain-specific knobs are DATA rather than schema and no class or field is minted per program. Every knob names a registered term; a name-only label ({name}, no node) is refused (under [every variable binding required]; it replaces item 33's label), so a knob with no term gets one registered (T19) and nothing needs an untyped bag. The entry has the same shape as a condition entry, and as a covariate's without `along`.",
                             "constraints": {
                                 "binding": {
                                     "strength": "required",
@@ -226,7 +226,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Canonical unit of `numeric`, for the whole setting. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                            "documentation": "Canonical unit of `numeric`, for the whole setting. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py. In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 6).",
                             "constraints": {
                                 "binding": {
                                     "strength": "preferred",
@@ -343,7 +343,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                            "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` ([one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open. `preferred`, because the slot also holds a label when no term exists.",
                             "constraints": {
                                 "binding": {
                                     "keyed_by": "variable",
@@ -389,7 +389,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": false,
                             "ontology": null,
-                            "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                            "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions. Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 4.)",
                             "constraints": {}
                         },
                         {
@@ -415,7 +415,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": false,
                             "ontology": null,
-                            "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                            "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry. ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers].)",
                             "constraints": {},
                             "fields": [
                                 {
@@ -503,7 +503,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The name (not the path) of the file a body's bytes came from, if they came from one (Jess Haley 2026-12-15 [field meanings batch 4b], did_v2_go_forward_class_audit.md). Renamed from `filename`: Decided by Jess Haley, 2026-12-01 [field renames for consistency] (did_v2_go_forward_class_audit.md).",
+            "documentation": "The name (not the path) of the file a body's bytes came from, if they came from one. Renamed from `filename`: [field renames for consistency] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -530,7 +530,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional free text about the payload: v2's one free-text field, a last resort after every place a term can go ([one free-text field: notes], [notes on three classes], Jess Haley 2026-10-25, did_v2_go_forward_class_audit.md). Text a migration writes here keeps its labelled form; the NGFF multiscales name and type are not copied here ([notes are not storage covers every notes field], Jess Haley 2026-12-15; the writer's change is tracked in VH-Lab/DID-matlab#661). Was `description` until 2026-11-01. Prose for people: no code writes data into it or reads data from it (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md).",
+            "documentation": "Optional free text about the payload: v2's one free-text field, a last resort after every place a term can go. Text a migration writes here keeps its labelled form; the NGFF multiscales name and type are not copied here (the writer's change is tracked in VH-Lab/DID-matlab#661). Was `description` until 2026-11-01. Prose for people: no code writes data into it or reads data from it ([field meanings batch 5], did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -576,7 +576,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the file a body's bytes came from was created, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone (Jess Haley 2026-12-15 [field meanings batch 4b], did_v2_go_forward_class_audit.md). Named file_* so it is never confused with the document's own timestamp. Renamed from `file_created`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
+            "documentation": "When the file a body's bytes came from was created, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone. Named file_* so it is never confused with the document's own timestamp. Renamed from `file_created`: [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -589,7 +589,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "When the file a body's bytes came from was last modified, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone (Jess Haley 2026-12-15 [field meanings batch 4b], did_v2_go_forward_class_audit.md). Renamed from `file_modified`: Decided by Jess Haley, 2026-12-01 [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
+            "documentation": "When the file a body's bytes came from was last modified, as the source recorded it; unlike `document_creation_timestamp`, it may carry no time zone. Renamed from `file_modified`: [timestamps, entity_type and text_kind] (did_v2_go_forward_class_audit.md).",
             "constraints": {}
         },
         {
@@ -615,7 +615,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "One-value facts true of every value in THIS body but not of every body of its owner (a reduced pyramid level's `summary statistic: maximum`; a lossy or preview copy). The same entry shape as `statement.conditions`. A fact true of every body belongs on the owner instead; a variable appears at most once across the owner's conditions and covariates and this body's (a batch check: the owner does not list its bodies). Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` -- the same entry as a covariate's, holding one value where a covariate holds one per position along its dimensions (2026-10-19; data_body plan AMENDMENT 6). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+            "documentation": "One-value facts true of every value in THIS body but not of every body of its owner (a reduced pyramid level's `summary statistic: maximum`; a lossy or preview copy). The same entry shape as `statement.conditions`. A fact true of every body belongs on the owner instead; a variable appears at most once across the owner's conditions and covariates and this body's (a batch check: the owner does not list its bodies). Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` -- the same entry as a covariate's, holding one value where a covariate holds one per position along its dimensions (2026-10-19; data_body plan AMENDMENT 6). NEW NUMERIC SHAPE: the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text. It is declared here with type `number_or_text` ([source numeric is number or text]).",
             "constraints": {},
             "fields": [
                 {
@@ -686,7 +686,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py. In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 6).",
                     "constraints": {
                         "binding": {
                             "strength": "preferred",
@@ -803,7 +803,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` ([one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open. `preferred`, because the slot also holds a label when no term exists.",
                     "constraints": {
                         "binding": {
                             "keyed_by": "variable",
@@ -849,7 +849,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": false,
                     "ontology": null,
-                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions. Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 4.)",
                     "constraints": {}
                 },
                 {
@@ -875,7 +875,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": false,
                     "ontology": null,
-                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry. ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers].)",
                     "constraints": {},
                     "fields": [
                         {

@@ -12,7 +12,7 @@ schemas/registry/did_v2_class_dispositions.json if the class is new, then run
 
 TWO KINDS OF THING
 ------------------
-RULES (R1-R22) are checks only. A failure names the file and what is wrong;
+RULES (R1-R23) are checks only. A failure names the file and what is wrong;
 the fix is an edit to the JSON.
 
 DERIVED pieces (D1-D6) are copies of a fact held elsewhere, so they are
@@ -643,6 +643,47 @@ def r15_value_sets(reg, root=ROOT):
     return n, bad
 
 
+def r23_kind_defining(reg):
+    """[kind-defining statements] (Jess Haley, 2026-12-27,
+    did_v2_go_forward_class_audit.md): the subject_statement_bindings flag
+    `subject_defining` became `kind_defining`, and each flagged row names, in
+    `kind_of`, the entity type whose kind it states, by its
+    entity_type_bindings handle (organism: Species; device: Equipment Type;
+    cell: cell type; culture: culture type; material: material type). A kind
+    is one term assertion (T1), so a kind_defining row is a term assertion.
+    Refused: a row still spelling `subject_defining`; a row with no boolean
+    `kind_defining`; a flagged row with no `kind_of`, or one naming a handle
+    entity_type_bindings does not hold, or whose class is not `assertion`; an
+    unflagged row with a `kind_of`; and two rows naming one entity type."""
+    handles = {r.get("handle") for r in reg.get("entity_type_bindings", [])}
+    bad, n, owner = [], 0, {}
+    for r in reg.get("subject_statement_bindings", []):
+        n += 1
+        var = (r.get("variable") or {}).get("name", "?")
+        if "subject_defining" in r:
+            bad.append(f"binding `{var}` spells `subject_defining`; the flag is `kind_defining`")
+        flag = r.get("kind_defining")
+        if not isinstance(flag, bool):
+            bad.append(f"binding `{var}` has no boolean `kind_defining`")
+            continue
+        if not flag:
+            if "kind_of" in r:
+                bad.append(f"binding `{var}` names `kind_of` but is not kind_defining")
+            continue
+        k = r.get("kind_of")
+        if k not in handles:
+            bad.append(f"binding `{var}` is kind_defining but its `kind_of` {k!r} "
+                       "is not an entity_type_bindings handle")
+        elif k in owner:
+            bad.append(f"entity type `{k}` has two kind_defining bindings: "
+                       f"`{owner[k]}` and `{var}`")
+        else:
+            owner[k] = var
+        if r.get("class") != "assertion" or r.get("value_kind") != "term":
+            bad.append(f"binding `{var}` is kind_defining but is not a term assertion")
+    return n, bad
+
+
 VALUE_RULE = "value_inline_or_body"
 
 
@@ -1062,6 +1103,7 @@ RULES = [
     ("R20 the layout key is gone", lambda c: r20_layout_key(c["meta"])),
     ("R21 one blank per type", lambda c: r21_one_blank_per_type(c["tree"])),
     ("R22 the shared fit entry", lambda c: r22_shared_fit_entry(c["tree"])),
+    ("R23 kind_defining bindings name their entity type", lambda c: r23_kind_defining(c["reg"])),
 ]
 
 def r20_layout_key(meta):
