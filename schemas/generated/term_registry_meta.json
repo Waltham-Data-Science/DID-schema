@@ -19241,6 +19241,20 @@
             "synonyms": []
         },
         {
+            "name": "software",
+            "node": "credit:software",
+            "definition": "Programming, software development; designing computer programs; implementation of the computer code and supporting algorithms; testing of existing code components.",
+            "status": "decided",
+            "decided": "TEAM-SIGN-OFF [contributor role nodes] (jess, 2026-10-19, did_v2_study_plan.md: each CRediT role in directed_relation.roles takes Bioregistry's credit:<slug> node and corresponding author takes NCIT:C164481; the binding's names are unchanged). Registered under the binding's name, which the writers write (NDI-matlab +setup/+V2/datasetMetadata.m), so the registry holds every term the open list names (TEAM-SIGN-OFF [term registry], did_v2_term_registry_plan.md; did-schema#697). Its name \"software\" is also IAO:0000010's (an entity type), which no value list holds with it (Jess Haley, 2026-12-31 [one name per term, per value list], did_v2_go_forward_class_audit.md). CRediT's label is \"Software\"; definition as https://credit.niso.org/contributor-roles/software/ gives it (checked 2026-12-31)",
+            "first_used_in": "Haley et al. 2025, C. elegans foraging (NDI-matlab ndi.setup.conv.haley import_V2_spec.json, author roles on has_author edges)",
+            "obsolete": false,
+            "number_unit": false,
+            "canonical_unit": false,
+            "factor": false,
+            "equivalent": [],
+            "synonyms": []
+        },
+        {
             "name": "supervision",
             "node": "credit:supervision",
             "definition": "Oversight and leadership responsibility for the research activity planning and execution, including mentorship external to the core team.",

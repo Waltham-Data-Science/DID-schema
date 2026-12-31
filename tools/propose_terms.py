@@ -65,7 +65,7 @@ def read_batch(path):
     return out
 
 
-def classify(batch, registry, curies, owl=None, decided="", first_used_in=""):
+def classify(batch, registry, curies, owl=None, decided="", first_used_in="", lists=None):
     """(verdicts, rows). verdicts: [(verdict, term label, message)]; rows: new entries."""
     names, spelling = ctr.prefix_index(curies)
     terms = registry.get("terms", [])
@@ -190,9 +190,14 @@ def classify(batch, registry, curies, owl=None, decided="", first_used_in=""):
         verdicts.append(("ADD", label, "row printed" + note))
 
     # the gate's own check over the registry with the rows appended: catches
-    # two rows in this batch for one node or one name (R1, R2)
+    # two rows in this batch for one node or one name (R1, R2). R2 is scoped
+    # to LISTS (check_term_registry.value_lists()), this tree's when not given,
+    # as the gate scopes it: two registered terms may share a name when no one
+    # value list holds both ([one name per term, per value list])
     merged = {"terms": terms + rows}
-    for f in ctr.check(merged, copy.deepcopy(merged), curies)[2]:
+    if lists is None:
+        lists = ctr.repo_value_lists()
+    for f in ctr.check(merged, copy.deepcopy(merged), curies, lists)[2]:
         verdicts.append(("FAIL", "the batch", f))
     return verdicts, rows
 
