@@ -566,7 +566,10 @@ def test_the_provenance_edges_pin_their_version():
     assert pinned == {("calculation", "input_id"), ("clock_alignment", "input_id"),
                       ("clock_alignment", "output_id"), ("interaction", "software_id"),
                       ("interaction", "method_id"), ("method", "software_id"),
-                      ("migration", "software_id")}
+                      ("migration", "software_id"),
+                      # [a relation may share a method] (Jess Haley, 2026-12-27):
+                      # the shared method is pinned, as on an interaction
+                      ("migration", "method_id"), ("relation", "method_id")}
 
 
 def test_an_unknown_version_link_is_refused(tree):
