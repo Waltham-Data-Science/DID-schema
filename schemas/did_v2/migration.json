@@ -23,6 +23,14 @@
             "must_refer_to_document_class": "entity",
             "multiple": false,
             "version_link": "pinned"
+        },
+        {
+            "name": "method_id",
+            "mustBeNonEmpty": false,
+            "documentation": "OPTIONAL: a named, shared `method` document holding the conversion and its settings (T16: a method is inline or by `method_id`; [a relation may share a method], did_v2_go_forward_class_audit.md: \"`relation` (and `migration`, which has the same inline-only method) gets `method_id`\"). The inline block may ALSO be given beside it, adding settings only this run had: no variable in both, and the inline `term` empty (rule `method_shared_and_own`, as on an interaction). A changed shared setting makes a variant `method` document with `parent_id`.",
+            "must_refer_to_document_class": "method",
+            "multiple": false,
+            "version_link": "pinned"
         }
     ],
     "file": [],
@@ -37,7 +45,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "HOW the documents were produced: `term` the conversion, EDAM:operation_3434 \"Conversion\", and `parameters` the run's settings, if any. The tool that ran is not a parameter: it is the software entity `software_id` names, and the source and target formats are constants of this one migration. The same {term, parameters} block as an interaction's inline `method` and a standalone `method` document (did_v2_method_plan.md). [migration record], did_v2_go_forward_class_audit.md.",
+            "documentation": "HOW the documents were produced: `term` the conversion, EDAM:operation_3434 \"Conversion\", and `parameters` the run's settings, if any. The tool that ran is not a parameter: it is the software entity `software_id` names, and the source and target formats are constants of this one migration. The same {term, parameters} block as an interaction's inline `method` and a standalone `method` document (did_v2_method_plan.md). A shared method is named by `method_id` instead. [migration record], did_v2_go_forward_class_audit.md.",
             "constraints": {},
             "fields": [
                 {
@@ -439,6 +447,16 @@
                     ]
                 }
             ]
+        }
+    ],
+    "rules": [
+        {
+            "name": "method_shared_and_own",
+            "fields": [
+                "method.term",
+                "method.parameters.variable"
+            ],
+            "statement": "A migration record with `method_id` may also carry an inline `method` whose `parameters` add settings only it had: its `term` is empty and no parameter variable is one of the shared method document's parameter variables, as on an interaction (Jess Haley 2026-10-22 [method shared plus own]; on `migration` since Jess Haley 2026-12-27 [a relation may share a method])."
         }
     ]
 }

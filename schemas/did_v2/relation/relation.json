@@ -16,6 +16,14 @@
             "documentation": "Optional: the standalone value document holding this relation's data (a gene mapping's pair table, item 24). The same role-named edge a statement uses to point at a shared value (item 30). Batch check `standalone_value` (report-only first; #73 audit 2 D13): when this names a value document, that document is a STANDALONE value -- not a statement, relation or clock_alignment leaf, all of which are also values.",
             "must_refer_to_document_class": "value",
             "multiple": false
+        },
+        {
+            "name": "method_id",
+            "mustBeNonEmpty": false,
+            "documentation": "OPTIONAL: a named, shared `method` document by which the relation was established, its technique and settings (T16: a method is inline or by `method_id`; [a relation may share a method], did_v2_go_forward_class_audit.md). The inline block may ALSO be given beside it, adding settings only this relation had: no variable in both, and the inline `term` empty (rule `method_shared_and_own`, as on an interaction). A changed shared setting makes a variant `method` document with `parent_id`.",
+            "must_refer_to_document_class": "method",
+            "multiple": false,
+            "version_link": "pinned"
         }
     ],
     "file": [],
@@ -30,7 +38,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional: the procedure that produced the relation -- `term` its technique (surgical dissection, biological reproduction, an orthology-inference tool) and `parameters` its settings -- the same block as an interaction's `method` (T16), bound the same way. Declared on `relation` so undirected relations have it too (item 24). A timed `derived_from` with a `method` and a `time_reference` IS the creation event. (A bare term until 2026-10-21.)",
+            "documentation": "Optional: the procedure that produced the relation -- `term` its technique (surgical dissection, biological reproduction, an orthology-inference tool) and `parameters` its settings -- the same block as an interaction's `method` (T16), bound the same way. Declared on `relation` so undirected relations have it too (item 24). A timed `derived_from` with a `method` and a `time_reference` IS the creation event. (A bare term until 2026-10-21.) A shared method is named by `method_id` instead ([a relation may share a method]).",
             "constraints": {},
             "fields": [
                 {
@@ -444,9 +452,17 @@
             "queryable": false,
             "ontology": null,
             "documentation": "Optional: irreducible human prose about this relation (a gene-list mapping's label, \"mouse\u2192human orthologs\"). Documentation, not queryable structured data; v2's one free-text field, given to relations by [relations get notes] (\"Give relations notes\"), did_v2_go_forward_class_audit.md. Declared on `relation`, so directed and undirected relations have it. Prose for people: no code writes data into it or reads data from it.",
-            "constraints": {
-                "maxLength": 4096
-            }
+            "constraints": {}
+        }
+    ],
+    "rules": [
+        {
+            "name": "method_shared_and_own",
+            "fields": [
+                "method.term",
+                "method.parameters.variable"
+            ],
+            "statement": "A relation with `method_id` may also carry an inline `method` whose `parameters` add settings only it had: its `term` is empty and no parameter variable is one of the shared method document's parameter variables, as on an interaction (Jess Haley 2026-10-22 [method shared plus own]; on `relation` since Jess Haley 2026-12-27 [a relation may share a method])."
         }
     ]
 }

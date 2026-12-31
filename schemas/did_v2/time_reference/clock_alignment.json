@@ -31,7 +31,7 @@
         {
             "name": "device_alignment_id",
             "mustBeNonEmpty": true,
-            "documentation": "The \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between two devices this alignment was computed under: its method is the technique ([clock alignment edge names]). Replaces `clock_alignment_configuration_id` and `clock_alignment_policy_id`, whose classes retire.",
+            "documentation": "Required: the \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between the two devices whose clocks this alignment maps. Both ends of a clock alignment are devices (a camera is a device), and that standing relation holds the technique: its method is the technique ([a clock alignment names its device pair], did_v2_go_forward_class_audit.md). Replaces `clock_alignment_configuration_id` and `clock_alignment_policy_id`, whose classes retire.",
             "must_refer_to_document_class": "directed_relation",
             "multiple": false
         }

@@ -12,7 +12,7 @@
         {
             "name": "software_id",
             "mustBeNonEmpty": false,
-            "documentation": "Which program this method runs in, or configures.",
+            "documentation": "The program this method's settings are for: the program it runs in, or configures. An interaction that uses this method names what actually ran by its own `software_id`; the two name the same program, and their versions may differ (Jess Haley, 2026-12-27 [two software links], did_v2_go_forward_class_audit.md).",
             "must_refer_to_document_class": "entity",
             "multiple": false,
             "version_link": "pinned"
