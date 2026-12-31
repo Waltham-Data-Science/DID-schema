@@ -372,7 +372,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1616 decision line(s) accepted, 2 rejected; 80 cited by a class, 1536 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1615 decision line(s) accepted, 2 rejected; 80 cited by a class, 1535 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1713,11 +1713,10 @@ field). If one decides a class's disposition, that class should cite it.
 - a time can carry its statistics. "Decided by Jess Haley, 2026-12-29 [a time can carry its" (did_v2_go_forward_class_audit.md:3647).
 - every entity type requires a local identifier. "Decided by Jess Haley, 2026-12-29 [every entity type" (did_v2_go_forward_class_audit.md:3649).
 - a p-value is a fraction. "Decided by Jess Haley, 2026-12-30 [a p-value is a fraction]" (did_v2_go_forward_class_audit.md:3651).
-- a rig setup's group starts with its first epoch. "Decided by Jess Haley, 2026-12-31 [a rig setup's group" (did_v2_go_forward_class_audit.md:3653).
-- a device can be dataset-level. "Decided by Jess Haley, 2026-12-31 [a device can be" (did_v2_go_forward_class_audit.md:3655).
-- matched clock alignments are previewed. "Decided by Jess Haley, 2026-12-31 [matched clock alignments" (did_v2_go_forward_class_audit.md:3657).
-- the makers are row builders. "Decided by Jess Haley, 2026-12-31 [the makers are row" (did_v2_go_forward_class_audit.md:3659).
-- the library spells out passes nothing. "Decided by Jess Haley, 2026-12-31 [the library spells out" (did_v2_go_forward_class_audit.md:3661).
+- notes has no length limit. "Decided by Jess Haley, 2026-12-31 [notes has no length" (did_v2_go_forward_class_audit.md:3653).
+- a numeric blank is absent. "Decided by Jess Haley, 2026-12-31 [a numeric blank is" (did_v2_go_forward_class_audit.md:3655).
+- the oridir bootstrap is carried as v1. "Decided by Jess Haley, 2026-12-31 [the oridir bootstrap is" (did_v2_go_forward_class_audit.md:3657).
+- NDI Cloud keeps the session index. "Decided by Jess Haley, 2026-12-31 [NDI Cloud keeps the" (did_v2_go_forward_class_audit.md:3659).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).

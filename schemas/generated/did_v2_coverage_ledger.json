@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1616,
+          "accepted_lines": 1615,
           "accepted_lines_by_kind": {
-            "Decided by": 1496,
+            "Decided by": 1495,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11505,41 +11505,33 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3653,
               "kind": "Decided by",
-              "tag": "a rig setup's group starts with its first epoch",
+              "tag": "notes has no length limit",
               "date": "2026-12-31",
-              "anchor": "Decided by Jess Haley, 2026-12-31 [a rig setup's group"
+              "anchor": "Decided by Jess Haley, 2026-12-31 [notes has no length"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3655,
               "kind": "Decided by",
-              "tag": "a device can be dataset-level",
+              "tag": "a numeric blank is absent",
               "date": "2026-12-31",
-              "anchor": "Decided by Jess Haley, 2026-12-31 [a device can be"
+              "anchor": "Decided by Jess Haley, 2026-12-31 [a numeric blank is"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3657,
               "kind": "Decided by",
-              "tag": "matched clock alignments are previewed",
+              "tag": "the oridir bootstrap is carried as v1",
               "date": "2026-12-31",
-              "anchor": "Decided by Jess Haley, 2026-12-31 [matched clock alignments"
+              "anchor": "Decided by Jess Haley, 2026-12-31 [the oridir bootstrap is"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3659,
               "kind": "Decided by",
-              "tag": "the makers are row builders",
+              "tag": "NDI Cloud keeps the session index",
               "date": "2026-12-31",
-              "anchor": "Decided by Jess Haley, 2026-12-31 [the makers are row"
-            },
-            {
-              "document": "did_v2_go_forward_class_audit.md",
-              "line": 3661,
-              "kind": "Decided by",
-              "tag": "the library spells out passes nothing",
-              "date": "2026-12-31",
-              "anchor": "Decided by Jess Haley, 2026-12-31 [the library spells out"
+              "anchor": "Decided by Jess Haley, 2026-12-31 [NDI Cloud keeps the"
             },
             {
               "document": "did_v2_image_model_plan.md",
