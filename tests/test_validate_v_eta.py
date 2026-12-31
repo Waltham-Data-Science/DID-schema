@@ -238,6 +238,50 @@ def test_a_row_that_is_not_term_valued_names_no_set(tree):
     assert rc == 1 and "is term_valued false but names an admissible set" in out, out
 
 
+
+# R23 kind_defining ([kind-defining statements], Jess Haley, 2026-12-27,
+# did_v2_go_forward_class_audit.md): each refusal is planted, so the rule is
+# shown able to fail.
+def _plant_kind(tree, name, change):
+    def plant(d):
+        change(next(r for r in d["subject_statement_bindings"]
+                    if r["variable"]["name"] == name))
+    _edit(_f(tree, "binding_registry_meta.json"), plant)
+    return _run(tree)
+
+
+def test_the_old_flag_name_is_refused(tree):
+    def change(r):
+        r["subject_defining"] = r.pop("kind_defining")
+    rc, out = _plant_kind(tree, "Species", change)
+    assert rc == 1 and "binding `Species` spells `subject_defining`" in out, out
+
+
+def test_a_kind_defining_row_names_a_known_entity_type(tree):
+    rc, out = _plant_kind(tree, "cell type", lambda r: r.update(kind_of="cellular"))
+    assert rc == 1 and "its `kind_of` 'cellular' is not an entity_type_bindings handle" in out, out
+
+
+def test_a_kind_defining_row_without_kind_of_is_refused(tree):
+    rc, out = _plant_kind(tree, "culture type", lambda r: r.pop("kind_of"))
+    assert rc == 1 and "binding `culture type` is kind_defining but its `kind_of` None" in out, out
+
+
+def test_an_unflagged_row_names_no_kind_of(tree):
+    rc, out = _plant_kind(tree, "Developmental Stage", lambda r: r.update(kind_of="organism"))
+    assert rc == 1 and "names `kind_of` but is not kind_defining" in out, out
+
+
+def test_a_kind_is_a_term_assertion(tree):
+    rc, out = _plant_kind(tree, "Developmental Stage",
+                          lambda r: r.update(kind_defining=True, kind_of="tissue"))
+    assert rc == 1 and "binding `Developmental Stage` is kind_defining but is not a term assertion" in out, out
+
+
+def test_one_entity_type_has_one_kind_binding(tree):
+    rc, out = _plant_kind(tree, "cell type", lambda r: r.update(kind_of="organism"))
+    assert rc == 1 and "entity type `organism` has two kind_defining bindings" in out, out
+
 # ------------------------------------------- rule value_inline_or_body (R16)
 # data_body AMENDMENT 5 (Jess Haley, 2026-10-21, signed): a value is inline
 # (its cell filled) or in data bodies (the flag true), never neither; by its

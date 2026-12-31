@@ -15,8 +15,9 @@ interface Props {
 
 // Columns shown first (in this order) when a binding carries them; any other keys
 // a corpus-derived binding introduces are appended alphabetically so the browser
-// keeps rendering new binding shapes without a code change. `subject_defining` is
-// handled specially (a badge on the variable cell), so it is not a column here.
+// keeps rendering new binding shapes without a code change. `kind_defining` and
+// `kind_of` are handled specially (a badge on the variable cell), so they are not
+// columns here.
 const PREFERRED_COLUMNS = [
   "variable",
   "method",
@@ -224,14 +225,14 @@ function BindingCell({
   column: string;
   binding: Binding;
 }) {
-  // The variable cell also carries the subject-defining badge.
+  // The variable cell also carries the kind-defining badge.
   if (column === "variable") {
     return (
       <span>
         {isNodeRef(value) ? <NodeRefView value={value} /> : <span className="muted">{DASH}</span>}
-        {binding.subject_defining && (
-          <span className="flag-tag" title="kind-defining variable (D9)">
-            subject-defining
+        {binding.kind_defining && (
+          <span className="flag-tag" title="kind-defining variable (D9): states the kind of this entity type">
+            kind of {typeof binding.kind_of === "string" ? binding.kind_of : "?"}
           </span>
         )}
       </span>
@@ -394,13 +395,13 @@ function RichText({ text }: { text: string }) {
 }
 
 // Union of keys across all bindings, PREFERRED_COLUMNS first (in order), the rest
-// alphabetized. `subject_defining` is rendered as a badge on the variable cell, so
-// it is never a column. Guarantees stable columns even for heterogeneous rows.
+// alphabetized. `kind_defining` and `kind_of` are rendered as a badge on the
+// variable cell, so they are never columns. Guarantees stable columns even for heterogeneous rows.
 function bindingKeys(bindings: Binding[]): string[] {
   const seen = new Set<string>();
   for (const b of bindings) {
     for (const k of Object.keys(b)) {
-      if (k !== "subject_defining") seen.add(k);
+      if (k !== "kind_defining" && k !== "kind_of") seen.add(k);
     }
   }
   const preferred = PREFERRED_COLUMNS.filter((c) => seen.has(c));

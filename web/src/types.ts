@@ -367,8 +367,9 @@ export interface NodeRef {
 // A statement binding: variable (+ method) -> the concrete leaf `class`
 // that carries the statement. The leaf fixes the value type (no value); a
 // term-valued leaf additionally pins an admissible set — `values` (each an ontology
-// term NodeRef) or an ontology subtree (ontology + root_node). `subject_defining`
-// flags the kind-defining rows (the D9 ingest invariant). Shape is intentionally
+// term NodeRef) or an ontology subtree (ontology + root_node). `kind_defining`
+// flags the kind-defining rows (the D9 invariant), each naming in `kind_of` the
+// entity type (its handle) whose kind it states. Shape is intentionally
 // open; the browser renders whatever columns are present.
 // One class/value-kind pairing of a subject_statement_bindings row. `class` is
 // one class name or a list of them (Developmental Stage: observation or
@@ -391,7 +392,8 @@ export interface Binding {
   values?: Array<NodeRef | string>;
   ontology?: string;
   root_node?: string;
-  subject_defining?: boolean;
+  kind_defining?: boolean;
+  kind_of?: string;
   notes?: string;
   [k: string]: unknown;
 }
