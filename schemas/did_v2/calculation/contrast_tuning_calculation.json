@@ -48,7 +48,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of the ANOVA relating mean response values between the raw (stimulus) and control groups. Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "across_stimuli_anova_p",
@@ -61,7 +65,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of the ANOVA relating mean response values across different stimuli (tuning vs. flat). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         }
                     ]
                 },
@@ -89,7 +97,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "C50 read off the raw curve by interpolation: the contrast at half the maximum response (v1 `fitless.interpolated_c50`). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "response_transform",
@@ -2125,7 +2137,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "The contrast at which the fit's peak response occurs (v1 `naka_rushton_<variant>_pref`). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "half_maximum_below",
@@ -2138,7 +2154,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "C50: the contrast at which the fit reaches half its maximum (v1 `naka_rushton_<variant>_empirical_c50`). Unit: none (one, om:one): a contrast, as a fraction of full contrast.",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "relative_max_gain",
@@ -2151,7 +2171,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Relative maximum gain of the fit (Heimel et al. 2005; v1 `naka_rushton_<variant>_relative_max_gain`, NDIcalc-vis-matlab vis.contrast.indexes.fitindexes). Unit: none (one, om:one).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "saturation_index",
@@ -2164,7 +2188,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Saturation index of the fit (v1 `naka_rushton_<variant>_saturation_index`; NDIcalc-vis-matlab fitindexes: only meaningful for fits with a saturation term, but provided always, so 0 under the RB fit). Unit: none (one, om:one).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "sensitivity",
@@ -2177,7 +2205,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Contrast sensitivity of the fit: 10 entries, entry i the sensitivity (1 / the contrast at which the fit reaches the criterion) at a criterion of i times the control response's standard deviation, i = 1..10 (v1 `naka_rushton_<variant>_sensitivity`, NDIcalc-vis-matlab fitindexes and contrastfit2sensitivity). Unit: none (one, om:one).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 }
                             ]
                         }
@@ -2204,6 +2236,20 @@
                 "covariates.unit"
             ],
             "statement": "A fit metric read along the tuned dimension (`preferred_value`, `half_maximum_below`) is in the unit of the curve's covariate along that dimension, which for this calculator is a contrast, a fraction of full contrast (om:one); the fit's independent variable states that same unit (Jess Haley 2026-10-22 [calculator units], amended 2026-12-11 by [one real class per calculator]: the unit is fixed by the class)."
+        },
+        {
+            "name": "fixed_unit",
+            "fields": [
+                "contrast_tuning.significance.visual_response_anova_p",
+                "contrast_tuning.significance.across_stimuli_anova_p",
+                "contrast_tuning.interpolated_values.half_maximum_below",
+                "contrast_tuning.model_fit.metrics.preferred_value",
+                "contrast_tuning.model_fit.metrics.half_maximum_below",
+                "contrast_tuning.model_fit.metrics.relative_max_gain",
+                "contrast_tuning.model_fit.metrics.saturation_index",
+                "contrast_tuning.model_fit.metrics.sensitivity"
+            ],
+            "statement": "Each listed field's number is always in the unit its declaration's `fixed_unit` names (the \"Unit: ...\" of its documentation, made machine-readable). The number carries no unit of its own, so a document is checked against the axis it is read along: a filled field inside a fit entry against that fit's `independent_variables`, any other against the curve's `covariates`; a stated unit of the same kind (the same canonical unit) must be the fixed unit. A dimensionless fixed unit (om:one) and one the term registry cannot convert are compared with nothing (Jess Haley 2026-12-27 [fixed units are machine-readable], did_v2_go_forward_class_audit.md; checked by DID-matlab +did2/+build/private/checkRules.m rule fixed_unit, VH-Lab/DID-matlab#744)."
         }
     ]
 }

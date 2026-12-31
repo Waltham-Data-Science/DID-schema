@@ -48,7 +48,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of the ANOVA relating mean response values between the raw (stimulus) and control groups. Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "across_stimuli_anova_p",
@@ -61,7 +65,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of the ANOVA relating mean response values across different stimuli (tuning vs. flat). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         }
                     ]
                 },
@@ -89,7 +97,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Circular variance in orientation space; related to selectivity and tuning width. Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "direction_circular_variance",
@@ -102,7 +114,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Circular variance in direction space. Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "hotelling_t2_p",
@@ -115,7 +131,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of Hotelling's T-squared test of whether the orientation vectors differ from [0,0] (v1 `hotelling2test`). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "direction_hotelling_t2_p",
@@ -128,7 +148,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of Hotelling's T-squared test on the direction vectors (v1 `direction_hotelling2test`). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "direction_dot_product_p",
@@ -141,7 +165,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "p-value of the direction dot-product test, which uses both orientation and direction vectors to assess direction selectivity (Mazurek et al.; v1 `dot_direction_significance`). Unit: none (one, om:one).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:one",
+                                "name": "one"
+                            }
                         },
                         {
                             "name": "orientation_preference",
@@ -154,7 +182,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Orientation with the highest response in orientation vector space. Unit: degree (om:degree).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:degree",
+                                "name": "degree"
+                            }
                         },
                         {
                             "name": "direction_preference",
@@ -167,7 +199,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Direction with the highest response in direction vector space. Unit: degree (om:degree).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:degree",
+                                "name": "degree"
+                            }
                         }
                     ]
                 },
@@ -195,7 +231,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "Walking from the peak toward lower directions, wrapping around the circle, the first direction where the mean response falls to half its maximum, in degrees, in [0, 360) (v1 `vector.half_low`). NaN when the calculator found no such point (T14: attempted, not obtained; the reason is in `notes`). Unit: degree (om:degree).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:degree",
+                                "name": "degree"
+                            }
                         },
                         {
                             "name": "half_maximum_above",
@@ -208,7 +248,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "The same, walking toward higher directions (v1 `vector.half_high`). NaN when the calculator found no such point (T14: attempted, not obtained; the reason is in `notes`). Unit: degree (om:degree).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:degree",
+                                "name": "degree"
+                            }
                         },
                         {
                             "name": "full_width_half_height",
@@ -221,7 +265,11 @@
                             "queryable": true,
                             "ontology": null,
                             "documentation": "The angular distance from half_maximum_below up to half_maximum_above across the peak, in degrees (v1 `vector.fwhh`; on a circle it is not their plain difference). NaN where the writer wrote Inf (either point not found); the reason is in `notes` and the v1 round trip writes Inf back. A v1 `vector.fwhh` with no `half_low` / `half_high` is the octave value of the NDIcalc-vis-matlab d015cbc writer, not degrees: that document is carried whole as v1 (carry-187, [old octave fwhh carried]). Unit: degree (om:degree).",
-                            "constraints": {}
+                            "constraints": {},
+                            "fixed_unit": {
+                                "node": "om:degree",
+                                "name": "degree"
+                            }
                         },
                         {
                             "name": "response_transform",
@@ -2257,7 +2305,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Angular distance from the preferred direction at which the fit response is half the maximum (v1 `fit.hwhh`). Unit: degree (om:degree).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:degree",
+                                        "name": "degree"
+                                    }
                                 },
                                 {
                                     "name": "orientation_preference",
@@ -2270,7 +2322,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Orientation evoking the maximum response under the fit (v1 `fit.orientation_angle_preference`), in [0, 180). Unit: degree (om:degree).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:degree",
+                                        "name": "degree"
+                                    }
                                 },
                                 {
                                     "name": "direction_preference",
@@ -2283,7 +2339,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Direction evoking the maximum response under the fit (v1 `fit.direction_angle_preference`). Unit: degree (om:degree).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:degree",
+                                        "name": "degree"
+                                    }
                                 },
                                 {
                                     "name": "orientation_preferred_orthogonal_ratio",
@@ -2296,7 +2356,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Fit response at the preferred orientation over the response at the orthogonal orientation (90 degrees away; v1 `fit.orientation_preferred_orthogonal_ratio`). Unit: none (one, om:one).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "orientation_preferred_orthogonal_ratio_rectified",
@@ -2309,7 +2373,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "orientation_preferred_orthogonal_ratio with each response rectified at 0. Unit: none (one, om:one).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "direction_preferred_null_ratio",
@@ -2322,7 +2390,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "Fit response at the preferred direction over the response at the null direction (180 degrees away; v1 `fit.direction_preferred_null_ratio`). Unit: none (one, om:one).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 },
                                 {
                                     "name": "direction_preferred_null_ratio_rectified",
@@ -2335,7 +2407,11 @@
                                     "queryable": true,
                                     "ontology": null,
                                     "documentation": "direction_preferred_null_ratio with each response rectified at 0. Unit: none (one, om:one).",
-                                    "constraints": {}
+                                    "constraints": {},
+                                    "fixed_unit": {
+                                        "node": "om:one",
+                                        "name": "one"
+                                    }
                                 }
                             ]
                         }
@@ -2353,6 +2429,31 @@
                 "orientation_direction_tuning.model_fit.equation"
             ],
             "statement": "When a fit's `equation` is non-empty, every coefficient and constraint entry carries a `symbol`, unique across the fit's coefficients and constraints together (the equation uses one namespace for both) (Jess Haley 2026-12-03 [a fit with an equation names every symbol] S1; 2026-12-04 [fit symbols unique across the fit], which names the rule; checked by DID-matlab did2.build.checkFitSymbolsNamed, VH-Lab/DID-matlab#602)."
+        },
+        {
+            "name": "fixed_unit",
+            "fields": [
+                "orientation_direction_tuning.significance.visual_response_anova_p",
+                "orientation_direction_tuning.significance.across_stimuli_anova_p",
+                "orientation_direction_tuning.circular_statistics.circular_variance",
+                "orientation_direction_tuning.circular_statistics.direction_circular_variance",
+                "orientation_direction_tuning.circular_statistics.hotelling_t2_p",
+                "orientation_direction_tuning.circular_statistics.direction_hotelling_t2_p",
+                "orientation_direction_tuning.circular_statistics.direction_dot_product_p",
+                "orientation_direction_tuning.circular_statistics.orientation_preference",
+                "orientation_direction_tuning.circular_statistics.direction_preference",
+                "orientation_direction_tuning.interpolated_values.half_maximum_below",
+                "orientation_direction_tuning.interpolated_values.half_maximum_above",
+                "orientation_direction_tuning.interpolated_values.full_width_half_height",
+                "orientation_direction_tuning.model_fit.metrics.half_width_at_half_maximum",
+                "orientation_direction_tuning.model_fit.metrics.orientation_preference",
+                "orientation_direction_tuning.model_fit.metrics.direction_preference",
+                "orientation_direction_tuning.model_fit.metrics.orientation_preferred_orthogonal_ratio",
+                "orientation_direction_tuning.model_fit.metrics.orientation_preferred_orthogonal_ratio_rectified",
+                "orientation_direction_tuning.model_fit.metrics.direction_preferred_null_ratio",
+                "orientation_direction_tuning.model_fit.metrics.direction_preferred_null_ratio_rectified"
+            ],
+            "statement": "Each listed field's number is always in the unit its declaration's `fixed_unit` names (the \"Unit: ...\" of its documentation, made machine-readable). The number carries no unit of its own, so a document is checked against the axis it is read along: a filled field inside a fit entry against that fit's `independent_variables`, any other against the curve's `covariates`; a stated unit of the same kind (the same canonical unit) must be the fixed unit. A dimensionless fixed unit (om:one) and one the term registry cannot convert are compared with nothing (Jess Haley 2026-12-27 [fixed units are machine-readable], did_v2_go_forward_class_audit.md; checked by DID-matlab +did2/+build/private/checkRules.m rule fixed_unit, VH-Lab/DID-matlab#744)."
         }
     ]
 }

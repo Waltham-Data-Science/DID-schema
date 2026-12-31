@@ -13,6 +13,11 @@ data, and tools/check_term_registry.py reads it (rule R11) to check that:
     node and that name;
   * every entry `unit` (covariates, conditions, method parameters) and every
     `response_unit` / fit-entry `unit` is a bound term;
+  * every field declaring `fixed_unit` (Jess Haley 2026-12-27 [fixed units are
+    machine-readable], did_v2_go_forward_class_audit.md) has no fields of its
+    own and names a term the registry holds under that node and that name, and
+    its class declares rule `fixed_unit` listing exactly those fields (DID-matlab
+    +did2/+build/private/checkRules.m checks the rule, VH-Lab/DID-matlab#744);
   * every value class listed below declares its canonical field(s) and unit(s)
     in its top-level `canonical` list, exactly as listed here, in this order
     (Jess Haley 2026-11-17, did_v2_numeric_shape_plan.md [one shape for measured
@@ -86,6 +91,9 @@ BOUND_UNIT_FIELDS = [
     # classes leave V2] step 3)
     ("data", "covariates.unit"),
     ("tuning_curve", "tuning_curve.response_unit"), ("contrast_sensitivity_calculation", "contrast_sensitivity.response_unit"),
+    # bound like tuning_curve's (Jess Haley 2026-10-22 [harmonic response unit
+    # bound]; 2026-12-27 [fixed units are machine-readable])
+    ("harmonic_component", "harmonic_component.response_unit"),
     ("model_fit", "model_fit.independent_variables.unit"), ("model_fit", "model_fit.dependent_variable.unit"),
     # a named tuning calculator's fits are its class's own block ([one real class
     # per calculator], Jess Haley, 2026-12-11); tuning_curve keeps only the curve
@@ -184,8 +192,35 @@ def check(classes, terms):
             fails.append(f"R11 {cn}.{path}: no such field")
         elif f.get("type") != "ontology_term" or not (f.get("constraints") or {}).get("binding"):
             fails.append(f"R11 {cn}.{path}: not a bound term")
+    n_fixed = 0
+    for cn, d in sorted(classes.items()):
+        declared = sorted(p for p, f in _walk(d.get("fields")) if "fixed_unit" in f)
+        for p, f in _walk(d.get("fields")):
+            if "fixed_unit" not in f:
+                continue
+            n_fixed += 1
+            u = f["fixed_unit"]
+            if f.get("fields"):
+                fails.append(f"R11 {cn}.{p}: declares `fixed_unit` but has fields of its own")
+            if not isinstance(u, dict) or set(u) != {"node", "name"}:
+                fails.append(f"R11 {cn}.{p}: `fixed_unit` {u!r} is not a term {{node, name}}")
+                continue
+            t = by_node.get((u.get("node") or "").lower())
+            if t is None:
+                fails.append(f"R11 {cn}.{p}: fixed unit {u!r} is not in the term registry")
+            elif t["name"] != u.get("name"):
+                fails.append(f"R11 {cn}.{p}: fixed unit {u['node']} is registered as "
+                             f"{t['name']!r}, the field says {u.get('name')!r}")
+        rule = [r for r in d.get("rules") or [] if r.get("name") == "fixed_unit"]
+        if declared and not rule:
+            fails.append(f"R11 {cn}: declares `fixed_unit` on {len(declared)} field(s) but not "
+                         f"rule `fixed_unit`, so nothing checks them")
+        elif rule and sorted(rule[0].get("fields") or []) != declared:
+            fails.append(f"R11 {cn}: rule `fixed_unit` lists {sorted(rule[0].get('fields') or [])}, "
+                         f"the fields declaring `fixed_unit` are {declared}")
     return fails, listed, {"cells": n_cells, "units": n_units, "declared": n_declared,
-                           "bound_unit_fields": len(BOUND_UNIT_FIELDS)}
+                           "bound_unit_fields": len(BOUND_UNIT_FIELDS),
+                           "fixed_unit_fields": n_fixed}
 
 
 if __name__ == "__main__":

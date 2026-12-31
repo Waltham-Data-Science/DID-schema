@@ -127,7 +127,12 @@ def test_the_value_cell_carries_the_five_signed_subfields():
     # #73 audit 2 D3 added response_unit; [receptive field value retires] (Jess
     # Haley, 2026-12-11) drops it: no writer ever set it (DID-matlab
     # stimulus_response_scalar.m), and the control numbers stay inside.
-    assert set(subs) == {"harmonic", "real", "imaginary", "control"}
+    # [fixed units are machine-readable] (Jess Haley, 2026-12-27) brings it
+    # back: "`harmonic_component` gets a bound `response_unit` like
+    # `tuning_curve`'s" (did-schema #660).
+    assert set(subs) == {"harmonic", "real", "imaginary", "control", "response_unit"}
+    assert subs["response_unit"]["type"] == "ontology_term"
+    assert subs["response_unit"]["constraints"]["binding"]["node_form"] == "curie"
     assert {s["name"] for s in subs["control"]["fields"]} == {"real", "imaginary"}
 
 

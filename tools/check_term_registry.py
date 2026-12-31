@@ -105,7 +105,10 @@ per meaning, so this checks, and fails on any of:
   R11 the canonical-unit list (tools/canonical_units.py; T14; Jess Haley
       2026-10-22 [units bound]): every value-kind cell declares the listed
       canonical slots, every listed unit term with a node is registered under
-      that node and name, and every entry / response `unit` is a bound term.
+      that node and name, every entry / response `unit` is a bound term, and
+      every `fixed_unit` is a registered term on a field its class's rule
+      `fixed_unit` lists (Jess Haley 2026-12-27 [fixed units are
+      machine-readable]).
       A canonical unit with no registered term is LISTED, not failed.
 
 It prints its denominator first and checks NOTHING against an ontology over
@@ -707,7 +710,8 @@ def check_canonical_units(terms):
                f"{len(cu.CANONICAL_UNITS)} kind(s); {n['declared']} class `canonical` declaration(s) "
                f"compared with the list; {n['units']} canonical unit(s), "
                f"{n['units'] - len(listed)} with a registered term; "
-               f"{n['bound_unit_fields']} unit field(s) checked bound")]
+               f"{n['bound_unit_fields']} unit field(s) checked bound; "
+               f"{n['fixed_unit_fields']} fixed-unit field(s) checked registered and ruled")]
     report += [f"  R11 listed (not failed): {x}" for x in listed]
     return fails, report
 
