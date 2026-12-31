@@ -685,9 +685,9 @@ def check_open_value_lists(terms, class_docs):
                 elif t["name"] != name:
                     failures.append(f"R18 {where}: value {node} is named {name!r}, "
                                     f"registered as {t['name']!r}")
-    report = [f"R18: {n['fields_open']} open value list(s), {n['values_open']} value(s) compared with "
-              f"the registry; {n['fields_required']} required list(s) ({n['values_required']} value(s)) "
-              f"govern their own field, not checked here; {len(listed)} listed (not failed)"]
+    report = [(f"R18: {n['fields_open']} open value list(s), {n['values_open']} value(s) compared with "
+               f"the registry; {n['fields_required']} required list(s) ({n['values_required']} value(s)) "
+               f"govern their own field, not checked here; {len(listed)} listed (not failed)")]
     report += [f"  R18 listed (not failed): {x}" for x in listed]
     return failures, report, n
 

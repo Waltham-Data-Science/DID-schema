@@ -543,7 +543,7 @@ def test_an_open_value_list_must_hold_registered_terms():
 
 
 def test_a_required_value_list_is_counted_not_checked_by_r18():
-    failures, report, n = ctr.check_open_value_lists(
+    failures, _, n = ctr.check_open_value_lists(
         [], [_cls("a", "required", [{"node": "NCIT:C99999", "name": "made up"}])])
     assert failures == [] and n["fields_required"] == 1 and n["values_required"] == 1
     assert n["fields_open"] == 0

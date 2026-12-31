@@ -2299,6 +2299,28 @@
         },
         {
             "variable": {
+                "node": "EMPTY:0000581",
+                "name": "display frame time"
+            },
+            "class": "observation",
+            "value_kind": "time",
+            "entity_type": "device",
+            "subject_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "EMPTY:0000582",
+                "name": "display refresh time"
+            },
+            "class": "observation",
+            "value_kind": "time",
+            "entity_type": "device",
+            "subject_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
                 "node": "wikidata:Q71762818",
                 "name": "neural firing rate"
             },
