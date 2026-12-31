@@ -158,7 +158,7 @@ def test_the_real_registry_passes_and_is_built():
     src = ctr._load(ctr.SOURCE)
     built = ctr._load(ctr.BUILT)
     curies = ctr._load(ctr.CURIES)
-    terms, _, failures = ctr.check(src, built, curies)
+    terms, _, failures = ctr.check(src, built, curies, ctr.repo_value_lists())
     assert failures == []
     assert len(terms) > 0
 

@@ -831,6 +831,20 @@ def _load(path):
         return json.load(f)
 
 
+def repo_value_lists():
+    """R2's value lists in this tree (value_lists() over the binding registry
+    and every class file), or None when there is no binding registry to read,
+    which keeps R2 registry-wide: the lists main() reads, for a tool or test
+    that re-runs check() over the real registry, so it scopes R2 as the gate
+    does."""
+    import schema_paths as SP
+    bindings_path = os.path.join(ROOT, "schemas", "registry", "binding_registry_meta.json")
+    if not os.path.exists(bindings_path):
+        return None
+    all_docs = [d for d in (_load(f) for f in SP.class_files(ROOT)) if "document_class" in d]
+    return value_lists(_load(bindings_path), all_docs)
+
+
 def main():
     source = _load(SOURCE)
     built = _load(BUILT) if os.path.exists(BUILT) else None
