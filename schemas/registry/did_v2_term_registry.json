@@ -19126,6 +19126,42 @@
       "synonyms": []
     },
     {
+      "name": "kelvin",
+      "node": "om:kelvin",
+      "definition": "The kelvin is the SI unit of thermodynamic temperature; a temperature in kelvin is the temperature in degree Celsius plus 273.15. (OM gives no definition; written from the SI definition.)",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-27 [common units are registered], did_v2_go_forward_class_audit.md: a common unit registered in one batch from OM (T19: no NDI dataset writes one under another node; OM is the units ontology the registry already uses), not yet written by a migrator or a writer; its offset: Jess Haley, 2026-12-11 [unit offsets when needed], did_v2_go_forward_class_audit.md (canonical = factor * value + offset, DID-matlab did2.convert.toCanonical, VH-Lab/DID-matlab#779)",
+      "first_used_in": "no dataset yet: the common-unit batch (did-schema#659)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": {
+        "node": "om:degreeCelsius",
+        "name": "degree Celsius"
+      },
+      "factor": 1,
+      "offset": -273.15,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
+      "name": "degree Fahrenheit",
+      "node": "om:degreeFahrenheit",
+      "definition": "The degree Fahrenheit is a unit of temperature defined as 5.555556e-1 kelvin.",
+      "status": "decided",
+      "decided": "Jess Haley, 2026-12-27 [common units are registered], did_v2_go_forward_class_audit.md: a common unit registered in one batch from OM (T19: no NDI dataset writes one under another node; OM is the units ontology the registry already uses), not yet written by a migrator or a writer; its offset: Jess Haley, 2026-12-11 [unit offsets when needed], did_v2_go_forward_class_audit.md (canonical = factor * value + offset, DID-matlab did2.convert.toCanonical, VH-Lab/DID-matlab#779)",
+      "first_used_in": "no dataset yet: the common-unit batch (did-schema#659)",
+      "obsolete": false,
+      "number_unit": false,
+      "canonical_unit": {
+        "node": "om:degreeCelsius",
+        "name": "degree Celsius"
+      },
+      "factor": 0.5555555555555556,
+      "offset": -17.77777777777778,
+      "equivalent": [],
+      "synonyms": []
+    },
+    {
       "name": "conceptualization",
       "node": "credit:conceptualization",
       "definition": "Ideas; formulation or evolution of overarching research goals and aims.",

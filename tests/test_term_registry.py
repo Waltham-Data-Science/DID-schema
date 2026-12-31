@@ -392,6 +392,94 @@ def test_the_live_registry_gives_every_canonical_unit_itself():
     assert by["om:millivolt"]["factor"] == 1e-3
 
 
+CELSIUS = {"node": "om:degreeCelsius", "name": "degree Celsius"}
+
+
+def _celsius():
+    return term("degree Celsius", "om:degreeCelsius", canonical_unit=CELSIUS, factor=1)
+
+
+def _with_offset(row, offset):
+    row = dict(row)
+    row["offset"] = offset
+    return row
+
+
+def r19(*terms):
+    return [f for f in run(registry(*terms))[2] if f.startswith("R19") or f.startswith("R10")]
+
+
+def test_an_offset_converts_a_temperature_unit():
+    """R19 (Jess Haley, 2026-12-11 [unit offsets when needed]; 2026-12-27 [common
+    units are registered]): canonical = factor * value + offset, as DID-matlab
+    did2.convert.toCanonical applies it (VH-Lab/DID-matlab#779)."""
+    k = _with_offset(term("kelvin", "om:kelvin", canonical_unit=CELSIUS, factor=1), -273.15)
+    f = _with_offset(term("degree Fahrenheit", "om:degreeFahrenheit", canonical_unit=CELSIUS,
+                          factor=5 / 9), -160 / 9)
+    assert r19(_celsius(), k, f) == []
+    # the canonical unit may carry offset 0 explicitly
+    assert r19(_with_offset(_celsius(), 0), k) == []
+
+
+def test_an_offset_must_be_a_finite_number():
+    for bad in ("-273.15", True, False, None, float("nan"), float("inf"), [1]):
+        k = _with_offset(term("kelvin", "om:kelvin", canonical_unit=CELSIUS, factor=1), bad)
+        fails = r19(_celsius(), k)
+        assert len(fails) == 1 and "not a finite number" in fails[0], (bad, fails)
+
+
+def test_an_offset_only_on_a_kind_that_allows_one():
+    """Only a canonical unit of a kind in canonical_units.OFFSET_KINDS takes
+    offset units: a pressure unit with an offset is refused."""
+    mmhg = {"node": "om:millimetreOfMercury", "name": "millimetre of mercury"}
+    base = term("millimetre of mercury", "om:millimetreOfMercury", canonical_unit=mmhg, factor=1)
+    pa = _with_offset(term("pascal", "om:pascal", canonical_unit=mmhg, factor=0.0075), 1)
+    fails = r19(base, pa)
+    assert len(fails) == 1 and "OFFSET_KINDS" in fails[0], fails
+    # an offset with no conversion to apply it with
+    loose = _with_offset(term("kelvin", "om:kelvin"), -273.15)
+    fails = r19(_celsius(), loose)
+    assert len(fails) == 1 and "no canonical_unit and factor" in fails[0], fails
+
+
+def test_a_canonical_unit_has_no_offset():
+    fails = r19(_with_offset(_celsius(), 5))
+    assert len(fails) == 1 and "its own offset is 0 or none" in fails[0], fails
+    # and against the canonical-unit list
+    assert any(f.startswith("R19 temperature.celsius")
+               for f in ctr.check_canonical_unit_rows([_with_offset(_celsius(), 5)]))
+    assert ctr.check_canonical_unit_rows([_with_offset(_celsius(), 0)]) == []
+
+
+def test_offset_is_the_one_optional_row_key():
+    """R10: a row may carry `offset` beyond the shared keys, and nothing else."""
+    k = _with_offset(term("kelvin", "om:kelvin", canonical_unit=CELSIUS, factor=1), -273.15)
+    assert r19(_celsius(), k) == []
+    other = dict(_celsius())
+    other["scale"] = 2
+    assert any(f.startswith("R10") for f in r19(other))
+
+
+def test_the_live_registry_converts_kelvin_and_fahrenheit():
+    """did-schema#659: the rows DID-matlab testToCanonicalOffset expects
+    (kelvin factor 1 offset -273.15; degree Fahrenheit factor 5/9 offset -160/9,
+    both to degree Celsius), and no other row carries an offset."""
+    terms = ctr._load(ctr.SOURCE)["terms"]
+    by = {t["node"]: t for t in terms}
+    k, f = by["om:kelvin"], by["om:degreeFahrenheit"]
+    assert k["name"] == "kelvin" and f["name"] == "degree Fahrenheit"
+    assert k["canonical_unit"] == CELSIUS and f["canonical_unit"] == CELSIUS
+    assert k["factor"] == 1 and k["offset"] == -273.15
+    assert abs(f["factor"] - 5 / 9) < 1e-15 and abs(f["offset"] + 160 / 9) < 1e-12
+    # the conversion: 300 K is 26.85 degC, 212 degF is 100 degC, 32 degF is 0 degC
+    assert abs(k["factor"] * 300 + k["offset"] - 26.85) < 1e-9
+    assert abs(f["factor"] * 212 + f["offset"] - 100) < 1e-9
+    assert abs(f["factor"] * 32 + f["offset"]) < 1e-9
+    assert "offset" not in by["om:degreeCelsius"] or by["om:degreeCelsius"]["offset"] == 0
+    assert sorted(t["node"] for t in terms if "offset" in t) == ["om:degreeFahrenheit", "om:kelvin"]
+    assert ctr._offset(terms) == []
+
+
 def test_the_live_registry_states_hours_for_grating_training():
     terms = ctr._load(ctr.SOURCE)["terms"]
     row = [t for t in terms if t["node"] == "EMPTY:0000199"]

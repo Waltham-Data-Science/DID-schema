@@ -74,6 +74,16 @@ CANONICAL_UNITS = {
     "humidity": [("percent_relative_humidity", "percent", "om:percent")],
 }
 
+# The value kinds whose units may convert with an offset: canonical = factor *
+# value + offset (DID-matlab did2.convert.toCanonical, VH-Lab/DID-matlab#779).
+# Only a unit whose zero is not its canonical unit's zero has one: kelvin and
+# degree Fahrenheit to degree Celsius (Jess Haley, 2026-12-11 [unit offsets
+# when needed]: "the unit registry gains an offset column when the first unit
+# that needs one (kelvin, degree Fahrenheit) is registered"; Jess Haley,
+# 2026-12-27 [common units are registered], did_v2_go_forward_class_audit.md).
+# tools/check_term_registry.py R19 refuses an `offset` on a unit of any other kind.
+OFFSET_KINDS = ("temperature",)
+
 # The entry and response `unit` slots that must be bound terms (C2 [units bound],
 # M1 [remaining units bound]): (class, dotted field path). A value kind's cell
 # is named for its kind ([a quantity cell is named for its kind], Jess Haley,
