@@ -23,7 +23,7 @@
         {
             "name": "output_id",
             "mustBeNonEmpty": true,
-            "documentation": "The timeline this alignment maps TO. WIDENED 2026-12-02 (Jess Haley, [clock alignment maps two times]): the timeline is a `time_reference`, whose origin and owner say which clock it is; no new edges. Pinned like `input_id`, so an alignment names the exact versions on both sides ([both ends of a clock alignment pinned], Jess Haley, 2026-12-28, did_v2_go_forward_class_audit.md).",
+            "documentation": "The timeline this alignment maps TO. WIDENED 2026-12-02: the timeline is a `time_reference`, whose origin and owner say which clock it is; no new edges. Pinned like `input_id`, so an alignment names the exact versions on both sides ([both ends of a clock alignment pinned], did_v2_go_forward_class_audit.md).",
             "must_refer_to_document_class": "time_reference",
             "multiple": false,
             "version_link": "pinned"
@@ -31,7 +31,7 @@
         {
             "name": "device_alignment_id",
             "mustBeNonEmpty": true,
-            "documentation": "The \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between two devices this alignment was computed under: its method is the technique (Jess Haley, 2026-12-11 [clock alignment edge names] (1) and [clock alignment terms] (3), did_v2_go_forward_class_audit.md). Replaces `clock_alignment_configuration_id` and `clock_alignment_policy_id`, whose classes retire ([clock alignment setup is statements about the rigs]).",
+            "documentation": "Required: the \"temporally aligned with\" (EMPTY:0000440) `directed_relation` between the two devices whose clocks this alignment maps. Both ends of a clock alignment are devices (a camera is a device), and that standing relation holds the technique: its method is the technique ([a clock alignment names its device pair], did_v2_go_forward_class_audit.md). Replaces `clock_alignment_configuration_id` and `clock_alignment_policy_id`, whose classes retire.",
             "must_refer_to_document_class": "directed_relation",
             "multiple": false
         }
@@ -54,7 +54,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The alignment relation, as a term; one of the `relation_bindings` rows for its class (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md). Bound (required: did_v2_go_forward_class_audit.md [relation binding required], Jess Haley, 2026-12-11) to the `clock_alignment` rows of binding_registry_meta.relation_bindings, from which the allowed values are generated (Jess Haley 2026-10-22 [clock alignment relation bound]): today the one kind did2.convert.resolveClockAlignment's bodies write, \"temporally aligned with\", which passes nothing (T17). Its node is EMPTY:0000440 \"temporally aligned with\" (registered, decided: Jess Haley 2026-11-10 [culture and alignment nodes]): a MAPPING predicate, not an OWL-Time interval relation, so it does not reuse the OWL-Time interval binding of the retired relative_time_reference.",
+            "documentation": "The alignment relation, as a term; one of the `relation_bindings` rows for its class. Bound (required: [relation binding required]) to the `clock_alignment` rows of binding_registry_meta.relation_bindings, from which the allowed values are generated: today the one kind did2.convert.resolveClockAlignment's bodies write, \"temporally aligned with\", which passes nothing (T17). Its node is EMPTY:0000440 \"temporally aligned with\": a MAPPING predicate, not an OWL-Time interval relation, so it does not reuse the OWL-Time interval binding of the retired relative_time_reference.",
             "constraints": {
                 "binding": {
                     "root": "did_relation_clock_alignment",

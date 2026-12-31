@@ -92,7 +92,10 @@ LEDGER_MD = os.path.join(REPO_ROOT, "docs", "generated", "did_v2_coverage_ledger
 # 122: NDI-matlab main added the v1 templates imageFieldRegistration and
 # imageROI (16989342); the lock's NDI main moved to it on 2026-12-12
 # (did-schema #546).
-V1_UNIVERSE = 122
+# 123: the lock's NDIcalc-vis-matlab moved to cf3102d9 (2026-12-31,
+# did-schema #564), which adds the template
+# orientation_direction_tuning_bootstrap (33c0b86).
+V1_UNIVERSE = 123
 
 # The completion rungs, written out here rather than imported so a change to
 # coverage.py's tuple is a test failure and not a silent redefinition. A FIFTH
@@ -735,12 +738,19 @@ class TestTheCommittedLedger(unittest.TestCase):
         # 2026-12-11; governing them by [section-only governs the five registry
         # classes], 2026-12-18) means no v2 document is one -- a recorded
         # dissolution, like `ngrid` (did-schema #522).
+        # 10 -> 11 on 2026-12-31: the lock's NDIcalc-vis-matlab moved to
+        # cf3102d9 (did-schema #564), which adds
+        # `orientation_direction_tuning_bootstrap`. Like
+        # `speedtuning_bootstrap_calc` it is carried whole as v1 until a dataset
+        # holds it ([the oridir bootstrap is carried as v1], carry-223), so
+        # nothing is built for it and it is deferred, not excused.
         self.assertEqual(cap["genuinely_untouched_rows"], [
             "animalsubject",
             "demoNDISeries", "demoNDISeriesMixed",
             "imageCollection",
             "imageFieldRegistration", "imageROI",
-            "imageStack_parameters", "projectvar",
+            "imageStack_parameters", "orientation_direction_tuning_bootstrap",
+            "projectvar",
             "speedtuning_bootstrap_calc", "stimulus_parameter_table"])
 
     def test_a_signed_dissolution_is_not_counted_as_untouched(self):
@@ -1294,7 +1304,9 @@ class TestMutationsRedden(unittest.TestCase):
         # passthroughs ([the carry register lists v1 passthroughs], Jess Haley)
         # 10 since 2026-12-18: the five section-only classes are recorded
         # dissolutions ([section-only classes fold in]; did-schema #522)
-        self.assertEqual(rollup["capped"]["genuinely_untouched"], 10,
+        # 11 since 2026-12-31: the lock's NDIcalc-vis-matlab gained
+        # `orientation_direction_tuning_bootstrap` (did-schema #564, carry-223)
+        self.assertEqual(rollup["capped"]["genuinely_untouched"], 11,
                          "precondition: eight rows have nothing built and "
                          "nothing excused. Nine until `generic_file` was "
                          "credited to did2.convert.foldGenericFiles (OPEN_WORK "

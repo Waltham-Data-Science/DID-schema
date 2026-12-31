@@ -181,6 +181,11 @@ others, holding its significance, fits and the values read off the curve), while
 different outputs, each gets its own class. `receptive_field_calculation` holds its
 result in data bodies and takes `value` directly ([receptive field value retires]).
 
+**AMENDED 2026-12-27 -- a new analysis is a generic calculation** (Jess Haley, 2026-12-27,
+`did_v2_go_forward_class_audit.md` [new calculators are generic]). The named classes above are the v1
+calculators'. A new analysis is a generic `calculation` with a value kind, its method term
+and parameters; a named class is added only by a schema PR when a shape is shared widely.
+
 **A relation can be a leaf the same way** (#73 review item 70, 2026-09-29): relation × a
 data type, e.g. `clock_alignment ⊂ relation, polynomial`, when the relation's own value is
 its data. Like a statement leaf it holds the value inline, or points at a shared standalone
@@ -352,6 +357,10 @@ and project on read:
   **For a redundant BODY** (amended, #73 audit 2 D6, 2026-09-29): its source is its owner's
   non-redundant body — no edge is needed to say so — and the recorded reason goes in the body's
   `description`. (A pyramid's coarser levels, or `pyraview`'s, are the case.)
+  *Amended 2026-12-27* (Jess Haley, `did_v2_go_forward_class_audit.md` [pyramid mean levels may round]):
+  every level keeps its body's element type ([the default pyramid reductions]), so a
+  reduced level that stores a mean of an integer image holds rounded means. A level is a
+  preview; the full-resolution body is exact.
 
 **A standalone data-type document is CONTENT, NOT A CLAIM** (team, 2026-09-24). This is about
 STANDALONE documents: a leaf that combines a claim with a data type (a statement leaf, or a
@@ -426,6 +435,11 @@ per calculator]), naming its own `model`, with fixed parameters in `constraints`
 Splitting one output into several calculations would mint ids and dissolve it, which
 this tenet forbids. The method does not repeat the fitted functions. Calculations that do
 not come from a named v1 calculator are not bound by this amendment.
+
+**Amendment (Jess Haley, 2026-12-27, `did_v2_go_forward_class_audit.md` [new calculators are generic]):
+a new calculator writes a generic calculation.** A new analysis is a generic `calculation`
+with a value kind, its method term and parameters (T3); it gets a named class only by a
+schema PR, when its shape is shared widely.
 
 ### T11 — Naming grammar: one shape, one canonical name; nothing else in the name.
 - **Leaf** = `<value>_<direction>` (snake_case; direction ∈
@@ -716,6 +730,11 @@ agreed; signed by her 2026-10-21). A value that was not measured is **absent**, 
   applies to measured values only. (The Haley import keeps a NaN density estimate NaN where
   the lab's `max(x, 0.01)` makes it 0.01, decision #99; the same rule as "no times, no time
   reference" in the time plan.)
+- **a missing required field passes only in a migration run** (*amended 2026-12-27*, Jess
+  Haley, `did_v2_go_forward_class_audit.md` [pyramid mean levels may round]): the gap route ([gap
+  accepted when the report lists it]: a migrated document may lack a required field only
+  when its run's migration report lists that document and field with a reason) is for
+  migration runs only. A writer refuses a missing value.
 
 **A correction is named and travels with the value** (2026-10-20, T-6; Jess Haley
 agreed; signed by her 2026-10-21). An import that corrects its source states each correction once,
@@ -994,8 +1013,11 @@ Containment carries context, so a reader keeps it apart:
 - **Only while contained.** A container's interaction reaches its contents only when its time
   overlaps the `located in` relation's time. An assertion has no time and never passes.
 - **Undecidable means excluded.** A stay or a statement whose overlap cannot be decided (no
-  time, an anchor that does not resolve, a stay with no end) does not pass, and is counted;
-  it is never assumed open-ended.
+  time, an anchor that does not resolve) does not pass, and is counted.
+  *Amended 2026-12-27* (Jess Haley, `did_v2_go_forward_class_audit.md` [an open stay passes context];
+  until then "a stay with no end ... does not pass" and "it is never assumed open-ended"):
+  a stay with a start and no end yet passes context up to the time it is read, flagged
+  open; recording its end makes it an ordinary closed stay.
 - **Separate from what is true.** A reader returns context only when asked (NDI-matlab:
   `'context', true`, default false) and marks each statement with how it was reached, so a
   search for subjects with a temperature reading still means subjects that were measured.
@@ -1178,10 +1200,20 @@ filters], from the did-schema #610 discussion). The text below was written for t
 session alone; this amendment widens it to four units, and the bullets it changes say so.
 
 - **The four units.** The **dataset** is the unit stored, versioned, released and
-  queried, and every document is in exactly one dataset. A **session** is a stretch of
+  queried, and every document is in at most one dataset (*amended 2026-12-27*, Jess
+  Haley, `did_v2_go_forward_class_audit.md` [a session may stand alone]; "exactly one" until then): a
+  session may exist with no dataset, and its entities are then scoped by the session.
+  Sessions that share subjects are written into a dataset from the first write; the
+  writer never creates a dataset itself, and warns when a local identifier it writes
+  already exists in another dataset-less session. `sameAs` (T18, [same_as]) only repairs
+  sessions written apart that turn out to share an entity, and filing never changes an
+  id. A **session** is a stretch of
   experimental work, an entity with a time extent that groups what facts place in it,
-  not a folder. An **epoch** is one continuous recording interval with its own clock,
-  part of exactly one session. A **study** is a designed investigation (aims, groups,
+  not a folder. An **epoch** is one continuous stretch of recording, whose files may be
+  written by one or more acquisition systems, each on its own clock (*amended
+  2026-12-27*, Jess Haley, `did_v2_go_forward_class_audit.md` [one definition of a recording epoch];
+  "one continuous recording interval with its own clock" until then), part of exactly
+  one session. A **study** is a designed investigation (aims, groups,
   conditions) that may span sessions; it is dataset-level, links to its sessions and
   subjects by relations, and holds no membership itself.
 - **Two facts place everything.** A statement (observation, manipulation, calculation)

@@ -21,7 +21,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "'little' | 'big' -- the order of bytes WITHIN one datum. Required when the owner's `data_type` is multi-byte, unless the run's migration report lists `byte_order` as a gap of this body (the source never states it; no byte order is assumed); left empty on one-byte data (rule `byte_order_multibyte`; Decided by Jess Haley, 2026-12-27 [one consistency batch] and 2026-12-28 [an unstated byte order is a gap], did_v2_go_forward_class_audit.md).",
+            "documentation": "'little' | 'big' -- the order of bytes WITHIN one datum. Required when the owner's `data_type` is multi-byte, unless the run's migration report lists `byte_order` as a gap of this body (the source never states it; no byte order is assumed); left empty on one-byte data (rule `byte_order_multibyte`; [an unstated byte order is a gap]).",
             "constraints": {
                 "enum": [
                     "little",

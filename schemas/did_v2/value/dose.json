@@ -38,13 +38,13 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "How much was given. The top-level quantities are the amount of the WHOLE formulation (the injected solution); the amount of one specific ingredient (the active chemical) goes in `ingredients`, one entry per `ingredient_id` edge (Jess Haley, 2026-10-21 [dose per ingredient]). A dose is a quantity the subject takes in, so it always has an amount: fill at least one of the slots below, at the top level or in `ingredients`. A subject immersed in a formulation (a bath, perfusion, an assay droplet) is not given a quantity and is not a dose: it is a `manipulation` whose value is the formulation, through `value_id` (Jess Haley, 2026-10-21; did_v2_go_forward_class_audit.md). An amount the source does not record is left out, not written as NaN: the dose (or its ingredient entry) has no amount, and the run's migration report lists the missing field with its reason, giving a stated unit in that reason (Jess Haley, 2026-10-30 [canonical absent only as needs info]; 2026-11-01 [gap accepted when the report lists it]; 2026-11-03 [stated unit with no amount is a gap]; did_v2_go_forward_class_audit.md). These supersede the 2026-10-21 NaN rule ([unrecorded amount is NaN]).",
+            "documentation": "How much was given. The top-level quantities are the amount of the WHOLE formulation (the injected solution); the amount of one specific ingredient (the active chemical) goes in `ingredients`, one entry per `ingredient_id` edge. A dose is a quantity the subject takes in, so it always has an amount: fill at least one of the slots below, at the top level or in `ingredients`. A subject immersed in a formulation (a bath, perfusion, an assay droplet) is not given a quantity and is not a dose: it is a `manipulation` whose value is the formulation, through `value_id`. An amount the source does not record is left out, not written as NaN: the dose (or its ingredient entry) has no amount, and the run's migration report lists the missing field with its reason, giving a stated unit in that reason ([canonical absent only as needs info]).",
             "constraints": {},
             "fields": [
                 {
                     "name": "mass",
                     "type": "mass",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "grams": 0.0,
                         "source_unit": {
@@ -66,7 +66,7 @@
                 {
                     "name": "volume",
                     "type": "volume",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "liters": 0.0,
                         "source_unit": {
@@ -88,7 +88,7 @@
                 {
                     "name": "substance_amount",
                     "type": "substance_amount",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "moles": 0.0,
                         "source_unit": {
@@ -110,7 +110,7 @@
                 {
                     "name": "count",
                     "type": "count",
-                    "blank_value": 0.0,
+                    "blank_value": {},
                     "default_value": {
                         "count": 0,
                         "approximate": false,
@@ -140,7 +140,7 @@
                         {
                             "name": "grams_per_gram",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -153,7 +153,7 @@
                         {
                             "name": "liters_per_gram",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -166,7 +166,7 @@
                         {
                             "name": "moles_per_gram",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -231,14 +231,14 @@
                         {
                             "name": "source_numeric",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The number(s) as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 2). In a statement's own kind cell a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` ([series readings share a source record]).",
+                            "documentation": "The number(s) as given by the source, in `source_unit` (`source_value` renamed). In a statement's own kind cell a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` ([series readings share a source record]).",
                             "constraints": {}
                         },
                         {
@@ -270,7 +270,7 @@
                                 {
                                     "name": "minus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -285,7 +285,7 @@
                                 {
                                     "name": "plus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -317,7 +317,7 @@
                         {
                             "name": "mass",
                             "type": "mass",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "grams": 0.0,
                                 "source_unit": {
@@ -339,7 +339,7 @@
                         {
                             "name": "volume",
                             "type": "volume",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "liters": 0.0,
                                 "source_unit": {
@@ -361,7 +361,7 @@
                         {
                             "name": "substance_amount",
                             "type": "substance_amount",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "moles": 0.0,
                                 "source_unit": {
@@ -383,7 +383,7 @@
                         {
                             "name": "count",
                             "type": "count",
-                            "blank_value": 0.0,
+                            "blank_value": {},
                             "default_value": {
                                 "count": 0,
                                 "approximate": false,
@@ -413,7 +413,7 @@
                                 {
                                     "name": "grams_per_gram",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -426,7 +426,7 @@
                                 {
                                     "name": "liters_per_gram",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -439,7 +439,7 @@
                                 {
                                     "name": "moles_per_gram",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -504,14 +504,14 @@
                                 {
                                     "name": "source_numeric",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The number(s) as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 2). In a statement's own kind cell a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` ([series readings share a source record]).",
+                                    "documentation": "The number(s) as given by the source, in `source_unit` (`source_value` renamed). In a statement's own kind cell a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` ([series readings share a source record]).",
                                     "constraints": {}
                                 },
                                 {
@@ -543,7 +543,7 @@
                                         {
                                             "name": "minus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -558,7 +558,7 @@
                                         {
                                             "name": "plus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,

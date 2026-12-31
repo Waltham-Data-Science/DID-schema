@@ -8018,7 +8018,7 @@
         {
             "name": "recording epoch",
             "node": "EMPTY:0000383",
-            "definition": "One continuous stretch of recording, whose files may be written by one or more acquisition systems.",
+            "definition": "One continuous stretch of recording, whose files may be written by one or more acquisition systems, each on its own clock.",
             "status": "decided",
             "decided": "Jess Haley, 2026-10-22 [vocabulary nodes], did_v2_relation_inheritance_plan.md: the node of entity type `epoch` (L3); EMPTY:0000383 minted in empty-ontology (staged here; not yet merged there)",
             "first_used_in": "did-schema binding_registry_meta entity_type_bindings (`epoch`)",
