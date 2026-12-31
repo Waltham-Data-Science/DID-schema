@@ -96,7 +96,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The spatial frequency at which the raw curve's peak response occurs (v1 `fitless.Pref`). Unit: cycles per degree (the registered unit term, staged: no node yet).",
+                            "documentation": "The spatial frequency at which the raw curve's peak response occurs (v1 `fitless.Pref`). Unit: cycles per degree (EMPTY:0000576).",
                             "constraints": {},
                             "fixed_unit": {
                                 "node": "EMPTY:0000576",
@@ -113,7 +113,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The spatial frequency BELOW the peak where the response falls to half its maximum (v1 `fitless.L50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: cycles per degree (the registered unit term, staged: no node yet).",
+                            "documentation": "The spatial frequency BELOW the peak where the response falls to half its maximum (v1 `fitless.L50`). -Inf if no such point exists: the response stays above half its maximum down to the lowest value tested, so the bound lies beyond the tested range (a real result, not a missing value; Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: cycles per degree (EMPTY:0000576).",
                             "constraints": {},
                             "fixed_unit": {
                                 "node": "EMPTY:0000576",
@@ -130,7 +130,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The spatial frequency ABOVE the peak where the response falls to half its maximum (v1 `fitless.H50`). +Inf if no such point exists (Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: cycles per degree (the registered unit term, staged: no node yet).",
+                            "documentation": "The spatial frequency ABOVE the peak where the response falls to half its maximum (v1 `fitless.H50`). +Inf if no such point exists (Jess Haley 2026-11-09 [frequency tuning keeps Inf]). Unit: cycles per degree (EMPTY:0000576).",
                             "constraints": {},
                             "fixed_unit": {
                                 "node": "EMPTY:0000576",
@@ -2217,7 +2217,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The spatial frequency at which the fit's peak response occurs (v1 `Pref`). Unit: cycles per degree (the registered unit term, staged: no node yet).",
+                                    "documentation": "The spatial frequency at which the fit's peak response occurs (v1 `Pref`). Unit: cycles per degree (EMPTY:0000576).",
                                     "constraints": {},
                                     "fixed_unit": {
                                         "node": "EMPTY:0000576",
@@ -2234,7 +2234,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The spatial frequency BELOW the peak where the fit falls to half its maximum (v1 `L50`); -Inf if no such point exists. Unit: cycles per degree (the registered unit term, staged: no node yet).",
+                                    "documentation": "The spatial frequency BELOW the peak where the fit falls to half its maximum (v1 `L50`); -Inf if no such point exists. Unit: cycles per degree (EMPTY:0000576).",
                                     "constraints": {},
                                     "fixed_unit": {
                                         "node": "EMPTY:0000576",
@@ -2251,7 +2251,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "The spatial frequency ABOVE the peak where the fit falls to half its maximum (v1 `H50`); +Inf if no such point exists. Unit: cycles per degree (the registered unit term, staged: no node yet).",
+                                    "documentation": "The spatial frequency ABOVE the peak where the fit falls to half its maximum (v1 `H50`); +Inf if no such point exists. Unit: cycles per degree (EMPTY:0000576).",
                                     "constraints": {},
                                     "fixed_unit": {
                                         "node": "EMPTY:0000576",
