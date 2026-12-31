@@ -2061,7 +2061,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Spatial frequency, averaged across temporal frequencies, of the optimal response under the fit (v1 `Priebe_fit_spatial_frequency_preference`). Unit: cycles per degree (the registered unit term, staged: no node yet).",
+                                    "documentation": "Spatial frequency, averaged across temporal frequencies, of the optimal response under the fit (v1 `Priebe_fit_spatial_frequency_preference`). Unit: cycles per degree (EMPTY:0000576).",
                                     "constraints": {},
                                     "fixed_unit": {
                                         "node": "EMPTY:0000576",

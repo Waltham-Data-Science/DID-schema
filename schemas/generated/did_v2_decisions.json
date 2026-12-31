@@ -2680,8 +2680,8 @@
           "DID-matlab:convert"
         ],
         "packages_missing": [],
-        "files_read": 618,
-        "lines_read": 124012,
+        "files_read": 620,
+        "lines_read": 124129,
         "classes_queried": 2,
         "classes_emitted_as_document_class": 1,
         "unresolved_mint_sites": [
@@ -2698,8 +2698,8 @@
           "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:100 (className)",
           "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215 (CLASS)",
           "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
-          "DID-matlab:convert/resolveEpochProbemap.m:1816 (kind.className)",
-          "DID-matlab:convert/resolveEpochProbemap.m:3072 (entry.class)",
+          "DID-matlab:convert/resolveEpochProbemap.m:1822 (kind.className)",
+          "DID-matlab:convert/resolveEpochProbemap.m:3078 (entry.class)",
           "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)",
           "DID-matlab:migrators_j/gene_list_mapping.m:184 (valueClass)",
           "DID-matlab:migrators_j/treatment.m:201 (manipulation + kind)",
@@ -2731,11 +2731,11 @@
         },
         "files_read_by_group": {
           "per_document_migrator": 266,
-          "batch_post_pass": 352
+          "batch_post_pass": 354
         },
         "lines_read_by_group": {
-          "per_document_migrator": 58321,
-          "batch_post_pass": 65691
+          "per_document_migrator": 58328,
+          "batch_post_pass": 65801
         },
         "classes_emitted_as_document_class_by_group": {
           "per_document_migrator": 0,
@@ -2777,8 +2777,8 @@
             "DID-matlab:convert/+roundtrip/private/statedRigInverse.m:100 (className)",
             "DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215 (CLASS)",
             "DID-matlab:convert/+roundtrip/subjectmeasurement.m:93 (CLASS)",
-            "DID-matlab:convert/resolveEpochProbemap.m:1816 (kind.className)",
-            "DID-matlab:convert/resolveEpochProbemap.m:3072 (entry.class)",
+            "DID-matlab:convert/resolveEpochProbemap.m:1822 (kind.className)",
+            "DID-matlab:convert/resolveEpochProbemap.m:3078 (entry.class)",
             "DID-matlab:convert/resolveOpenmindsCitations.m:1157 (assertion + yearKind)"
           ]
         },
