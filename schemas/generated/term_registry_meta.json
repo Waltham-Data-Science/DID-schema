@@ -19326,15 +19326,18 @@
         },
         {
             "name": "octave",
-            "node": "",
+            "node": "EMPTY:0000608",
             "definition": "A unit of logarithmic frequency interval: one octave is the interval between two frequencies when one is twice the other, so two frequencies whose ratio is r are log2(r) octaves apart (QUDT unit:OCT).",
-            "status": "staged",
-            "decided": "Jess Haley, 2026-12-31 [octave is an EMPTY unit], did_v2_go_forward_class_audit.md: the unit of the four tuning bandwidth fields (spatial_frequency_tuning.interpolated_values.bandwidth and .model_fit.metrics.bandwidth, and the same two of temporal_frequency_tuning), a new EMPTY unit citing QUDT unit:OCT; node to be minted in Waltham-Data-Science/empty-ontology (EMPTY:0000608 reserved)",
+            "status": "decided",
+            "decided": "Jess Haley, 2026-12-31 [octave is an EMPTY unit], did_v2_go_forward_class_audit.md: the unit of the four tuning bandwidth fields (spatial_frequency_tuning.interpolated_values.bandwidth and .model_fit.metrics.bandwidth, and the same two of temporal_frequency_tuning), a new EMPTY unit citing QUDT unit:OCT; minted as EMPTY:0000608 in Waltham-Data-Science/empty-ontology #81 (merged on V2 as 49773c15)",
             "first_used_in": "spatial_frequency_tuning_calculation and temporal_frequency_tuning_calculation bandwidth (v1 fitless.bandwidth and the fit's bandwidth)",
             "obsolete": false,
             "number_unit": false,
-            "canonical_unit": false,
-            "factor": false,
+            "canonical_unit": {
+                "node": "EMPTY:0000608",
+                "name": "octave"
+            },
+            "factor": 1,
             "equivalent": [],
             "synonyms": []
         }
