@@ -46,13 +46,13 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: V_eta migrator packages read | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass`, `DID-matlab:convert` |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | `DID-matlab:migrators_j`, `NDI-matlab:ndi_second_pass` |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | `DID-matlab:convert` |
-| build: migrator files inspected | 618 |
+| build: migrator files inspected | 620 |
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 266 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 352 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 354 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 124012 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 58321 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 65691 |
+| build: migrator lines inspected | 124129 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 58328 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 65801 |
 | build: classes queried | 2 |
 | build: open classes MINTED as a document class | 1 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |
@@ -199,8 +199,8 @@ artifact are therefore a FLOOR.
 | `DID-matlab:convert/+roundtrip/private/statedRigInverse.m:100` | `className` |
 | `DID-matlab:convert/+roundtrip/stimulus_response_scalar_parameters_basic.m:215` | `CLASS` |
 | `DID-matlab:convert/+roundtrip/subjectmeasurement.m:93` | `CLASS` |
-| `DID-matlab:convert/resolveEpochProbemap.m:1816` | `kind.className` |
-| `DID-matlab:convert/resolveEpochProbemap.m:3072` | `entry.class` |
+| `DID-matlab:convert/resolveEpochProbemap.m:1822` | `kind.className` |
+| `DID-matlab:convert/resolveEpochProbemap.m:3078` | `entry.class` |
 | `DID-matlab:convert/resolveOpenmindsCitations.m:1157` | `assertion + yearKind` |
 | `DID-matlab:migrators_j/gene_list_mapping.m:184` | `valueClass` |
 | `DID-matlab:migrators_j/treatment.m:201` | `manipulation + kind` |
