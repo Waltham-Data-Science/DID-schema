@@ -32,13 +32,13 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A typed temperature value. Statement leaves that observe, assert or impose a temperature inherit this `value`. Per-sample timing is a time covariate along a time dimension: in the statement's `dimensions` and `covariates` when inline, on each body's when stored in a body (#73 item 21; keys until 2026-10-22, data_body plan AMENDMENT 6). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 8 answer 4): a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance`; the old shape (an array of cells of one number each, with `source_value`) is removed (section 9, step 4; did-schema#346).",
+            "documentation": "A typed temperature value. Statement leaves that observe, assert or impose a temperature inherit this `value`. Per-sample timing is a time covariate along a time dimension: in the statement's `dimensions` and `covariates` when inline, on each body's when stored in a body (#73 item 21; keys until 2026-10-22, data_body plan AMENDMENT 6). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 8 answer 4): a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance`; the old shape (an array of cells of one number each, with `source_value`) is removed (section 9, step 4; did-schema#346).",
             "constraints": {},
             "fields": [
                 {
                     "name": "celsius",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -46,7 +46,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical temperature value -- the normalised, cross-document comparable number. Absent only when the run's migration report lists it as a gap ([gap accepted when the report lists it]; the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- Jess Haley 2026-10-30 [canonical absent only as needs info].",
+                    "documentation": "Canonical temperature value -- the normalised, cross-document comparable number. Absent only when the run's migration report lists it as a gap (the source gave no unit, or a unit with no conversion; `source_numeric` and `source_unit` keep what the source wrote) -- [canonical absent only as needs info].",
                     "constraints": {}
                 },
                 {
@@ -104,7 +104,7 @@
                 {
                     "name": "source_numeric",
                     "type": "double",
-                    "blank_value": 0.0,
+                    "blank_value": [],
                     "default_value": 0.0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,
@@ -112,7 +112,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The number as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 2). One number, as the canonical field is, except in a statement's own kind cell (the field named for its kind): there a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance` (section 8 answer 4; [series readings share a source record]). A nested reference to this class (a time reference's `start`, a dose's `mass`) holds one number. The field is declared scalar because the two uses share this declaration; `series: true` marks it, with the canonical field(s), as an array in a statement's own kind cell only ([one shape for measured numbers] section 8 answer 4, declared in the class file; DID-matlab did2.schema.numericShapeFields reads the mark and infers it for a class that does not declare it).",
+                    "documentation": "The number as given by the source, in `source_unit` (`source_value` renamed; did_v2_numeric_shape_plan.md [one shape for measured numbers], section 2). One number, as the canonical field is, except in a statement's own kind cell (the field named for its kind): there a series is ONE cell whose canonical field and `source_numeric` are arrays, with one `source_unit`, one `approximate` and one `tolerance`. A nested reference to this class (a time reference's `start`, a dose's `mass`) holds one number. The field is declared scalar because the two uses share this declaration; `series: true` marks it, with the canonical field(s), as an array in a statement's own kind cell only ([one shape for measured numbers] section 8 answer 4, declared in the class file; DID-matlab did2.schema.numericShapeFields reads the mark and infers it for a class that does not declare it).",
                     "constraints": {}
                 },
                 {
@@ -144,7 +144,7 @@
                         {
                             "name": "minus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -159,7 +159,7 @@
                         {
                             "name": "plus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -189,7 +189,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "What the value is when it summarises several measurements: a statistic term, Arithmetic Mean (NCIT:C53319), Median (NCIT:C28007), maximum observed value (STATO:0000151), minimum observed value (STATO:0000150) or another registered statistic. ABSENT means the value is a single measurement. One for the whole value, a series included. Part of the statement's key: the mean and the median of one thing are two statements. The terms are the ones a pyramid level's statistic condition uses (Decided by Jess Haley, 2026-12-27 [one term for maximum], did_v2_go_forward_class_audit.md). (Decided by Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                    "documentation": "What the value is when it summarises several measurements: a statistic term, Arithmetic Mean (NCIT:C53319), Median (NCIT:C28007), maximum observed value (STATO:0000151), minimum observed value (STATO:0000150) or another registered statistic. ABSENT means the value is a single measurement. One for the whole value, a series included. Part of the statement's key: the mean and the median of one thing are two statements. The terms are the ones a pyramid level's statistic condition uses. ([a value carries its statistics], did_v2_go_forward_class_audit.md.)",
                     "constraints": {
                         "binding": {
                             "root": "did_value_aggregate",
@@ -255,7 +255,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "What the source reports alongside the value: its spread, its uncertainty or how many measurements it summarises (standard deviation, standard error of the mean, range, a confidence interval, sample size, ...). An open list, ABSENT when none is reported. A confidence interval is two entries, one per limit: lower confidence limit (STATO:0000315) and upper confidence limit (STATO:0000314), each holding one number per position like every other entry, each converted on its own unit as the value is; there is no pair entry. The interval's level is a condition on each limit, in the entry's `conditions` (the statement's condition-entry shape): variable confidence level (STATO:0000561), e.g. 0.95 for a 95% interval (Decided by Jess Haley, 2026-12-29 [a confidence interval is two entries], did_v2_go_forward_class_audit.md). Each entry is the shared entry shape: `variable` (the statistic's term), `numeric` (with `unit`, `source_numeric`, `source_unit`, `approximate` and `tolerance`) or `count`, and optional `conditions`; its unit is its own, checked as a condition's is. A series value's entry holds one number per position. A test's result (a p-value) is not a statistic of one value: it is its own `calculation`, whose inputs are the statements compared and whose `statistics` hold the test statistic (test statistic, OBCS:0000013) and the degrees of freedom (number of degrees of freedom, STATO:0000069), its value a `fraction` (Decided by Jess Haley, 2026-12-30 [a p-value is a fraction], did_v2_go_forward_class_audit.md). A tuning curve's `standard_deviation` and `standard_error` mean what entries here mean. (Decided by Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md.)",
+                    "documentation": "What the source reports alongside the value: its spread, its uncertainty or how many measurements it summarises (standard deviation, standard error of the mean, range, a confidence interval, sample size, ...). An open list, ABSENT when none is reported. A confidence interval is two entries, one per limit: lower confidence limit (STATO:0000315) and upper confidence limit (STATO:0000314), each holding one number per position like every other entry, each converted on its own unit as the value is; there is no pair entry. The interval's level is a condition on each limit, in the entry's `conditions` (the statement's condition-entry shape): variable confidence level (STATO:0000561), e.g. 0.95 for a 95% interval ([a confidence interval is two entries], did_v2_go_forward_class_audit.md). Each entry is the shared entry shape: `variable` (the statistic's term), `numeric` (with `unit`, `source_numeric`, `source_unit`, `approximate` and `tolerance`) or `count`, and optional `conditions`; its unit is its own, checked as a condition's is. A series value's entry holds one number per position. A test's result (a p-value) is not a statistic of one value: it is its own `calculation`, whose inputs are the statements compared and whose `statistics` hold the test statistic (test statistic, OBCS:0000013) and the degrees of freedom (number of degrees of freedom, STATO:0000069), its value a `fraction`. A tuning curve's `standard_deviation` and `standard_error` mean what entries here mean. ([a value carries its statistics], did_v2_go_forward_class_audit.md.)",
                     "constraints": {},
                     "fields": [
                         {
@@ -469,7 +469,7 @@
                                 {
                                     "name": "minus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -484,7 +484,7 @@
                                 {
                                     "name": "plus",
                                     "type": "double",
-                                    "blank_value": 0.0,
+                                    "blank_value": [],
                                     "default_value": 0.0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,
@@ -501,7 +501,7 @@
                         {
                             "name": "count",
                             "type": "integer",
-                            "blank_value": 0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": false,
@@ -521,7 +521,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "D10 qualifiers: one-value facts true of EVERY value of the statement that are not dimensions of the stored array (the value's `dimensions` are exactly those, and what varies along them is a `covariate`; conditions stay on the statement, data_body plan AMENDMENT 6) -- the experimental conditions it was taken under, and any other whole-value fact. Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` -- the same entry as a covariate's, holding one value where a covariate holds one per position along its dimensions (2026-10-19; data_body plan AMENDMENT 6). A fact true of only ONE body goes in that body's `conditions`; a variable appears at most once across a statement's conditions, its value's covariates and any one of its bodies' covariates and conditions (a batch check). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+                            "documentation": "D10 qualifiers: one-value facts true of EVERY value of the statement that are not dimensions of the stored array (the value's `dimensions` are exactly those, and what varies along them is a `covariate`; conditions stay on the statement, data_body plan AMENDMENT 6) -- the experimental conditions it was taken under, and any other whole-value fact. Each entry is {variable, unit, source_unit, approximate} plus exactly ONE value form -- `term`, `numeric`, `count`, `text` or `logical` -- the same entry as a covariate's, holding one value where a covariate holds one per position along its dimensions (2026-10-19; data_body plan AMENDMENT 6). A fact true of only ONE body goes in that body's `conditions`; a variable appears at most once across a statement's conditions, its value's covariates and any one of its bodies' covariates and conditions (a batch check). NEW NUMERIC SHAPE: the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text. It is declared here with type `number_or_text` ([source numeric is number or text]).",
                             "constraints": {},
                             "fields": [
                                 {
@@ -592,7 +592,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py. In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 6).",
                                     "constraints": {
                                         "binding": {
                                             "strength": "preferred",
@@ -709,7 +709,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` ([one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open. `preferred`, because the slot also holds a label when no term exists.",
                                     "constraints": {
                                         "binding": {
                                             "keyed_by": "variable",
@@ -755,7 +755,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": false,
                                     "ontology": null,
-                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions. Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 4.)",
                                     "constraints": {}
                                 },
                                 {
@@ -781,13 +781,13 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": false,
                                     "ontology": null,
-                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry. ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers].)",
                                     "constraints": {},
                                     "fields": [
                                         {
                                             "name": "minus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -802,7 +802,7 @@
                                         {
                                             "name": "plus",
                                             "type": "double",
-                                            "blank_value": 0.0,
+                                            "blank_value": [],
                                             "default_value": 0.0,
                                             "mustBeNonEmpty": false,
                                             "mustBeScalar": true,
@@ -819,7 +819,7 @@
                                 {
                                     "name": "count",
                                     "type": "integer",
-                                    "blank_value": 0,
+                                    "blank_value": [],
                                     "default_value": 0,
                                     "mustBeNonEmpty": false,
                                     "mustBeScalar": true,

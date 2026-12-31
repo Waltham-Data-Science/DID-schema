@@ -1792,32 +1792,38 @@ def _leaf_ok(concrete, cls):
 
 
 def test_binding_registry_meta_present():
-    """D9: the binding registry ships with the subject_defining bindings (the kind
-    ingestion invariant) folded into subject_statement_bindings as a flagged
-    subset, not a separate kind_variables list."""
+    """D9: the binding registry ships with the kind_defining bindings (the kind
+    invariant) folded into subject_statement_bindings as a flagged subset, not
+    a separate kind_variables list. The flag was `subject_defining` until
+    [kind-defining statements] (Jess Haley, 2026-12-27,
+    did_v2_go_forward_class_audit.md): each flagged row names, in `kind_of`,
+    the entity type whose kind it states, and Developmental Stage is unflagged
+    (a changing state, not a kind)."""
     reg = _load(os.path.join(os.path.dirname(VETA), "registry", "binding_registry_meta.json"))
     # the old separate lists are gone -- folded into subject_statement_bindings
     assert "kind_variables" not in reg and "subject_kind_variables" not in reg
     ssb = reg["subject_statement_bindings"]
-    defining = [b for b in ssb if b.get("subject_defining")]
-    names = {b["variable"]["name"] for b in defining}
+    assert ssb
+    assert not [b["variable"]["name"] for b in ssb if "subject_defining" in b]
+    defining = [b for b in ssb if b.get("kind_defining")]
     # `instrument type` is named by its registered term, NCIT Equipment Type,
     # since 2026-10-21 (Jess Haley, binding variables)
-    assert {"Species", "Equipment Type", "cell type", "material type",
-            "culture type"} <= names
-    # each subject_defining row is a term assertion drawing from an ontology
+    assert {b["variable"]["name"]: b.get("kind_of") for b in defining} == {
+        "Species": "organism", "Equipment Type": "device", "cell type": "cell",
+        "culture type": "culture", "material type": "material"}
+    stage = next(b for b in ssb if b["variable"]["name"] == "Developmental Stage")
+    assert stage["kind_defining"] is False and "kind_of" not in stage
+    # a time-varying property is stated by an interaction, never an assertion
+    # (Jess Haley 2026-10-22 [developmental stage]); its subtrees are UBERON's
+    # and the WBls life-stage root
+    assert (stage["class"], stage.get("value_kind")) == (["observation", "calculation"], "term")
+    assert stage["root_node"] == "UBERON:0000105"
+    assert stage["additional_roots"] == [{"ontology": "WBls", "root_node": "WBls:0000075"}]
+    # each kind_defining row is a term assertion drawing from an ontology
     # subtree, except `material type`: since 2026-10-21 (Jess Haley) its kind is
     # any registered term (a material can be an agar plate), so it carries
     # node_form curie and no subtree
     for b in defining:
-        if b["variable"]["name"] == "Developmental Stage":
-            # a time-varying property is stated by an interaction, never an
-            # assertion (Jess Haley 2026-10-22 [developmental stage]); its
-            # subtrees are UBERON's and the WBls life-stage root
-            assert (b["class"], b.get("value_kind")) == (["observation", "calculation"], "term")
-            assert b["root_node"] == "UBERON:0000105"
-            assert b["additional_roots"] == [{"ontology": "WBls", "root_node": "WBls:0000075"}]
-            continue
         assert (b["class"], b.get("value_kind")) == ("assertion", "term")
         # Equipment Type joined them 2026-10-30 ([equipment type is the device
         # kind list], Jess Haley, 2026-10-29): a closed list of the registered

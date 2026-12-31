@@ -22,7 +22,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The element type of this value's bytes when they are a plain array (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md) -- the ONE place it lives (a sampled_body never repeats it). Needed only when the bytes are a plain array the schema does not type: a `sampled_body`, or an untyped inline array (rule `data_type_when_bytes`). Bytes in an `opaque_body` need none: its `format` term is the encoding (Jess Haley, 2026-10-21). `datum_type` until 2026-10-08, renamed once the class `data_type` became `value`; it is the v1 spelling of the same fact (binaryseries_parameters, ngrid, ...).",
+            "documentation": "The element type of this value's bytes when they are a plain array ([field meanings batch 5], did_v2_go_forward_class_audit.md) -- the ONE place it lives (a sampled_body never repeats it). Needed only when the bytes are a plain array the schema does not type: a `sampled_body`, or an untyped inline array (rule `data_type_when_bytes`). Bytes in an `opaque_body` need none: its `format` term is the encoding. `datum_type` is the v1 spelling of the same fact (binaryseries_parameters, ngrid, ...).",
             "constraints": {
                 "enum": [
                     "uint8",
@@ -66,7 +66,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "True: this value's bytes are stored outside the document, in data_body documents (sampled_body, opaque_body) that point here through `owner_id`. False or absent: the value is inline in the kind cell (the field named for the value kind). Never neither (rule `value_inline_or_body`). A document marked true with no body pointing at it has lost its data -- the batch check (item 60). Renamed from `data_body` (Jess Haley, 2026-12-01 [data_body flag is external]); declared here on `value`, so in a flat document it sits at the top level beside the kind cell, never inside it, and every kind cell has one shape (Jess Haley, 2026-12-03 [external is declared on value, not in the kind cell]).",
+            "documentation": "True: this value's bytes are stored outside the document, in data_body documents (sampled_body, opaque_body) that point here through `owner_id`. False or absent: the value is inline in the kind cell (the field named for the value kind). Never neither (rule `value_inline_or_body`). A document marked true with no body pointing at it has lost its data -- the batch check (item 60). Renamed from `data_body`; declared here on `value`, so in a flat document it sits at the top level beside the kind cell, never inside it, and every kind cell has one shape ([external is declared on value, not in the kind cell]).",
             "constraints": {}
         }
     ],
