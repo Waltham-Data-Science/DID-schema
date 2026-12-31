@@ -50,9 +50,9 @@ decides a disposition -- it DERIVES, per class, how far the work has got.
 | build: &nbsp;&nbsp;-- of those, per-document migrator | 266 |
 | build: &nbsp;&nbsp;-- of those, batch post-pass | 354 |
 | build: V_zeta files DELIBERATELY EXCLUDED (`+migrators`, `+migrators_i`, `+migrators_e`) | 0 |
-| build: migrator lines inspected | 124129 |
-| build: &nbsp;&nbsp;-- of those, per-document migrator | 58328 |
-| build: &nbsp;&nbsp;-- of those, batch post-pass | 65801 |
+| build: migrator lines inspected | 124026 |
+| build: &nbsp;&nbsp;-- of those, per-document migrator | 58190 |
+| build: &nbsp;&nbsp;-- of those, batch post-pass | 65836 |
 | build: classes queried | 2 |
 | build: open classes MINTED as a document class | 1 |
 | build: &nbsp;&nbsp;-- open classes minted in a per-document migrator (rows overlap) | 0 |

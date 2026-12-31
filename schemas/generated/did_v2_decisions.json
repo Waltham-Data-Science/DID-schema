@@ -2681,7 +2681,7 @@
         ],
         "packages_missing": [],
         "files_read": 620,
-        "lines_read": 124129,
+        "lines_read": 124026,
         "classes_queried": 2,
         "classes_emitted_as_document_class": 1,
         "unresolved_mint_sites": [
@@ -2734,8 +2734,8 @@
           "batch_post_pass": 354
         },
         "lines_read_by_group": {
-          "per_document_migrator": 58328,
-          "batch_post_pass": 65801
+          "per_document_migrator": 58190,
+          "batch_post_pass": 65836
         },
         "classes_emitted_as_document_class_by_group": {
           "per_document_migrator": 0,
