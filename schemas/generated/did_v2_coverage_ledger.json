@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1614,
+          "accepted_lines": 1615,
           "accepted_lines_by_kind": {
-            "Decided by": 1494,
+            "Decided by": 1495,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11505,13 +11505,21 @@
               "document": "did_v2_go_forward_class_audit.md",
               "line": 3653,
               "kind": "Decided by",
+              "tag": "notes has no length limit",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [notes has no length"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3655,
+              "kind": "Decided by",
               "tag": "a numeric blank is absent",
               "date": "2026-12-31",
               "anchor": "Decided by Jess Haley, 2026-12-31 [a numeric blank is"
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3655,
+              "line": 3657,
               "kind": "Decided by",
               "tag": "the oridir bootstrap is carried as v1",
               "date": "2026-12-31",
@@ -11519,7 +11527,7 @@
             },
             {
               "document": "did_v2_go_forward_class_audit.md",
-              "line": 3657,
+              "line": 3659,
               "kind": "Decided by",
               "tag": "NDI Cloud keeps the session index",
               "date": "2026-12-31",
