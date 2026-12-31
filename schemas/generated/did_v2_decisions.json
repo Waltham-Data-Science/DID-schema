@@ -2,13 +2,13 @@
   "title": "V_eta decisions, per class (GENERATED -- do not hand-edit)",
   "description": "Regenerate with `python3 tools/status_board.py`. The human-readable twin is docs/generated/did_v2_STATUS.md. A class is decided ONLY when it cites a decision line that exists -- a `TEAM-SIGN-OFF [tag]` line or a `Decided by <team member>, <date> [<tag>]:` line in the cited document (tools/decision_citations.py). Everything else is proposed (not decided).",
   "summary": {
-    "classes": 95,
-    "classes_citing": 95,
-    "citations": 138,
+    "classes": 96,
+    "classes_citing": 96,
+    "citations": 139,
     "citations_unresolved": 0,
     "open_classes": 2,
     "by_state": {
-      "decided": 95,
+      "decided": 96,
       "proposed (not decided)": 0
     },
     "open_by_state": {
@@ -1521,6 +1521,30 @@
           "resolved": true,
           "line": 723,
           "kind": "TEAM-SIGN-OFF",
+          "why": null
+        }
+      ]
+    },
+    "orientation_direction_tuning_bootstrap": {
+      "class_name": "orientation_direction_tuning_bootstrap",
+      "disposition": "UNMAPPED (needs a V_eta home)",
+      "open": false,
+      "state": "decided",
+      "state_label": "decided: cites a decision line that exists",
+      "decided_in": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "the oridir bootstrap is carried as v1",
+        "line": 3657,
+        "kind": "Decided by"
+      },
+      "decision": "\"Ok\" (to Claude's question \"NDIcalc-vis now writes `orientation_direction_tuning_bootstrap`. Should it be handled like `speed_tuning_bootstrap`, carried whole as v1 until a dataset holds it?\") `orientation_direction_tuning_bootstrap` is handled like `speed_tuning_bootstrap`: carried whole as v1 until a dataset holds it. This unblocks moving the NDIcalc-vis lock ([move the NDIcalc-vis lock]), its carry-register row and its `noMigratorCarryRows` entry. Tracked in: Waltham-Data-Science/did-schema#564.",
+      "citations": [
+        {
+          "document": "did_v2_go_forward_class_audit.md",
+          "tag": "the oridir bootstrap is carried as v1",
+          "resolved": true,
+          "line": 3657,
+          "kind": "Decided by",
           "why": null
         }
       ]

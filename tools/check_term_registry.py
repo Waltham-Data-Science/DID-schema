@@ -91,6 +91,17 @@ per meaning, so this checks, and fails on any of:
       did2.build checks documents against the rows
       (did2.schema.conditionBindingProblems).
 
+  R18 an open value list (did-schema#697): a class field whose binding lists
+      `values` with a strength other than `required` (a `preferred` list,
+      which admits other terms) names a term the registry does not hold, or
+      holds under another name. T19 and TEAM-SIGN-OFF [term registry]
+      (did_v2_term_registry_plan.md): the registry holds every term a v2
+      import writes in a vocabulary slot, and an open list is the terms
+      writers are pointed to. A required list governs its own field and is
+      counted only. A value whose node is unregistered while its name is
+      another node's registered name is LISTED, not failed: which term takes
+      the name is a decision.
+
   R11 the canonical-unit list (tools/canonical_units.py; T14; Jess Haley
       2026-10-22 [units bound]): every value-kind cell declares the listed
       canonical slots, every listed unit term with a node is registered under
@@ -623,6 +634,64 @@ def check_value_sets(terms, bindings):
     return failures, report, n
 
 
+def _walk_fields(fields, path=""):
+    for f in fields or []:
+        if not isinstance(f, dict):
+            continue
+        p = path + str(f.get("name"))
+        yield p, f
+        yield from _walk_fields(f.get("fields"), p + ".")
+
+
+def check_open_value_lists(terms, class_docs):
+    """R18. Returns (failures, report lines, counts).
+
+    Every value a class field's binding lists, when the binding is not
+    `required` (an open list: `preferred`, or any other strength), is a term
+    the registry holds under that node and name. A required list governs its
+    own field and is counted, not checked here. A listed value whose node the
+    registry does not hold while its name is already another node's
+    registered name is LISTED, not failed: which of the two terms takes the
+    name is a decision (as R8 and R11 list what needs one)."""
+    by_node = {(t.get("node") or "").lower(): t for t in terms if t.get("node")}
+    by_name = {(t.get("name") or "").strip().lower(): t for t in terms if t.get("name")}
+    failures, listed = [], []
+    n = {"fields_open": 0, "values_open": 0, "fields_required": 0, "values_required": 0}
+    for d in class_docs:
+        cn = (d.get("document_class") or {}).get("class_name", "?")
+        for path, f in _walk_fields(d.get("fields")):
+            b = (f.get("constraints") or {}).get("binding") or {}
+            if not isinstance(b, dict) or "values" not in b:
+                continue
+            vals = b.get("values") or []
+            if b.get("strength") == "required":
+                n["fields_required"] += 1
+                n["values_required"] += len(vals)
+                continue
+            n["fields_open"] += 1
+            where = f"{cn}.{path} ({b.get('strength')})"
+            for v in vals:
+                n["values_open"] += 1
+                node = (v.get("node") or "") if isinstance(v, dict) else ""
+                name = (v.get("name") or "") if isinstance(v, dict) else ""
+                t = by_node.get(node.lower()) if node else None
+                if t is None:
+                    other = by_name.get(name.strip().lower())
+                    if node and other is not None:
+                        listed.append(f"{where}: {node} {name!r} is not registered; the name is "
+                                      f"registered for {other.get('node')} (a naming decision)")
+                    else:
+                        failures.append(f"R18 {where}: value {v!r} is not in the term registry")
+                elif t["name"] != name:
+                    failures.append(f"R18 {where}: value {node} is named {name!r}, "
+                                    f"registered as {t['name']!r}")
+    report = [(f"R18: {n['fields_open']} open value list(s), {n['values_open']} value(s) compared with "
+               f"the registry; {n['fields_required']} required list(s) ({n['values_required']} value(s)) "
+               f"govern their own field, not checked here; {len(listed)} listed (not failed)")]
+    report += [f"  R18 listed (not failed): {x}" for x in listed]
+    return failures, report, n
+
+
 def check_canonical_units(terms):
     """R11. Returns (failures, report lines)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -699,6 +768,12 @@ def main():
     for line in creport:
         print(line)
     failures = failures + cfail
+    import schema_paths as SP
+    ofail, oreport, _ = check_open_value_lists(
+        terms, [d for d in (_load(f) for f in SP.class_files(ROOT)) if "document_class" in d])
+    for line in oreport:
+        print(line)
+    failures = failures + ofail
     n_obs = sum(1 for t in terms if t.get("obsolete"))
     print(f"R10: {len(terms)} row(s) checked for one shape; {n_obs} obsolete term(s)")
     n_nu = sum(1 for t in terms if t.get("number_unit"))

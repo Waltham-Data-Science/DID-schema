@@ -27,7 +27,7 @@
                 {
                     "name": "harmonic",
                     "type": "integer",
-                    "blank_value": 0,
+                    "blank_value": [],
                     "default_value": 0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,

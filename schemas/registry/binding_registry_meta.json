@@ -2304,6 +2304,28 @@
         },
         {
             "variable": {
+                "node": "EMPTY:0000581",
+                "name": "display frame time"
+            },
+            "class": "observation",
+            "value_kind": "time",
+            "entity_type": "device",
+            "kind_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
+                "node": "EMPTY:0000582",
+                "name": "display refresh time"
+            },
+            "class": "observation",
+            "value_kind": "time",
+            "entity_type": "device",
+            "kind_defining": false,
+            "term_valued": false
+        },
+        {
+            "variable": {
                 "node": "wikidata:Q71762818",
                 "name": "neural firing rate"
             },
@@ -3497,7 +3519,7 @@
             "type": "recording epoch",
             "handle": "epoch",
             "node": "EMPTY:0000383",
-            "description": "one recording: the files written for one stretch of time, by one or more acquisition systems",
+            "description": "one continuous stretch of recording, whose files may be written by one or more acquisition systems, each on its own clock",
             "requires": [
                 "local_identifier"
             ]

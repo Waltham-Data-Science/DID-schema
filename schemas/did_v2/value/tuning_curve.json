@@ -21,7 +21,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "A response tuning curve. The stimulus dimensions it is tabulated over (direction, contrast, spatial/temporal frequency, ...) are the value's `dimensions` -- one each, with the levels as a covariate along it (categorical levels as `term`), when the conditions tested form a full grid over those variables; otherwise ONE `stimulus condition` dimension, one position per condition tested, with a covariate per variable along it (Jess Haley 2026-10-22 [tuning grid], did_v2_data_body_model_plan.md; the `stimulus condition` dimension is XCO:0000000 experimental condition, [stimulus condition term]) -- so which family a curve belongs to is its covariates' `variable`s, not a subclass. Statistics of the response are separate named fields (T14: another reading of the same quantity is a position along a dimension; a tuning curve is T14's exception to \"another statistic is an entry of the value's `statistics`\", [a value carries its statistics]). It holds only what every tuning curve shares: the curve, its statistics and the response (its unit, type and harmonic). A named calculator's own results (its fits, their significance and the values read off the curve) are fields of that calculator's class, with their units (Decided by Jess Haley, 2026-12-11 [one real class per calculator], did_v2_go_forward_class_audit.md); this amends [tuning summaries in the value] and [calculator units]. (#73 audit 2 D3: `independent_variables[]` dropped -- it restated the keys, now `dimensions` + `covariates`.) A tuning curve keeps its `mean`, `standard_deviation` and `standard_error` fields: they mean what a quantity value's `aggregate` Arithmetic Mean and its `statistics` entries standard deviation and standard error of the mean mean (Decided by Jess Haley, 2026-12-27 [a value carries its statistics], did_v2_go_forward_class_audit.md). Use a `tuning_curve` whose `response_type` is Fourier Analysis, with its `harmonic`, for one harmonic's response per stimulus condition, not a `harmonic_component`, which keeps a harmonic complex (`real` and `imaginary`) ([one consistency batch] D11, Jess Haley 2026-12-27, did_v2_go_forward_class_audit.md).",
+            "documentation": "A response tuning curve. The stimulus dimensions it is tabulated over (direction, contrast, spatial/temporal frequency, ...) are the value's `dimensions` -- one each, with the levels as a covariate along it (categorical levels as `term`), when the conditions tested form a full grid over those variables; otherwise ONE `stimulus condition` dimension, one position per condition tested, with a covariate per variable along it ([tuning grid], did_v2_data_body_model_plan.md; the `stimulus condition` dimension is XCO:0000000 experimental condition) -- so which family a curve belongs to is its covariates' `variable`s, not a subclass. Statistics of the response are separate named fields (T14: another reading of the same quantity is a position along a dimension; a tuning curve is T14's exception to \"another statistic is an entry of the value's `statistics`\"). It holds only what every tuning curve shares: the curve, its statistics and the response (its unit, type and harmonic). A named calculator's own results (its fits, their significance and the values read off the curve) are fields of that calculator's class, with their units. A tuning curve keeps its `mean`, `standard_deviation` and `standard_error` fields: they mean what a quantity value's `aggregate` Arithmetic Mean and its `statistics` entries standard deviation and standard error of the mean mean. Use a `tuning_curve` whose `response_type` is Fourier Analysis, with its `harmonic`, for one harmonic's response per stimulus condition, not a `harmonic_component`, which keeps a harmonic complex (`real` and `imaginary`).",
             "constraints": {},
             "fields": [
                 {
@@ -47,7 +47,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Per-sample response standard deviation, sized by the value's `dimensions` (the stimulus dimensions). Named `stddev` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                    "documentation": "Per-sample response standard deviation, sized by the value's `dimensions` (the stimulus dimensions). Named `stddev` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                     "constraints": {}
                 },
                 {
@@ -60,7 +60,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Per-sample response standard error of the mean, sized by the value's `dimensions` (the stimulus dimensions). Named `stderr` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                    "documentation": "Per-sample response standard error of the mean, sized by the value's `dimensions` (the stimulus dimensions). Named `stderr` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                     "constraints": {}
                 },
                 {
@@ -125,7 +125,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Standard deviation of the control response. Named `stddev` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                            "documentation": "Standard deviation of the control response. Named `stddev` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                             "constraints": {}
                         },
                         {
@@ -138,7 +138,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "Standard error of the mean of the control response. Named `stderr` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                            "documentation": "Standard error of the mean of the control response. Named `stderr` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                             "constraints": {}
                         },
                         {
@@ -177,7 +177,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Optional: the standard deviation of the blank-trial responses pooled over trials (v1 control_mean_stddev). Named `stddev` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                                    "documentation": "Optional: the standard deviation of the blank-trial responses pooled over trials (v1 control_mean_stddev). Named `stddev` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 },
                                 {
@@ -190,7 +190,7 @@
                                     "mustNotHaveNaN": false,
                                     "queryable": true,
                                     "ontology": null,
-                                    "documentation": "Optional: the standard error of the blank-trial responses pooled over trials (v1 control_mean_stderr). Named `stderr` until 2026-12-28 (Jess Haley, 2026-12-28 [abbreviations spelled out], did_v2_go_forward_class_audit.md).",
+                                    "documentation": "Optional: the standard error of the blank-trial responses pooled over trials (v1 control_mean_stderr). Named `stderr` until 2026-12-28 ([abbreviations spelled out], did_v2_go_forward_class_audit.md).",
                                     "constraints": {}
                                 }
                             ]
@@ -213,7 +213,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The unit of the response arrays (e.g. hertz for a spike rate; what is measured, such as firing rate, goes in the statement's `variable`: Jess Haley 2026-10-22 [response variable]), a registered unit term, bound (Jess Haley 2026-10-22 [remaining units bound]).",
+                    "documentation": "The unit of the response arrays (e.g. hertz for a spike rate; what is measured, such as firing rate, goes in the statement's `variable`: [response variable]), a registered unit term, bound.",
                     "constraints": {
                         "binding": {
                             "strength": "preferred",
@@ -265,7 +265,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The reduction applied to each stimulus presentation to yield a per-trial response: Arithmetic Mean (NCIT:C53319, v1 `mean`, the F0; no `harmonic`) | maximum observed value (STATO:0000151, v1 `peak`; no `harmonic`) | Fourier Analysis (NCIT:C94900, v1 `F1` or `F2`, with `harmonic` 1 or 2) (#73 audit 2 D3; replaces free text and contrast's `modulated_response` flag, which said F1 vs F0). [response type harmonics are integers] (Jess Haley, 2026-11-12) and [harmonic is a field beside the response type] (Jess Haley, 2026-11-17), did_v2_go_forward_class_audit.md: F1 and F2 are the integer `harmonic` beside this term, not terms. The labels F1 and F2 left the list once DID-matlab wrote the Fourier Analysis form (DID-matlab 16056f94, #474). Absent on a curve built from a v1 'mean+F1' response, which is no one reduction: the curve names that mean+F1 calculation (a `harmonic_component` with no `harmonic`, whose inputs are the mean and F1 responses) by a direct input instead, with no 'mean+F1' label and no new term ([a tuning curve from mean+F1 names its calculation] (Jess Haley, 2026-12-02), [a mean+F1 curve names its calculation directly] (Jess Haley, 2026-12-03), did_v2_go_forward_class_audit.md); a curve whose mean+F1 source the batch does not show is carried as v1 (carry-195).",
+                    "documentation": "The reduction applied to each stimulus presentation to yield a per-trial response: Arithmetic Mean (NCIT:C53319, v1 `mean`, the F0; no `harmonic`) | maximum observed value (STATO:0000151, v1 `peak`; no `harmonic`) | Fourier Analysis (NCIT:C94900, v1 `F1` or `F2`, with `harmonic` 1 or 2). F1 and F2 are the integer `harmonic` beside this term, not terms ([response type harmonics are integers]). Absent on a curve built from a v1 'mean+F1' response, which is no one reduction: the curve names that mean+F1 calculation (a `harmonic_component` with no `harmonic`, whose inputs are the mean and F1 responses) by a direct input instead, with no 'mean+F1' label and no new term; a curve whose mean+F1 source the batch does not show is carried as v1 (carry-195).",
                     "constraints": {
                         "binding": {
                             "root": "did_response_type",
@@ -346,7 +346,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "The coordinate basis for angle-valued independent variables, a term from a closed list: compass angle convention (EMPTY:0000606: 0 degrees points up, angles increase clockwise; what NDI-matlab +app/oridirtuning.m and NDIcalc-vis-matlab oridir_tuning.m write) or cartesian angle convention (EMPTY:0000607: 0 degrees points right, angles increase counterclockwise; the other convention NDIcalc-vis's polar plots know) (Jess Haley 2026-11-09 [tenet audit 6 8 11], did_v2_go_forward_class_audit.md). Blank for non-angular curves. The text 'compass' or 'cartesian' until 2026-12-28 (Jess Haley, 2026-12-28 [enum values are terms], did_v2_go_forward_class_audit.md). Renamed from `coordinates` (Decided by Jess Haley, 2026-12-02 [one type per value slot path] V1, did_v2_go_forward_class_audit.md): `position`'s `coordinates` keeps its name and type, so a value slot path has one type across kinds.",
+                    "documentation": "The coordinate basis for angle-valued independent variables, a term from a closed list: compass angle convention (EMPTY:0000606: 0 degrees points up, angles increase clockwise; what NDI-matlab +app/oridirtuning.m and NDIcalc-vis-matlab oridir_tuning.m write) or cartesian angle convention (EMPTY:0000607: 0 degrees points right, angles increase counterclockwise; the other convention NDIcalc-vis's polar plots know). Blank for non-angular curves. The text 'compass' or 'cartesian' until 2026-12-28. Renamed from `coordinates` ([one type per value slot path] V1, did_v2_go_forward_class_audit.md): `position`'s `coordinates` keeps its name and type, so a value slot path has one type across kinds.",
                     "constraints": {
                         "binding": {
                             "root": "did_angle_convention",

@@ -50,7 +50,10 @@ SIBLINGS = ("NDI-matlab", "DID-matlab")
 LOCKED_ONLY = ("NDIcalc-vis-matlab",)
 # Moved 8d95413 -> ca03e33 by Jess Haley's decision of 2026-12-07,
 # `did_v2_go_forward_class_audit.md` [move the NDIcalc-vis lock] (did-schema #503).
-NDICALC_VIS_LOCKED = "ca03e33cf3e42869bcb363c3084de5333e94eb0c"
+# Moved ca03e33 -> cf3102d9 on 2026-12-31 (did-schema #564), once [the oridir
+# bootstrap is carried as v1] gave the class it adds,
+# orientation_direction_tuning_bootstrap, its carry row (carry-223).
+NDICALC_VIS_LOCKED = "cf3102d9a9f9918e3fa7a5f6e5d5fac8cde4e851"
 
 
 # PARSED FROM THE TEXT, NOT WITH PyYAML, AND THAT IS DELIBERATE. The first
@@ -184,7 +187,7 @@ def test_the_lock_names_both_siblings_with_a_head_off_main():
 
 def test_the_lock_names_ndicalc_vis_at_the_tuning_template_commit():
     """NDIcalc-vis-matlab is locked at the commit the tuning templates are read
-    from (ca03e33 since 2026-12-07, [move the NDIcalc-vis lock]; 8d95413 from 2026-11-10, the commit DID-matlab #426's oridir fixture came from; 00e3e0f before), on its `main`: it has no V2 line, so head and main are the
+    from (cf3102d9 since 2026-12-31, did-schema #564; ca03e33 from 2026-12-07, [move the NDIcalc-vis lock]; 8d95413 from 2026-11-10, the commit DID-matlab #426's oridir fixture came from; 00e3e0f before), on its `main`: it has no V2 line, so head and main are the
     same commit. A lock that moved it without a deliberate edit here fails."""
     sib = _lock()["siblings"]
     print(f"DENOMINATOR: {len(sib)} sibling(s) in the lock, {len(LOCKED_ONLY)} locked-only required")

@@ -267,7 +267,7 @@ DENOMINATOR: 2 open class(es); 2 cite a decision line that exists. The decision 
 
 ## Every decision citation
 
-DENOMINATOR: 95 class(es) cite 138 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
+DENOMINATOR: 96 class(es) cite 139 decision line(s); 0 citation(s) do not resolve. "targets built" counts the class's decided targets present in the built set (a target equal to the class is a passthrough and is not counted).
 
 | class | disposition | targets built | decided in |
 |---|---|---|---|
@@ -325,6 +325,7 @@ DENOMINATOR: 95 class(es) cite 138 decision line(s); 0 citation(s) do not resolv
 | `openminds` | consumed by migrator (no tombstone) | 10 of 10 | [2026-08-08]. "TEAM-SIGN-OFF: jess, 2026-08-08 -- Part 7: the 3 unattached" (did_v2_openminds_family_record.md:10). |
 | `openminds_stimulus` | consumed by migrator (no tombstone) | no target recorded | [v1 passthroughs accepted]. "Decided by Jess Haley, 2026-10-23 [v1 passthroughs" (did_v2_go_forward_class_audit.md:1088).; [purpose written by the dataset map]. "Decided by Jess Haley, 2026-11-09 [purpose written by the" (did_v2_go_forward_class_audit.md:2069).; [five emitted sets confirmed]. "Decided by Jess Haley, 2026-12-10 [five emitted sets" (did_v2_go_forward_class_audit.md:2981).; [a class only a dataset map can settle is settled by the map]. "Decided by Jess Haley, 2026-12-15 [a class only a dataset" (did_v2_go_forward_class_audit.md:3220). |
 | `oridirtuning_calc` | consumed by migrator (no tombstone) | 3 of 3 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
+| `orientation_direction_tuning_bootstrap` | UNMAPPED (needs a V_eta home) | no target recorded | [the oridir bootstrap is carried as v1]. "Decided by Jess Haley, 2026-12-31 [the oridir bootstrap is" (did_v2_go_forward_class_audit.md:3657). |
 | `position_metadata` | consumed by migrator (no tombstone) | no target recorded | [position and its metadata are one statement]. "Decided by Jess Haley, 2026-10-27 [position and its" (did_v2_go_forward_class_audit.md:1532).; [dataset audit batch 1 and 2]. "Decided by Jess Haley, 2026-10-26 [dataset audit batch 1" (did_v2_go_forward_class_audit.md:1232).; [JH closest-identifier maps settled by the JH map]. "Decided by Jess Haley, 2026-12-18 [JH closest-identifier" (did_v2_go_forward_class_audit.md:3344). |
 | `probe_geometry` | consumed by migrator (no tombstone) | 4 of 4 | [spatial_transcriptomics_family]. "TEAM-SIGN-OFF [spatial_transcriptomics_family]" (did_v2_spatial_transcriptomics_plan.md:584). |
 | `probe_location` | consumed by migrator (no tombstone) | 2 of 2 | [confirm sheet 2026-08-17]. "TEAM-SIGN-OFF [confirm sheet 2026-08-17]" (did_v2_go_forward_class_audit.md:723). |
@@ -372,7 +373,7 @@ what remains for them is MIGRATOR work, not schema work.
 
 ## Decision lines no class cites
 
-DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1614 decision line(s) accepted, 2 rejected; 80 cited by a class, 1534 cited by none.
+DENOMINATOR: 127 document(s) read (3 generated copies excluded); 1620 decision line(s) accepted, 2 rejected; 81 cited by a class, 1539 cited by none.
 
 An uncited line is a decision the record holds that no class points at.
 Most decide something that is not one class (a tenet, a naming rule, a
@@ -1713,9 +1714,14 @@ field). If one decides a class's disposition, that class should cite it.
 - a time can carry its statistics. "Decided by Jess Haley, 2026-12-29 [a time can carry its" (did_v2_go_forward_class_audit.md:3647).
 - every entity type requires a local identifier. "Decided by Jess Haley, 2026-12-29 [every entity type" (did_v2_go_forward_class_audit.md:3649).
 - a p-value is a fraction. "Decided by Jess Haley, 2026-12-30 [a p-value is a fraction]" (did_v2_go_forward_class_audit.md:3651).
-- a numeric blank is absent. "Decided by Jess Haley, 2026-12-31 [a numeric blank is" (did_v2_go_forward_class_audit.md:3653).
-- the oridir bootstrap is carried as v1. "Decided by Jess Haley, 2026-12-31 [the oridir bootstrap is" (did_v2_go_forward_class_audit.md:3655).
-- NDI Cloud keeps the session index. "Decided by Jess Haley, 2026-12-31 [NDI Cloud keeps the" (did_v2_go_forward_class_audit.md:3657).
+- notes has no length limit. "Decided by Jess Haley, 2026-12-31 [notes has no length" (did_v2_go_forward_class_audit.md:3653).
+- a numeric blank is absent. "Decided by Jess Haley, 2026-12-31 [a numeric blank is" (did_v2_go_forward_class_audit.md:3655).
+- NDI Cloud keeps the session index. "Decided by Jess Haley, 2026-12-31 [NDI Cloud keeps the" (did_v2_go_forward_class_audit.md:3659).
+- a rig setup's group starts with its first epoch. "Decided by Jess Haley, 2026-12-31 [a rig setup's group" (did_v2_go_forward_class_audit.md:3661).
+- a device can be dataset-level. "Decided by Jess Haley, 2026-12-31 [a device can be" (did_v2_go_forward_class_audit.md:3663).
+- matched clock alignments are previewed. "Decided by Jess Haley, 2026-12-31 [matched clock alignments" (did_v2_go_forward_class_audit.md:3665).
+- the makers are row builders. "Decided by Jess Haley, 2026-12-31 [the makers are row" (did_v2_go_forward_class_audit.md:3667).
+- the library spells out passes nothing. "Decided by Jess Haley, 2026-12-31 [the library spells out" (did_v2_go_forward_class_audit.md:3669).
 - ngrid block into sampled_body. "Decided by Jess Haley, 2026-10-23 [ngrid block into" (did_v2_image_model_plan.md:226).
 - 2026-10-09. "TEAM-SIGN-OFF: jess / 2026-10-09 -- membership of a session" (did_v2_linked_session_plan.md:95).
 - linked_session withdrawn. "Decided by Jess Haley, 2026-10-25 [linked_session" (did_v2_linked_session_plan.md:97).
@@ -1874,15 +1880,15 @@ field). If one decides a class's disposition, that class should cite it.
 - date dtype. "TEAM-SIGN-OFF [date dtype]: jess@walthamdatascience.com /" (did_v2_tenet_audit.md:521).
 - base naming. "TEAM-SIGN-OFF [base naming]: jess@walthamdatascience.com /" (did_v2_tenet_audit.md:525).
 - time dtype. "TEAM-SIGN-OFF [time dtype]: jess@walthamdatascience.com /" (did_v2_tenet_audit.md:529).
-- tenet amendments 2026-10-21. "TEAM-SIGN-OFF [tenet amendments 2026-10-21], below): one" (did_v2_tenets.md:949).
-- tenet amendments 2026-10-20. "TEAM-SIGN-OFF [tenet amendments 2026-10-20]: jess /" (did_v2_tenets.md:1311).
-- tenet amendments 2026-10-21. "TEAM-SIGN-OFF [tenet amendments 2026-10-21]" (did_v2_tenets.md:1313).
-- tenet T20, group entities. "TEAM-SIGN-OFF [tenet T20, group entities]" (did_v2_tenets.md:1314).
-- tenet signature text. "Decided by Jess Haley, 2026-10-22 [tenet signature text]" (did_v2_tenets.md:1316).
-- T1 and T5 signed. "Decided by Jess Haley, 2026-10-22 [T1 and T5 signed]: the" (did_v2_tenets.md:1318).
-- T2 time-varying property. "Decided by Jess Haley, 2026-10-22 [T2 time-varying" (did_v2_tenets.md:1320).
-- ordered inputs. "Decided by Jess Haley, 2026-10-22 [ordered inputs]: T20's" (did_v2_tenets.md:1322).
-- tenet stale names. "Decided by Jess Haley, 2026-10-22 [tenet stale names]: the" (did_v2_tenets.md:1324).
+- tenet amendments 2026-10-21. "TEAM-SIGN-OFF [tenet amendments 2026-10-21], below): one" (did_v2_tenets.md:968).
+- tenet amendments 2026-10-20. "TEAM-SIGN-OFF [tenet amendments 2026-10-20]: jess /" (did_v2_tenets.md:1343).
+- tenet amendments 2026-10-21. "TEAM-SIGN-OFF [tenet amendments 2026-10-21]" (did_v2_tenets.md:1345).
+- tenet T20, group entities. "TEAM-SIGN-OFF [tenet T20, group entities]" (did_v2_tenets.md:1346).
+- tenet signature text. "Decided by Jess Haley, 2026-10-22 [tenet signature text]" (did_v2_tenets.md:1348).
+- T1 and T5 signed. "Decided by Jess Haley, 2026-10-22 [T1 and T5 signed]: the" (did_v2_tenets.md:1350).
+- T2 time-varying property. "Decided by Jess Haley, 2026-10-22 [T2 time-varying" (did_v2_tenets.md:1352).
+- ordered inputs. "Decided by Jess Haley, 2026-10-22 [ordered inputs]: T20's" (did_v2_tenets.md:1354).
+- tenet stale names. "Decided by Jess Haley, 2026-10-22 [tenet stale names]: the" (did_v2_tenets.md:1356).
 - term registry. "TEAM-SIGN-OFF [term registry]: jess@walthamdatascience.com" (did_v2_term_registry_plan.md:31).
 - term registry closed value sets. "TEAM-SIGN-OFF [term registry closed value sets]" (did_v2_term_registry_plan.md:151).
 - developmental stage. "Decided by Jess Haley, 2026-10-22 [developmental stage]" (did_v2_term_registry_plan.md:180).
@@ -1919,7 +1925,7 @@ field). If one decides a class's disposition, that class should cite it.
 |---|---|
 | consumed by migrator (no tombstone) | 95 |
 | no V_eta home, no migrator -- UNVERIFIED | 17 |
-| UNMAPPED (needs a V_eta home) | 8 |
+| UNMAPPED (needs a V_eta home) | 9 |
 | test/demo fixture (non-production) | 2 |
 
 **UNVERIFIED** -- no V_eta home, no migrator, fate never established. These strand today:

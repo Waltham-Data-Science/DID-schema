@@ -19,7 +19,7 @@
         {
             "name": "parent_id",
             "mustBeNonEmpty": true,
-            "documentation": "The whole/group/source/target side: an entity, a statement or a standalone data document (the target gene list of a mapping, item 24). Batch check `standalone_value` (report-only first; #73 audit 2 D13): when this names a value document, that document is a STANDALONE value -- not a statement, relation or clock_alignment leaf, all of which are also values. A rig is its `device` entity ([DAQ setup is statements about the rig], Jess Haley 2026-12-10); `acquisition_configuration` retired with it. An `acquisition_system` was a parent only of a probe's wiring (`connected to`, RO:0002170; Jess Haley 2026-11-01 [probe wiring is a relation]): the probe (child) is wired to that system's channels, its `conditions` naming them.",
+            "documentation": "The whole/group/source/target side: an entity, a statement or a standalone data document (the target gene list of a mapping, item 24). Batch check `standalone_value` (report-only first; #73 audit 2 D13): when this names a value document, that document is a STANDALONE value -- not a statement, relation or clock_alignment leaf, all of which are also values. A rig is its `device` entity ([DAQ setup is statements about the rig]); `acquisition_configuration` retired with it. An `acquisition_system` was a parent only of a probe's wiring (`connected to`, RO:0002170): the probe (child) is wired to that system's channels, its `conditions` naming them.",
             "must_refer_to_document_class": "entity,statement,value",
             "multiple": false
         },
@@ -33,7 +33,7 @@
         {
             "name": "frame_id",
             "mustBeNonEmpty": false,
-            "documentation": "For an inline `time_reference` only: What the time belongs to ([frame lives on the time]): an epoch, the session, a study ([the four experimental units], [time places statements, participation places entities], Jess Haley, 2026-12-22, did_v2_go_forward_class_audit.md: \"a statement's time may be framed by a study\") or the dataset, or a standing group entity of epochs, the last only for a time with no reading ([group of epochs frames a statement]; rule reading_one_epoch_frame). An epoch's times are found by this edge ([times are linked from the time, not the epoch], Jess Haley 2026-12-02). With no `origin_id` a relative reading counts from its frame ([what a time is measured from]). An inline time names its frame here, as a shared time does on its own document; the session index and every frame query read it as they read a shared time's (Decided by Jess Haley, 2026-12-10 [an interaction's time is shared or inline, and names its frame], did_v2_go_forward_class_audit.md).",
+            "documentation": "For an inline `time_reference` only: What the time belongs to: an epoch, the session, a study ([time places statements, participation places entities], did_v2_go_forward_class_audit.md: \"a statement's time may be framed by a study\") or the dataset, or a standing group entity of epochs, the last only for a time with no reading (rule reading_one_epoch_frame). An epoch's times are found by this edge. With no `origin_id` a relative reading counts from its frame. An inline time names its frame here, as a shared time does on its own document; the session index and every frame query read it as they read a shared time's.",
             "must_refer_to_document_class": "entity",
             "multiple": true,
             "min_count": 0,
@@ -72,7 +72,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "The relation, as a term; one of the `relation_bindings` rows for its class (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md). Bound (required: did_v2_go_forward_class_audit.md [relation binding required], Jess Haley, 2026-12-11) to the directed rows of binding_registry_meta.relation_bindings, from which the allowed values are generated at build time (#73 audit 2 D5).",
+            "documentation": "The relation, as a term; one of the `relation_bindings` rows for its class. Bound (required: did_v2_go_forward_class_audit.md [relation binding required]) to the directed rows of binding_registry_meta.relation_bindings, from which the allowed values are generated at build time (#73 audit 2 D5).",
             "constraints": {
                 "binding": {
                     "root": "did_relation_directed",
@@ -258,7 +258,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "An optional position in an ordered relation, counted from 0; -1 (the blank) means unordered (Jess Haley 2026-12-16 [field meanings batch 5], did_v2_go_forward_class_audit.md): e.g. author position on a dataset `has_author` edge, a member's position on an ordered group's `member_of` edge (T20). Counts from 0 (T14): the first author is 0 (Decided by Jess Haley, 2026-10-21 [author order from 0], did_v2_study_plan.md). -1 (the blank) = unordered, as for `data.covariates.document`: 0 is a real position. Named `sequence` until the T20 rename (TEAM-SIGN-OFF [tenet T20, group entities], 2026-10-21).",
+            "documentation": "An optional position in an ordered relation, counted from 0; -1 (the blank) means unordered: e.g. author position on a dataset `has_author` edge, a member's position on an ordered group's `member_of` edge (T20). Counts from 0 (T14): the first author is 0. -1 (the blank) = unordered, as for `data.covariates.document`: 0 is a real position. Named `sequence` until the T20 rename (TEAM-SIGN-OFF [tenet T20, group entities], 2026-10-21).",
             "constraints": {}
         },
         {
@@ -271,7 +271,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional: the relation's own time, inline, declared as an interaction's inline `time_reference` is. A relation has one time: this, or a shared `time_reference_id`, never both ([a directed relation has one time]). The time is part of the relation's key: the same child, relation and parent at two times are two relations ([a relation carries its own time]). Its edges are the relation's own `frame_id`, `origin_id` and `clock_owner_id`. Which recording the relation holds in is said by this time: an epoch scope is a time framed by the epoch (`frame_id`), with no reading when the relation holds through the epoch ([the epoch of a relation is its time's frame]).",
+            "documentation": "Optional: the relation's own time, inline, declared as an interaction's inline `time_reference` is. A relation has one time: this, or a shared `time_reference_id`, never both. The time is part of the relation's key: the same child, relation and parent at two times are two relations ([a relation carries its own time]). Its edges are the relation's own `frame_id`, `origin_id` and `clock_owner_id`. Which recording the relation holds in is said by this time: an epoch scope is a time framed by the epoch (`frame_id`), with no reading when the relation holds through the epoch ([the epoch of a relation is its time's frame]).",
             "constraints": {},
             "fields": [
                 {
@@ -290,7 +290,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "As on `time_reference.origin_relation`, for the inline time (its origin is the carrying document's `origin_id`, else its `frame_id`). How the time stands to its origin (`origin_id`, else its frame), one registered term whose definition fixes what any number counts from (Jess Haley 2026-12-02 [a time states its relation to its origin], [origin relations are RO and BFO terms], which supersedes [origin relation terms]). All three are inclusive: `happens during` (RO:0002092), the time starts at or after the origin's start and ends at or before its end, numbers counting from the origin's start; `preceded by` (BFO:0000062), the time starts at or after the origin's end, numbers counting from that end; `precedes` (BFO:0000063), the time ends at or before the origin's start, numbers counting back from that start. The number is optional; there is no separate boundary field. A frame with neither a relation nor a reading is not a time. v1's `time:intervalDuring` migrates to `happens during`. AMENDED 2026-12-02 (Jess Haley, [a bare date-time has no frame and no origin relation]): required only when the time has a frame or an origin (rule origin_relation_with_frame_or_origin); a date-time reading with no stated origin has no frame and no origin_relation.",
+                    "documentation": "As on `time_reference.origin_relation`, for the inline time (its origin is the carrying document's `origin_id`, else its `frame_id`). How the time stands to its origin (`origin_id`, else its frame), one registered term whose definition fixes what any number counts from ([a time states its relation to its origin]). All three are inclusive: `happens during` (RO:0002092), the time starts at or after the origin's start and ends at or before its end, numbers counting from the origin's start; `preceded by` (BFO:0000062), the time starts at or after the origin's end, numbers counting from that end; `precedes` (BFO:0000063), the time ends at or before the origin's start, numbers counting back from that start. The number is optional; there is no separate boundary field. A frame with neither a relation nor a reading is not a time. v1's `time:intervalDuring` migrates to `happens during`. Required only when the time has a frame or an origin (rule origin_relation_with_frame_or_origin); a date-time reading with no stated origin has no frame and no origin_relation.",
                     "constraints": {
                         "binding": {
                             "root": "time_origin_relation",
@@ -368,7 +368,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The first instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]). Typed as a choice of value leaves, as the shared time's ends are (Decided by Jess Haley, 2026-12-03 [a time's start and end are time or datetime cells], [a field may be typed as one of two value leaves]; T5 [inline times declare repeat and clock tolerance]: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]). `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
+                            "documentation": "The first instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading: `seconds` (a relative reading) or `datetime` (a date reading), never both. Typed as a choice of value leaves, as the shared time's ends are (T5: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`) on the clock of `clock_owner_id`. `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded. With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess. A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant.",
                             "constraints": {}
                         },
                         {
@@ -384,7 +384,7 @@
                             "mustNotHaveNaN": false,
                             "queryable": true,
                             "ontology": null,
-                            "documentation": "The last instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading ([one reading per time]): `seconds` (a relative reading) or `datetime` (a date reading), never both ([time fields are value start and end]). Typed as a choice of value leaves, as the shared time's ends are (Decided by Jess Haley, 2026-12-03 [a time's start and end are time or datetime cells], [a field may be typed as one of two value leaves]; T5 [inline times declare repeat and clock tolerance]: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`: [what a time is measured from]) on the clock of `clock_owner_id` ([time readings have no clock term]). `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded ([date-time written at source precision], Jess Haley 2026-12-02). With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess ([a date reading is an ISO date-time, zone only when known]). A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant ([a date reading is an ISO date-time, zone only when known]).",
+                            "documentation": "The last instant the time covers ([interval ends are inclusive]: `end` is the last instant covered, a recording's last sample, a date's last unit at its written precision; no duration is stored). ONE reading: `seconds` (a relative reading) or `datetime` (a date reading), never both. Typed as a choice of value leaves, as the shared time's ends are (T5: the inline time has the same fields as the shared time): a `time` cell or a `datetime` cell, told apart by which of `seconds` and `datetime` is present. In a time: `seconds` is a relative reading: seconds counted from the origin (`origin_id`, else the one `frame_id`) on the clock of `clock_owner_id`. `datetime` is a date reading: ISO 8601 date or date-time, written at the precision the source had and never padded. With a trailing `Z` or a `zone` it is an instant; without either it is local wall-clock time on its frame's clock, comparable only with readings on that clock, never converted to UTC on a guess. A bare UTC offset (`+05:00`) is not a zone. Never beside an `origin_id` (rule absolute_reading_no_origin). `zone` is optional: the named time zone of `datetime` (`America/New_York`, not an offset); with it the reading is an instant.",
                             "constraints": {}
                         }
                     ]
@@ -399,13 +399,13 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Optional: a regular repeat of the time (Jess Haley 2026-11-09 [repeat on a time]; 2026-12-01 [regular repeats stay on the time]: if the onsets can be written as a count and a period, use repeat; irregular onsets go in a data body, [many onsets are data]). `value.start` / `value.end` describe the first occurrence; a repeat needs a start. At least one of `period` and `gap` is given; with both, period = (end - start) + gap.",
+                    "documentation": "Optional: a regular repeat of the time ([regular repeats stay on the time]: if the onsets can be written as a count and a period, use repeat; irregular onsets go in a data body). `value.start` / `value.end` describe the first occurrence; a repeat needs a start. At least one of `period` and `gap` is given; with both, period = (end - start) + gap.",
                     "constraints": {},
                     "fields": [
                         {
                             "name": "count",
                             "type": "integer",
-                            "blank_value": 0,
+                            "blank_value": [],
                             "default_value": 0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -420,16 +420,7 @@
                         {
                             "name": "period",
                             "type": "time",
-                            "blank_value": {
-                                "seconds": 0.0,
-                                "source_unit": {
-                                    "node": "",
-                                    "name": ""
-                                },
-                                "source_numeric": 0.0,
-                                "approximate": false,
-                                "tolerance": {}
-                            },
+                            "blank_value": {},
                             "default_value": {
                                 "seconds": 0.0,
                                 "source_unit": {
@@ -451,16 +442,7 @@
                         {
                             "name": "gap",
                             "type": "time",
-                            "blank_value": {
-                                "seconds": 0.0,
-                                "source_unit": {
-                                    "node": "",
-                                    "name": ""
-                                },
-                                "source_numeric": 0.0,
-                                "approximate": false,
-                                "tolerance": {}
-                            },
+                            "blank_value": {},
                             "default_value": {
                                 "seconds": 0.0,
                                 "source_unit": {
@@ -484,16 +466,7 @@
                 {
                     "name": "clock_tolerance",
                     "type": "time",
-                    "blank_value": {
-                        "seconds": 0.0,
-                        "source_unit": {
-                            "node": "",
-                            "name": ""
-                        },
-                        "source_numeric": 0.0,
-                        "approximate": false,
-                        "tolerance": {}
-                    },
+                    "blank_value": {},
                     "default_value": {
                         "seconds": 0.0,
                         "source_unit": {
@@ -653,7 +626,7 @@
             "mustNotHaveNaN": false,
             "queryable": true,
             "ontology": null,
-            "documentation": "Optional: one-value facts that qualify the relation, each entry the same as a statement's `conditions` entry ({variable, unit, source_unit, approximate} plus exactly ONE value form; T14, data_body plan AMENDMENT 3). A variable appears at most once. The decided use (Jess Haley 2026-11-01 [probe wiring is a relation], did_v2_go_forward_class_audit.md): a probe `connected to` (RO:0002170, [wiring relation term]) its acquisition system carries one condition per channel type -- `variable` the registered channel-type term ([channel types]: analog input channel EMPTY:0000370, ..., marker channel EMPTY:0000377, Metadata NCIT:C52095, text channel EMPTY:0000410), `numeric` that type's channel numbers (`matrix` before the numeric shape) -- v1's devicestring channel groups ('intan1:ai1-4,9;di1'). NEW NUMERIC SHAPE (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, sections 4 and 6): the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number, [numeric shape details] (3)) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text ([numeric shape details] (1)). It is declared here with type `number_or_text` ([source numeric is number or text]).",
+            "documentation": "Optional: one-value facts that qualify the relation, each entry the same as a statement's `conditions` entry ({variable, unit, source_unit, approximate} plus exactly ONE value form; T14, data_body plan AMENDMENT 3). A variable appears at most once. The decided use: a probe `connected to` (RO:0002170) its acquisition system carries one condition per channel type -- `variable` the registered channel-type term ([channel types]: analog input channel EMPTY:0000370, ..., marker channel EMPTY:0000377, Metadata NCIT:C52095, text channel EMPTY:0000410), `numeric` that type's channel numbers (`matrix` before the numeric shape) -- v1's devicestring channel groups ('intan1:ai1-4,9;di1'). NEW NUMERIC SHAPE: the entry is flat -- a number is `numeric` (canonical, in `unit`; an array at each position adds dimensions; a single number is written as a plain number) with `unit`, `source_numeric`, `source_unit` and `tolerance` only beside it; `count`, `term`, `text`, `logical` are unchanged and carry no unit. `quantity` and `matrix` (the old shape) are removed (did_v2_numeric_shape_plan.md section 9, step 4: removed by did-schema once the readers refused the old shape, DID-matlab #511, NDI-matlab #1283). `source_numeric` holds what the source held, in the source's own type: a number where v1 stored a number, text where v1 stored text. It is declared here with type `number_or_text`.",
             "constraints": {},
             "fields": [
                 {
@@ -724,7 +697,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py (Jess Haley 2026-10-22 [units bound]). In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 6).",
+                    "documentation": "Canonical unit of `numeric`, for the whole condition. Absent for a non-numeric value or a unitless number. A registered unit term (schemas/registry/did_v2_term_registry.json), the canonical unit of the variable's quantity: the list is tools/canonical_units.py, read by tools/check_term_registry.py. In the new numeric shape: the canonical unit of `numeric` only; absent beside `count`, `term`, `text`, `logical` (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 6).",
                     "constraints": {
                         "binding": {
                             "strength": "preferred",
@@ -841,7 +814,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": true,
                     "ontology": null,
-                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` (Jess Haley 2026-12-27 [one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open ([unbound term fields sorted], Jess Haley 2026-11-10). `preferred`, because the slot also holds a label when no term exists.",
+                    "documentation": "A categorical value: one term ({node, name}), or a LABEL ({name}, no node) when no term exists. Bound `keyed_by: variable` ([one consistency batch] D3, did_v2_go_forward_class_audit.md): what it may hold is set by the entry's `variable`; a `subject_statement_bindings` row with `values` closes it for that variable, and a variable with no row leaves it open. `preferred`, because the slot also holds a label when no term exists.",
                     "constraints": {
                         "binding": {
                             "keyed_by": "variable",
@@ -887,7 +860,7 @@
                     "mustNotHaveNaN": false,
                     "queryable": false,
                     "ontology": null,
-                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions (did_v2_numeric_shape_plan.md [numeric shape details] (3)). Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17, section 4.)",
+                    "documentation": "The canonical number(s), in `unit`: one per position along the `along` dimensions on a covariate, one value on a condition or parameter; an array at each position adds dimensions (replaces `quantity.value` and `matrix`). A single number is written as a plain number, an array keeps its dimensions. Has a `unit` unless the variable is unitless or the run's report lists a gap. One value form. (did_v2_numeric_shape_plan.md [one shape for measured numbers], section 4.)",
                     "constraints": {}
                 },
                 {
@@ -913,13 +886,13 @@
                     "mustNotHaveNaN": false,
                     "queryable": false,
                     "ontology": null,
-                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry (did_v2_numeric_shape_plan.md [series readings share a source record]). ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers], Jess Haley, 2026-11-17.)",
+                    "documentation": "The bound on the number(s): the true value lies between `numeric - minus` and `numeric + plus`, in `unit`. One for the whole entry. ABSENT means no tolerance is stated. A bound, not a standard deviation. Only with `numeric` (did_v2_numeric_shape_plan.md section 6). (did_v2_numeric_shape_plan.md [one shape for measured numbers].)",
                     "constraints": {},
                     "fields": [
                         {
                             "name": "minus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -934,7 +907,7 @@
                         {
                             "name": "plus",
                             "type": "double",
-                            "blank_value": 0.0,
+                            "blank_value": [],
                             "default_value": 0.0,
                             "mustBeNonEmpty": false,
                             "mustBeScalar": true,
@@ -951,7 +924,7 @@
                 {
                     "name": "count",
                     "type": "integer",
-                    "blank_value": 0,
+                    "blank_value": [],
                     "default_value": 0,
                     "mustBeNonEmpty": false,
                     "mustBeScalar": true,

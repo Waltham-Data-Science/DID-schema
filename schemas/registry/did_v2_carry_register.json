@@ -3778,6 +3778,22 @@
       "decides": "what the stimulator's raw event log records in that dataset, which statement owns it, and of which subject",
       "resolved_by": "the dataset's import map",
       "kind_basis": "stated"
+    },
+    {
+      "id": "carry-223",
+      "v1_class": "orientation_direction_tuning_bootstrap",
+      "fields": [
+        "the whole document (no v2 target is decided for it)"
+      ],
+      "when": "always: a v1 `orientation_direction_tuning_bootstrap` (NDIcalc-vis-matlab cf3102d `ndi_common/database_documents/vision/orientation_direction_tuning_bootstrap.json`, added by 33c0b86; a bootstrap of the double-Gaussian orientation / direction fit of one element's stimulus tuning curve, superclass `ngrid`, read by vis.oridir.cellmap.bootstrapTable) has no v2 home: Jess Haley, 2026-12-31 [the oridir bootstrap is carried as v1] handles it like the speed tuning bootstrap, carried whole as v1 until a dataset holds it, so under [corpora first] the document stays readable as v1 and is reported by id as deferred (DID-matlab +did2/+convert/noMigratorCarryRows.m). No corpus holds one (its template is newer than every corpus).",
+      "kind": "awaiting_home",
+      "decision": {
+        "document": "did_v2_go_forward_class_audit.md",
+        "tag": "the oridir bootstrap is carried as v1"
+      },
+      "issue": "Waltham-Data-Science/did-schema#564",
+      "home": "none: given when a dataset holds one ([the oridir bootstrap is carried as v1], [corpora first]); a migrator written for the class replaces this row",
+      "kind_basis": "decided"
     }
   ]
 }

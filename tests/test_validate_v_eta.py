@@ -610,7 +610,10 @@ def test_the_provenance_edges_pin_their_version():
     assert pinned == {("calculation", "input_id"), ("clock_alignment", "input_id"),
                       ("clock_alignment", "output_id"), ("interaction", "software_id"),
                       ("interaction", "method_id"), ("method", "software_id"),
-                      ("migration", "software_id")}
+                      ("migration", "software_id"),
+                      # [a relation may share a method] (Jess Haley, 2026-12-27):
+                      # the shared method is pinned, as on an interaction
+                      ("migration", "method_id"), ("relation", "method_id")}
 
 
 def test_an_unknown_version_link_is_refused(tree):
@@ -650,16 +653,31 @@ def test_a_double_blank_written_as_an_integer_is_refused(tree):
         grams["blank_value"] = 0
     _edit(_f(tree, "mass.json"), plant)
     rc, out = _run(tree)
-    assert rc == 1 and "mass.mass.grams (double, mustBeScalar True) blank 0" in out, out
+    assert rc == 1 and "mass.mass.grams (double, mustBeScalar True) blank 0: one blank per type is []" in out, out
+
+
+def test_a_numeric_blank_of_zero_is_refused(tree):
+    # [a numeric blank is absent] (Jess Haley, 2026-12-31): a stored zero
+    # always means zero, so 0.0 / 0 is never a number's blank
+    def plant(d):
+        grams = next(s for s in _first_field(d, "mass")["fields"] if s["name"] == "grams")
+        grams["blank_value"] = 0.0
+    _edit(_f(tree, "mass.json"), plant)
+    _edit(_f(tree, "data_body.json"),
+          lambda d: _first_field(d, "size_bytes").__setitem__("blank_value", 0))
+    rc, out = _run(tree)
+    assert rc == 1, out
+    assert "mass.mass.grams (double, mustBeScalar True) blank 0.0: one blank per type is []" in out, out
+    assert "data_body.size_bytes (integer, mustBeScalar True) blank 0: one blank per type is []" in out, out
 
 
 def test_a_pending_blank_that_now_conforms_must_leave_the_list(tree):
     path = "document.version"
     assert path in V.BLANK_PENDING
     _edit(_f(tree, "document.json"),
-          lambda d: _first_field(d, "version").__setitem__("blank_value", 0))
+          lambda d: _first_field(d, "version").__setitem__("blank_value", []))
     rc, out = _run(tree)
-    assert rc == 1 and "document.version now has its type's blank 0" in out, out
+    assert rc == 1 and "document.version now has its type's blank []" in out, out
 
 
 def test_a_pending_blank_naming_no_field_is_refused():
@@ -670,7 +688,9 @@ def test_a_pending_blank_naming_no_field_is_refused():
 
 
 def test_the_canonical_blank_table():
-    assert V.canonical_blank({"type": "double", "mustBeScalar": True}) == 0.0
+    assert V.canonical_blank({"type": "double", "mustBeScalar": True}) == []
+    assert V.canonical_blank({"type": "integer", "mustBeScalar": True}) == []
+    assert V.canonical_blank({"type": "boolean", "mustBeScalar": True}) is False
     assert V.canonical_blank({"type": "double", "mustBeScalar": False}) == []
     assert V.canonical_blank({"type": "ontology_term", "mustBeScalar": False}) == V.TERM_BLANK
     assert V.canonical_blank({"type": "mass", "mustBeScalar": True}) == {}

@@ -16,7 +16,7 @@
         {
             "name": "input_id",
             "mustBeNonEmpty": false,
-            "documentation": "The statement leaf(s) this value was COMPUTED from (its inputs). A statement with inputs in the dataset is a calculation; this edge is what makes it one. Typed to a statement leaf -- never an entity. Ordered (T15 [ordered inputs]): a calculation's key uses its inputs in the order given, not sorted, so A minus B and B minus A are two calculations (Decided by Jess Haley, 2026-12-27 [calculation inputs are ordered], did_v2_go_forward_class_audit.md).",
+            "documentation": "The statement leaf(s) this value was COMPUTED from (its inputs). A statement with inputs in the dataset is a calculation; this edge is what makes it one. Typed to a statement leaf -- never an entity. Ordered (T15): a calculation's key uses its inputs in the order given, not sorted, so A minus B and B minus A are two calculations ([calculation inputs are ordered]).",
             "must_refer_to_document_class": "statement",
             "multiple": true,
             "min_count": 0,
