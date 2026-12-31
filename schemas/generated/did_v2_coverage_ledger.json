@@ -791,9 +791,9 @@
             "did_v2_final_class_set.md"
           ],
           "markers_inside_excluded_documents": 0,
-          "accepted_lines": 1611,
+          "accepted_lines": 1616,
           "accepted_lines_by_kind": {
-            "Decided by": 1491,
+            "Decided by": 1496,
             "TEAM-SIGN-OFF": 120
           },
           "rejected_lines": [
@@ -11500,6 +11500,46 @@
               "tag": "a p-value is a fraction",
               "date": "2026-12-30",
               "anchor": "Decided by Jess Haley, 2026-12-30 [a p-value is a fraction]"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3653,
+              "kind": "Decided by",
+              "tag": "a rig setup's group starts with its first epoch",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [a rig setup's group"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3655,
+              "kind": "Decided by",
+              "tag": "a device can be dataset-level",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [a device can be"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3657,
+              "kind": "Decided by",
+              "tag": "matched clock alignments are previewed",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [matched clock alignments"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3659,
+              "kind": "Decided by",
+              "tag": "the makers are row builders",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [the makers are row"
+            },
+            {
+              "document": "did_v2_go_forward_class_audit.md",
+              "line": 3661,
+              "kind": "Decided by",
+              "tag": "the library spells out passes nothing",
+              "date": "2026-12-31",
+              "anchor": "Decided by Jess Haley, 2026-12-31 [the library spells out"
             },
             {
               "document": "did_v2_image_model_plan.md",
