@@ -47,9 +47,12 @@ per meaning, so this checks, and fails on any of:
 
   R10 every entry carries the same keys (name, node, definition, status,
       decided, first_used_in, obsolete, number_unit, canonical_unit, factor,
-      equivalent, synonyms): DID-matlab
-      did2.schema.termIndex concatenates the rows, which fails on rows of
-      different shapes. `obsolete` is false or {consider: <node>} (a term the ontology made obsolete, kept while
+      equivalent, synonyms), and may carry one more, `offset` (R19): one
+      shape per row keeps the registry readable as a table. `offset` is the
+      one optional key, on the few units that convert with one (Jess Haley,
+      2026-12-11 [unit offsets when needed]); every reader in DID-matlab and
+      NDI-matlab V2 (did2.schema.termIndex and the rest) reads the rows one
+      at a time, so a row with an extra key is read as the others. `obsolete` is false or {consider: <node>} (a term the ontology made obsolete, kept while
       something still writes it), and the node it names is registered.
 
   R12 `number_unit` is false, or {node, name} naming a registered unit term
@@ -113,6 +116,18 @@ per meaning, so this checks, and fails on any of:
       another node's registered name is LISTED, not failed: which term takes
       the name is a decision.
 
+  R19 `offset` (Jess Haley, 2026-12-11 [unit offsets when needed]; Jess
+      Haley, 2026-12-27 [common units are registered],
+      did_v2_go_forward_class_audit.md): a unit whose zero is not its
+      canonical unit's zero converts as canonical = factor * value + offset
+      (DID-matlab did2.convert.toCanonical and did2.schema.termIndex,
+      VH-Lab/DID-matlab#779). The column, when a row has it, is a finite
+      number; the row gives a canonical_unit and factor (R16); that canonical
+      unit is a canonical unit of a value kind tools/canonical_units.py lists
+      in OFFSET_KINDS (temperature); and a canonical unit itself has offset
+      0 or no column. Every canonical unit in tools/canonical_units.py has
+      offset 0 or none.
+
   R11 the canonical-unit list (tools/canonical_units.py; T14; Jess Haley
       2026-10-22 [units bound]): every value-kind cell declares the listed
       canonical slots, every listed unit term with a node is registered under
@@ -140,6 +155,8 @@ CURIES = os.path.join(ROOT, "schemas", "registry", "CURIE_lookups_meta.json")
 STATUSES = {"decided", "staged"}
 ROW_KEYS = ["name", "node", "definition", "status", "decided", "first_used_in",
             "obsolete", "number_unit", "canonical_unit", "factor", "equivalent", "synonyms"]
+# R10/R19: the one key a row may carry beyond ROW_KEYS
+OPTIONAL_ROW_KEYS = ["offset"]
 # R12: the prefixes of unit terms (OM, T14; UO for pH, [pH unit is UO pH])
 UNIT_PREFIXES = ("om", "uo")
 
@@ -260,7 +277,7 @@ def _name_groups(terms):
 
 
 def check(source, built, curies, lists=None):
-    """R1-R6, R10, R12-R14, R16 over the registry. LISTS (value_lists()) scopes
+    """R1-R6, R10, R12-R14, R16, R19 over the registry. LISTS (value_lists()) scopes
     R2; None keeps R2 registry-wide."""
     terms = source.get("terms", [])
     names, spelling = prefix_index(curies)
@@ -268,9 +285,9 @@ def check(source, built, curies, lists=None):
     by_key = {}
     staged = 0
     for i, t in enumerate(terms):
-        if sorted(t) != sorted(ROW_KEYS):
+        if sorted(k for k in t if k not in OPTIONAL_ROW_KEYS) != sorted(ROW_KEYS):
             failures.append(f"R10 term {i + 1} ({t.get('name')!r}): keys {sorted(t)}, "
-                            f"not the row shape {ROW_KEYS}")
+                            f"not the row shape {ROW_KEYS} (and optionally {OPTIONAL_ROW_KEYS})")
         name = (t.get("name") or "").strip()
         node = (t.get("node") or "").strip()
         where = f'term {i + 1} ("{name}")'
@@ -306,6 +323,7 @@ def check(source, built, curies, lists=None):
     failures += _equivalent(terms, names, spelling)
     failures += _synonyms(terms)
     failures += _canonical_unit(terms)
+    failures += _offset(terms)
     if built is None:
         failures.append("R6 the built term_registry_meta.json does not exist (run tools/validate_v_eta.py)")
     elif built.get("terms") != terms:
@@ -396,6 +414,43 @@ def _canonical_unit(terms):
     return out
 
 
+def _offset_canonical_nodes():
+    """lower(node) of every canonical unit of a value kind in OFFSET_KINDS."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import canonical_units as cu
+    return {node.lower() for kind in cu.OFFSET_KINDS
+            for _slot, _name, node in cu.CANONICAL_UNITS.get(kind, []) if node}
+
+
+def _offset(terms):
+    """R19: `offset`, when a row has it, is a finite number on a unit that gives
+    a canonical unit and factor, that canonical unit is of a kind in
+    OFFSET_KINDS, and a canonical unit itself has offset 0."""
+    import math
+    allowed = _offset_canonical_nodes()
+    out = []
+    for i, t in enumerate(terms):
+        if "offset" not in t:
+            continue
+        where = f'term {i + 1} ("{t.get("name")}")'
+        o = t["offset"]
+        if isinstance(o, bool) or not isinstance(o, (int, float)) or not math.isfinite(o):
+            out.append(f"R19 {where}: `offset` is {o!r}, not a finite number")
+            continue
+        cu_ = t.get("canonical_unit")
+        if not isinstance(cu_, dict) or not cu_.get("node") or t.get("factor") is False:
+            out.append(f"R19 {where}: has an `offset` but no canonical_unit and factor to apply it with")
+            continue
+        if cu_["node"].lower() not in allowed:
+            out.append(f"R19 {where}: has an `offset`, but its canonical unit {cu_['node']} is not a "
+                       f"canonical unit of a value kind whose units may convert with one "
+                       f"(tools/canonical_units.py OFFSET_KINDS)")
+            continue
+        if cu_["node"].lower() == (t.get("node") or "").lower() and o != 0:
+            out.append(f"R19 {where}: a canonical unit with offset {o!r}; its own offset is 0 or none")
+    return out
+
+
 def check_canonical_unit_rows(terms):
     """R16, against the canonical-unit list: every canonical unit the list names
     that the registry holds is its own canonical unit, with factor 1."""
@@ -409,6 +464,8 @@ def check_canonical_unit_rows(terms):
             if t is not None and (t.get("canonical_unit") != {"node": t["node"], "name": t["name"]}
                                   or t.get("factor") != 1):
                 out.append(f"R16 {kind}.{slot}: canonical unit {node} does not name itself with factor 1")
+            if t is not None and t.get("offset", 0) != 0:
+                out.append(f"R19 {kind}.{slot}: canonical unit {node} has offset {t['offset']!r}, not 0 or none")
     return out
 
 
@@ -926,6 +983,9 @@ def main():
     n_cu = sum(1 for t in terms if t.get("canonical_unit"))
     failures = failures + check_canonical_unit_rows(terms)
     print(f"R16: {len(terms)} row(s) checked; {n_cu} give a canonical unit and factor")
+    n_off = sum(1 for t in terms if "offset" in t)
+    n_off_nz = sum(1 for t in terms if t.get("offset") not in (None, 0))
+    print(f"R19: {len(terms)} row(s) checked; {n_off} carry an offset column, {n_off_nz} of them non-zero")
     n_syn = sum(len(t.get("synonyms") or []) for t in terms)
     n_syn_rows = sum(1 for t in terms if t.get("synonyms"))
     print(f"R14: {len(terms)} row(s) checked; {n_syn} synonym(s) on {n_syn_rows} row(s)")
